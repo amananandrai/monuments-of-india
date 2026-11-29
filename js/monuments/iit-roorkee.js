@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { M, mat, surface, box, cyl, lathe, at, onFace, inst, unitBox, unitCyl } from '../helpers.js';
-import { mergeByMaterial, columnTrim, windowFrame } from '../parts/components.js';
+import { M, mat, surface, box, cyl, at, inst, unitBox, unitCyl } from '../helpers.js';
+import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
-import { classicalDoor, porch } from '../parts/colonial.js';
+import { classicalDoor, porch, drum, domeShell, lantern } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/iit-roorkee.js';
 import { detail } from '../detail.js';
@@ -35,19 +35,12 @@ function colonnade(len) {
 // The Dome, on y = 0: a square base, the round drum with pilasters and round-headed windows, a
 // cornice, the white dome and its lantern.
 function dome() {
-  const g = new THREE.Group(), r = 6.5, pil = [];
+  const g = new THREE.Group(), r = 6.5;
   g.add(box(16.5, 1.6, 16.5, WHITE), box(17.1, 0.35, 17.1, TRIM, 0, 1.6, 0));
-  g.add(cyl(r, r, 4.6, WHITE, 0, 1.95, 0, 48), cyl(r + 0.25, r + 0.25, 0.4, TRIM, 0, 1.95, 0, 48));
-  for (let k = 0; k < 12; k++) {
-    const a = (k / 12) * Math.PI * 2, b = a + Math.PI / 12;
-    g.add(onFace(at(windowFrame(1.3, 2.7, TRIM, { shape: 'round', frame: 0.2 }), 0, 3.0, 0), a, r + 0.02));
-    pil.push([Math.sin(b) * (r + 0.1), 2.35, Math.cos(b) * (r + 0.1), 0.6, 4.2, 0.3, b]);
-  }
-  g.add(inst(unitBox(), pil, TRIM), cyl(r + 0.7, r + 0.3, 0.55, TRIM, 0, 6.55, 0, 48), cyl(r - 0.1, r - 0.1, 0.7, WHITE, 0, 7.1, 0, 48));
-  g.add(at(lathe([[1, 0], [0.985, 0.18], [0.93, 0.4], [0.82, 0.62], [0.66, 0.8], [0.45, 0.93], [0.22, 1.0], [0.17, 1.02]].map(([x, y]) => [x * (r - 0.2), y * (r - 0.2)]), TRIM, 48), 0, 7.8, 0));
-  const ly = 7.8 + (r - 0.2) * 1.02;
-  g.add(cyl(1.25, 1.35, 0.3, TRIM, 0, ly - 0.1, 0, 16), cyl(0.85, 0.9, 1.5, WHITE, 0, ly + 0.2, 0, 8), cyl(1.2, 1.0, 0.22, TRIM, 0, ly + 1.7, 0, 16));
-  g.add(at(lathe([[0.95, 0], [0.8, 0.45], [0.45, 0.8], [0.1, 0.95], [0.07, 1.5], [0, 1.6]], TRIM, 16), 0, ly + 1.92, 0), cyl(0.05, 0.07, 5, M.steel, 0, ly + 3.4, 0, 6));
+  g.add(at(drum(r, 4.6, WHITE, { trim: TRIM, windows: 12, win: { w: 1.3, h: 2.7, y: 1.05, frame: 0.2 }, pilasters: { y: 0.4, h: 4.2 }, base: [0.25, 0.4], cornice: [0.7, 0.55] }), 0, 1.95, 0));
+  g.add(cyl(r - 0.1, r - 0.1, 0.7, WHITE, 0, 7.1, 0, 48));
+  const shell = domeShell(r - 0.2, TRIM), ly = 7.8 + shell.userData.top;
+  g.add(at(shell, 0, 7.8, 0), at(lantern(0.85, 1.5, WHITE, { trim: TRIM }), 0, ly - 0.1, 0), cyl(0.05, 0.07, 5, M.steel, 0, ly + 3.4, 0, 6));
   return mergeByMaterial(g);
 }
 

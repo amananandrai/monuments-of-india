@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { M, mat, box, cyl, lathe, at, onFace, FACES, inst, unitBox, unitCyl, curvedBand, chhatri } from '../helpers.js';
+import { M, mat, box, cyl, at, onFace, FACES, inst, unitBox, unitCyl, curvedBand, chhatri } from '../helpers.js';
 import { mergeByMaterial, chhajja, chhajjaRing, jali, columnTrim, windowFrame } from '../parts/components.js';
-import { column } from '../parts/colonial.js';
+import { column, drum, domeShell } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/supreme-court-of-india.js';
 import { detail } from '../detail.js';
@@ -99,13 +99,12 @@ function pavilion(w, d) {
 // The dome over the Chief Justice's court, on y = 0 at the central wing's roof: a square base, the
 // drum in a ring of colonnettes under a round eave, and the shallow dome with its finial.
 function dome() {
-  const g = new THREE.Group(), cols = [];
-  g.add(box(18, 1.8, 18, RED), box(18.5, 0.3, 18.5, BUFF, 0, 1.8, 0), cyl(7.5, 7.5, 0.35, BUFF, 0, 2.1, 0, 48), cyl(6.3, 6.3, 3.4, RED, 0, 2.45, 0, 48));
-  for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; cols.push([Math.sin(a) * 7, 2.45, Math.cos(a) * 7, 0.42, 3.1, 0.42]); }
-  g.add(inst(unitCyl(10), cols, BUFF), cyl(7.3, 7.3, 0.3, BUFF, 0, 5.55, 0, 48), chhajjaRing(6.6, 8.3, 6.15, 0.4, 0.12, BUFF, 48), cyl(6.5, 6.9, 0.85, BUFF, 0, 5.85, 0, 48));
-  for (let k = 0; k < 12; k++) g.add(onFace(at(windowFrame(1.1, 2.2, BUFF, { shape: 'round', frame: 0.16, screen: jali(BUFF) }), 0, 3, 0), (k / 12) * Math.PI * 2 + Math.PI / 12, 6.29));
-  g.add(at(lathe([[6.3, 0], [6.2, 0.9], [5.7, 2.1], [4.7, 3.2], [3.3, 4.0], [1.7, 4.45], [0.5, 4.6], [0, 4.62]], CREAM, 48), 0, 6.7, 0));
-  g.add(cyl(0.5, 0.8, 0.3, BUFF, 0, 11.3, 0, 16));
+  const g = new THREE.Group();
+  g.add(box(18, 1.8, 18, RED), box(18.5, 0.3, 18.5, BUFF, 0, 1.8, 0), cyl(7.5, 7.5, 0.35, BUFF, 0, 2.1, 0, 48));
+  g.add(at(drum(6.3, 3.4, RED, { trim: BUFF, windows: 12, win: { w: 1.1, h: 2.2, y: 0.55, frame: 0.16, screen: jali(BUFF), phase: 0.5 }, columns: { n: 24, R: 7, r: 0.21, h: 3.1, trim: false } }), 0, 2.45, 0));
+  g.add(cyl(7.3, 7.3, 0.3, BUFF, 0, 5.55, 0, 48), chhajjaRing(6.6, 8.3, 6.15, 0.4, 0.12, BUFF, 48), cyl(6.5, 6.9, 0.85, BUFF, 0, 5.85, 0, 48));
+  const shell = domeShell(6.3, CREAM, { profile: 'shallow' });
+  g.add(at(shell, 0, 6.7, 0), cyl(0.5, 0.8, 0.3, BUFF, 0, 6.7 + shell.userData.top - 0.02, 0, 16));
   return g;
 }
 

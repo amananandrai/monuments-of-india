@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, inst, unitBox, unitCyl, archWall, chhatri, finial } from '../helpers.js';
-import { mergeByMaterial, jali, columnTrim, windowFrame, archSlab } from '../parts/components.js';
-import { column } from '../parts/colonial.js';
+import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, inst, unitBox, archWall, chhatri, finial } from '../helpers.js';
+import { mergeByMaterial, jali, windowFrame, archSlab } from '../parts/components.js';
+import { column, drum, domeShell, lantern } from '../parts/colonial.js';
 import { addDetails } from '../details/secretariat-new-delhi.js';
 import { detail } from '../detail.js';
 
@@ -75,21 +75,18 @@ function portal(h) {
 
 // A dome of the Secretariat, on y = 0 at the roof: a square base with a chhatri at each corner,
 // the drum in a ring of paired columns with a window between each pair, an attic with a red band,
-// the cream dome and its lantern. About 32 m to the lantern's finial as built here; block()
+// the cream dome and its lantern. About 33 m to the lantern's finial as built here; block()
 // sets it a little larger.
 function dome() {
-  const g = new THREE.Group(), cols = [];
-  g.add(box(27, 4, 27, CREAM), box(28.6, 0.45, 28.6, BUFF, 0, 4, 0), cyl(11.6, 11.6, 1, CREAM, 0, 4.45, 0, 48), cyl(8.7, 8.7, 10, CREAM, 0, 5.45, 0, 48));
+  const g = new THREE.Group();
+  g.add(box(27, 4, 27, CREAM), box(28.6, 0.45, 28.6, BUFF, 0, 4, 0), cyl(11.6, 11.6, 1, CREAM, 0, 4.45, 0, 48));
   for (const x of [-10.6, 10.6]) for (const z of [-10.6, 10.6]) g.add(at(chhatri(2.5, 7.4, CREAM), x, 4.45, z));
-  for (let k = 0; k < 32; k++) { const a = (Math.floor(k / 2) / 16) * Math.PI * 2 + (k % 2 ? 0.075 : -0.075); cols.push([Math.sin(a) * 10.3, 5.45, Math.cos(a) * 10.3, 0.8, 7.2, 0.8]); }
-  g.add(inst(unitCyl(12), cols, CREAM), columnTrim(cols, CREAM), cyl(11, 11, 1.1, CREAM, 0, 12.65, 0, 48), cyl(11.7, 11.7, 0.35, BUFF, 0, 13.75, 0, 48));
-  for (let k = 0; k < 16; k++) g.add(onFace(at(windowFrame(1.5, 4.6, CREAM, { shape: 'round', frame: 0.2 }), 0, 6.6, 0), ((k + 0.5) / 16) * Math.PI * 2, 8.68));
+  g.add(at(drum(8.7, 10, CREAM, { windows: 16, win: { w: 1.5, h: 4.6, y: 1.15, frame: 0.2, phase: 0.5 }, columns: { n: 16, R: 10.3, r: 0.4, h: 7.2, pair: 0.15 } }), 0, 5.45, 0));
+  g.add(cyl(11, 11, 1.1, CREAM, 0, 12.65, 0, 48), cyl(11.7, 11.7, 0.35, BUFF, 0, 13.75, 0, 48));
   g.add(cyl(9.05, 9.05, 0.6, RED, 0, 14.6, 0, 48), cyl(9.3, 9.3, 0.35, BUFF, 0, 15.45, 0, 48));
-  g.add(at(lathe([[8.7, 0], [8.65, 1.6], [8.2, 3.6], [7.2, 5.6], [5.6, 7.3], [3.6, 8.5], [1.9, 9.1], [1.5, 9.3]], CREAM, 48), 0, 15.8, 0));
-  // The lantern: a ring of small piers under a cap and a finial.
-  g.add(cyl(1.9, 2.1, 0.6, CREAM, 0, 25, 0, 16), cyl(1.1, 1.1, 2.4, M.recess, 0, 25.6, 0, 12), cyl(2, 2, 0.3, BUFF, 0, 28, 0, 16));
-  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; g.add(box(0.36, 2.4, 0.36, CREAM, Math.sin(a) * 1.5, 25.6, Math.cos(a) * 1.5)); }
-  g.add(at(lathe([[1.7, 0], [1.55, 0.6], [1.0, 1.25], [0.3, 1.6], [0, 1.65]], CREAM, 20), 0, 28.3, 0), at(finial(2.4, M.gild), 0, 29.8, 0));
+  // The shell, and the lantern on it: a ring of small piers under a cap and a gilt finial.
+  const shell = domeShell(8.7, CREAM, { profile: 'stilted' });
+  g.add(at(shell, 0, 15.8, 0), at(lantern(1.5, 2.4, CREAM, { piers: true, finial: 2.4 }), 0, 15.8 + shell.userData.top - 0.3, 0));
   return g;
 }
 

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, mat, box, cyl, at, onFace, inst, unitBox, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
-import { pediment } from '../parts/colonial.js';
+import { pediment, faceWindows } from '../parts/colonial.js';
 import { entablature, corinthianCapital } from '../parts/sculpture.js';
 import { addDetails } from '../details/writers-building.js';
 import { detail } from '../detail.js';
@@ -92,10 +92,7 @@ export function buildWritersBuilding() {
   const wins = [], back = -D / 2 - BACK, wing = (w, d, x, z) => {
     b.add(box(w, T - 0.6, d, RED, x, 0, z), box(w + 0.4, 0.4, d + 0.4, WHITE, x, T - 0.6, z), box(w - 0.6, 0.6, d - 0.6, RED, x, T - 0.2, z), box(w - 1.4, 0.12, d - 1.4, ROOF, x, T + 0.4, z));
     for (const y of [G - 0.3, F1 - 0.3]) b.add(box(w + 0.24, 0.4, d + 0.24, WHITE, x, y, z));
-    for (const y of [1.2, G + 1, F1 + 0.9]) {
-      if (w > d) for (let k = -w / 2 + 2; k < w / 2 - 1; k += 3.7) for (const s of [-1, 1]) wins.push([x + k, y, z + s * (d / 2 + 0.03), 1.4, 3.2, 0.06]);
-      else for (let k = -d / 2 + 2; k < d / 2 - 1; k += 3.7) for (const s of [-1, 1]) wins.push([x + s * (w / 2 + 0.03), y, z + k, 0.06, 3.2, 1.4]);
-    }
+    faceWindows(w, d, [[1.2, 3.2], [G + 1, 3.2], [F1 + 0.9, 3.2]], { x, z, faces: w > d ? ['front', 'back'] : ['left', 'right'], pitch: 3.7, margin: 2, ww: 1.4, list: wins });
   };
   for (const x of [-66, -33, 0, 33, 66]) wing(16, BACK - 16.1, x, -D / 2 - (BACK - 16) / 2 + 0.02);
   wing(W - 2, 16, 0, back + 8);

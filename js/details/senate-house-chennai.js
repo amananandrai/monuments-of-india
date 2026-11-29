@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { M, mat, box, cyl, at, sheet, inst, unitBox, unitCyl, mown, hipRoof, surface, kalash } from '../helpers.js';
 import { mergeByMaterial, frieze } from '../parts/components.js';
 import { statue } from '../parts/sculpture.js';
+import { faceWindows } from '../parts/colonial.js';
 import { detail } from '../detail.js';
 import { trees, shrubs, lampPosts, benches, boats, scatter, along, cityAround, traffic } from '../parts/realism.js';
 import { SH, BRICK, STONE, TILE, paintedDome } from '../monuments/senate-house-chennai.js';
@@ -35,10 +36,10 @@ function campus(g) {
   n.add(box(52, 15, 20, BRICK, nx, 0, -6), at(hipRoof(53, 21, 5, TILE), nx, 15.4, -6), box(52.6, 0.4, 20.6, STONE, nx, 15, -6), box(52.4, 0.4, 20.4, STONE, nx, 7.6, -6));
   n.add(box(8, 30, 8, BRICK, nx, 0, 6), box(9, 0.5, 9, STONE, nx, 30, 6), cyl(3.2, 3.3, 1.4, BRICK, nx, 30.5, 6, 12), at(paintedDome(3.4), nx, 31.9, 6));
   for (const y of [9, 18, 24]) n.add(box(8.3, 0.4, 8.3, STONE, nx, y, 6));
-  for (let k = 0; k < 11; k++) for (const y of [1.8, 9.2]) if (Math.abs(k - 5) > 1) wins.push([nx - 22.5 + k * 4.5, y, 4.03, 1.8, 4.2, 0.08]);
+  faceWindows(52, 20, [[1.8, 4.2], [9.2, 4.2]], { x: nx, z: -6, faces: ['front'], pitch: 4.5, margin: 3.5, ww: 1.8, skip: [[-5, 5]], list: wins });
   for (const [x, z, w, dd, h] of [[-60, -78, 44, 18, 13], [30, -92, 60, 18, 16], [118, -30, 20, 54, 12]]) {
     n.add(box(w, h, dd, BRICK, x, 0, z), box(w + 0.6, 0.5, dd + 0.6, STONE, x, h, z), box(w + 0.3, 0.4, dd + 0.3, STONE, x, h / 2, z));
-    for (let k = 0; k < Math.floor(w / 4.5); k++) for (const y of [1.6, h / 2 + 1.4]) wins.push([x - w / 2 + 2.6 + k * 4.5, y, z + dd / 2 + 0.03, 1.7, h / 2 - 3, 0.08]);
+    faceWindows(w, dd, [[1.6, h / 2 - 3], [h / 2 + 1.4, h / 2 - 3]], { x, z, faces: ['front'], pitch: 4.5, margin: 2.6, ww: 1.7, list: wins });
   }
   g.add(mergeByMaterial(n), inst(unitBox(), wins, M.recess));
 }

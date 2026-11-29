@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { M, mat, photo, box, cyl, lathe, at, onFace, inst, unitBox, unitCyl, ribbed } from '../helpers.js';
-import { mergeByMaterial, pilasters, windowFrame } from '../parts/components.js';
+import { M, mat, photo, box, cyl, at, onFace, inst, unitBox, unitCyl } from '../helpers.js';
+import { mergeByMaterial, pilasters } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
-import { classicalDoor, porch, pediment, balustrade } from '../parts/colonial.js';
+import { classicalDoor, porch, pediment, balustrade, drum, domeShell, lantern } from '../parts/colonial.js';
 import { addDetails } from '../details/patna-high-court.js';
 import { detail } from '../detail.js';
 
@@ -110,17 +110,10 @@ export function buildPatnaHighCourt() {
      face between pilasters, a cornice, the ribbed dome and its lantern. */
   const d = new THREE.Group(), by = CH + 0.45;
   d.add(box(17, 2.6, 17, CREAM, 0, by, 0), box(17.8, 0.4, 17.8, WHITE, 0, by + 2.6, 0));
-  const drum = cyl(6.9, 6.9, 5.4, CREAM, 0, by + 3, 0, 8);
-  drum.rotation.y = Math.PI / 8;
-  d.add(drum, cyl(7.3, 7.3, 0.5, WHITE, 0, by + 8.4, 0, 32), cyl(6.6, 6.6, 0.7, CREAM, 0, by + 8.9, 0, 32));
-  for (let k = 0; k < 8; k++) {
-    const a = (k / 8) * Math.PI * 2;
-    d.add(onFace(at(windowFrame(1.7, 3.4, WHITE, { shape: 'round', frame: 0.22 }), 0, by + 3.9, 0), a, 6.4));
-    for (const e of [-1, 1]) d.add(onFace(box(0.55, 5.4, 0.22, WHITE, e * 2.25, by + 3, 0.11), a, 6.37));
-  }
-  d.add(at(ribbed(lathe([[6.5, 0], [6.45, 1.2], [6.1, 2.7], [5.3, 4.2], [4.1, 5.5], [2.6, 6.4], [1.5, 6.8], [1.3, 6.9]], DOME, 48), 16, 0.03), 0, by + 9.6, 0));
-  d.add(cyl(1.5, 1.6, 0.4, WHITE, 0, by + 16.4, 0, 16), cyl(1.05, 1.05, 2, CREAM, 0, by + 16.8, 0, 8), cyl(1.4, 1.4, 0.25, WHITE, 0, by + 18.8, 0, 16));
-  d.add(at(lathe([[1.2, 0], [1.05, 0.6], [0.6, 1.1], [0.15, 1.3], [0.1, 2.4], [0, 2.5]], DOME, 16), 0, by + 19.05, 0));
+  d.add(at(drum(6.9, 5.4, CREAM, { sides: 8, trim: WHITE, win: { w: 1.7, h: 3.4, y: 0.9, frame: 0.22 }, pilasters: { w: 0.55, d: 0.22, pair: 0.78, y: 0, h: 5.4 }, cornice: [0.4, 0.5] }), 0, by + 3, 0));
+  d.add(cyl(6.6, 6.6, 0.7, CREAM, 0, by + 8.9, 0, 32));
+  const shell = domeShell(6.5, DOME, { profile: 'stilted', ribs: 16 });
+  d.add(at(shell, 0, by + 9.6, 0), at(lantern(1.05, 2, CREAM, { trim: WHITE }), 0, by + 9.6 + shell.userData.top - 0.1, 0));
   b.add(at(mergeByMaterial(d), 0, 0, DZ));
   b.add(mergeByMaterial(s));
 

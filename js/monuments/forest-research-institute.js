@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { M, mat, surface, mesh, box, cyl, lathe, at, onFace, FACES, inst, unitBox } from '../helpers.js';
+import { M, mat, surface, mesh, box, cyl, at, onFace, FACES, inst, unitBox } from '../helpers.js';
 import { mergeByMaterial, windowFrame, gableRoof } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
-import { column, classicalDoor, porch, pediment, oculus } from '../parts/colonial.js';
+import { column, classicalDoor, porch, pediment, oculus, drum, domeShell } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/forest-research-institute.js';
 import { detail } from '../detail.js';
@@ -91,11 +91,9 @@ function tower() {
     g.add(onFace(box(TW + 0.3, 0.4, 0.3, STONE, 0, top - 1.3, 0.1), a, TW / 2));
   }
   g.add(box(TW + 1.2, 0.6, TW + 1.2, STONE, 0, TH, 0), box(TW - 0.6, 1.0, TW - 0.6, BRICK, 0, TH + 0.6, 0), box(TW - 0.2, 0.2, TW - 0.2, STONE, 0, TH + 1.6, 0));
-  const ly = TH + 1.8, drum = cyl(r, r, 4.2, BRICK, 0, ly, 0, 8);
-  drum.rotation.y = Math.PI / 8;
-  g.add(drum, cyl(r + 0.6, r + 0.2, 0.45, STONE, 0, ly + 4.2, 0, 24), cyl(r, r + 0.3, 0.3, STONE, 0, ly, 0, 24));
-  for (let k = 0; k < 8; k++) g.add(onFace(at(windowFrame(1.2, 2.8, STONE, { shape: 'round', frame: 0.2 }), 0, ly + 0.7, 0), (k / 8) * Math.PI * 2, r * Math.cos(Math.PI / 8) + 0.02));
-  g.add(at(lathe([[1, 0], [0.98, 0.2], [0.9, 0.45], [0.74, 0.7], [0.5, 0.88], [0.22, 0.98], [0.1, 1.0]].map(([x, y]) => [x * r, y * r]), DOME, 32), 0, ly + 4.65, 0));
+  const ly = TH + 1.8;
+  g.add(at(drum(r, 4.2, BRICK, { sides: 8, trim: STONE, win: { w: 1.2, h: 2.8, y: 0.7, frame: 0.2 }, base: [0.15, 0.3], cornice: [0.6, 0.45] }), 0, ly, 0));
+  g.add(at(domeShell(r, DOME, { seg: 32 }), 0, ly + 4.65, 0));
   g.add(cyl(0.3, 0.45, 0.5, STONE, 0, ly + 4.6 + r, 0, 10), cyl(0, 0.22, 1.6, STONE, 0, ly + 5.1 + r, 0, 8));
   return mergeByMaterial(g);
 }

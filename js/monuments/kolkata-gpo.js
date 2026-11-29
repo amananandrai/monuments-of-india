@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { M, mat, photo, box, cyl, lathe, at, onFace, inst, unitBox, latheStripes, surface } from '../helpers.js';
-import { mergeByMaterial, windowFrame } from '../parts/components.js';
+import { mergeByMaterial } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
-import { column } from '../parts/colonial.js';
+import { column, drum } from '../parts/colonial.js';
 import { entablature } from '../parts/sculpture.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/kolkata-gpo.js';
@@ -91,15 +91,9 @@ function rotunda() {
   g.add(cyl(RR + 0.95, RR + 0.95, E * 0.36, TRIM, 0, ey, 0, 64), cyl(RR + 0.85, RR + 0.85, E * 0.34, WHITE, 0, ey + E * 0.36, 0, 64), cyl(RR + 1.9, RR + 1.2, E * 0.3, TRIM, 0, ey + E * 0.7, 0, 64));
   g.add(cyl(RR + 0.5, RR + 0.5, A, WHITE, 0, T, 0, 64), cyl(RR + 0.75, RR + 0.75, 0.3, TRIM, 0, T + A, 0, 64));
   // The stepped foot of the drum, the drum, its cornice and attic.
-  g.add(cyl(DR + 1.6, DR + 2.2, DY - T - A - 0.3, WHITE, 0, T + A + 0.3, 0, 48), cyl(DR, DR, DH, WHITE, 0, DY, 0, 48), cyl(DR + 0.5, DR + 0.5, 0.5, TRIM, 0, DY, 0, 48));
+  g.add(cyl(DR + 1.6, DR + 2.2, DY - T - A - 0.3, WHITE, 0, T + A + 0.3, 0, 48), at(drum(DR, DH, WHITE, { trim: TRIM, windows: 16, win: { w: 1.6, h: 5.2, y: 2.2, frame: 0.26 }, pilasters: { w: 0.7, d: 0.3, pair: 1.13, y: 0.5, h: DH - 1.7 }, base: [0.5, 0.5] }), 0, DY, 0));
   g.add(cyl(DR + 0.35, DR + 0.35, 0.7, TRIM, 0, DY + DH - 1.2, 0, 48), cyl(DR + 1.0, DR + 0.5, 0.5, TRIM, 0, DY + DH - 0.5, 0, 48), cyl(DR - 0.1, DR - 0.1, DOME - DY - DH - 0.25, WHITE, 0, DY + DH, 0, 48), cyl(DR + 0.15, DR + 0.15, 0.25, TRIM, 0, DOME - 0.25, 0, 48));
-  const pil = [], win = windowFrame(1.6, 5.2, TRIM, { shape: 'round', frame: 0.26, back: M.recess });
-  for (let k = 0; k < 16; k++) {
-    const a = (k / 16) * Math.PI * 2;
-    g.add(onFace(at(win.clone(), 0, DY + 2.2, 0), a, DR - 0.02));
-    for (const e of [-0.5, 0.5]) { const b = a + Math.PI / 16 + e * 0.11; pil.push([Math.sin(b) * (DR + 0.12), DY + 0.5, Math.cos(b) * (DR + 0.12), 0.7, DH - 1.7, 0.3, b]); }
-  }
-  g.add(inst(unitBox(), pil, TRIM), at(dome(DR - 0.25), 0, DOME, 0));
+  g.add(at(dome(DR - 0.25), 0, DOME, 0));
   return g;
 }
 

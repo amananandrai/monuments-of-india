@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, box, cyl, at, onFace, FACES, inst, unitBox, tricolour, mown, hipRoof, surface } from '../helpers.js';
 import { mergeByMaterial, clockFace, medallion, railing } from '../parts/components.js';
-import { GLASS } from '../parts/colonial.js';
+import { GLASS, faceWindows } from '../parts/colonial.js';
 import { urn, statue } from '../parts/sculpture.js';
 import { detail } from '../detail.js';
 import { trees, shrubs, lampPosts, fountains, benches, scatter, along, cityAround, traffic } from '../parts/realism.js';
@@ -38,7 +38,7 @@ function neighbours(g) {
   const vx = 96, vz = -6;
   n.add(box(26, 15, 48, BRICK, vx, 0, vz), at(hipRoof(27, 49, 7, TILE), vx, 15.3, vz), box(26.6, 0.4, 48.6, STONE, vx, 15, vz), box(26.4, 0.5, 48.4, STONE, vx, 7.4, vz));
   n.add(box(8, 30, 8, BRICK, vx - 9, 0, vz + 24), box(8.8, 0.5, 8.8, STONE, vx - 9, 30, vz + 24), at(hipRoof(8.4, 8.4, 9, TILE), vx - 9, 30.5, vz + 24), box(8.3, 0.5, 8.3, STONE, vx - 9, 22, vz + 24));
-  for (let k = 0; k < 9; k++) for (const y of [1.6, 9]) wins.push([vx - 13.03, y, vz - 20 + k * 5, 0.08, 4.4, 2.2], [vx + 13.03, y, vz - 20 + k * 5, 0.08, 4.4, 2.2]);
+  faceWindows(26, 48, [[1.6, 4.4], [9, 4.4]], { x: vx, z: vz, faces: ['left', 'right'], pitch: 5, margin: 4, ww: 2.2, list: wins });
   for (let k = 0; k < 4; k++) for (const y of [1.6, 9]) wins.push([vx - 1 + k * 4.4, y, vz + 24.03, 2.2, 4.4, 0.08]);
   g.add(mergeByMaterial(n), inst(unitBox(), wins, M.recess));
 }

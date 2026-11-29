@@ -26,8 +26,10 @@ A part that serves two traditions is shown under each.
 | ![Onion dome with its neck, lotus crown and finial](../img/onion-dome.jpg) | ![Lotus dome: ribs, a cup of petals, a crescent](../img/lotus-dome.jpg) | ![A hemisphere under a kalash; a Persian dome under a finial](../img/plain-domes.jpg) |
 | :---: | :---: | :---: |
 | Onion dome with its neck, lotus crown and finial | Lotus dome: ribs, a cup of petals, a crescent | A hemisphere under a kalash; a Persian dome under a finial |
-| ![Pear-shaped dome (Sheikh Chilli’s Tomb)](../img/pear-dome.jpg) | ![Gurdwara dome: lotus cup, ribbed gilt onion, kalash and umbrella](../img/sikh-dome.jpg) |   |
-| Pear-shaped dome (Sheikh Chilli’s Tomb) | Gurdwara dome: lotus cup, ribbed gilt onion, kalash and umbrella |   |
+| ![Pear-shaped dome (Sheikh Chilli’s Tomb)](../img/pear-dome.jpg) | ![Gurdwara dome: lotus cup, ribbed gilt onion, kalash and umbrella](../img/sikh-dome.jpg) | ![Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns](../img/colonial-domes.jpg) |
+| Pear-shaped dome (Sheikh Chilli’s Tomb) | Gurdwara dome: lotus cup, ribbed gilt onion, kalash and umbrella | Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns |
+| ![Dome shells: round, stilted, tall, shallow](../img/dome-shells.jpg) |   |   |
+| Dome shells: round, stilted, tall, shallow |   |   |
 
 ### [Kiosks and turrets](architecture.md#kiosks-and-turrets)
 
@@ -128,6 +130,8 @@ A part that serves two traditions is shown under each.
 | Classical door | Corinthian porch under a pediment | Entablature and pediment |
 | ![Balustrade](../img/balustrade.jpg) | ![Classical columns, plain and Corinthian](../img/column.jpg) | ![Gable and lean-to roofs](../img/gable-roof.jpg) |
 | Balustrade | Classical columns, plain and Corinthian | Gable and lean-to roofs |
+| ![Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns](../img/colonial-domes.jpg) | ![Dome shells: round, stilted, tall, shallow](../img/dome-shells.jpg) | ![Windows round a plain block, with sills](../img/face-windows.jpg) |
+| Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns | Dome shells: round, stilted, tall, shallow | Windows round a plain block, with sills |
 
 ### [Tibetan monasteries](architecture.md#tibetan-monasteries)
 
