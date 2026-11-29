@@ -4,6 +4,7 @@ import { templeDoorway, templePorch } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { miniSpireGeo } from '../parts/sculpture.js';
 import { addDetails } from '../details/ranakpur-jain-temple.js';
+import { jainPillar, pillarsAt } from '../parts/pillars.js';
 
 export function buildRanakpur() {
   const Mb = M.ranak, Sh = M.marbleShade, g = new THREE.Group(), f = new THREE.Group();
@@ -14,14 +15,13 @@ export function buildRanakpur() {
   // are closed; on the east and south it stands open behind the outer colonnade, so the pillars can
   // be seen receding into the dim hall.
   f.add(box(60, 7, 1.2, Mb, 0, 5, -30.4), box(1.2, 7, 60, Mb, -29.4, 5, -0.6), box(22, 7, 22, Mb, 0, 5, 0));
-  const forest = [], fcaps = [], fbases = [];
+  const forest = [];
   for (let x = -27; x <= 27.01; x += 3) for (let z = -28; z <= 28.01; z += 3.1) {
     if (Math.abs(x) < 12.5 && Math.abs(z) < 12.5) continue;
-    forest.push([x, 5.4, z, 0.62, 5.6, 0.62]);
-    fbases.push([x, 5, z, 0.95, 0.4, 0.95], [x, 7.4, z, 0.78, 0.35, 0.78], [x, 9.3, z, 0.78, 0.35, 0.78]);
-    fcaps.push([x, 11, z, 1.1, 0.99, 1.1]);
+    forest.push([x, 5, z, 1.0, 6.99]);
   }
-  f.add(inst(unitCyl(8), forest, Mb), inst(unitBox(), fbases, Mb), inst(unitBox(), fcaps, Sh));
+  // Each is a Maru-Gurjara pillar, banded with carving from foot to bracket.
+  f.add(pillarsAt((h, d) => jainPillar(h, Mb, { d }), forest));
   // Entrances on all four sides of the chaturmukha temple
   // each an open porch over a doorway, at the head of its flight of steps
   for (const a of FACES) {

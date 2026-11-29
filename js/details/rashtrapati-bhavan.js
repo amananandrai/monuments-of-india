@@ -4,6 +4,7 @@ import { chhajja, bracketGeo, placeAll, alongFace, windowFrame, railing, jali, a
 import { instances, elephantGeo } from '../parts/sculpture.js';
 import { trees, lampPosts, along } from '../parts/realism.js';
 import { COPPER } from '../monuments/rashtrapati-bhavan.js';
+import { delhiOrderColumn, pillarsAt } from '../parts/pillars.js';
 
 const GALLERY = surface(mat('#3a322c', 0.9), 'none');
 
@@ -63,18 +64,16 @@ function architecture(f) {
   }
   // The loggias of the east front: between the portico and each wing the cream storey stands back
   // behind a colonnade of the Delhi Order, a dark gallery behind it, under the same deep eave.
-  const shafts = [], bases = [], caps = [];
+  const shafts = [];
   for (const s of [-1, 1]) {
     d.add(box(25, 9.6, 0.1, GALLERY, s * 48.5, 10.8, 29.06));
     for (let k = 0; k < 7; k++) {
       const x = s * (37.5 + k * 3.7);
-      shafts.push([x, 10.5, 30.6, 0.95, 9.4, 0.95]);
-      bases.push([x, 10, 30.6, 1.5, 0.5, 1.5]);
-      caps.push([x, 19.9, 30.6, 1.6, 0.6, 1.6]);
+      shafts.push([x, 10, 30.6, 1.05, 10.5]);
     }
     d.add(box(25.6, 0.9, 1.7, Cr, s * 48.5, 20.5, 30.6), box(25.6, 0.5, 1.2, Bf, s * 48.5, 10, 31.2));
   }
-  d.add(inst(unitCyl(14), shafts, Cr), inst(unitBox(), bases, Cr), inst(unitBox(), caps, Bf));
+  f.add(pillarsAt((h, w) => delhiOrderColumn(h, Cr, { d: w }), shafts));
   // Behind the portico's columns: five tall doorways into the Durbar Hall, the middle one the
   // tallest, with square lights over them.
   for (let k = -2; k <= 2; k++) {

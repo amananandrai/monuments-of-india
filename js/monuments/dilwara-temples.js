@@ -4,6 +4,7 @@ import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { miniSpireGeo } from '../parts/sculpture.js';
 import { addDetails } from '../details/dilwara-temples.js';
+import { jainPillar, pillarsAt } from '../parts/pillars.js';
 
 // The Ranga Mandapa's dome, [radius, height] from its springing.
 export const DOME = [[8.4, 0], [7.8, 1.1], [6.2, 2.3], [4, 3.3], [1.5, 3.9], [0, 4]];
@@ -24,7 +25,7 @@ export function buildDilwara() {
     spires.push([x, 5.5, z, 2.6, 3.4, 2.6, ry]);
     posts.push([x + Math.sin(ry) * 3.2, 1.5, z + Math.cos(ry) * 3.2, 0.5, 3.6, 0.5]);
   });
-  f.add(inst(unitBox(), cellList, Mb), inst(miniSpireGeo(), spires, Mb), inst(unitCyl(10), posts, Mb));
+  f.add(inst(unitBox(), cellList, Mb), inst(miniSpireGeo(), spires, Mb), pillarsAt((h, d) => jainPillar(h, Mb, { d }), posts.map(([x, y, z, , h]) => [x, y, z, 0.6, h])));
   f.add(at(group(...[[44, 3.6, -29.4], [44, 3.6, 29.4]].map(([w, d, z]) => box(w - 6, 0.4, d, Sh, 0, 5.1, z)), ...[-19.4, 19.4].map((x) => box(3.6, 0.4, 60, Sh, x, 5.1, 0)))));
   // Main shrine, closed hall and the open Ranga Mandapa with its low dome and hoop arches. The
   // spires at Abu are kept low, no higher than the domes, and the outsides are plain.
@@ -34,7 +35,7 @@ export function buildDilwara() {
   f.add(at(templeDoorway(1.6, 3.2, { m: Mb, bands: 4 }), 0, 2.5, 0));
   const rz = 9, pc = [];
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) pc.push([-6 + i * 4, 2.5, rz - 6 + j * 4, 0.9, 6.5, 0.9]);
-  f.add(box(17, 1, 17, Sh, 0, 1.5, rz), inst(unitCyl(12), pc, Mb));
+  f.add(box(17, 1, 17, Sh, 0, 1.5, rz), pillarsAt((h, d) => jainPillar(h, Mb, { d }), pc));
   // A short flight from the court up onto the mandapa's platform, the way to the doorway.
   f.add(at(steps(6, 1, 4, Sh, 0.4), 0, 1.5, rz + 8.5));
   for (const j of [0, 3]) for (let i = 0; i < 3; i++) f.add(hoopArch(V(-6 + i * 4, 7.3, rz - 6 + j * 4), V(-2 + i * 4, 7.3, rz - 6 + j * 4), Mb));
@@ -78,7 +79,7 @@ function court({ w, d, cells = true, spireW = 7, spireH = 9, domeR = 0, m = M.ma
   if (domeR) {
     const mz = hz + spireW * 0.45 + domeR + 1, pc = [];
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) pc.push([-domeR * 0.72 + i * domeR * 0.48, 2, mz - domeR * 0.72 + j * domeR * 0.48, 0.7, domeR * 0.75, 0.7]);
-    c.add(box(domeR * 2, 0.8, domeR * 2, sh, 0, 1.2, mz), inst(unitCyl(10), pc, m));
+    c.add(box(domeR * 2, 0.8, domeR * 2, sh, 0, 1.2, mz), pillarsAt((h, d) => jainPillar(h, m, { d }), pc));
     c.add(cyl(domeR * 1.05, domeR * 1.05, 0.8, m, 0, 2 + domeR * 0.75, mz, 8));
     c.add(at(lathe(DOME.map(([r, y]) => [r * domeR / 8.4, y * domeR / 8.4]), m, 40), 0, 2.8 + domeR * 0.75, mz), at(kalash(domeR * 0.12, m), 0, 2.8 + domeR * 1.23, mz));
   }

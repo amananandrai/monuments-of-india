@@ -4,6 +4,7 @@ import { pranala, templeDoorway, steps, grandStair } from '../parts/doorways.js'
 import { mergeByMaterial } from '../parts/components.js';
 import { figureRow } from '../parts/sculpture.js';
 import { addDetails } from '../details/kandariya-mahadeva.js';
+import { khajurahoPillar } from '../parts/pillars.js';
 
 export function buildKandariya() {
   const S = M.khaj, Sd = M.khajShade, g = new THREE.Group(), f = new THREE.Group();
@@ -33,7 +34,7 @@ export function buildKandariya() {
   const porch = new THREE.Group();
   porch.add(box(11, 1.98, 9, Sd, 0, 3, 20.5), box(10, 0.4, 9, S, 0, 11.1, 20.5));
   for (const x of [-4.3, 4.3]) for (const z of [16.6, 24.4]) {
-    porch.add(box(0.9, 0.5, 0.9, Sd, x, 5, z), cyl(0.3, 0.34, 4.7, S, x, 5.5, z, 8), box(0.9, 0.4, 0.9, Sd, x, 10.2, z));
+    porch.add(at(khajurahoPillar(5.6, S, { d: 0.95 }), x, 5, z)); // the pot-and-foliage pillar of the Chandela halls
   }
   for (const z of [16.6, 24.4]) porch.add(box(9.5, 0.5, 0.6, Sd, 0, 10.6, z));
   for (const x of [-4.3, 4.3]) porch.add(box(0.6, 0.5, 8.4, Sd, x, 10.6, 20.5));

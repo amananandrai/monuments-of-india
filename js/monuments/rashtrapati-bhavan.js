@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, cyl, group, at, hemi, finial, chhatri } from '../helpers.js';
+import { delhiOrderColumn, pillarsAt } from '../parts/pillars.js';
 // The dome's copper sheathing, weathered to a dark grey-brown.
 export const COPPER = mat('#57514a', 0.5, 0.55);
 
@@ -18,7 +19,8 @@ export function buildRashtrapatiBhavan() {
   // Durbar Hall portico: twelve columns over a broad flight of steps
   f.add(box(70, 10, 10, Rd, 0, 0, 37));
   for (let k = 0; k < 5; k++) f.add(box(60, 10 - k * 2, 3, Rd, 0, 0, 43.5 + k * 3));
-  for (let k = 0; k < 12; k++) f.add(cyl(1.3, 1.4, 13, Cr, -27.5 + k * 5, 10, 38, 16));
+  // in the Delhi Order, a stone bell at each corner of the capital
+  f.add(pillarsAt((h, d) => delhiOrderColumn(h, Cr, { d }), Array.from({ length: 12 }, (_, k) => [-27.5 + k * 5, 10, 38, 2.7, 13])));
   f.add(box(64, 2.4, 8, Cr, 0, 23, 37), box(66, 0.8, 9, M.buff, 0, 25.4, 37));
   // The great dome on its drum, with a railing band like the one at Sanchi. The dome is sheathed in
   // copper, long since weathered dark.

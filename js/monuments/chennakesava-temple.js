@@ -4,6 +4,7 @@ import { trabeateGate } from '../parts/temples.js';
 import { pranala, templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { addDetails } from '../details/chennakesava-temple.js';
+import { hoysalaPillar, pillarsAt } from '../parts/pillars.js';
 
 // The platform's height, shared with the detail file.
 export const B = 1.0;
@@ -16,7 +17,7 @@ export function buildChennakesava() {
   for (const [w, d, x, z] of [[66, 5, 0, -37.5], [5, 80, -32.5, 0], [5, 80, 32.5, 0], [24, 5, -21, 37.5], [24, 5, 21, 37.5]]) f.add(box(w, 4.5, d, m, x, 0, z));
   const posts = [];
   aroundRect(58, 72, 3).forEach(([x, z]) => { if (!(z > 30 && Math.abs(x) < 9)) posts.push([x, 0, z, 0.6, 4, 0.6]); });
-  f.add(inst(unitCyl(8), posts, m), at(trabeateGate(18, 7, 6, 3.6, 5, { m, trim: md, guardians: true }), 0, 0, 37.5), at(pidaRoof(18, 8, 3, 0.9, m, md), 0, 7, 37.5));
+  f.add(pillarsAt((h, d) => hoysalaPillar(h, m, { d }), posts.map(([x, y, z, , h]) => [x, y, z, 0.85, h])), at(trabeateGate(18, 7, 6, 3.6, 5, { m, trim: md, guardians: true }), 0, 0, 37.5), at(pidaRoof(18, 8, 3, 0.9, m, md), 0, 7, 37.5));
   // A platform about a metre high carrying three star-shaped shrines round a pillared hall; the
   // hall has the flat roof and deep eave of the Hoysala halls.
   const shrines = [[0, -10], [-11, 0], [11, 0]];
