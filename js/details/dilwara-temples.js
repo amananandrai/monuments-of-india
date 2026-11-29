@@ -22,11 +22,11 @@ function architecture(f) {
     for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) br.push([x + Math.sin(a) * 0.45, 9, z + Math.cos(a) * 0.45, a]);
   }
   d.add(placeAll(bracketGeo(0.9, 0.8, 0.3), br, Mb));
-  // The ceiling inside the dome: concentric rings of carving corbelled in towards the centre, each
-  // a little higher, and round its foot sixteen brackets, each a dancing goddess (vidyadevi) leaning
-  // out from the drum.
+  // The ceiling inside the dome: eleven concentric courses of carving corbelled in towards the
+  // centre (it is not a true arch), each a little higher, and round its foot sixteen brackets, each
+  // a dancing goddess (vidyadevi) leaning out from the drum.
   const shellY = (r) => { for (let k = 1; k < DOME.length; k++) { const [r0, y0] = DOME[k - 1], [r1, y1] = DOME[k]; if (r <= r0 && r >= r1) return y0 + ((y1 - y0) * (r0 - r)) / (r0 - r1); } return 4; };
-  for (const [r, t] of [[7.6, 0.32], [6.6, 0.28], [5.6, 0.26], [4.6, 0.24], [3.6, 0.22], [2.7, 0.2]]) {
+  for (const [r, t] of Array.from({ length: 11 }, (_, k) => [7.6 - k * 0.5, 0.3 - k * 0.012])) {
     const ring = mesh(new THREE.TorusGeometry(r, t, 6, 48), Mb, 0, 10.2 + shellY(r) - t * 1.6, 9);
     ring.rotation.x = Math.PI / 2;
     d.add(ring);

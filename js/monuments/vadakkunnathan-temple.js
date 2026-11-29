@@ -91,18 +91,21 @@ function roundShrine(r, h, { two = false, back = false } = {}) {
   return g;
 }
 
-// A square shrine of two storeys under a copper pyramid, as the shrine of Rama, with its narrower
-// hall (mukhamandapam) built on to its west face under its own roof.
-function squareShrine(w, h) {
+// A rectangular shrine of two storeys under copper roofs, as the shrine of Rama, w across and d
+// deep, with its narrower hall (mukhamandapam) built on to its front under its own roof.
+function rectShrine(w, d, h) {
   const g = new THREE.Group();
-  g.add(box(w + 2, 1.1, w + 2, LATERITE), box(w, h, w, LIME, 0, 1.1, 0), box(w + 0.3, 0.35, w + 0.3, frieze(TEAK), 0, 1.1 + h - 0.35, 0));
+  g.add(box(w + 2, 1.1, d + 2, LATERITE), box(w, h, d, LIME, 0, 1.1, 0), box(w + 0.3, 0.35, d + 0.3, frieze(TEAK), 0, 1.1 + h - 0.35, 0));
   const y = 1.1 + h, mw = 4.8, md = 5, spots = [];
-  for (const a of FACES) for (let k = -2; k <= 2; k++) { if (a !== 0) g.add(onFace(box(1.1, h - 1.6, 0.1, MURAL, 0, 1.8, 0), a, w / 2, k * 1.55)); spots.push([Math.sin(a) * w / 2 + Math.cos(a) * k * 1.6, Math.cos(a) * w / 2 - Math.sin(a) * k * 1.6, Math.sin(a), Math.cos(a)]); }
+  for (const a of FACES) {
+    const half = Math.abs(Math.cos(a)) > 0.5 ? d / 2 : w / 2;
+    for (let k = -2; k <= 2; k++) { if (a !== 0) g.add(onFace(box(1.1, h - 1.6, 0.1, MURAL, 0, 1.8, 0), a, half, k * 1.55)); spots.push([Math.sin(a) * half + Math.cos(a) * k * 1.6, Math.cos(a) * half - Math.sin(a) * k * 1.6, Math.sin(a), Math.cos(a)]); }
+  }
   g.add(eaveStruts(spots.filter(([x, z]) => !(z > 0 && Math.abs(x) < mw / 2 + 0.5)), y - 0.1, 1.6, 1.5));
-  g.add(at(hipRoof(w + 3.6, w + 3.6, 1.6, COPPER), 0, y, 0), box(w * 0.66, 2, w * 0.66, TEAK, 0, y + 0.6, 0));
-  g.add(at(hipRoof(w * 0.66 + 2.6, w * 0.66 + 2.6, w * 0.5, COPPER), 0, y + 2.5, 0), at(kalash(0.5, BRASS), 0, y + 2.5 + w * 0.5 - 0.15, 0));
-  g.add(box(mw + 1.2, 1.1, md + 0.6, LATERITE, 0, 0, w / 2 + md / 2), box(mw, h - 0.6, md, LIME, 0, 1.1, w / 2 + md / 2), at(hipRoof(mw + 2.6, md + 2.6, 2.2, COPPER), 0, h + 0.5, w / 2 + md / 2 + 0.2));
-  g.add(shrineDoor(w / 2 + md));
+  g.add(at(hipRoof(w + 3.6, d + 3.6, 1.6, COPPER), 0, y, 0), box(w * 0.66, 2, d * 0.66, TEAK, 0, y + 0.6, 0));
+  g.add(at(hipRoof(w * 0.66 + 2.6, d * 0.66 + 2.6, w * 0.5, COPPER), 0, y + 2.5, 0), at(kalash(0.5, BRASS), 0, y + 2.5 + w * 0.5 - 0.15, 0));
+  g.add(box(mw + 1.2, 1.1, md + 0.6, LATERITE, 0, 0, d / 2 + md / 2), box(mw, h - 0.6, md, LIME, 0, 1.1, d / 2 + md / 2), at(hipRoof(mw + 2.6, md + 2.6, 2.2, COPPER), 0, h + 0.5, d / 2 + md / 2 + 0.2));
+  g.add(shrineDoor(d / 2 + md));
   return g;
 }
 
@@ -176,7 +179,7 @@ export function buildVadakkunnathanTemple() {
   f.add(at(ringRoof(CW, CD, WD, 1.8, 4.6, TILE), 0, 0.8 + CH, 0));
   // The three shrines in the court, from north to south, and the pavilion before each.
   const [sx, sz] = P.shiva, [nx, nz] = P.shankara, [rx, rz] = P.rama;
-  f.add(at(roundShrine(7, 4.4, { back: true }), sx, 0.8, sz), at(roundShrine(4.2, 3.8, { two: true }), nx, 0.8, nz), at(squareShrine(8, 4.2), rx, 0.8, rz));
+  f.add(at(roundShrine(7, 4.4, { back: true }), sx, 0.8, sz), at(roundShrine(4.2, 3.8, { two: true }), nx, 0.8, nz), at(rectShrine(8, 9.5, 4.2), rx, 0.8, rz));
   f.add(at(pavilion(7, 3.2), sx, 0.8, 10.3), at(pavilion(4, 2.6), nx, 0.8, nz + 8.6), at(pavilion(6), rx, 0.8, 11.5));
   // The shrine of Ganesha, facing the kitchen (thidappally): a small cell built against a long
   // tiled room.

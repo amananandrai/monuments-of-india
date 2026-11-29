@@ -675,14 +675,16 @@ export function latheStripes(pts, n, frac, m, seg = 3, lift = 0.04) {
 
 // A Hoysala tower on a star-shaped plan, r in radius and h high: `tiers` star-shaped storeys
 // stepping in under a domed cap and kalash, with darker (md) mouldings between them.
-export function stellateTower(r, h, m, md, tiers = 7) {
+// A Hoysala tower on a sixteen-pointed star: `tiers` storeys narrowing upward, a ribbed lotus
+// crown and a kalash (finial: its size against the crown, finialM: its material).
+export function stellateTower(r, h, m, md, tiers = 7, { finial = 0.9, finialM = M.gold } = {}) {
   const g = new THREE.Group(), th = h / tiers;
   for (let i = 0; i < tiers; i++) {
     const rr = r * (1 - (0.55 * i) / tiers);
     g.add(at(starPrism(16, rr, rr * 0.82, th * 0.7, m), 0, i * th, 0), at(starPrism(16, rr * 1.04, rr * 0.86, th * 0.3, md), 0, i * th + th * 0.7, 0));
   }
   const tr = r * 0.45;
-  g.add(at(ribbed(hemi(tr, m, 32), 16, 0.08), 0, h, 0), at(kalash(tr * 0.9), 0, h + tr * 0.95, 0));
+  g.add(at(ribbed(hemi(tr, m, 32), 16, 0.08), 0, h, 0), at(kalash(tr * finial, finialM), 0, h + tr * 0.95, 0));
   return g;
 }
 

@@ -37,6 +37,10 @@ export function buildBrihadeeswara() {
   }
   g.add(mergeByMaterial(hara));
   g.add(box(8, 2.6, 8, d, 0, y));
+  // A pair of Nandis at each corner of the top storey round the block, facing out along the faces.
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    g.add(at(nandi(m, 0.6), sx * 4.6, y, sz * 3.3).rotateY(sx * Math.PI / 2), at(nandi(m, 0.6), sx * 3.3, y, sz * 4.6).rotateY(sz > 0 ? 0 : Math.PI));
+  }
   const dome = mesh(new THREE.SphereGeometry(7, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), flat(m), 0, y + 2.6, 0);
   dome.rotation.y = Math.PI / 8;
   dome.scale.y = 0.85;
@@ -62,13 +66,13 @@ export function buildBrihadeeswara() {
   n.add(at(nandi(M.stoneDark, 1.08), 0, 1.5, 0.2).rotateY(Math.PI));
   g.add(at(n, 0, 0, 96));
   // The enclosure and its two gateways on the east: the Rajarajan gopuram in the inner wall and,
-  // beyond it, the larger Keralantakan gopuram in the outer; both of bare granite, their storeys
-  // lined with small shrines and figures.
+  // beyond it, the larger Keralantakan gopuram in the outer, of three storeys and of five; granite
+  // below and brick above, their storeys lined with small shrines and figures.
   const STONE = ['#a08d70', '#8f7d62', '#b09c7e', '#9a8669'];
   g.add(box(90, 0.4, 70, M.path, 0, 0, 140));
   for (const s of [-1, 1]) g.add(box(2, 6, 158, d, s * 46, 0, 40));
   g.add(box(94, 6, 2, d, 0, 0, -40), wallWithGaps('x', 94, 6, 2, d, [[0, 22]], 0, 120));
-  g.add(at(gopuram(24, 13, 30, 5, 3, STONE), 0, 0, 120), at(gopuram(30, 16, 36, 5, 4, STONE), 0, 0, 168));
+  g.add(at(gopuram(24, 13, 26, 3, 3, STONE), 0, 0, 120), at(gopuram(30, 16, 36, 5, 4, STONE), 0, 0, 168));
   addDetails(g, g);
   // Framed on the monument itself, closer than its grounds would set.
   return { group: g, view: [1.0, 0.42, 1.0], zoom: 0.65 };

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { M, mat, box, cyl, lathe, at, onFace, FACES, clothGeometry, onionDome, ribbed, kalash, surface } from '../helpers.js';
+import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, clothGeometry, onionDome, ribbed, kalash, surface } from '../helpers.js';
 import { petalRing } from './components.js';
 import { arcadeSkin, cellRow } from './mughal.js';
 
@@ -16,7 +16,9 @@ const GOLD = mat('#e3b54a', 0.3, 0.85);
 
 // A gurdwara's dome: a ring of lotus petals round its foot, the ribbed onion, a kalash, and on top
 // the gilt umbrella (chhatra) on a short rod. Stands on y = 0; userData.top is its height.
-export function sikhDome(r, m, { finialM = GOLD, petals = true, ribs = 16 } = {}) {
+// canopy: a deeper, narrower umbrella with a knob on top, as on the Harmandir Sahib, in place of
+// the flat one.
+export function sikhDome(r, m, { finialM = GOLD, petals = true, ribs = 16, canopy = false } = {}) {
   const g = new THREE.Group();
   g.add(at(lathe([[r * 0.7, 0], [r * 1.08, r * 0.14], [r * 1.12, r * 0.24], [r * 0.9, r * 0.28], [0, r * 0.28]], m, 32), 0, 0, 0));
   if (petals) g.add(at(petalRing(r * 0.98, 16, r * 0.42, r * 0.26, 0.9, m, Math.max(0.05, r * 0.05)), 0, r * 0.24, 0));
@@ -25,6 +27,13 @@ export function sikhDome(r, m, { finialM = GOLD, petals = true, ribs = 16 } = {}
   g.add(at(kalash(r * 0.5, finialM), 0, ky, 0));
   const ry = ky + r * 0.5 * 1.1;
   g.add(cyl(r * 0.025, r * 0.03, r * 0.55, finialM, 0, ry, 0, 8));
+  if (canopy) {
+    const cy = ry + r * 0.55;
+    g.add(at(lathe([[0.01, r * 0.14], [r * 0.09, r * 0.12], [r * 0.17, r * 0.05], [r * 0.22, -r * 0.05], [r * 0.2, -r * 0.07], [0.01, 0]], finialM, 16), 0, cy, 0));
+    g.add(at(mesh(new THREE.SphereGeometry(r * 0.04, 10, 6), finialM), 0, cy + r * 0.17, 0));
+    g.userData.top = cy + r * 0.21;
+    return g;
+  }
   g.add(at(lathe([[0.01, 0], [r * 0.34, -r * 0.1], [r * 0.34, -r * 0.13], [0.01, -r * 0.02]], finialM, 16), 0, ry + r * 0.55, 0));
   g.add(cyl(0, r * 0.03, r * 0.12, finialM, 0, ry + r * 0.55, 0, 8));
   g.userData.top = ry + r * 0.67;

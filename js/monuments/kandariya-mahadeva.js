@@ -50,8 +50,10 @@ export function buildKandariya() {
   const tz = -15, ty = 11.5, prof = (t) => 1 - 0.7 * Math.pow(t, 1.3);
   // The main spire rises 31 m from the ground to its kalash, carved in stone like the amalaka.
   f.add(at(shikhara(15, 17.5, S, prof, 20, S, 0.5), 0, ty, tz));
-  for (const a of FACES) {
-    const u = onFace(at(shikhara(9, 13.5, S, prof, 12, S), 0, ty, 0), a, 6.5);
+  // On each face the half-spires (urushringas) climb towards the main spire in tiers, each higher
+  // and set further in than the one below it.
+  for (const a of FACES) for (const [w, h, d, y] of [[9, 13.5, 6.5, 0], [6.5, 11, 5.4, 5]]) {
+    const u = onFace(at(shikhara(w, h, S, prof, 12, S), 0, ty + y, 0), a, d);
     u.position.z += tz;
     f.add(u);
   }

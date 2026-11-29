@@ -1018,7 +1018,7 @@ Udaipur, Rajasthan · From 1559 · Rajput · Granite and marble · [view in 3D](
 
 ### Dilwara Temples
 
-Mount Abu, Rajasthan · 11th–13th c. · Jain (Maru-Gurjara) · White marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#dilwara-temples)
+Mount Abu, Rajasthan · 11th–16th c. · Jain (Maru-Gurjara) · White marble; one temple in grey stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#dilwara-temples)
 
 ![Dilwara Temples](assets/views/dilwara-temples.png)
 

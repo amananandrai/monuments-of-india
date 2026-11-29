@@ -4,6 +4,7 @@ import { frieze, idol, windowFrame, jali, bracketGeo, placeAll, mergeByMaterial 
 import { instances, kutaGeo } from '../parts/sculpture.js';
 import { trees, garland, asiBoard, along } from '../parts/realism.js';
 import { lamp } from '../parts/doorways.js';
+import { B } from '../monuments/chennakesava-temple.js';
 
 const SOAP = mat('#8f877b', 0.85), SOAP_DARK = mat('#6f685e', 0.85);
 
@@ -14,10 +15,10 @@ const SOAP = mat('#8f877b', 0.85), SOAP_DARK = mat('#6f685e', 0.85);
 // - bracket figures (madanikas), dancers leaning out under the eaves, on the hall's corners and
 //   sides;
 // - the hall's walls between its pillars filled with pierced stone screens.
-// Dimensions follow js/monuments/chennakesava-temple.js: platform B = 1.8, the hall 16 square at
+// Dimensions follow js/monuments/chennakesava-temple.js: platform B (1 m), the hall 16 square at
 // z = 6, the shrines on star plans (16 points, r 6 / 5) at [0, -10], [-11, 0], [11, 0].
 function architecture(f) {
-  const d = new THREE.Group(), B = 1.8;
+  const d = new THREE.Group();
   for (const [x, z] of [[0, -10], [-11, 0], [11, 0]]) {
     for (const y of [1.1, 2.2]) d.add(at(starPrism(16, 6.18, 5.16, 0.42, frieze(SOAP)), x, B + y, z));
     d.add(at(starPrism(16, 6.12, 5.1, 0.9, frieze(SOAP_DARK)), x, B + 5.2, z));
@@ -42,12 +43,12 @@ function architecture(f) {
   f.add(d);
 }
 
-// The towers, after photographs of Somanathapura's three, which still stand complete (unlike the
-// lost tower at Belur): each tier of the star-shaped tower carries a ring of miniature shrines on its
+// The towers, after photographs of Somanathapura's three, which still stand (unlike the lost tower
+// at Belur), though their large stone finials have been replaced by small ones: each tier of the star-shaped tower carries a ring of miniature shrines on its
 // points. Dimensions follow js/monuments/chennakesava-temple.js and helpers.stellateTower: towers
 // r = 5.6 and 9 high in 7 tiers, from B + 7.
 function towers(f) {
-  const list = [], B = 1.8, r = 5.6, th = 9 / 7;
+  const list = [], r = 5.6, th = 9 / 7;
   for (const [x, z] of [[0, -10], [-11, 0], [11, 0]]) for (let i = 0; i < 6; i++) {
     const rr = r * (1 - (0.55 * i) / 7) * 0.88, s = 0.75 - i * 0.07;
     for (let k = 0; k < 16; k += 2) {
@@ -64,8 +65,8 @@ function towers(f) {
 export function addDetails(f, g) {
   architecture(f);
   towers(f);
-  f.add(garland([-1.4, 5.5, 15.1], [1.4, 5.5, 15.1], { sag: 0.4, strands: 2 }));
-  for (const x of [-2.2, 2.2]) f.add(at(lamp(1.3), x, 1.8, 16.2));
+  f.add(garland([-1.4, B + 3.7, 15.1], [1.4, B + 3.7, 15.1], { sag: 0.4, strands: 2 }));
+  for (const x of [-2.2, 2.2]) f.add(at(lamp(1.3), x, B, 16.2));
   g.add(trees([...along(8, [-48, -55], [-48, 55]), ...along(8, [48, -55], [48, 55]), ...along(6, [-40, -52], [40, -52])], { kind: 'palm', seed: 4 }));
   g.add(asiBoard('Keshava Temple, Somanathapura', 12, 44, 0));
 }
