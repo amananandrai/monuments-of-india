@@ -61,7 +61,7 @@ uniform vec3 sLand;
 #endif
 #if SURF_KIND == 28
 uniform vec3 tRockA, tRockB, tRockC, tCover, tSnowCol;
-uniform vec3 tPar; // the slope (normal's y) below which rock shows; the depth of a bed of rock (m); the snow line (m)
+uniform vec4 tPar; // the slope (normal's y) below which rock shows; the depth of a bed of rock (m); the snow line (m); how far the cover is forest canopy (0 to 1)
 #endif
 #if SURF_KIND != 9
 uniform sampler2D sShadeMap;
@@ -178,12 +178,17 @@ const PATTERN = /* glsl */ `
   float tCrack = smoothstep(0.62, 0.8, sNoise(vec3(sp.x * 0.35, sp.y * 0.03, sp.z * 0.35))) * tFar;
   tR *= (0.8 + 0.34 * tMid + 0.2 * (tFine - 0.5)) * (1.0 - 0.14 * tJoint) * (1.0 - 0.2 * tCrack);
   vec3 tC = tCover * (0.82 + 0.32 * tBig + 0.16 * (tMid - 0.5) + 0.12 * (tFine - 0.5));
-  tC = mix(tC, tC * vec3(1.18, 1.04, 0.78), 0.6 * smoothstep(0.5, 0.75, sFbm(sp * 0.02 + 11.0)));
+  tC = mix(tC, tC * vec3(1.18, 1.04, 0.78), 0.6 * (1.0 - tPar.w) * smoothstep(0.5, 0.75, sFbm(sp * 0.02 + 11.0)));
+  // Forest seen from above: the crowns of the trees as close-set clumps, lit on top and dark
+  // between, merging into an even green with distance. A hillside reads as wooded without a tree
+  // being planted on every metre of it.
+  float tCrown = mix(0.5, sNoise(sp * vec3(0.3, 0.12, 0.3)) * 0.65 + sNoise(sp * vec3(0.75, 0.3, 0.75)) * 0.35, 1.0 - smoothstep(0.6, 3.0, sFw));
+  tC *= mix(1.0, 0.55 + 0.9 * tCrown, tPar.w);
   vec3 tCol = mix(tC, tR, tRock);
   tCol = mix(tCol, mix(tRockB, tCover, 0.35) * (0.85 + 0.3 * tFine), 2.0 * tRock * (1.0 - tRock));
   float tSnow = smoothstep(0.0, 14.0, sp.y - tPar.z - 30.0 * (tBig - 0.5) - 10.0 * (tMid - 0.5)) * smoothstep(0.35, 0.6, tUp);
   sCol = mix(tCol, tSnowCol, tSnow);
-  sH = mix(tFine * 0.4, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
+  sH = mix(tFine * 0.4 + tPar.w * tCrown * 2.5, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
   sRough = -0.25 * tSnow;
   sPhotoK = tRock * (1.0 - tSnow);
 #elif SURF_KIND == 6
@@ -549,7 +554,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
   shader.defines = { ...(shader.defines || {}), SURF_KIND: kind };
   if (kind === KINDS.terrain) {
     const c = (h) => ({ value: new THREE.Color(h) });
-    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector3(...terrain.par) } });
+    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector4(...terrain.par) } });
   }
   if (edge) {
     shader.defines.SURF_PATCH = 1;

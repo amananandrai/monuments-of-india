@@ -17,18 +17,19 @@ import { detail } from '../detail.js';
 // and snow at every pixel from the slope and the height, with the rock photo over the rock. One
 // material for each set of colours. rock: three colours of its beds; band: the depth of a bed (m);
 // cover: the grass, forest floor or sand on gentle ground; steep: the slope (the normal's y) below
-// which rock shows; snow: the height of the snow line. Any mesh can wear it, not only a height
+// which rock shows; snow: the height of the snow line; canopy: how far the cover is drawn as the
+// crowns of a forest seen from above (0 to 1). Any mesh can wear it, not only a height
 // field: a cliff's wall, a quarried face, a boulder.
-export function terrainMaterial({ rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8, snow = Infinity, snowColor = '#f2f4f6' } = {}) {
+export function terrainMaterial({ rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8, snow = Infinity, snowColor = '#f2f4f6', canopy = 0 } = {}) {
   const m = photo(surface(mat('#ffffff', 0.95), 'terrain'), 'rock');
   // Kept as plain values, which survive a material's clone(); js/surface.js makes the uniforms.
-  m.userData.terrain = { rock: [rock[0], rock[1] ?? rock[0], rock[2] ?? rock[0]], cover, snowColor, par: [steep, band, Number.isFinite(snow) ? snow : 1e9] };
+  m.userData.terrain = { rock: [rock[0], rock[1] ?? rock[0], rock[2] ?? rock[0]], cover, snowColor, par: [steep, band, Number.isFinite(snow) ? snow : 1e9, canopy] };
   return m;
 }
 
 export function heightField(w, d, n, fn, {
   cx = 0, cz = 0, rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8,
-  snow = Infinity, snowColor = '#f2f4f6', material = terrainMaterial({ rock, band, cover, steep, snow, snowColor }), dense = null,
+  snow = Infinity, snowColor = '#f2f4f6', canopy = 0, material = terrainMaterial({ rock, band, cover, steep, snow, snowColor, canopy }), dense = null,
 } = {}) {
   const nx = w >= d ? n : Math.max(2, Math.round((n * w) / d)), nz = w >= d ? Math.max(2, Math.round((n * d) / w)) : n;
   const geo = new THREE.PlaneGeometry(w, d, nx, nz).rotateX(-Math.PI / 2).translate(cx, 0, cz), p = geo.attributes.position;
