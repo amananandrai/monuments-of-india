@@ -127,6 +127,14 @@ All in `js/helpers.js`.
 | ![Classical columns, plain and Corinthian](../img/column.jpg) | ![Carved temple pillars](../img/carved-pillar.jpg) | ![Cluster pillar](../img/cluster-pillar.jpg) |
 | :---: | :---: | :---: |
 | Classical columns, plain and Corinthian | Carved temple pillars | Cluster pillar |
+
+| ![Khajuraho pillar](../img/khajuraho-pillar.jpg) | ![Hoysala pillar](../img/hoysala-pillar.jpg) | ![Jain pillars and torana](../img/jain-pillar.jpg) |
+| :---: | :---: | :---: |
+| Khajuraho pillar | Hoysala lathe-turned pillar | Jain (Maru-Gurjara) pillars and a torana |
+| ![Dravida pillars](../img/dravida-pillar.jpg) | ![Cushion pillar](../img/cushion-pillar.jpg) | ![Shahjahani columns](../img/shahjahani-column.jpg) |
+| Dravida pillars, plain and lion-footed | Rock-cut cushion pillar | Shahjahani columns under a cusped arch |
+| ![Delhi Order](../img/delhi-order-column.jpg) |   |   |
+| Delhi Order |   |   |
 | ![Yali pillar](../img/yali-pillar.jpg) | ![Column trim on bare shafts](../img/column-trim.jpg) | ![Elephant-capital pillars (Karla)](../img/elephant-pillar.jpg) |
 | Yali pillar | Column trim on bare shafts | Elephant-capital pillars (Karla) |
 | ![Persepolitan bull columns](../img/bull-column.jpg) |   |   |
@@ -137,6 +145,14 @@ All in `js/helpers.js`.
 | `column(r, h, m, { order })` | colonial | A classical column: plinth, base, tapering shaft, capital. `order: 'corinthian'` adds flutes and acanthus |
 | `carvedPillar(h, m)` | temples | A temple pillar: square base, octagonal shaft with two carved bands, cushion and capital |
 | `clusterPillar(h, m, { figures })` | sculpture | The Vijayanagara pillar: a shaft ringed by slender colonnettes |
+| `khajurahoPillar(h, m, { d })` | pillars | The Chandela pillar of Khajuraho: a pot overflowing with leaves (ghata-pallava), carved bands, a ribbed cushion and four brackets |
+| `hoysalaPillar(h, m, { d })` | pillars | A Hoysala pillar turned on the lathe: a bell, sharp discs and bulbs under a wide capital (Belur) |
+| `jainPillar(h, m, { d })`, `toranaArch(span, rise, m)` | pillars | The Maru-Gurjara pillar of Dilwara and Ranakpur, banded from foot to bracket, and the scalloped stone garland hung between two of them |
+| `dravidaPillar(h, m, { d, lion })` | pillars | The Pallava and Chola pillar: square, eight-sided and square again under a pot, a slab and a rolled corbel; `lion` carves the foot as a seated lion (Pancha Rathas) |
+| `cushionPillar(h, m, { d })` | pillars | The rock-cut pillar of the Deccan caves: a tall square block, a fluted shaft and a ribbed cushion capital (Elephanta) |
+| `shahjahaniColumn(h, m, { d })` | pillars | Shah Jahan's baluster column: a leafy bulb, a twelve-sided tapering shaft and a lotus capital (Agra Fort) |
+| `delhiOrderColumn(h, m, { d })` | pillars | Lutyens' Delhi Order: a plain shaft, a band of flutes and a stone bell at each corner (Rashtrapati Bhavan) |
+| `pillarsAt(make, spots)` | pillars | A hall of any of these as a few instanced meshes: `make(h, d)` builds one, `spots` are `[x, y, z, d, h]` |
 | `yaliPillar(h, m)` | sculpture | A pillar carved with a rearing yali and its rider |
 | `elephantPillar(h, m)` | sculpture | The pillar of a Satavahana chaitya hall, as at Karla: a stepped base with a pot, an octagonal shaft, a bell capital and kneeling elephants with riders on the abacus (left off on phones) |
 | `bullColumn(h, m, trim)` | sculpture | A Persepolitan column: a bell base, a fluted shaft, a scrolled block and a capital of two bulls back to back, as on Bombay’s Parsi fire temples |

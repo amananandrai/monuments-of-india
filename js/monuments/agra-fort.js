@@ -3,6 +3,8 @@ import { M, mat, surface, box, cyl, at, onFace, archPanel, chhatri, hemi, finial
 import { fortGate } from '../parts/forts.js';
 import { columnTrim, banglaRoof } from '../parts/components.js';
 import { addDetails } from '../details/agra-fort.js';
+import { shahjahaniColumn, pillarsAt } from '../parts/pillars.js';
+import { placeAll, cuspedArchGeo } from '../parts/components.js';
 
 // The Khas Mahal's two golden pavilions (the Bangla-i-Darshan and the Bangla-i-Jahanara) are roofed
 // in gilded copper sheet, curved both ways, their corners drooping (js/parts/components.js).
@@ -45,7 +47,12 @@ export function buildAgraFort() {
   // Diwan-i-Am, the hall of public audience, in the inner court
   const cols = [];
   aroundRect(50, 24, 4).forEach(([x, z]) => cols.push([x, 1, z + 60, 1.4, 8, 1.4]));
-  f.add(box(54, 1, 28, Rd, 0, 0, 60), inst(unitCyl(12), cols, M.lime), columnTrim(cols, M.lime), box(54, 1.6, 28, M.lime, 0, 9, 60));
+  f.add(box(54, 1, 28, Rd, 0, 0, 60), pillarsAt((h, d) => shahjahaniColumn(h, M.lime, { d }), cols), box(54, 1.6, 28, M.lime, 0, 9, 60));
+  // A cusped arch from each column to the next, along the hall's four sides.
+  const arches = [];
+  for (let x = -23; x <= 23.01; x += 4) arches.push([x, 9, 72, 0], [x, 9, 48, 0]);
+  for (let z = 50; z <= 70.01; z += 4) arches.push([-25, 9, z, Math.PI / 2], [25, 9, z, Math.PI / 2]);
+  f.add(placeAll(cuspedArchGeo(2.8, 1.7, 0.4), arches, M.lime));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
   return { group: g, focus: f, view: [0.4, 0.42, 1.2], zoom: 0.6 };

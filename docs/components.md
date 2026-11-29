@@ -44,6 +44,14 @@ A part that serves two traditions is shown under each.
 | ![Classical columns, plain and Corinthian](../img/column.jpg) | ![Carved temple pillars](../img/carved-pillar.jpg) | ![Cluster pillar](../img/cluster-pillar.jpg) |
 | :---: | :---: | :---: |
 | Classical columns, plain and Corinthian | Carved temple pillars | Cluster pillar |
+
+| ![Khajuraho pillar](../img/khajuraho-pillar.jpg) | ![Hoysala pillar](../img/hoysala-pillar.jpg) | ![Jain pillars and torana](../img/jain-pillar.jpg) |
+| :---: | :---: | :---: |
+| Khajuraho pillar | Hoysala lathe-turned pillar | Jain (Maru-Gurjara) pillars and a torana |
+| ![Dravida pillars](../img/dravida-pillar.jpg) | ![Cushion pillar](../img/cushion-pillar.jpg) | ![Shahjahani columns](../img/shahjahani-column.jpg) |
+| Dravida pillars, plain and lion-footed | Rock-cut cushion pillar | Shahjahani columns under a cusped arch |
+| ![Delhi Order](../img/delhi-order-column.jpg) |   |   |
+| Delhi Order |   |   |
 | ![Yali pillar](../img/yali-pillar.jpg) | ![Column trim on bare shafts](../img/column-trim.jpg) | ![Elephant-capital pillars (Karla)](../img/elephant-pillar.jpg) |
 | Yali pillar | Column trim on bare shafts | Elephant-capital pillars (Karla) |
 | ![Persepolitan bull columns](../img/bull-column.jpg) |   |   |

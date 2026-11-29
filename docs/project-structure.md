@@ -36,6 +36,7 @@ js/
     doorways.js              temple doorways, door leaves, stairs, Tibetan doors, rock-cut doors
     tibetan.js               monastery halls, windows, roofs, prayer wheels, chortens
     sikh.js                  gurdwara domes, storeys and the Nishan Sahib
+    pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
     figures.js               the sculpted statues: Patel, Bahubali, Shiva, Netaji, the allegories…
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels

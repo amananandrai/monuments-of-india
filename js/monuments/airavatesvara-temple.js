@@ -7,6 +7,7 @@ import { carvedWheelGeo, haraRow } from '../parts/sculpture.js';
 import { horse, elephant } from '../parts/animals.js';
 import { detail } from '../detail.js';
 import { addDetails, GRANITE as S, SHADE as Sd, GOPURAM_STONE, DIMS } from '../details/airavatesvara-temple.js';
+import { dravidaPillar } from '../parts/pillars.js';
 
 // The Airavatesvara temple at Darasuram, built under Rajaraja II in the 12th century. It faces
 // east (+z). From the west: the sanctum under a vimana of five storeys, 24 m high; the closed
@@ -34,7 +35,7 @@ export function buildAiravatesvara() {
   const cols = new THREE.Group();
   for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) {
     const x = -aw / 2 + 1 + (i / 4) * (aw - 2), z = -ad / 2 + 1 + (j / 5) * (ad - 2);
-    cols.add(at(carvedPillar(AH, S), x, AB, z));
+    cols.add(at(dravidaPillar(AH, S, { d: 0.95 }), x, AB, z));
   }
   ah.add(mergeByMaterial(cols));
   ah.add(box(aw + 1.4, 0.7, ad + 1.4, Sd, 0, AB + AH, 0), box(aw + 0.4, 0.6, ad + 0.4, S, 0, AB + AH + 0.7, 0));

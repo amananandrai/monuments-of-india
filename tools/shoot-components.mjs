@@ -24,7 +24,7 @@ const PARTS = `
   const Mu = await import('/js/parts/mughal.js'), Co = await import('/js/parts/colonial.js'), D = await import('/js/parts/doorways.js');
   const F = await import('/js/parts/forts.js'), Tb = await import('/js/parts/tibetan.js'), S = await import('/js/parts/sculpture.js');
   const Fi = await import('/js/parts/figures.js'), R = await import('/js/parts/realism.js'), A = await import('/js/parts/animals.js'), Tr = await import('/js/parts/transport.js');
-  const Sk = await import('/js/parts/sikh.js');
+  const Sk = await import('/js/parts/sikh.js'), P = await import('/js/parts/pillars.js');
   const { M, mat, box, cyl, at, group, onFace } = H;
   M.cream = M.cream || M.plaster;
   // The statues: each monument's own builder for them.
@@ -51,6 +51,13 @@ const PARTS = `
     'column': () => group(Co.column(0.6, 7, M.cream), at(Co.column(0.6, 7, M.cream, { order: 'corinthian' }), 3.2, 0, 0)),
     'carved-pillar': () => group(T.carvedPillar(5, M.pink), at(T.carvedPillar(5, M.pink), 2.4, 0, 0)),
     'cluster-pillar': () => S.clusterPillar(5, M.granite, { figures: true }),
+    'khajuraho-pillar': () => group(P.khajurahoPillar(5, M.buff), at(P.khajurahoPillar(5, M.buff), 2.4, 0, 0)),
+    'hoysala-pillar': () => group(P.hoysalaPillar(4.5, M.soap), at(P.hoysalaPillar(4.5, M.soap), 2.4, 0, 0)),
+    'jain-pillar': () => group(P.jainPillar(5, M.marble), at(P.jainPillar(5, M.marble), 3, 0, 0), at(P.toranaArch(2.2, 0.9, M.marble), 1.5, 3.4, 0)),
+    'dravida-pillar': () => group(P.dravidaPillar(4.5, M.granite), at(P.dravidaPillar(4.5, M.granite, { lion: true }), 2.6, 0, 0)),
+    'cushion-pillar': () => group(P.cushionPillar(5, M.deccan), at(P.cushionPillar(5, M.deccan), 3, 0, 0)),
+    'shahjahani-column': () => group(P.shahjahaniColumn(4.5, M.marble), at(P.shahjahaniColumn(4.5, M.marble), 2.6, 0, 0), H.mesh(C.cuspedArchGeo(2.1, 1.3, 0.3), M.marble, 1.3, 5.8, 0)),
+    'delhi-order-column': () => group(P.delhiOrderColumn(8, M.cream), at(P.delhiOrderColumn(8, M.cream), 3, 0, 0)),
     'yali-pillar': () => S.yaliPillar(5, M.granite, { rich: true }),
     'column-trim': () => { const cols = [[0, 0, 0, 0.9, 6, 0.9], [3, 0, 0, 0.9, 6, 0.9], [6, 0, 0, 0.9, 6, 0.9]]; return group(H.inst(H.unitCyl(14), cols, M.buff), C.columnTrim(cols, M.buff), box(8, 0.7, 1.6, M.buff, 3, 6, 0)); },
     'arch': () => group(H.archWall(9, 8, 1.4, 4.4, 6, true, M.red), at(C.archRing(4.4, 6, true, 0.4, 0.14, M.marble), 0, 0, 0.7)),

@@ -6,6 +6,7 @@ import { haraRow } from '../parts/sculpture.js';
 import { nandi, elephant, lion } from '../parts/animals.js';
 import { detail } from '../detail.js';
 import { addDetails, GRANITE as S, SHADE as Sd, LAYOUT } from '../details/pancha-rathas.js';
+import { dravidaPillar } from '../parts/pillars.js';
 
 // The Pancha Rathas at Mamallapuram: five shrines of the 7th century, each cut whole from one
 // granite outcrop as a model of a different kind of temple. Four stand in a row from north to
@@ -28,7 +29,7 @@ function storey(w, d, h, { porch = 0 } = {}) {
     const cols = new THREE.Group();
     for (let k = 0; k <= n; k++) {
       const x = -w / 2 + 0.35 + (k / n) * (w - 0.7);
-      cols.add(box(0.55, 0.7, 0.55, Sd, x, P, d / 2 - 0.35), cyl(0.24, 0.27, h - 1.1, S, x, P + 0.7, d / 2 - 0.35, 8), box(0.75, 0.4, 0.75, S, x, P + h - 0.4, d / 2 - 0.35));
+      cols.add(at(dravidaPillar(h, S, { d: 0.55, lion: true }), x, P, d / 2 - 0.35)); // the Pallava pillar, a seated lion at its foot
     }
     g.add(mergeByMaterial(cols));
     g.add(box(w + 0.3, 0.5, porch + 0.3, Sd, 0, P + h, d / 2 - porch / 2), box(w, 0.04, porch - 0.2, Sd, 0, P, d / 2 - porch / 2));

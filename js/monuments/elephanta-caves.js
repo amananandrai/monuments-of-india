@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { cushionPillar } from '../parts/pillars.js';
 import { box, cyl, at, lathe } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { detail } from '../detail.js';
@@ -8,14 +9,7 @@ import { addDetails, ROCK, ROCK_LIGHT, DARK, DIMS } from '../details/elephanta-c
 // shaft swelling into a ribbed cushion capital (like a flattened amalaka), and a square abacus under
 // a bracket that runs into the ceiling's beam.
 function pillar(h) {
-  const g = new THREE.Group(), L = ROCK_LIGHT, b = h * 0.46;
-  g.add(box(1.25, b, 1.25, L), box(1.4, 0.25, 1.4, L, 0, 0));
-  g.add(cyl(0.48, 0.52, h * 0.22, L, 0, b, 0, detail.low ? 10 : 16));
-  const cap = lathe([[0.5, 0], [0.72, 0.15], [0.86, 0.38], [0.84, 0.6], [0.66, 0.8], [0.5, 0.88]], L, detail.low ? 12 : 20);
-  cap.scale.set(1, (h * 0.16) / 0.88, 1);
-  cap.position.y = b + h * 0.22;
-  g.add(cap, box(1.3, h * 0.07, 1.3, L, 0, h * 0.84), box(1.9, h * 0.09, 0.9, L, 0, h * 0.91));
-  return mergeByMaterial(g);
+  return mergeByMaterial(cushionPillar(h, ROCK_LIGHT, { d: 1.25 }));
 }
 
 // The Great Cave (Cave 1) on Elephanta, the island of Gharapuri in Mumbai Harbour, cut into the
