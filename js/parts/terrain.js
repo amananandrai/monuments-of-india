@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mat, mesh, surface } from '../helpers.js';
+import { mat, mesh, surface, photo } from '../helpers.js';
 import { detail } from '../detail.js';
 
 // Terrain as one heightfield mesh, coloured by height and slope: the shared part for hills,
@@ -8,18 +8,36 @@ import { detail } from '../detail.js';
 // heightField(w, d, n, fn, opts): a grid w × d (centred on cx, cz) with n cells along its longer
 // side, each vertex raised to fn(x, z). Faces are coloured per vertex: where the ground is steep
 // (its normal's y below `steep`) the rock colours, in bands by height; where it is gentle, the
-// `cover` colour (grass, forest, sand); above `snow` (a height), snow. Flat shaded, so rock reads
-// as facets.
+// `cover` colour (grass, forest, sand); above `snow` (a height), snow. dense: [x, z, power] draws
+// the grid in towards a point, for fine ground where the monument stands. Those vertex colours are what
+// the site reads to match the open land to the hill (js/landscape.js); what is drawn comes from
+// the terrain surface (terrainMaterial, below), which makes the same choice again at every pixel.
 
-// Plain material: the colour comes from the vertices, not from a photo texture.
-const TERRAIN = surface(mat('#ffffff', 0.95, 0, { flatShading: true, vertexColors: true }), 'none');
+// The terrain's material: the 'terrain' surface of js/surface.js, which decides rock, cover, scree
+// and snow at every pixel from the slope and the height, with the rock photo over the rock. One
+// material for each set of colours. rock: three colours of its beds; band: the depth of a bed (m);
+// cover: the grass, forest floor or sand on gentle ground; steep: the slope (the normal's y) below
+// which rock shows; snow: the height of the snow line. Any mesh can wear it, not only a height
+// field: a cliff's wall, a quarried face, a boulder.
+export function terrainMaterial({ rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8, snow = Infinity, snowColor = '#f2f4f6' } = {}) {
+  const m = photo(surface(mat('#ffffff', 0.95), 'terrain'), 'rock'), c = (h) => new THREE.Color(h);
+  m.userData.terrain = { tRockA: c(rock[0]), tRockB: c(rock[1] ?? rock[0]), tRockC: c(rock[2] ?? rock[0]), tCover: c(cover), tSnowCol: c(snowColor), tPar: new THREE.Vector3(steep, band, Number.isFinite(snow) ? snow : 1e9) };
+  return m;
+}
 
 export function heightField(w, d, n, fn, {
   cx = 0, cz = 0, rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8,
-  snow = Infinity, snowColor = '#f2f4f6', material = TERRAIN,
+  snow = Infinity, snowColor = '#f2f4f6', material = terrainMaterial({ rock, band, cover, steep, snow, snowColor }), dense = null,
 } = {}) {
   const nx = w >= d ? n : Math.max(2, Math.round((n * w) / d)), nz = w >= d ? Math.max(2, Math.round((n * d) / w)) : n;
   const geo = new THREE.PlaneGeometry(w, d, nx, nz).rotateX(-Math.PI / 2).translate(cx, 0, cz), p = geo.attributes.position;
+  if (dense) {
+    // The grid drawn in towards a point: cells small round (fx, fz), where the monument stands and
+    // the camera looks, and growing towards the edges, so a field kilometres wide is still fine
+    // underfoot. Each side of the point is stretched by the power pw of its distance.
+    const [fx, fz, pw = 2] = dense, pull = (v, f, lo, hi) => (v >= f ? f + (hi - f) * ((v - f) / (hi - f || 1)) ** pw : f - (f - lo) * ((f - v) / (f - lo || 1)) ** pw);
+    for (let k = 0; k < p.count; k++) p.setXYZ(k, pull(p.getX(k), fx, cx - w / 2, cx + w / 2), 0, pull(p.getZ(k), fz, cz - d / 2, cz + d / 2));
+  }
   for (let k = 0; k < p.count; k++) p.setY(k, fn(p.getX(k), p.getZ(k)));
   geo.computeVertexNormals();
   const nrm = geo.attributes.normal, col = [], c = new THREE.Color();

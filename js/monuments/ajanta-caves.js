@@ -1,14 +1,19 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, cyl, at, hemi, lathe, inst, unitBox, unitCyl, archWall, barrelVault, surface, curvedBand } from '../helpers.js';
 import { addDetails } from '../details/ajanta-caves.js';
-import { heightField, rough, smooth } from '../parts/terrain.js';
+import { heightField, terrainMaterial, rough, smooth } from '../parts/terrain.js';
 import { figure, figureFrieze } from '../parts/sculpture.js';
 import { detail } from '../detail.js';
 
 const ROCK = mat('#7a6c5c', 0.95);
 const ROCK_LIGHT = mat('#968672', 0.95);
 const DARK = mat('#231d19', 0.9);
-const FOREST = mat('#4f6a3a', 0.95);
+// The gorge is one piece of country: the plateau, the valley's sides, the cliff's face and the rock
+// round each hall all wear the terrain surface in the same basalt and the same forest green, so
+// the cliff is the land's own edge. LAND greens over wherever it is level; CLIFF is rock all over,
+// in the beds of the Deccan's lava flows.
+const BASALT = { rock: ['#7a6c5c', '#6e6254', '#857664'], band: 4, cover: '#4f6a3a', steep: 0.72 };
+const LAND = terrainMaterial(BASALT), CLIFF = terrainMaterial({ ...BASALT, cover: BASALT.rock[0], steep: 2 });
 const FRAME = surface(mat('#b7a48c', 0.85), 'frieze');
 
 // Built in the cave's own frame: the mouth is at z = 0 on the cliff face, +z points out to the
@@ -78,13 +83,13 @@ function vihara(w, W, h, d) {
 // w wide that opens, 1.5 m in, into a hall W wide. A 1.2 m strip each side closes the seam with the cliff.
 function rockAround(w, W, h, d, y, H) {
   const g = new THREE.Group(), e = W > w ? 1.5 : 0, side = 1.2, up = H - y - h;
-  for (const s of [-1, 1]) g.add(box(side, H, 52, ROCK, s * (W / 2 + side / 2), 0, -26));
+  for (const s of [-1, 1]) g.add(box(side, H, 52, CLIFF, s * (W / 2 + side / 2), 0, -26));
   if (e) {
-    for (const s of [-1, 1]) g.add(box((W - w) / 2, H, e, ROCK, s * (w / 2 + (W - w) / 4), 0, -e / 2));
-    g.add(box(w, y, e, ROCK, 0, 0, -e / 2), box(w, up, e, ROCK, 0, y + h, -e / 2));
+    for (const s of [-1, 1]) g.add(box((W - w) / 2, H, e, CLIFF, s * (w / 2 + (W - w) / 4), 0, -e / 2));
+    g.add(box(w, y, e, CLIFF, 0, 0, -e / 2), box(w, up, e, CLIFF, 0, y + h, -e / 2));
   }
   const back = -e - (52 - e) / 2;
-  g.add(box(W, y, 52 - e, ROCK, 0, 0, back), box(W, up, 52 - e, ROCK, 0, y + h, back), box(W, h, 52 - d, ROCK, 0, y, -d - (52 - d) / 2));
+  g.add(box(W, y, 52 - e, CLIFF, 0, 0, back), box(W, up, 52 - e, CLIFF, 0, y + h, back), box(W, h, 52 - d, CLIFF, 0, y, -d - (52 - d) / 2));
   return g;
 }
 
@@ -116,13 +121,15 @@ export function buildAjanta() {
   // The gorge is cut into the Deccan plateau: the forested tableland runs on at the top of the cliff
   // on every side, and the Waghora leaves the horseshoe down a valley to the south (+z) whose sides
   // widen as they fall away. Inside the horseshoe and along the valley floor the ground is at 0.
-  g.add(heightField(2400, 2400, 240, (x, z) => {
+  // One field, its grid drawn in to the horseshoe (cells of a metre or two there, tens of metres
+  // out on the plateau). Scree lies banked against the foot of the cliff.
+  g.add(heightField(2400, 2400, detail.low ? 150 : 260, (x, z) => {
     const d = openDistance(x, z);
-    if (d <= 0) return -0.3 + rough(x, z, 0.25, 0.6);
+    if (d <= 0) return -0.3 + rough(x, z, 0.25, 0.6) + 4.5 * smooth(-11, 0, d) * (0.6 + 0.4 * Math.sin(x * 0.21 + z * 0.17));
     // Rising to the cliff's top, then past the cliff's 60 m band of forest to that band's own top
     // (3 m above the rock), so the band does not stand up as a rim seen from the plateau.
     return H * smooth(0, 38, d) + 2.7 * smooth(34, 62, d) + rough(x, z, 1.6, 0.35) * smooth(62, 110, d);
-  }, { cz: 200, cover: '#4f6a3a', rock: ['#7a6c5c', '#6e6254', '#857664'], band: 6, steep: 0.72 }));
+  }, { cz: 200, material: LAND, dense: [0, 30, 2.2], ...BASALT }));
   g.add(box(18, 0.4, 900, M.river, 0, 0, 380));
   const cave = (i) => {
     const t = a0 + 0.06 + (i / (N - 1)) * (a1 - a0 - 0.12), x = Math.cos(t) * R, z = -Math.sin(t) * R * 0.8;
@@ -162,8 +169,8 @@ export function buildAjanta() {
     else if (run) run.push(q);
   }
   if (run) runs.push(run);
-  for (const r of runs) if (r.length > 1) g.add(curvedBand(r, 0, 52, 0, H, ROCK));
-  g.add(curvedBand(arc, 0.5, 60, H, H + 3, FOREST));
+  for (const r of runs) if (r.length > 1) g.add(curvedBand(r, 0, 52, 0, H, CLIFF));
+  g.add(curvedBand(arc, 0.5, 60, H, H + 3, LAND));
   const caves = [], porch = [];
   // Thirty cave fronts: dark doorways with pillared verandahs, and the three halls
   for (let i = 0; i < N; i++) {

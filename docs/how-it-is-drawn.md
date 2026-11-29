@@ -68,8 +68,8 @@ natural (a lawn, a meadow, a forested or rocky hill), the open land round it tak
 land. A haze in the horizon's colour thickens with distance, so far hills fade as they do in a
 photograph.
 
-Hills, ridges and mountain rings are single height-field meshes coloured by height and slope
-(`js/parts/terrain.js`): see [The setting: Hills and mountains](setting.md#hills-and-mountains).
+Hills, ridges and mountain rings are single height-field meshes (`js/parts/terrain.js`), drawn by
+the `terrain` surface, which chooses rock, cover, scree and snow at every pixel: see [The setting: Hills and mountains](setting.md#hills-and-mountains).
 
 ## Sculpture
 

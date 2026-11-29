@@ -2,7 +2,7 @@ import { M, mat, at, inst, unitBox, unitCyl } from '../helpers.js';
 import { merlonGeo } from '../parts/components.js';
 import { manastambha } from '../parts/temples.js';
 import { detail } from '../detail.js';
-import { trees, scatter } from '../parts/realism.js';
+import { trees, shrubs, scatter } from '../parts/realism.js';
 import { shatrunjaya } from '../monuments/palitana-temples.js';
 
 // Palitana, finer detail. From photographs of the tuks on Shatrunjaya: each shrine, however small,
@@ -41,7 +41,7 @@ function walls(f) {
       merls.push([x, H + 3.2, z, 1, 1, 1, ry]);
       if (k % 12 === 6) {
         const l = Math.hypot(nx, nz), tx = x + (nx / l) * 1.2, tz = z + (nz / l) * 1.2;
-        towers.push([tx, H - 2, tz, 3.4, 5.8, 3.4]);
+        towers.push([tx, H - 8, tz, 3.4, 11.8, 3.4]); // founded in the scarp, like the wall
         caps.push([tx, H + 3.8, tz, 3.8, 0.4, 3.8]);
       }
     }
@@ -58,6 +58,10 @@ export function addDetails(f, g) {
   // Manastambhas: one in the court before Adinath's temple, one in the middle of the lower tuk.
   f.add(at(manastambha(12, MARBLE, { images: true }), -40, H + 0.4, 15), at(manastambha(10, MARBLE, { images: true }), 45, H + 0.4, 2));
   const ground = (x, z) => Math.max(0, shatrunjaya(x, z));
-  const slope = scatter(80, [-160, 160, -100, 100], { seed: 5, gap: 9 }).map(([x, z]) => [x, z, ground(x, z)]).filter(([x, z, y]) => y > 1 && y < H - 6 && !(x > -56 && x < -24 && z > 26 && z < 100));
+  const onStair = (x, z) => x > -56 && x < -24 && z > 26 && z < 100;
+  const slope = scatter(detail.low ? 110 : 240, [-250, 250, -170, 170], { seed: 5, gap: 9 }).map(([x, z]) => [x, z, ground(x, z)]).filter(([x, z, y]) => y > 1 && y < H - 8 && !onStair(x, z));
   g.add(trees(slope.map(([x, z, y]) => [x, z, null, y - 0.5]), { kind: 'dhok', seed: 6, h: 4 }));
+  // Dry thorn scrub between the trees, thicker towards the foot.
+  const scrub = scatter(detail.low ? 150 : 420, [-260, 260, -180, 180], { seed: 9, gap: 4 }).map(([x, z]) => [x, z, ground(x, z)]).filter(([x, z, y]) => y > 0.6 && y < H - 6 && !onStair(x, z));
+  g.add(shrubs(scrub.map(([x, z, y], i) => [x, z, 0.9 + (i % 5) * 0.25, y - 0.2]), { seed: 9, dry: true }));
 }

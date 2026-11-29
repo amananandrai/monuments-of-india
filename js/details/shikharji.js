@@ -1,7 +1,8 @@
 import { M, mat, at, inst, unitBox, unitCyl } from '../helpers.js';
 import { manastambha } from '../parts/temples.js';
 import { trees, scatter } from '../parts/realism.js';
-import { ridgeY, PEAKS } from '../monuments/shikharji.js';
+import { ridgeY, PEAKS, JAL_Y } from '../monuments/shikharji.js';
+import { detail } from '../detail.js';
 
 // Shikharji, finer architecture. Dimensions follow js/monuments/shikharji.js, which lists the
 // tonks it builds (f.userData.tonks: each body [x, y, z, w, h, w] and its dome [x, y, z, w, rise, w],
@@ -29,11 +30,12 @@ function tonks(f) {
 // Shikharji in the Parasnath hills: the forest that covers the ridge up to just below the summits.
 export function addDetails(f, g) {
   tonks(f);
-  const jx = -40, jy = ridgeY(jx, 0);
+  const jx = -40, jy = JAL_Y;
   f.add(at(manastambha(8, WHITE, { images: true }), jx + 7, jy + 0.4, 9));
-  const spots = scatter(150, [-200, 200, -110, 110], { seed: 5, gap: 9 })
-    .filter(([x, z]) => { const y = ridgeY(x, z); return y > 4 && !PEAKS.some(([px, pz]) => Math.hypot(x - px, z - pz) < 9); })
-    .filter((_, i) => i % 2 === 0) // every other one: a sal forest, not an orchard
+  // Sal forest, close on the flanks and thinning to the plain; none on the knolls, the Jal
+  // Mandir's terrace or the paved way.
+  const spots = scatter(detail.low ? 220 : 620, [-225, 225, -135, 135], { seed: 5, gap: 6.5 })
+    .filter(([x, z]) => { const y = ridgeY(x, z); return y > 2 && !PEAKS.some(([px, pz], i) => Math.hypot(x - px, z - pz) < (i === 17 ? 15 : 8)) && !(Math.abs(x + 40) < 16 && Math.abs(z) < 19) && !(z > 0 && Math.abs(x - 70 - 22 * Math.sin(((122 - z) / 0.8) * 0.147)) < 4); })
     .map(([x, z]) => [x, z, null, ridgeY(x, z) - 0.4]);
   g.add(trees(spots, { kind: 'sal', seed: 5, h: 12 }));
 }

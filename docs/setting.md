@@ -247,14 +247,30 @@ the browser, so they are heavier than the rest of the kit.
 | :---: | :---: | :---: |
 | Height-field hill | Ring of mountains |   |
 
-From `js/parts/terrain.js`: ground as one height-field mesh coloured by height and slope, in place
-of cones and domes. A monument on a hill writes a height function (`hillY(x, z)`, `ridge(x, z)`),
-passes it to `heightField`, and stands its walls and trees on the same function, so nothing floats
-or sinks.
+From `js/parts/terrain.js`: ground as one height-field mesh, in place of cones and domes. A
+monument on a hill writes a height function (`hillY(x, z)`, `ridge(x, z)`), passes it to
+`heightField`, and stands its walls and trees on the same function, so nothing floats or sinks.
+
+The mesh only gives the shape. Its look comes from the `terrain` surface (`js/surface.js`), which
+decides at every pixel, from the slope and the height, whether the ground is rock or cover: rock
+on steep ground and in outcrops, lying in dipping beds of the site's three rock colours under the
+rock photo, with joints and cracks; grass, forest floor or sand elsewhere, in greener and drier
+patches; scree where the two meet; snow above the snow line. A coarse grid therefore still draws
+a sharp, ragged rock line.
+
+Rules for a building on a hill:
+
+- Level the ground only under what stands on it (a knoll's top, a terrace, the inside of a wall),
+  and let it break away from there; do not flatten a whole summit.
+- Carry walls, towers and plinths several metres down into the ground, so the slope buries their
+  foot and no shelf shows.
+- A cliff or cut rock face wears `terrainMaterial` with the hill's own colours, so the face and the
+  land are one thing (Ajanta).
 
 | Part | What it is |
 | --- | --- |
-| `heightField(w, d, n, fn, { rock, cover, steep })` | Ground shaped by a height function: rock where it is steep, scrub or grass where it is not |
+| `heightField(w, d, n, fn, { rock, cover, steep, band, snow, dense })` | Ground shaped by a height function: rock where it is steep, scrub or grass where it is not. `dense: [x, z, power]` draws the grid in towards a point, for fine ground at the monument in a field kilometres wide |
+| `terrainMaterial({ rock, cover, steep, band, snow })` | The terrain surface as a material for any mesh: a cliff's wall, a quarried face |
 | `mountainRing({ inner, outer, h, snow })` | A ring of mountains round a valley, snow above `snow` metres |
 | `rough`, `smooth`, `fbm`, `ridged` | Noise helpers for writing a height function |
 
