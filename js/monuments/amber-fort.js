@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { M, mat, box, cyl, at, chhatri, onFace, archPanel, inst, unitBox, aroundRect, paintMats } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
 import { addDetails } from '../details/amber-fort.js';
-import { heightField, rough, smooth } from '../parts/terrain.js';
+import { detail } from '../detail.js';
+import { heightField, rough, smooth, ridges, COUNTRY } from '../parts/terrain.js';
 
 const SAND = mat('#d9b77e', 0.9);
 const SAND_DARK = mat('#b8925a', 0.9);
@@ -65,6 +66,8 @@ export function buildAmberFort() {
   for (const [w, h, d, z] of terraces) g.add(box(w, h, d, HILL, 0, 0, z));
   // The Aravalli ridge the spur runs down from, rising behind the palace to the crest that Jaigarh
   // crowns, and the walls of Jaigarh and Amber running along that crest.
+  // The Aravallis beyond the valley: ridge behind ridge.
+  g.add(heightField(6000, 6000, detail.low ? 60 : 130, (x, z) => smooth(0, 380, Math.max(Math.abs(x) - 810, Math.abs(z + 180) - 560)) * (ridges(x, z, { h: 100, gap: 440, strike: 1.2, seed: 4 }) + 6) - 1.2, { ...COUNTRY.aravalli, cz: -180 }));
   g.add(heightField(1600, 1100, 220, ridgeY, { cz: -180, rock: ['#8a7a52', '#7d6e4a', '#958459'], cover: '#9a8c5e', steep: 0.8, band: 9 }));
   g.add(crestWall());
   // Ramparts climbing the slope, with round bastions

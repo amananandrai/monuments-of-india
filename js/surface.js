@@ -172,6 +172,9 @@ const PATTERN = /* glsl */ `
   float tUp = sn.y + 0.16 * (tMid - 0.5) + 0.1 * (tFine - 0.5);
   float tRock = 1.0 - smoothstep(tPar.x - 0.05, tPar.x + 0.05, tUp);
   tRock = max(tRock, 0.85 * smoothstep(0.6, 0.68, tMid * 0.7 + tFine * 0.3) * (1.0 - smoothstep(0.9, 0.995, sn.y)));
+  // Open sand (no slope given for rock): no rock at all, and wind ripples across it instead.
+  float tSand = step(tPar.x, 0.0);
+  tRock *= 1.0 - tSand;
   float tBed = (sp.y + 0.22 * sp.x + 0.09 * sp.z) / tPar.y + 0.9 * (tMid - 0.5) + 2.2 * (tBig - 0.5);
   float tPick = sHash(vec3(floor(tBed), 3.0, 7.0));
   vec3 tR = tPick < 0.34 ? tRockA : (tPick < 0.67 ? tRockB : tRockC);
@@ -193,7 +196,8 @@ const PATTERN = /* glsl */ `
   tCol = mix(tCol, mix(tRockB, tCover, 0.35) * (0.85 + 0.3 * tFine), 2.0 * tRock * (1.0 - tRock));
   float tSnow = smoothstep(0.0, 14.0, sp.y - tPar.z - 30.0 * (tBig - 0.5) - 10.0 * (tMid - 0.5)) * smoothstep(0.35, 0.6, tUp);
   sCol = mix(tCol, tSnowCol, tSnow);
-  sH = mix(tFine * 0.4 + tPar.w * tCrown * 2.5, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
+  float tRipple = tSand * (1.0 - smoothstep(0.12, 0.45, sFw)) * sin((sp.x * 0.9 + sp.z * 0.35) * 5.0 + 5.0 * tMid + 2.0 * tFine);
+  sH = mix(tFine * 0.4 + tPar.w * tCrown * 2.5 + 0.5 * tRipple, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
   sRough = -0.25 * tSnow - 0.4 * tWetK * (1.0 - tRock);
   sPhotoK = tRock * (1.0 - tSnow);
 #elif SURF_KIND == 6

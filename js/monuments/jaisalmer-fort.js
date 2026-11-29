@@ -3,7 +3,7 @@ import { townHouses, houseRow } from '../parts/realism.js';
 import { mat, box, at, rng, inst, unitBox, unitCyl, chhatri, photo } from '../helpers.js';
 import { fortGate, rampart } from '../parts/forts.js';
 import { miniSpireGeo } from '../parts/sculpture.js';
-import { heightField, rough, smooth, fbm } from '../parts/terrain.js';
+import { heightField, rough, smooth, fbm, dunes, COUNTRY } from '../parts/terrain.js';
 import { addDetails } from '../details/jaisalmer-fort.js';
 import { detail } from '../detail.js';
 
@@ -66,6 +66,8 @@ export function buildJaisalmer() {
   const g = new THREE.Group(), f = new THREE.Group(), R = rng(89);
   g.add(f);
   g.add(box(1600, 0.2, 1200, SAND));
+  // The Thar beyond the town: dunes in long crests across the wind, to the horizon.
+  g.add(heightField(5200, 4800, detail.low ? 40 : 180, (x, z) => smooth(0, 220, Math.max(Math.abs(x) - 790, Math.abs(z) - 590)) * (dunes(x, z, { h: 18, len: 170, wind: 0.4 }) + 1.5) - 0.6, { ...COUNTRY.dunes, dense: [0, 0, 1.3] }));
   g.add(heightField(940, 620, detail.low ? 140 : 220, trikuta, { rock: ['#c49c62', '#b48c55', '#cfa96e'], cover: '#d6b47c', steep: 0.8, band: 6 }));
   // The upper wall, 10 m high, and its bastions, 13 m and round, on the cliff's edge; the lower
   // outer wall, 7 m high, round the talus below them.

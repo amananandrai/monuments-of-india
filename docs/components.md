@@ -311,3 +311,7 @@ million triangles on desktops (`STATUES` in `js/detail.js`).
 | ![Boulder hills](../img/boulder-hills.jpg) | ![Cold desert](../img/cold-desert.jpg) | ![Shore](../img/shore.jpg) |
 | :---: | :---: | :---: |
 | Boulder hills | Cold desert with a braided river | Shore with surf |
+
+| ![Dunes](../img/dunes.jpg) | ![High Himalaya](../img/himalaya.jpg) | ![Aravalli ridges](../img/aravalli.jpg) |
+| :---: | :---: | :---: |
+| Desert dunes | High Himalaya with a glacier | Aravalli ridges |

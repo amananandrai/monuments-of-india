@@ -104,12 +104,16 @@ export function ridged(x, z, { scale = 0.01, octaves = 4, gain = 0.5, lacunarity
 // A ring of mountains round a valley: the ground is flat (and below 0) within `inner` of the
 // centre, rises steeply to ridges between `inner` and `outer`, and stays high beyond. The ridges
 // rise to `h` give or take `vary`: ridged noise for crests, spurs and gullies, the foot of the range
-// wandering in and out. aspect stretches the ring along z. Finer on desktops (js/detail.js).
-export function mountainRing({ inner = 400, outer = 700, h = 260, vary = 90, size = 2600, n = detail.low ? 120 : 170, aspect = 1, cx = 0, cz = 0, ...opts } = {}) {
+// wandering in and out. aspect stretches the ring along z; sharp (0 to 1) draws the crests up into
+// peaks. Finer on desktops (js/detail.js).
+export function mountainRing({ inner = 400, outer = 700, h = 260, vary = 90, size = 2600, n = detail.low ? 120 : 170, aspect = 1, cx = 0, cz = 0, sharp = 0, ...opts } = {}) {
   return heightField(size, size, n, (x, z) => {
     const dx = x - cx, dz = (z - cz) / aspect, r = Math.hypot(dx, dz) + 70 * fbm(x, z, { scale: 0.003, octaves: 3 });
     const t = smooth(inner, outer, r);
-    const ridge = (h + vary * fbm(x, z, { scale: 0.0022, octaves: 3 })) * (0.62 + 0.55 * ridged(x, z, { scale: 0.0045, octaves: 5 }));
+    // sharp: from rounded ranges (0) to the horns and knife-edges of the high Himalaya (1), where
+    // single peaks stand far above the ridge between them.
+    const rg = ridged(x, z, { scale: 0.0045, octaves: 5 });
+    const ridge = (h + vary * fbm(x, z, { scale: 0.0022, octaves: 3 })) * (0.62 + 0.55 * rg + sharp * (1.1 * ridged(x, z, { scale: 0.0026, octaves: 2 }) ** 2 - 0.2));
     return t * ridge - 3;
   }, { cx, cz, ...opts });
 }
@@ -125,7 +129,47 @@ export const COUNTRY = {
   coldDesert: { rock: ['#b59a78', '#8f7a74', '#9b9488'], cover: '#b7a482', steep: 0.9, band: 30 },
   // A sandy shore: pale sand, dark wave-worn rock where it is steep.
   shore: { rock: ['#5a534b', '#4b4640', '#6a6156'], cover: '#d9c9a3', steep: 0.55, band: 3 },
+  // The Thar: open sand, no rock, rippled by the wind (steep 0 tells the surface so).
+  dunes: { rock: ['#d2ad72', '#d2ad72', '#d2ad72'], cover: '#dcb97c', steep: 0, band: 6 },
+  // The high Himalaya above the tree line: grey rock walls, alpine turf, snow from the snow line.
+  himalaya: { rock: ['#7d7a74', '#6a6763', '#8c8881'], cover: '#6f7550', steep: 0.84, band: 22 },
+  // The Aravallis: old, dry, worn ridges of quartzite under thorn scrub.
+  aravalli: { rock: ['#8a7a5c', '#7d6f55', '#978767'], cover: '#8d8a58', steep: 0.8, band: 10 },
 };
+
+// Dunes: a height to add to a site's own. Long crests lie across the wind (which blows along
+// `wind`, radians from +x), each with a gentle windward back and a steep slip face in its lee,
+// `len` metres from one to the next and up to h high, the crests wandering and running out.
+export function dunes(x, z, { h = 14, len = 150, wind = 0.5, seed = 0 } = {}) {
+  const c = Math.cos(wind), s = Math.sin(wind), u = x * c + z * s, v = -x * s + z * c;
+  const t = (u + 0.35 * len * fbm(u + seed * 91, v, { scale: 1.3 / len, octaves: 2 }) + 0.5 * len * fbm(v + seed * 37, 0, { scale: 0.6 / len, octaves: 2 })) / len;
+  const p = t - Math.floor(t), saw = p < 0.72 ? p / 0.72 : (1 - p) / 0.28;
+  return h * saw * saw * (3 - 2 * saw) * (0.45 + 0.55 * Math.max(0, 0.5 + fbm(u, v + seed * 13, { scale: 0.4 / len, octaves: 2 }) * 1.4));
+}
+
+// Ridges: a height to add to a site's own. Long parallel hills running along `strike` (radians
+// from +x), `gap` metres apart and up to h high, each crest rising and falling along its length
+// and broken by a gap here and there: the grain of the Aravallis, one ridge behind another.
+export function ridges(x, z, { h = 90, gap = 420, strike = 0.9, seed = 0 } = {}) {
+  const c = Math.cos(strike), s = Math.sin(strike), u = x * c + z * s, v = -x * s + z * c;
+  const t = (v + 0.3 * gap * fbm(u + seed * 53, v, { scale: 0.8 / gap, octaves: 2 })) / gap, p = Math.abs(2 * (t - Math.floor(t)) - 1);
+  const along = 0.35 + 0.65 * Math.max(0, 0.5 + 1.3 * fbm(u * 0.5 + Math.floor(t) * 211 + seed, 0, { scale: 1.4 / gap, octaves: 3 }));
+  return h * along * Math.pow(1 - p, 1.6) * (0.8 + 0.4 * ridged(x, z, { scale: 2.2 / gap, octaves: 3 }));
+}
+
+// A glacier down a valley along the points [x, z]: a tongue of ice `width` across, ridged along its
+// length, a stripe of dark moraine down its middle and one along each edge, ending in a snout.
+const ICE = surface(mat('#dfe9ee', 0.5), 'none'), MORAINE = mat('#7a766f', 0.95);
+export function glacier(pts, { width = 60, y = 0.6 } = {}) {
+  const g = new THREE.Group();
+  g.add(ribbon(pts, width, y, ICE, { wobble: width * 0.06, wave: width * 3 }));
+  for (const [off, w] of [[0, 0.09], [-0.44, 0.1], [0.44, 0.1]]) {
+    const side = pts.map(([x, z], k) => { const [ax, az] = pts[Math.max(0, k - 1)], [bx, bz] = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(bx - ax, bz - az) || 1; return [x - ((bz - az) / l) * off * width, z + ((bx - ax) / l) * off * width]; });
+    g.add(ribbon(side, width * w, y + 0.05, MORAINE, { wobble: width * 0.05, wave: width * 2.2, phase: off * 9 }));
+  }
+  return g;
+}
+
 
 // Tors: the ground heaved up into whalebacks of bare rock, as the granite country of Hampi is.
 // A height to add to a site's own: in each cell of `cell` metres one dome, somewhere in it, up to

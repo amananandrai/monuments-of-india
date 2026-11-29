@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mat, box, cyl, at, inst, unitBox, unitCyl, photo } from '../helpers.js';
 import { fortGate, rampart, bastionCrowns } from '../parts/forts.js';
-import { heightField, rough, smooth, fbm, ridged } from '../parts/terrain.js';
+import { heightField, rough, smooth, fbm, ridged, ridges, COUNTRY } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/kumbhalgarh-fort.js';
 
@@ -62,6 +62,8 @@ export function buildKumbhalgarh() {
   const g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
   g.add(box(2400, 0.2, 2400, mat('#a39a6c', 0.95), 0, -0.4, 0));
+  // The Aravallis beyond: ridge behind ridge, running north-east.
+  g.add(heightField(6000, 6000, detail.low ? 80 : 120, (x, z) => smooth(780, 1150, Math.hypot(x, z)) * (ridges(x, z, { h: 110, gap: 460, strike: 0.9 }) + 6) - 1.2, COUNTRY.aravalli));
   g.add(heightField(1500, 1500, detail.low ? 110 : 240, hill, { rock: ['#8a7d63', '#978a6f', '#7d725c'], cover: '#7f8450', steep: 0.82, band: 14 }));
   const { segs, towers } = wallLine();
   f.add(inst(unitBox(), segs, STONE), inst(unitCyl(14), towers.map(([x, y, z, r, h]) => [x, y, z, 2 * r, h, 2 * r]), STONE));
