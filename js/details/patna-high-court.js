@@ -51,7 +51,7 @@ export function addDetails(f, g) {
   g.add(cyl(11, 11, 0.3, KERB, 0, 0.02, 64, 40), cyl(10.2, 10.2, 0.36, M.water, 0, 0.02, 64, 40), cyl(1.6, 2, 1.4, KERB, 0, 0.3, 64, 16));
   g.add(fountains([[0, 64], ...around(6, 6, 0, 64)], { y: 0.4, h: 3.4 }));
   g.add(shrubs(around(detail.low ? 12 : 24, 15, 0, 64).map(([x, z]) => [x, z, 1.1]), { seed: 3, flowers: '#d8442f' }));
-  g.add(at(tricolour(16, 5.4), 0, 0.1, 40));
+  g.add(at(tricolour(16, 5.4), 30, 0.1, 36));
   // The railing on its low wall along the road, with gate piers at the two drives.
   const fence = new THREE.Group(), piers = [];
   for (const [a, b] of [[-X, -67], [-57, 57], [67, X]]) fence.add(box(b - a, 0.7, 0.5, CREAM, (a + b) / 2, 0, ZR), at(railing(b - a, 1.9, 0.1, IRON, 0.7), (a + b) / 2, 0.7, ZR));

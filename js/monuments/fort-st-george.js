@@ -187,5 +187,5 @@ export function buildFortStGeorge() {
   f.add(at(block(30, 14, 2, { roof: 'hip' }), -196, 0, 60).rotateY(Math.PI / 2), at(block(34, 14, 2, {}), 196, 0, 76).rotateY(-Math.PI / 2), at(block(36, 14, 1, { roof: 'hip', arcade: false }), -206, 0, -14).rotateY(Math.PI / 2), at(block(30, 16, 2, { roof: 'hip' }), 200, 0, -8).rotateY(-Math.PI / 2));
   addDetails(f, g);
   // From over the sea to the east: the sea front and its flagstaff, the Secretariat behind.
-  return { group: g, focus: f, view: [0.36, 0.17, 1], zoom: 0.3, target: [0, 14, 40] };
+  return { group: g, focus: f, view: [0.36, 0.17, 1], zoom: 0.23, target: [0, 14, 40] };
 }

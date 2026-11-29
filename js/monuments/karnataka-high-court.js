@@ -119,6 +119,6 @@ export function buildKarnatakaHighCourt() {
   }
   addDetails(f, g);
   // The west front from across Dr Ambedkar Veedhi, a little to one side.
-  return { group: g, focus: f, view: [0.3, 0.11, 1.2], zoom: 0.6 };
+  return { group: g, focus: f, view: [0.3, 0.11, 1.2], zoom: 0.53 };
 }
 

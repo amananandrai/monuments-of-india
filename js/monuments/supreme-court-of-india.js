@@ -160,5 +160,5 @@ export function buildSupremeCourtOfIndia() {
 
   addDetails(f, g);
   // The home view: from the lawn before the steps, raised enough to show the plan of the scales.
-  return { group: g, focus: f, view: [0.3, 0.2, 1.2], zoom: 0.5 };
+  return { group: g, focus: f, view: [0.3, 0.2, 1.2], zoom: 0.46 };
 }

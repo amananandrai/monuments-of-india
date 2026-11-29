@@ -174,5 +174,5 @@ export function buildForestResearchInstitute() {
 
   addDetails(f, g);
   // The home view: the south front across the great lawn, a little to one side, the hills behind.
-  return { group: g, focus: f, view: [0.3, 0.09, 1.2], zoom: 0.6 };
+  return { group: g, focus: f, view: [0.3, 0.09, 1.2], zoom: 0.5 };
 }

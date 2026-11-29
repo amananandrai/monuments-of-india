@@ -27,12 +27,12 @@ function architecture(f) {
   }
   d.add(at(urn(1.6, STONE), 0, CT + 5.3, CF + PD - 0.4));
   f.add(mergeByMaterial(d));
-  f.add(at(tricolour(18, 5.4), 0, 0, CF + PD + 44));
+  f.add(at(tricolour(18, 5.4), 0, 0.5, CF + PD + 44));
 }
 
 // The Mussoorie hills behind: the forested ridge of the Lesser Himalaya rising across the whole
 // northern horizon (brought nearer and lower than the real 1,400 m at 12 km, to stand in the view).
-const hillsY = (x, z) => smooth(-420, -1700, z) * (300 + 120 * fbm(x, z, { scale: 0.0012, octaves: 3 })) * (0.72 + 0.36 * ridged(x, z, { scale: 0.0022, octaves: 4 })) - 3;
+const hillsY = (x, z) => smooth(-420, -1700, z) * (230 + 100 * fbm(x, z, { scale: 0.0012, octaves: 3 })) * (0.72 + 0.36 * ridged(x, z, { scale: 0.0022, octaves: 4 })) - 3;
 
 // The setting: the immense lawn before the south front, the straight drive up its middle from
 // the gate and the roads round it; lines of trees down its sides, the sal and teak of the

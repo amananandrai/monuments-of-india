@@ -127,5 +127,5 @@ export function buildRajBhavanKolkata() {
   f.add(mergeByMaterial(s), ...kit.meshes());
   addDetails(f, g);
   // From the north-east, over the lawn: the steps and the portico, the wings to either side.
-  return { group: g, focus: f, view: [0.3, 0.17, 1.1], zoom: 0.58 };
+  return { group: g, focus: f, view: [0.3, 0.17, 1.1], zoom: 0.64 };
 }

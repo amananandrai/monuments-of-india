@@ -1,6 +1,6 @@
 # States and monuments
 
-201 monuments in 35 states and union territories. Each entry gives the place, the dates, the
+225 monuments in 35 states and union territories. Each entry gives the place, the dates, the
 architectural style and the main material, as shown on the monument's plaque and used by the
 filters (all from `js/data.js`), then the home view of the model.
 
@@ -16,22 +16,22 @@ studio views from `tools/shoot-views.mjs`; the site adds shadows, photo textures
 - [Andhra Pradesh](#andhra-pradesh) (4)
 - [Arunachal Pradesh](#arunachal-pradesh) (1)
 - [Assam](#assam) (3)
-- [Bihar](#bihar) (7)
+- [Bihar](#bihar) (8)
 - [Chandigarh](#chandigarh) (1)
 - [Chhattisgarh](#chhattisgarh) (2)
 - [Dadra and Nagar Haveli and Daman and Diu](#dadra-and-nagar-haveli-and-daman-and-diu) (1)
-- [Delhi](#delhi) (17)
+- [Delhi](#delhi) (20)
 - [Goa](#goa) (4)
 - [Gujarat](#gujarat) (14)
 - [Haryana](#haryana) (1)
 - [Himachal Pradesh](#himachal-pradesh) (6)
 - [Jammu and Kashmir](#jammu-and-kashmir) (3)
 - [Jharkhand](#jharkhand) (2)
-- [Karnataka](#karnataka) (17)
+- [Karnataka](#karnataka) (19)
 - [Kerala](#kerala) (7)
 - [Ladakh](#ladakh) (3)
 - [Madhya Pradesh](#madhya-pradesh) (12)
-- [Maharashtra](#maharashtra) (18)
+- [Maharashtra](#maharashtra) (23)
 - [Manipur](#manipur) (1)
 - [Meghalaya](#meghalaya) (1)
 - [Mizoram](#mizoram) (1)
@@ -41,12 +41,12 @@ studio views from `tools/shoot-views.mjs`; the site adds shadows, photo textures
 - [Punjab](#punjab) (3)
 - [Rajasthan](#rajasthan) (14)
 - [Sikkim](#sikkim) (1)
-- [Tamil Nadu](#tamil-nadu) (14)
-- [Telangana](#telangana) (8)
+- [Tamil Nadu](#tamil-nadu) (18)
+- [Telangana](#telangana) (9)
 - [Tripura](#tripura) (1)
-- [Uttar Pradesh](#uttar-pradesh) (14)
-- [Uttarakhand](#uttarakhand) (4)
-- [West Bengal](#west-bengal) (9)
+- [Uttar Pradesh](#uttar-pradesh) (16)
+- [Uttarakhand](#uttarakhand) (6)
+- [West Bengal](#west-bengal) (13)
 
 ## Andaman and Nicobar
 
@@ -135,6 +135,12 @@ Bodh Gaya, Bihar · 5th–6th c. CE · Gupta-era brick · Brick with stucco · [
 Nalanda, Bihar · 5th–12th c. · Gupta and Pala brick · Brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#nalanda-mahavihara)
 
 ![Nalanda Mahavihara](assets/views/nalanda-mahavihara.png)
+
+### Patna High Court
+
+Bailey Road, Patna · 1913–1916 · Neoclassical (Palladian) · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#patna-high-court)
+
+![Patna High Court](assets/views/patna-high-court.png)
 
 ### Sher Shah Suri’s Tomb
 
@@ -240,6 +246,12 @@ Sansad Marg, New Delhi · 2020–2023 · Contemporary · Red and buff sandstone 
 
 ![New Parliament House](assets/views/new-parliament-house.png)
 
+### North and South Block
+
+Raisina Hill, New Delhi · 1912–1927 · Lutyens’ Delhi classical with Indian elements · Red and cream Dholpur sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#secretariat-new-delhi)
+
+![North and South Block](assets/views/secretariat-new-delhi.png)
+
 ### Old Parliament House
 
 Sansad Marg, New Delhi · 1921–1927 · Lutyens’ Delhi · Red and buff sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#old-parliament-house)
@@ -275,6 +287,18 @@ Old Delhi · 1639–1648 · Mughal · Red sandstone · [view in 3D](https://monu
 Lodhi Road, New Delhi · 1754 · Late Mughal · Red and buff sandstone, marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#safdarjung-tomb)
 
 ![Safdarjung’s Tomb](assets/views/safdarjung-tomb.png)
+
+### St. Stephen’s College
+
+University Enclave, Delhi · 1939–1941 · Colonial brick, with jaalis and chhatris · Red brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#st-stephens-college)
+
+![St. Stephen’s College](assets/views/st-stephens-college.png)
+
+### Supreme Court of India
+
+Tilak Marg, New Delhi · 1954–1958 · Indo-British, in the manner of Lutyens’ Delhi · Red and buff sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#supreme-court-of-india)
+
+![Supreme Court of India](assets/views/supreme-court-of-india.png)
 
 ### Swaminarayan Akshardham
 
@@ -524,11 +548,23 @@ Vijayapura, Karnataka · 1626–1627 · Deccan (Adil Shahi) · Basalt · [view i
 
 ![Ibrahim Rauza](assets/views/ibrahim-rauza.png)
 
+### Indian Institute of Science
+
+Bengaluru, Karnataka · 1912–1913 · Colonial classical · Grey granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#iisc-bangalore)
+
+![Indian Institute of Science](assets/views/iisc-bangalore.png)
+
 ### ISKCON Temple Bangalore
 
 Hare Krishna Hill, Rajajinagar, Bengaluru · 1997 · Contemporary, with a Dravidian gopuram · Granite and concrete, with gilded towers and glass · [view in 3D](https://monuments-of-india-nu.vercel.app/#iskcon-temple-bangalore)
 
 ![ISKCON Temple Bangalore](assets/views/iskcon-temple-bangalore.png)
+
+### Karnataka High Court (Attara Kacheri)
+
+Cubbon Park, Bengaluru · 1864–1868 · Neoclassical (Graeco-Roman) · Stone and brick, lime plaster painted red · [view in 3D](https://monuments-of-india-nu.vercel.app/#karnataka-high-court)
+
+![Karnataka High Court (Attara Kacheri)](assets/views/karnataka-high-court.png)
 
 ### Lotus Mahal
 
@@ -748,6 +784,12 @@ Chhatrapati Sambhajinagar, Maharashtra · 1660s · Mughal · Marble, basalt and 
 
 ![Bibi Ka Maqbara](assets/views/bibi-ka-maqbara.png)
 
+### Bombay High Court
+
+Fort, Mumbai · 1871–1878 · Gothic Revival · Blue basalt · [view in 3D](https://monuments-of-india-nu.vercel.app/#bombay-high-court)
+
+![Bombay High Court](assets/views/bombay-high-court.png)
+
 ### Chhatrapati Shivaji Maharaj Terminus
 
 Fort, Mumbai · 1878–1888 · Victorian Gothic · Sandstone and limestone · [view in 3D](https://monuments-of-india-nu.vercel.app/#csmt)
@@ -777,6 +819,12 @@ Churchgate, Mumbai · 1935–1938 · Art Deco · Concrete and red Agra sandstone
 Apollo Bunder, Mumbai · 1913–1924 · Indo-Saracenic · Yellow basalt and concrete · [view in 3D](https://monuments-of-india-nu.vercel.app/#gateway-of-india)
 
 ![Gateway of India](assets/views/gateway-of-india.png)
+
+### General Post Office, Mumbai
+
+Fort, Mumbai · 1904–1913 · Indo-Saracenic · Black basalt, Kurla stone and Dhrangadhra stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#mumbai-gpo)
+
+![General Post Office, Mumbai](assets/views/mumbai-gpo.png)
 
 ### Grishneshwar Temple
 
@@ -808,6 +856,18 @@ Sahar, Mumbai · 2007–2014 · Contemporary · Steel, glass and concrete · [vi
 
 ![Mumbai Airport Terminal 2](assets/views/mumbai-airport-t2.png)
 
+### Municipal Corporation Building
+
+Fort, Mumbai · 1884–1893 · Gothic Revival with Indo-Saracenic domes · Kurla basalt and Porbandar limestone · [view in 3D](https://monuments-of-india-nu.vercel.app/#bmc-building)
+
+![Municipal Corporation Building](assets/views/bmc-building.png)
+
+### Rajabai Clock Tower
+
+University of Mumbai, Fort, Mumbai · 1869–1878 · Venetian Gothic · Buff Kurla stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#rajabai-clock-tower)
+
+![Rajabai Clock Tower](assets/views/rajabai-clock-tower.png)
+
 ### Shaniwar Wada
 
 Pune, Maharashtra · 1730–1732 · Maratha wada · Stone and brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#shaniwar-wada)
@@ -819,6 +879,12 @@ Pune, Maharashtra · 1730–1732 · Maratha wada · Stone and brick · [view in 
 Nanded, Maharashtra · 1832–1837 · Sikh · White marble and gilded copper · [view in 3D](https://monuments-of-india-nu.vercel.app/#takht-sri-hazur-sahib)
 
 ![Takht Sri Hazur Sahib](assets/views/takht-sri-hazur-sahib.png)
+
+### Town Hall, Mumbai
+
+Horniman Circle, Mumbai · 1821–1833 · Greek Revival (Neoclassical) · Stone and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#asiatic-society-town-hall)
+
+![Town Hall, Mumbai](assets/views/asiatic-society-town-hall.png)
 
 ### Trimbakeshwar Temple
 
@@ -1038,6 +1104,12 @@ Park Town, Chennai · 1873 · Gothic Revival · Red brick · [view in 3D](https:
 
 ![Chennai Central](assets/views/chennai-central.png)
 
+### Fort St. George
+
+Chennai, Tamil Nadu · 1639–1644 onwards · Colonial bastion fort · Brick, lime and granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#fort-st-george)
+
+![Fort St. George](assets/views/fort-st-george.png)
+
 ### Gangaikonda Cholapuram
 
 Ariyalur, Tamil Nadu · c. 1035 · Dravidian (Chola) · Granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#gangaikonda-cholapuram)
@@ -1049,6 +1121,12 @@ Ariyalur, Tamil Nadu · c. 1035 · Dravidian (Chola) · Granite · [view in 3D](
 Kanchipuram, Tamil Nadu · c. 700 · Dravidian (Pallava) · Sandstone on granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#kailasanathar-temple)
 
 ![Kailasanathar Temple](assets/views/kailasanathar-temple.png)
+
+### Madras High Court
+
+George Town, Chennai · 1888–1892 · Indo-Saracenic · Red brick and granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#madras-high-court)
+
+![Madras High Court](assets/views/madras-high-court.png)
 
 ### Matrimandir
 
@@ -1080,11 +1158,23 @@ Rameswaram, Tamil Nadu · 12th–17th c. · Dravidian · Granite · [view in 3D]
 
 ![Ramanathaswamy Temple](assets/views/ramanathaswamy-temple.png)
 
+### Ripon Building
+
+Park Town, Chennai · 1909–1913 · Neoclassical · Brick and lime plaster, painted white · [view in 3D](https://monuments-of-india-nu.vercel.app/#ripon-building)
+
+![Ripon Building](assets/views/ripon-building.png)
+
 ### San Thome Basilica
 
 Mylapore, Chennai · 1893–1896 · Neo-Gothic · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#san-thome-basilica)
 
 ![San Thome Basilica](assets/views/san-thome-basilica.png)
+
+### Senate House, University of Madras
+
+Chepauk, Chennai · 1874–1879 · Indo-Saracenic with Byzantine elements · Red brick and stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#senate-house-chennai)
+
+![Senate House, University of Madras](assets/views/senate-house-chennai.png)
 
 ### Shore Temple
 
@@ -1142,6 +1232,12 @@ Muchintal, Hyderabad · 2014–2022 · Monumental statue · Panchaloha (five-met
 
 ![Statue of Equality](assets/views/statue-of-equality.png)
 
+### Telangana High Court
+
+Musi riverfront, Hyderabad · 1915–1920 · Indo-Saracenic · Pink granite and red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#telangana-high-court)
+
+![Telangana High Court](assets/views/telangana-high-court.png)
+
 ### Warangal Fort
 
 Warangal, Telangana · 13th century · Kakatiya · Granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#warangal-fort)
@@ -1169,6 +1265,12 @@ Agra, Uttar Pradesh · 1565–1573 · Mughal · Red sandstone and white marble �
 Sikandra, Agra · 1605–1613 · Mughal · Red sandstone and white marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#akbars-tomb)
 
 ![Akbar’s Tomb](assets/views/akbars-tomb.png)
+
+### Allahabad High Court
+
+Prayagraj, Uttar Pradesh · 1911–1916 · Neoclassical with Indian elements · Sandstone and brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#allahabad-high-court)
+
+![Allahabad High Court](assets/views/allahabad-high-court.png)
 
 ### Bara Imambara
 
@@ -1212,6 +1314,12 @@ Varanasi, Uttar Pradesh · 1780 · Nagara · Stone with gold plating · [view in
 
 ![Kashi Vishwanath Temple](assets/views/kashi-vishwanath-temple.png)
 
+### La Martinière College
+
+Lucknow, Uttar Pradesh · 1795–1802 · Colonial Baroque, mixed with Nawabi · Brick and stucco · [view in 3D](https://monuments-of-india-nu.vercel.app/#la-martiniere-lucknow)
+
+![La Martinière College](assets/views/la-martiniere-lucknow.png)
+
 ### Panch Mahal
 
 Fatehpur Sikri, Uttar Pradesh · 1570s · Mughal · Red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#panch-mahal)
@@ -1250,11 +1358,23 @@ Badrinath, Uttarakhand · 9th century, rebuilt often · Nagara (Garhwali) · Sto
 
 ![Badrinath Temple](assets/views/badrinath-temple.png)
 
+### Forest Research Institute
+
+Dehradun, Uttarakhand · 1923–1929 · Colonial (Greco-Roman) · Brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#forest-research-institute)
+
+![Forest Research Institute](assets/views/forest-research-institute.png)
+
 ### Hemkund Sahib
 
 Chamoli, Uttarakhand · Mid-1960s · Sikh, modern · Concrete and stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#hemkund-sahib)
 
 ![Hemkund Sahib](assets/views/hemkund-sahib.png)
+
+### IIT Roorkee (Thomason College)
+
+Roorkee, Uttarakhand · 1852–1856 · Colonial Renaissance · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#iit-roorkee)
+
+![IIT Roorkee (Thomason College)](assets/views/iit-roorkee.png)
 
 ### Jageshwar Temples
 
@@ -1276,6 +1396,12 @@ Bishnupur, West Bengal · 1600–1694 · Bengal temple (chala and ratna) · Bric
 
 ![Bishnupur Temples](assets/views/bishnupur-temples.png)
 
+### Calcutta High Court
+
+Esplanade Row West, Kolkata · 1864–1872 · Gothic Revival · Brick and stucco with stone dressings · [view in 3D](https://monuments-of-india-nu.vercel.app/#calcutta-high-court)
+
+![Calcutta High Court](assets/views/calcutta-high-court.png)
+
 ### Cooch Behar Palace
 
 Cooch Behar, West Bengal · 1887 · Italian Renaissance · Brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#cooch-behar-palace)
@@ -1287,6 +1413,12 @@ Cooch Behar, West Bengal · 1887 · Italian Renaissance · Brick · [view in 3D]
 Dakshineswar, Kolkata · 1847–1855 · Bengal navaratna · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#dakshineswar-kali-temple)
 
 ![Dakshineswar Kali Temple](assets/views/dakshineswar-kali-temple.png)
+
+### General Post Office, Kolkata
+
+B.B.D. Bagh, Kolkata · 1864–1868 · Neoclassical · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#kolkata-gpo)
+
+![General Post Office, Kolkata](assets/views/kolkata-gpo.png)
 
 ### Hazarduari Palace
 
@@ -1306,6 +1438,12 @@ Howrah, West Bengal · 1901–1905 · Colonial (Romanesque Revival) · Red brick
 
 ![Howrah Station](assets/views/howrah-station.png)
 
+### Raj Bhavan, Kolkata
+
+Esplanade, Kolkata · 1799–1803 · Neoclassical · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#raj-bhavan-kolkata)
+
+![Raj Bhavan, Kolkata](assets/views/raj-bhavan-kolkata.png)
+
 ### Shaheed Minar
 
 Maidan, Kolkata · 1828 · Mixed (Egyptian, Syrian, Turkish) · Stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#shaheed-minar)
@@ -1323,3 +1461,9 @@ Cathedral Road, Kolkata · 1839–1847 · Gothic Revival · Brick and stucco · 
 Maidan, Kolkata · 1906–1921 · Indo-Saracenic · White Makrana marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#victoria-memorial)
 
 ![Victoria Memorial](assets/views/victoria-memorial.png)
+
+### Writers’ Building
+
+B.B.D. Bagh, Kolkata · 1777–1780, refaced 1879–1906 · Neoclassical (Greco-Roman) · Brick and lime plaster, painted red · [view in 3D](https://monuments-of-india-nu.vercel.app/#writers-building)
+
+![Writers’ Building](assets/views/writers-building.png)

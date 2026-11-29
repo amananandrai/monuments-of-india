@@ -11,7 +11,7 @@ import { SEC, RED, CREAM, BUFF } from '../monuments/secretariat-new-delhi.js';
 // shaft on a base carrying the dominion's arms in bronze, under a lotus capital, a globe and a
 // bronze ship in full sail; pierced red sandstone parapets edge the plinth and the head of the
 // ramp, with domed kiosks at their corners; lawns and lamps line the avenue across the court; the
-// national flag flies over each block. Dimensions follow js/monuments/secretariat-new-delhi.js
+// national flag flies over each block, and chhatris stand on the corners of the roofs. Dimensions follow js/monuments/secretariat-new-delhi.js
 // (SEC); everything on the hill is raised by SEC.H.
 const BRONZE = mat('#5a4a36', 0.45, 0.6);
 
@@ -28,7 +28,7 @@ function dominionColumn() {
 }
 
 function architecture(f) {
-  const d = new THREE.Group(), { H, ZL, XI, XO, WX, TOP, PX, AV } = SEC, EX = XO + 12, Z1 = ZL + 12, ZR = ZL - 34;
+  const d = new THREE.Group(), { H, ZL, XI, RD, XO, ND, WX, TOP, PX, AV } = SEC, EX = XO + 12, Z1 = ZL + 12, ZR = ZL - 34;
   d.position.y = H;
   for (const s of [-1, 1]) for (const z of [-44, 44]) d.add(at(dominionColumn(), s * 27, 0, z));
   // Parapets of pierced red sandstone along the east edge of the plinth and down the cutting of
@@ -40,6 +40,9 @@ function architecture(f) {
     if (!detail.low) p.add(box(0.3, 1.3, 2 * Z1, J, s * (EX - 0.3), 0, 0), box(0.5, 0.2, 2 * Z1, RED, s * (EX - 0.3), 1.3, 0));
     for (const [x, z] of [[AV + 2.6, Z1 - 2.6], [EX - 2.6, Z1 - 2.6], [AV + 2.6, ZR - 4]]) p.add(box(5.2, 0.4, 5.2, RED, s * x, 0, z), at(chhatri(2.2, 6.4, RED, CREAM), s * x, 0.4, z));
   }
+  // Chhatris on the roofs: at the outer corners of each block and where the cross ranges meet
+  // the court range.
+  for (const s of [-1, 1]) for (const [x, z] of [[XO - 4, ZL - 4], [XO - 4, -ZL + 4], [XI + 4, -ZL + 4], [XI + RD - 4, ZL - 26], [XI + RD - 4, -ZL + 26], [XO - ND + 4, 0], [XO - 4, 0]]) p.add(at(chhatri(1.9, 5.6, CREAM), s * x, TOP + 1.3, z));
   d.add(mergeByMaterial(p));
   // The court: the avenue between kerbs, a lawn either side, and a walk before each block.
   d.add(box(2 * AV - 6, 0.06, ZR + ZL + 80, M.asphalt, 0, 0, (ZR - ZL - 80) / 2));

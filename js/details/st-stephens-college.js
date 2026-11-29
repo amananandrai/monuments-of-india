@@ -76,7 +76,7 @@ export function addDetails(f, g) {
   g.add(benches([[-22, FZ + 26, 0], [22, FZ + 26, 0], [-40, 0, 1.57], [40, 0, -1.57]]));
   g.add(lampPosts([...along(5, [-4.6, FZ + 22], [-4.6, GZ - 8]), ...along(5, [4.6, FZ + 22], [4.6, GZ - 8]), ...along(6, [-60, FZ + 16], [60, FZ + 16]).filter(([x]) => Math.abs(x) > 10)], { h: 4.2 }));
   // Trees: ashoka by the drive, old neem and peepal on the lawns, one in each court, jamun behind.
-  g.add(trees([-1, 1].flatMap((s) => along(6, [s * 9.5, FZ + 36], [s * 9.5, GZ - 6])), { kind: 'ashoka', seed: 3 }));
+  g.add(trees([-1, 1].flatMap((s) => along(5, [s * 9.5, FZ + 52], [s * 9.5, GZ - 6])), { kind: 'ashoka', seed: 3 }));
   g.add(trees(scatter(16, [-hx - 10, hx + 10, FZ + 26, GZ - 8], { seed: 15, gap: 15, avoid: [[-30, 30, 0, GZ]] }), { kind: 'neem', seed: 15 }));
   g.add(trees([[-70, GZ - 30], [78, GZ - 22], [-104, 60]], { kind: 'peepal', seed: 5 }));
   g.add(trees([-1, 1].flatMap((s) => [[s * 42, -2], [s * 36, -44], [s * 48, -42]]), { kind: 'neem', seed: 19, h: 8 }));
