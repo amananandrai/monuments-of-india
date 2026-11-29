@@ -5,6 +5,9 @@ import { pranala, templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { addDetails } from '../details/chennakesava-temple.js';
 
+// The platform's height, shared with the detail file.
+export const B = 1.0;
+
 export function buildChennakesava() {
   const m = M.soap, md = M.soapDark, g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
@@ -14,15 +17,18 @@ export function buildChennakesava() {
   const posts = [];
   aroundRect(58, 72, 3).forEach(([x, z]) => { if (!(z > 30 && Math.abs(x) < 9)) posts.push([x, 0, z, 0.6, 4, 0.6]); });
   f.add(inst(unitCyl(8), posts, m), at(trabeateGate(18, 7, 6, 3.6, 5, { m, trim: md, guardians: true }), 0, 0, 37.5), at(pidaRoof(18, 8, 3, 0.9, m, md), 0, 7, 37.5));
-  // Star-shaped platform carrying three star-shaped shrines around a pillared hall
-  const B = 1.8, shrines = [[0, -10], [-11, 0], [11, 0]];
-  f.add(box(28, B, 26, md, 0, 0, 4), box(16, 6, 16, m, 0, B, 6), box(18, 0.8, 18, md, 0, B + 6, 6), at(pidaRoof(14, 6, 3, 0.8, m, md), 0, B + 6.8, 6));
+  // A platform about a metre high carrying three star-shaped shrines round a pillared hall; the
+  // hall has the flat roof and deep eave of the Hoysala halls.
+  const shrines = [[0, -10], [-11, 0], [11, 0]];
+  f.add(box(28, B, 26, md, 0, 0, 4), box(16, 6, 16, m, 0, B, 6), box(19, 0.4, 19, md, 0, B + 5.6, 6), box(17.4, 0.4, 17.4, md, 0, B + 6, 6), box(16, 0.7, 16, m, 0, B + 6.4, 6));
   // The hall's doorway, and steps up the platform to it
   f.add(mergeByMaterial(group(at(templeDoorway(1.8, 3.3, { m, bands: 4 }), 0, B, 14), at(steps(6, B, 4, md), 0, 0, 17))));
   for (const [x, z] of shrines) {
     f.add(at(starPrism(16, 9, 7.6, B, md), x, 0, z), at(starPrism(16, 6, 5, 7, m), x, B, z));
     for (const y of [0.5, 1.6, 2.7]) f.add(at(starPrism(16, 6.25, 5.2, 0.6, md), x, B + y, z));
-    f.add(at(stellateTower(5.6, 9, m, md), x, B + 7, z));
+    // The towers keep their sixteen-pointed star plan; their large stone finials are lost, and
+    // a restoration gave them small ones.
+    f.add(at(stellateTower(5.6, 9, m, md, 7, { finial: 0.5, finialM: md }), x, B + 7, z));
   }
   // The spout (pranala) draining the main shrine, out through its back onto the platform.
   f.add(at(pranala(2.2, m, { drop: 0.5 }), 0, B + 0.5, -15.4).rotateY(Math.PI));

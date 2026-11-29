@@ -135,7 +135,8 @@ function shyamRai() {
   g.add(at(chala(W + 0.36, W + 0.36, 1.25, BRICK, { droop: CURVE, pow: 1.25, skirt: 0.02, ns: 16 }), 0, ye, 0));
   const t = new THREE.Group();
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) t.add(at(ratna(4, 0.95, 1.9, 1.9, BRICK), sx * 4.1, ye - 0.45, sz * 4.1));
-  t.add(box(4.6, 0.7, 4.6, BRICK, 0, ye + 0.75, 0), at(ratna(8, 1.75, 2.5, 2.6, BRICK), 0, ye + 1.45, 0));
+  // The central tower stops at about 10.7 m above the ground, the height the ASI records.
+  t.add(box(4.6, 0.3, 4.6, BRICK, 0, ye + 0.75, 0), at(ratna(8, 1.75, 1.6, 2.0, BRICK), 0, ye + 1.05, 0));
   g.add(mergeByMaterial(t));
   return g;
 }

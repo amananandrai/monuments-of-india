@@ -56,11 +56,12 @@ export function buildVirupaksha() {
   f.add(wallWithGaps('x', 2 * W + 2, 6, 2, GRANITE, [[0, 24]], 0, 0), wallWithGaps('x', 2 * W + 2, 6, 2, GRANITE, [], 0, -L));
   f.add(wallWithGaps('x', 2 * W, 5.5, 1.6, GRANITE, [[0, 15]], 0, MID));
   f.add(wallWithGaps('z', L, 6, 2, GRANITE, [[-120, 14]], W, -L / 2), wallWithGaps('z', L, 6, 2, GRANITE, [], -W, -L / 2));
-  // The east gopuram: nine storeys of cream stucco over two of granite, about 50 m, tapering
-  // steeply. Krishnadevaraya's gopuram of three storeys (1510) between the courts, and the
+  // The east gopuram: nine storeys and about 50 m, tapering steeply; the lowest two are of granite
+  // and the seven above of brick and cream stucco. The gopuram of three storeys between the courts
+  // (traditionally Krishnadevaraya's, 1510), and the
   // Kanakagiri gopuram of five in the north wall, towards the tank and the river.
   const lite = detail.low ? { pitch: 2.4, kuduEvery: 3, cheap: true } : { pitch: 1.5, kuduEvery: 1 };
-  f.add(gopuram(22, 15, 48.2, 9, 3, CREAM, lite));
+  f.add(gopuram(22, 15, 48.2, 7, 3, CREAM, lite));
   f.add(at(gopuram(13, 9, 17, 3, 5, CREAM, lite), 0, 0, MID));
   f.add(at(gopuram(12, 8, 22, 5, 7, CREAM, lite), W, 0, -120).rotateY(Math.PI / 2));
 

@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { M, mesh, box, cyl, at, onFace, FACES, inst, starPrism, steppedPlan, planPrism, planBand } from '../helpers.js';
-import { dravidaVimana } from '../parts/temples.js';
 import { templeDoorway, steps, guardian } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, frieze, carved } from '../parts/components.js';
 import { figure } from '../parts/sculpture.js';
@@ -38,8 +37,9 @@ export function buildHoysaleswaraTemple() {
   for (const x of xs) {
     f.add(at(starPrism(16, 9.4, 8.4, J, Sd), x, 0, sz), at(starPrism(16, 9.6, 8.6, 0.3, S), x, J - 0.3, sz));
     f.add(at(starPrism(16, 6.4, 5.4, WH, S), x, J, sz), at(starPrism(16, 6.9, 5.9, 0.5, Sd), x, J + WH, sz));
-    // The base of the lost tower: one plain storey and a stump.
-    f.add(at(dravidaVimana(7, 1, 2.2, S, Sd, { capScale: 0.001, kalashScale: 0.001 }), x, J + WH + 0.5, sz));
+    // The towers that rose over the two sanctums are lost: the star-shaped walls now end in a low
+    // course over the eave and a flat roof, as the halls do.
+    f.add(at(starPrism(16, 6.0, 5.0, 0.8, S), x, J + WH + 0.5, sz), at(starPrism(16, 6.3, 5.3, 0.25, Sd), x, J + WH + 1.3, sz));
   }
   // The joined halls: walls WH high on the jagged plan, a flat roof and a deep eave.
   f.add(planPrism(hall, J, WH, S), planPrism(alongX(PROF, { grow: 0.3, cut: 0.9, notches: 3 }, hz), J + WH, 0.45, Sd));

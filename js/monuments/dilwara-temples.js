@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { M, V, mat, mesh, doubleSided, box, cyl, lathe, group, at, kalash, bell, shikhara, pidaRoof, nagaraProfile, ribbed, inst, unitBox, unitCyl, aroundRect, hoopArch } from '../helpers.js';
+import { M, V, mat, mesh, doubleSided, box, cyl, lathe, group, at, kalash, bell, shikhara, pidaRoof, nagaraProfile, inst, unitBox, unitCyl, aroundRect, hoopArch } from '../helpers.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { miniSpireGeo } from '../parts/sculpture.js';
@@ -26,8 +26,9 @@ export function buildDilwara() {
   });
   f.add(inst(unitBox(), cellList, Mb), inst(miniSpireGeo(), spires, Mb), inst(unitCyl(10), posts, Mb));
   f.add(at(group(...[[44, 3.6, -29.4], [44, 3.6, 29.4]].map(([w, d, z]) => box(w - 6, 0.4, d, Sh, 0, 5.1, z)), ...[-19.4, 19.4].map((x) => box(3.6, 0.4, 60, Sh, x, 5.1, 0)))));
-  // Main shrine, closed hall and the open Ranga Mandapa with its ribbed dome and hoop arches
-  f.add(box(10, 8, 10, Mb, 0, 1.5, -16), at(shikhara(9, 12, Mb, nagaraProfile, 12), 0, 9.5, -16));
+  // Main shrine, closed hall and the open Ranga Mandapa with its low dome and hoop arches. The
+  // spires at Abu are kept low, no higher than the domes, and the outsides are plain.
+  f.add(box(10, 8, 10, Mb, 0, 1.5, -16), at(shikhara(9, 5.5, Mb, nagaraProfile, 8), 0, 9.5, -16));
   const gm = pidaRoof(10, 5, 4, 0.8, Mb, Sh);
   f.add(box(10, 7, 10, Mb, 0, 1.5, -5), at(gm, 0, 8.5, -5), at(bell(2.6, Mb), 0, 8.5 + gm.userData.top, -5));
   f.add(at(templeDoorway(1.6, 3.2, { m: Mb, bands: 4 }), 0, 2.5, 0));
@@ -43,7 +44,7 @@ export function buildDilwara() {
   const Mbd = doubleSided(Mb);
   f.add(mesh(new THREE.CylinderGeometry(9.2, 9.2, 1.2, 8, 1, true), Mbd, 0, 9.6, rz));
   for (const [y, rx] of [[9, Math.PI / 2], [10.2, -Math.PI / 2]]) f.add(mesh(new THREE.RingGeometry(8.3, 9.2, 8, 1).rotateX(rx).rotateY(Math.PI / 8), Mbd, 0, y, rz));
-  f.add(at(ribbed(lathe(DOME, Mbd, 48), 24, 0.04), 0, 10.2, rz), at(kalash(1.6), 0, 14.2, rz));
+  f.add(at(lathe(DOME, Mbd, 48), 0, 10.2, rz), at(kalash(1.0, Mb), 0, 14.2, rz));
   // That is Vimal Vasahi (1031). The other four temples of the group stand beside it, each as plain
   // outside as the first.
   f.add(otherTemples());
@@ -79,7 +80,7 @@ function court({ w, d, cells = true, spireW = 7, spireH = 9, domeR = 0, m = M.ma
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) pc.push([-domeR * 0.72 + i * domeR * 0.48, 2, mz - domeR * 0.72 + j * domeR * 0.48, 0.7, domeR * 0.75, 0.7]);
     c.add(box(domeR * 2, 0.8, domeR * 2, sh, 0, 1.2, mz), inst(unitCyl(10), pc, m));
     c.add(cyl(domeR * 1.05, domeR * 1.05, 0.8, m, 0, 2 + domeR * 0.75, mz, 8));
-    c.add(at(ribbed(lathe(DOME.map(([r, y]) => [r * domeR / 8.4, y * domeR / 8.4]), m, 40), 24, 0.04), 0, 2.8 + domeR * 0.75, mz), at(kalash(domeR * 0.18), 0, 2.8 + domeR * 1.23, mz));
+    c.add(at(lathe(DOME.map(([r, y]) => [r * domeR / 8.4, y * domeR / 8.4]), m, 40), 0, 2.8 + domeR * 0.75, mz), at(kalash(domeR * 0.12, m), 0, 2.8 + domeR * 1.23, mz));
   }
   return c;
 }
@@ -88,10 +89,10 @@ const GREY = mat('#8f8a80', 0.9), GREY_SH = mat('#76726a', 0.9);
 function otherTemples() {
   const o = new THREE.Group();
   // Luna Vasahi (1230), the Tejpal temple, laid out like Vimal Vasahi on a smaller court.
-  o.add(at(court({ w: 38, d: 56, spireW: 8, spireH: 10, domeR: 6.2 }), 50, 0, -4));
+  o.add(at(court({ w: 38, d: 56, spireW: 8, spireH: 5, domeR: 6.2 }), 50, 0, -4));
   // Pittalhar, named for its brass image of Rishabhanatha: court, sanctum and hall, its mandapa
   // left unfinished.
-  o.add(at(court({ w: 30, d: 42, spireW: 7, spireH: 8.5 }), 92, 0, -10));
+  o.add(at(court({ w: 30, d: 42, spireW: 7, spireH: 4.5 }), 92, 0, -10));
   // The Parshvanath or Khartar Vasahi (1459), the tallest of the group: a three-storey four-faced
   // shrine in grey sandstone rather than marble, under its spire.
   const k = new THREE.Group();

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, archPanel, onionDome, hemi, finial, kalash, chhatri, ribbed, sheet, surface } from '../helpers.js';
+import { M, mat, mesh, box, cyl, at, onFace, FACES, archPanel, hemi, chhatri, sheet, surface } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
 import { wallWithGaps } from '../parts/temples.js';
 import { steps } from '../parts/doorways.js';
 import { mughalDoorway, arcadeSkin } from '../parts/mughal.js';
+import { sikhDome } from '../parts/sikh.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/golden-temple.js';
 
@@ -80,12 +81,15 @@ export function buildGoldenTemple() {
     }
   }
   for (const x of [-5.4, 5.4]) for (const z of [-5.4, 5.4]) f.add(at(chhatri(1.2, 4.5, G), x, b + 13.5, z));
-  const top = b + 13.5;
-  f.add(cyl(3.6, 3.6, 1.6, G, 0, top, 0, 32));
-  f.add(at(lathe([[2.8, 0], [4.4, 0.7], [4.7, 1.1], [3.8, 1.2], [0, 1.2]], G, 32), 0, top + 1.6, 0));
-  f.add(at(ribbed(onionDome(4, G), 16, 0.06), 0, top + 2.6, 0));
-  f.add(at(kalash(2.6, G), 0, top + 2.6 + 7.3, 0));
-  f.add(at(finial(3), 0, top + 2.6 + 10, 0));
+  // The third storey: a small square room (the Shish Mahal, lined with mirror work) over the middle
+  // of the hall, three arched openings to a side, and on it the low fluted dome in its ring of
+  // lotus petals, an inverted lotus carrying the kalash, and a gilt umbrella (chhatra) at the top.
+  const top = b + 13.5, sw = 8, sh = 3.4;
+  f.add(box(sw, sh, sw, G, 0, top), box(sw + 0.6, 0.4, sw + 0.6, Gd, 0, top + sh));
+  for (const a of FACES) for (const lat of [-2.4, 0, 2.4]) f.add(onFace(at(archPanel(1.3, 2.5, true, Gd, 0.2), 0, top + 0.3, 0), a, sw / 2 + 0.01, lat));
+  const dome = sikhDome(4, G, { finialM: G, canopy: true });
+  dome.scale.y = 0.86;
+  f.add(at(dome, 0, top + sh + 0.4, 0));
   addDetails(f, g);
   // Seen across the pool from the south-east, the Harmandir Sahib in front and the Akal Takht behind.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
