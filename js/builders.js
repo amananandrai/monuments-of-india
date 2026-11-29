@@ -203,6 +203,30 @@ import { buildLivingRootBridgeNongriat } from './monuments/living-root-bridge-no
 import { buildKohimaWarCemetery } from './monuments/kohima-war-cemetery.js';
 import { buildMotiDamanFort } from './monuments/moti-daman-fort.js';
 import { buildAayiMandapam } from './monuments/aayi-mandapam.js';
+import { buildBombayHighCourt } from './monuments/bombay-high-court.js';
+import { buildRajabaiClockTower } from './monuments/rajabai-clock-tower.js';
+import { buildBmcBuilding } from './monuments/bmc-building.js';
+import { buildMumbaiGpo } from './monuments/mumbai-gpo.js';
+import { buildAsiaticSocietyTownHall } from './monuments/asiatic-society-town-hall.js';
+import { buildTelanganaHighCourt } from './monuments/telangana-high-court.js';
+import { buildCalcuttaHighCourt } from './monuments/calcutta-high-court.js';
+import { buildWritersBuilding } from './monuments/writers-building.js';
+import { buildKolkataGpo } from './monuments/kolkata-gpo.js';
+import { buildRajBhavanKolkata } from './monuments/raj-bhavan-kolkata.js';
+import { buildPatnaHighCourt } from './monuments/patna-high-court.js';
+import { buildLaMartiniereLucknow } from './monuments/la-martiniere-lucknow.js';
+import { buildMadrasHighCourt } from './monuments/madras-high-court.js';
+import { buildSenateHouseChennai } from './monuments/senate-house-chennai.js';
+import { buildRiponBuilding } from './monuments/ripon-building.js';
+import { buildFortStGeorge } from './monuments/fort-st-george.js';
+import { buildKarnatakaHighCourt } from './monuments/karnataka-high-court.js';
+import { buildIiscBangalore } from './monuments/iisc-bangalore.js';
+import { buildSupremeCourtOfIndia } from './monuments/supreme-court-of-india.js';
+import { buildSecretariatNewDelhi } from './monuments/secretariat-new-delhi.js';
+import { buildStStephensCollege } from './monuments/st-stephens-college.js';
+import { buildAllahabadHighCourt } from './monuments/allahabad-high-court.js';
+import { buildIitRoorkee } from './monuments/iit-roorkee.js';
+import { buildForestResearchInstitute } from './monuments/forest-research-institute.js';
 
 // Builders by the name js/data.js gives each monument (its `fn`).
 export const BUILDERS = {
@@ -407,4 +431,28 @@ export const BUILDERS = {
   buildKohimaWarCemetery,
   buildMotiDamanFort,
   buildAayiMandapam,
+  buildBombayHighCourt,
+  buildRajabaiClockTower,
+  buildBmcBuilding,
+  buildMumbaiGpo,
+  buildAsiaticSocietyTownHall,
+  buildTelanganaHighCourt,
+  buildCalcuttaHighCourt,
+  buildWritersBuilding,
+  buildKolkataGpo,
+  buildRajBhavanKolkata,
+  buildPatnaHighCourt,
+  buildLaMartiniereLucknow,
+  buildMadrasHighCourt,
+  buildSenateHouseChennai,
+  buildRiponBuilding,
+  buildFortStGeorge,
+  buildKarnatakaHighCourt,
+  buildIiscBangalore,
+  buildSupremeCourtOfIndia,
+  buildSecretariatNewDelhi,
+  buildStStephensCollege,
+  buildAllahabadHighCourt,
+  buildIitRoorkee,
+  buildForestResearchInstitute,
 };

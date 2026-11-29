@@ -4,7 +4,7 @@ permalink: /
 
 # Monuments of India
 
-201 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
+225 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
 [three.js](https://threejs.org/). Every model is built in code at roughly real-world proportions,
 from shared parts, carved detail and sculpted figures: there are no model files or scans.
 
@@ -27,7 +27,7 @@ from shared parts, carved detail and sculpted figures: there are no model files 
 | [The setting](setting.md) | What stands round them: trees, shrubs, lamps, flags, boats, stalls, towns, traffic, trains, aircraft, animals, hills and mountains |
 | [How it is drawn](how-it-is-drawn.md) | What happens when a monument is opened; surfaces, water, landscape, sculpture, lighting, the camera, budgets, and what differs on phones |
 
-All 201 monuments, state by state, are listed in
+All 225 monuments, state by state, are listed in
 [States and monuments](https://github.com/amananandrai/monuments-of-india/blob/main/monuments.md).
 
 ## Quick start
