@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { surface } from '../surface.js';
 import { mat, box, at, onFace, rng, inst, unitBox, aroundRect, tube, pidaRoof } from '../helpers.js';
 import { onSkin, skinMatrix, normalAt } from '../sdf.js';
-import { heightField, fbm, smooth } from '../parts/terrain.js';
+import { heightField, fbm, smooth, boulders } from '../parts/terrain.js';
 import { trabeateGate } from '../parts/temples.js';
 import { templeNiche, petalRing, mergeByMaterial } from '../parts/components.js';
 import { figure } from '../parts/sculpture.js';
@@ -191,12 +191,12 @@ export function buildGommateshwara() {
   g.add(box(300, 0.2, 300, mat('#7d8c5a', 0.95)));
   g.add(heightField(200, 200, detail.low ? 110 : 170, vindhyagiri, { rock: ['#958d7f', '#8e8678'], cover: '#8f8a6e', steep: 0.96, band: 400 }));
   const R = rng(13), stones = [];
-  for (let k = 0; k < 60 && stones.length < 26; k++) {
-    const a = R() * Math.PI * 2, r = 34 + R() * 42, x = Math.sin(a) * r, z = Math.cos(a) * r, sz = 1 + R() * 2.4;
+  for (let k = 0; k < 140 && stones.length < (detail.low ? 22 : 44); k++) {
+    const a = R() * Math.PI * 2, r = 34 + R() * 52, x = Math.sin(a) * r, z = Math.cos(a) * r;
     if (Math.abs(x) < 16 && z > 12) continue; // clear of the stair
-    stones.push([x, vindhyagiri(x, z) - sz * 0.3, z, sz * 1.3, sz, sz * 1.1, R() * 6.28]);
+    stones.push([x, z, 0.8 + R() * 2.2, vindhyagiri(x, z)]);
   }
-  g.add(inst(new THREE.IcosahedronGeometry(0.5, 1).translate(0, 0.5, 0), stones, HILL));
+  g.add(boulders(stones, { seed: 13, color: '#958d7f', heap: 2 }));
   // The Vindhyagiri stair, cut in the rock: a steep flight up the foot of the hill, then a switchback
   // of six legs with a landing at each turn, some 250 treads to the gateway of the enclosure. Each
   // tread reaches from below the rock to just above it, and none is lower than the one before it.

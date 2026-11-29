@@ -290,7 +290,7 @@ Lodhi Road, New Delhi · 1754 · Late Mughal · Red and buff sandstone, marble �
 
 ### St. Stephen’s College
 
-University Enclave, Delhi · 1939–1941 · Colonial brick, with jaalis and chhatris · Red brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#st-stephens-college)
+University Enclave, Delhi · 1939–1941 · Colonial brick, with chhatris · Red brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#st-stephens-college)
 
 ![St. Stephen’s College](assets/views/st-stephens-college.png)
 
@@ -550,7 +550,7 @@ Vijayapura, Karnataka · 1626–1627 · Deccan (Adil Shahi) · Basalt · [view i
 
 ### Indian Institute of Science
 
-Bengaluru, Karnataka · 1912–1913 · Colonial classical · Grey granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#iisc-bangalore)
+Bengaluru, Karnataka · 1908–1919 · Colonial classical · Grey granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#iisc-bangalore)
 
 ![Indian Institute of Science](assets/views/iisc-bangalore.png)
 
@@ -858,7 +858,7 @@ Sahar, Mumbai · 2007–2014 · Contemporary · Steel, glass and concrete · [vi
 
 ### Municipal Corporation Building
 
-Fort, Mumbai · 1884–1893 · Gothic Revival with Indo-Saracenic domes · Kurla basalt and Porbandar limestone · [view in 3D](https://monuments-of-india-nu.vercel.app/#bmc-building)
+Fort, Mumbai · 1884–1893 · Gothic Revival with Indo-Saracenic domes · Basalt and limestone · [view in 3D](https://monuments-of-india-nu.vercel.app/#bmc-building)
 
 ![Municipal Corporation Building](assets/views/bmc-building.png)
 
@@ -882,7 +882,7 @@ Nanded, Maharashtra · 1832–1837 · Sikh · White marble and gilded copper · 
 
 ### Town Hall, Mumbai
 
-Horniman Circle, Mumbai · 1821–1833 · Greek Revival (Neoclassical) · Stone and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#asiatic-society-town-hall)
+Horniman Circle, Mumbai · c. 1820–1833 · Greek Revival (Neoclassical) · Stone and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#asiatic-society-town-hall)
 
 ![Town Hall, Mumbai](assets/views/asiatic-society-town-hall.png)
 
@@ -1234,7 +1234,7 @@ Muchintal, Hyderabad · 2014–2022 · Monumental statue · Panchaloha (five-met
 
 ### Telangana High Court
 
-Musi riverfront, Hyderabad · 1915–1920 · Indo-Saracenic · Pink granite and red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#telangana-high-court)
+Musi riverfront, Hyderabad · 1915–1919 · Indo-Saracenic · Pink granite and red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#telangana-high-court)
 
 ![Telangana High Court](assets/views/telangana-high-court.png)
 
@@ -1316,7 +1316,7 @@ Varanasi, Uttar Pradesh · 1780 · Nagara · Stone with gold plating · [view in
 
 ### La Martinière College
 
-Lucknow, Uttar Pradesh · 1795–1802 · Colonial Baroque, mixed with Nawabi · Brick and stucco · [view in 3D](https://monuments-of-india-nu.vercel.app/#la-martiniere-lucknow)
+Lucknow, Uttar Pradesh · c. 1795–1802 · Colonial Baroque, mixed with Nawabi · Brick and stucco · [view in 3D](https://monuments-of-india-nu.vercel.app/#la-martiniere-lucknow)
 
 ![La Martinière College](assets/views/la-martiniere-lucknow.png)
 
@@ -1398,7 +1398,7 @@ Bishnupur, West Bengal · 1600–1694 · Bengal temple (chala and ratna) · Bric
 
 ### Calcutta High Court
 
-Esplanade Row West, Kolkata · 1864–1872 · Gothic Revival · Brick and stucco with stone dressings · [view in 3D](https://monuments-of-india-nu.vercel.app/#calcutta-high-court)
+Esplanade Row West, Kolkata · 1864–1872 · Gothic Revival · Red brick and stucco, with sandstone and Caen stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#calcutta-high-court)
 
 ![Calcutta High Court](assets/views/calcutta-high-court.png)
 
@@ -1464,6 +1464,6 @@ Maidan, Kolkata · 1906–1921 · Indo-Saracenic · White Makrana marble · [vie
 
 ### Writers’ Building
 
-B.B.D. Bagh, Kolkata · 1777–1780, refaced 1879–1906 · Neoclassical (Greco-Roman) · Brick and lime plaster, painted red · [view in 3D](https://monuments-of-india-nu.vercel.app/#writers-building)
+B.B.D. Bagh, Kolkata · 1777–1780, refaced 1879–1906 · Neoclassical (Greco-Roman) · Red brick with lime plaster dressings · [view in 3D](https://monuments-of-india-nu.vercel.app/#writers-building)
 
 ![Writers’ Building](assets/views/writers-building.png)

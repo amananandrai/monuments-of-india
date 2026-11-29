@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, cyl, at, rng, onFace, archPanel, archWall, hemi, finial, ellipseWall, curvedBand, inst, unitBox, photo } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
-import { heightField, fbm, smooth } from '../parts/terrain.js';
+import { heightField, fbm, smooth, boulders } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/golconda-fort.js';
 
@@ -30,10 +30,9 @@ export function buildGolconda() {
   g.add(box(500, 0.2, 500, mat('#a69b7a', 0.95)));
   // The granite hill, irregular in plan and strewn with boulders
   g.add(heightField(320, 320, detail.low ? 120 : 180, hillSurface, { rock: ['#8c8270', '#958b78', '#857b69'], cover: '#9a8f72', steep: 0.9, band: 400 }));
-  for (let i = 0; i < 30; i++) {
-    const a = R() * Math.PI * 2, q = 0.18 + R() * 0.72, r = 3 + R() * 5, [x, y, z] = ringPoint(q, a);
-    g.add(mesh(new THREE.IcosahedronGeometry(r, 0), BOULDER, x, y + r * 0.3, z));
-  }
+  const heaps = [];
+  for (let i = 0; i < (detail.low ? 30 : 60); i++) { const a = R() * Math.PI * 2, q = 0.18 + R() * 0.72, r = 1.8 + R() * 4.6, [x, y, z] = ringPoint(q, a); heaps.push([x, z, r, y]); }
+  g.add(boulders(heaps, { seed: 41, color: '#8c8270' }));
   // Rings of walls climbing the hill to the Bala Hissar citadel, following its contours: a solid
   // lower wall, and above it the parapet broken into lengths of uneven height, with gaps where it
   // has fallen.
