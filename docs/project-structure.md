@@ -12,7 +12,7 @@ index.html                 the page: sidebar, map, 3D stage, plaque
 css/style.css              all the styling, desktop and phone
 js/
   main.js                  the app: scene, lights, sky, loading, camera, list, plaque, routing
-  data.js                  the 201 monuments: facts for the map, list and plaque, and how to load each
+  data.js                  the 225 monuments: facts for the map, list and plaque, and how to load each
   builders.js              every builder imported up front, for the film only (kept in step with data.js)
   filters.js               the style and material groups of the sidebar's filter chips
   map.js, india-map.js     the map of India and its pins; the outline and state borders
@@ -50,7 +50,7 @@ assets/
   blog/                    pictures used by articles about the site
 docs/                      the guides
 img/                       a picture of every shared part, for the guides
-monuments.md               all 201 monuments by state, with pictures (generated)
+monuments.md               all 225 monuments by state, with pictures (generated)
 tools/                     headless checks and picture tools (Node and Playwright)
 video/                     the HyperFrames film of the first 101 monuments
 .github/workflows/         screenshots.yml: redraws a monument's picture when its code changes

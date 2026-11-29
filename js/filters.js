@@ -17,8 +17,9 @@ export const STYLE_GROUPS = [
   { id: 'rajput', label: 'Rajput', test: /rajput/i },
   // The British Raj's blend of Indian forms on European plans: Mysore, Laxmi Vilas, the Gateway.
   { id: 'indo-saracenic', label: 'Indo-Saracenic', test: /indo-saracenic/i },
-  // European styles: Portuguese Goa, Gothic Revival, Renaissance, Baroque, Lutyens' Delhi.
-  { id: 'european', label: 'Colonial & European', test: /gothic|baroque|portuguese|renaissance|lutyens|colonial|memorial arch/i },
+  // European styles: Portuguese Goa, Gothic Revival, Renaissance, Baroque, the neoclassical
+  // courts and offices of the Presidency towns, Lutyens' Delhi.
+  { id: 'european', label: 'Colonial & European', test: /gothic|baroque|portuguese|renaissance|neoclassical|greek revival|lutyens|colonial|memorial arch/i },
   // Twentieth- and twenty-first-century buildings, memorials, statues and bridges, and Art Deco.
   { id: 'modern', label: 'Modern', test: /contemporary|modernist|expressionist|modern memorial|monumental statue|cable-stayed|cantilever|steel arch|vertical-lift|deco/i },
   // Styles of their own: Sikh, the Himalayan pagoda, Keladi forts, the Gommateshwara monolith, the
