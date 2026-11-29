@@ -7,7 +7,7 @@ import * as THREE from 'three';
 // patches of soot and age; strongest on brick, about half on marble, none on gilt) and a small
 // per-object tint so that repeated pieces don't look cloned. Water is its own kind: moving ripples
 // that tilt the normal, so the sky reflects in a broken, shifting band instead of a flat sheen.
-export const KINDS = { none: 0, masonry: 1, marble: 2, brick: 3, rock: 4, ground: 5, lattice: 6, tiles: 7, foliage: 8, water: 9, script: 10, frieze: 11, carved: 12, facade: 13, calligraphy: 14, pietra: 15, reliefs: 16, banded: 17, paving: 18, plates: 19, reeds: 20, copper: 21, giltsheet: 22, terracotta: 23, plaques: 24, scallop: 25, cladding: 26, blocks: 27 };
+export const KINDS = { none: 0, masonry: 1, marble: 2, brick: 3, rock: 4, ground: 5, lattice: 6, tiles: 7, foliage: 8, water: 9, script: 10, frieze: 11, carved: 12, facade: 13, calligraphy: 14, pietra: 15, reliefs: 16, banded: 17, paving: 18, plates: 19, reeds: 20, copper: 21, giltsheet: 22, terracotta: 23, plaques: 24, scallop: 25, cladding: 26, blocks: 27, terrain: 28 };
 
 // Seconds since the page opened, shared by every water material; main.js advances it each frame.
 export const waterTime = { value: 0 };
@@ -58,6 +58,10 @@ float sFbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += 
 #ifdef SURF_PATCH
 uniform vec4 sPatchB, sPatchF; // footprint (min x, min z, max x, max z); fade margins (min x, max x, min z, max z)
 uniform vec3 sLand;
+#endif
+#if SURF_KIND == 28
+uniform vec3 tRockA, tRockB, tRockC, tCover, tSnowCol;
+uniform vec4 tPar; // the slope (normal's y) below which rock shows; the depth of a bed of rock (m); the snow line (m); how far the cover is forest canopy (0 to 1)
 #endif
 #if SURF_KIND != 9
 uniform sampler2D sShadeMap;
@@ -127,7 +131,7 @@ const PATTERN = /* glsl */ `
   vec3 sp = vSurfPos, sn = normalize(vSurfNormal);
   float sFw = length(fwidth(sp));
   float sNear = 1.0 - smoothstep(0.04, 0.16, sFw);
-  float sTint = 1.0, sH = 0.0, sRough = 0.0;
+  float sTint = 1.0, sH = 0.0, sRough = 0.0, sPhotoK = 1.0;
   vec3 sCol = vec3(1.0);
   vec2 sCell;
 #if SURF_KIND == 1
@@ -154,6 +158,39 @@ const PATTERN = /* glsl */ `
 #elif SURF_KIND == 5
   sTint = 0.84 + 0.3 * sFbm(sp * 0.05) + 0.1 * (sNoise(sp * 2.5) - 0.5);
   sH = sNoise(sp * 3.0) * 0.3;
+#elif SURF_KIND == 28
+  // Terrain (js/parts/terrain.js): rock and cover decided at every pixel, not at the vertices of a
+  // coarse grid. Rock shows where the ground is steep, the line between the two ragged, and breaks
+  // through gentler slopes as outcrops; it lies in beds that dip a little and waver, each bed one
+  // of the site's three rock colours, with a dark joint under it and upright cracks across it. The
+  // cover (grass, forest floor, sand) has broad patches of greener and drier ground; where rock
+  // and cover meet there is scree; above the snow line, snow on all but the steepest faces. The
+  // fine detail fades out with distance (tFar), so far ranges do not shimmer.
+  float tFar = 1.0 - smoothstep(1.5, 6.0, sFw);
+  float tBig = sFbm(sp * 0.012 + 3.0), tMid = sFbm(sp * 0.07), tFine = mix(0.5, sFbm(sp * 0.6), tFar);
+  float tUp = sn.y + 0.16 * (tMid - 0.5) + 0.1 * (tFine - 0.5);
+  float tRock = 1.0 - smoothstep(tPar.x - 0.05, tPar.x + 0.05, tUp);
+  tRock = max(tRock, 0.85 * smoothstep(0.6, 0.68, tMid * 0.7 + tFine * 0.3) * (1.0 - smoothstep(0.9, 0.995, sn.y)));
+  float tBed = (sp.y + 0.22 * sp.x + 0.09 * sp.z) / tPar.y + 0.9 * (tMid - 0.5) + 2.2 * (tBig - 0.5);
+  float tPick = sHash(vec3(floor(tBed), 3.0, 7.0));
+  vec3 tR = tPick < 0.34 ? tRockA : (tPick < 0.67 ? tRockB : tRockC);
+  float tJoint = (1.0 - smoothstep(0.0, 0.12, fract(tBed))) * (1.0 - smoothstep(0.1, 0.4, sFw / tPar.y));
+  float tCrack = smoothstep(0.62, 0.8, sNoise(vec3(sp.x * 0.35, sp.y * 0.03, sp.z * 0.35))) * tFar;
+  tR *= (0.8 + 0.34 * tMid + 0.2 * (tFine - 0.5)) * (1.0 - 0.14 * tJoint) * (1.0 - 0.2 * tCrack);
+  vec3 tC = tCover * (0.82 + 0.32 * tBig + 0.16 * (tMid - 0.5) + 0.12 * (tFine - 0.5));
+  tC = mix(tC, tC * vec3(1.18, 1.04, 0.78), 0.6 * (1.0 - tPar.w) * smoothstep(0.5, 0.75, sFbm(sp * 0.02 + 11.0)));
+  // Forest seen from above: the crowns of the trees as close-set clumps, lit on top and dark
+  // between, merging into an even green with distance. A hillside reads as wooded without a tree
+  // being planted on every metre of it.
+  float tCrown = mix(0.5, sNoise(sp * vec3(0.3, 0.12, 0.3)) * 0.65 + sNoise(sp * vec3(0.75, 0.3, 0.75)) * 0.35, 1.0 - smoothstep(0.6, 3.0, sFw));
+  tC *= mix(1.0, 0.55 + 0.9 * tCrown, tPar.w);
+  vec3 tCol = mix(tC, tR, tRock);
+  tCol = mix(tCol, mix(tRockB, tCover, 0.35) * (0.85 + 0.3 * tFine), 2.0 * tRock * (1.0 - tRock));
+  float tSnow = smoothstep(0.0, 14.0, sp.y - tPar.z - 30.0 * (tBig - 0.5) - 10.0 * (tMid - 0.5)) * smoothstep(0.35, 0.6, tUp);
+  sCol = mix(tCol, tSnowCol, tSnow);
+  sH = mix(tFine * 0.4 + tPar.w * tCrown * 2.5, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
+  sRough = -0.25 * tSnow;
+  sPhotoK = tRock * (1.0 - tSnow);
 #elif SURF_KIND == 6
   // Up close the holes are cut out (see JALI_CUT); further away, where they would shimmer, the
   // screen darkens by the share of it that is open.
@@ -414,7 +451,7 @@ const PATTERN = /* glsl */ `
   vec3 sPw = pow(abs(sn), vec3(4.0));
   sPw /= (sPw.x + sPw.y + sPw.z);
   vec3 sPc = texture2D(sPhoto, sp.zy * sPhotoScale).rgb * sPw.x + texture2D(sPhoto, sp.xz * sPhotoScale).rgb * sPw.y + texture2D(sPhoto, sp.xy * sPhotoScale).rgb * sPw.z;
-  diffuseColor.rgb *= mix(vec3(1.0), sPc / max(sPhotoAvg, vec3(0.02)), sPhotoMix);
+  diffuseColor.rgb *= mix(vec3(1.0), sPc / max(sPhotoAvg, vec3(0.02)), sPhotoMix * sPhotoK);
 #ifdef SURF_NR
   // The photo's own normal and roughness maps, projected the same way: the tangent normals are
   // swung onto the surface's normal along each axis and blended, and the roughness varies about
@@ -422,7 +459,7 @@ const PATTERN = /* glsl */ `
   vec3 sNa = texture2D(sNR, sp.zy * sPhotoScale).rgb, sNb = texture2D(sNR, sp.xz * sPhotoScale).rgb, sNc = texture2D(sNR, sp.xy * sPhotoScale).rgb;
   vec2 sTa = sNa.xy * 2.0 - 1.0, sTb = sNb.xy * 2.0 - 1.0, sTc = sNc.xy * 2.0 - 1.0;
   vec3 sNw = normalize(vec3(sn.x, sTa.y + sn.y, sTa.x + sn.z) * sPw.x + vec3(sTb.x + sn.x, sn.y, sTb.y + sn.z) * sPw.y + vec3(sTc.x + sn.x, sTc.y + sn.y, sn.z) * sPw.z);
-  sRough += (dot(vec3(sNa.b, sNb.b, sNc.b), sPw) - sNRRough) * 0.6 * sPhotoMix;
+  sRough += (dot(vec3(sNa.b, sNb.b, sNc.b), sPw) - sNRRough) * 0.6 * sPhotoMix * sPhotoK;
   sH *= 0.3;
 #else
   sH = dot(sPc, vec3(0.333)) * 2.5 + sH * 0.3;
@@ -513,8 +550,12 @@ const WATER_REFLECT = /* glsl */ `
   }
 #endif`;
 
-function patch(shader, kind, bump, photo, wave, edge, reflect) {
+function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
   shader.defines = { ...(shader.defines || {}), SURF_KIND: kind };
+  if (kind === KINDS.terrain) {
+    const c = (h) => ({ value: new THREE.Color(h) });
+    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector4(...terrain.par) } });
+  }
   if (edge) {
     shader.defines.SURF_PATCH = 1;
     shader.uniforms.sPatchB = { value: new THREE.Vector4(...edge.bounds) };
@@ -571,12 +612,12 @@ function patch(shader, kind, bump, photo, wave, edge, reflect) {
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = clamp(roughnessFactor + sRough, 0.05, 1.0);')
     .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (kind === KINDS.water ? WATER_NORMAL
       : `#ifdef SURF_NR
-  normal = normalize(mix(normal, normalize((viewMatrix * vec4(sNw, 0.0)).xyz) * faceDirection, sPhotoMix * (0.3 + 0.7 * sNear)));
+  normal = normalize(mix(normal, normalize((viewMatrix * vec4(sNw, 0.0)).xyz) * faceDirection, sPhotoMix * sPhotoK * (0.3 + 0.7 * sNear)));
 #endif
   normal = sPerturb(-vViewPosition, normal, vec2(dFdx(sH), dFdy(sH)) * ${bump.toFixed(2)} * (0.35 + 0.65 * sNear), faceDirection);`));
 }
 
-const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, lattice: 0.4, tiles: 0.6, foliage: 1.6, water: 0, script: 0.3, frieze: 0.8, carved: 0.5, facade: 0, calligraphy: 0.2, pietra: 0.3, reliefs: 1.4, banded: 1.0, paving: 0.9, plates: 0.5, reeds: 1.6, copper: 0.6, giltsheet: 0.5, terracotta: 1.3, plaques: 1.6, scallop: 1.5, cladding: 0.4, blocks: 0.6 };
+const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, lattice: 0.4, tiles: 0.6, foliage: 1.6, water: 0, script: 0.3, frieze: 0.8, carved: 0.5, facade: 0, calligraphy: 0.2, pietra: 0.3, reliefs: 1.4, banded: 1.0, paving: 0.9, plates: 0.5, reeds: 1.6, copper: 0.6, giltsheet: 0.5, terracotta: 1.3, plaques: 1.6, scallop: 1.5, cladding: 0.4, blocks: 0.6, terrain: 2.0 };
 
 // Choose a surface for a material from its look, unless one was set with surface().
 function guess(m) {
@@ -597,7 +638,7 @@ export function attachSurface(m) {
   m.onBeforeCompile = (shader) => {
     const kind = guess(m), key = m.userData.photoKey;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
-    if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect);
+    if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain);
   };
   m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.reflect ? ':reflect' : '');
   return m;
