@@ -307,3 +307,7 @@ million triangles on desktops (`STATUES` in `js/detail.js`).
 | ![Height-field hill](../img/terrain.jpg) | ![Ring of mountains](../img/mountains.jpg) |   |
 | :---: | :---: | :---: |
 | Height-field hill | Ring of mountains |   |
+
+| ![Boulder hills](../img/boulder-hills.jpg) | ![Cold desert](../img/cold-desert.jpg) | ![Shore](../img/shore.jpg) |
+| :---: | :---: | :---: |
+| Boulder hills | Cold desert with a braided river | Shore with surf |
