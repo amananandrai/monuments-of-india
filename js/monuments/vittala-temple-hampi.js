@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, mesh, box, at, rng, pidaRoof, surface } from '../helpers.js';
+import { heightField, fbm, smooth, tors, boulders, COUNTRY } from '../parts/terrain.js';
 import { elephant } from '../parts/animals.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, grandStair, steps } from '../parts/doorways.js';
@@ -44,12 +45,17 @@ export function buildVittala() {
   const g = new THREE.Group(), f = new THREE.Group(), R = rng(21);
   g.add(f);
   // Hampi's boulder-strewn landscape
-  for (let i = 0; i < 16; i++) {
-    const a = R() * Math.PI * 2, d = 95 + R() * 60, r = 6 + R() * 12;
-    const b = mesh(new THREE.IcosahedronGeometry(r, 1), BOULDER, Math.cos(a) * d, r * 0.55, Math.sin(a) * d);
-    b.scale.y = 0.75;
-    g.add(b);
+  // The temple stands on level ground among hills of bare granite piled with boulders; the
+  // Tungabhadra runs behind it (z about -165), where the ground stays low.
+  const country = (x, z) => { const r = Math.hypot(x, z), t = smooth(95, 230, r) * (1 - smooth(-235, -205, z) * (1 - smooth(-125, -95, z))); return t * (tors(x, z, { cell: 80, h: 22, seed: 3 }) + 5 * fbm(x, z, { scale: 0.012, octaves: 3 }) + 3) - 0.4; };
+  g.add(heightField(1100, 1100, detail.low ? 80 : 150, country, { ...COUNTRY.boulder, dense: [0, 0, 1.4] }));
+  const heaps = [];
+  for (let i = 0; i < (detail.low ? 40 : 110); i++) {
+    const a = R() * Math.PI * 2, d = 100 + R() * 260, x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (z > -215 && z < -115) continue;
+    heaps.push([x, z, 2 + R() * 7, country(x, z)]);
   }
+  g.add(boulders(heaps, { seed: 21, color: '#a58868' }));
   g.add(box(110, 0.25, 160, mat('#b9a17c', 0.95)));
   for (const s of [-1, 1]) f.add(wallWithGaps('x', 104, 4.5, 2.5, GRANITE, s > 0 ? [[0, 17]] : [], 0, s * 76), box(2.5, 4.5, 150, GRANITE, s * 52, 0, 0));
   // The east gate, a passage through its granite base under the ruined brick gopuram

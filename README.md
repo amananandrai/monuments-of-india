@@ -145,7 +145,7 @@ The guides below are also published as a searchable site on GitHub Pages:
 
 ## Components at a glance
 
-A few of the shared parts. All 162 pictures, statues included, are in [Components](docs/components.md).
+A few of the shared parts. All 165 pictures, statues included, are in [Components](docs/components.md).
 
 | ![Onion dome](img/onion-dome.jpg) | ![Chhatri](img/chhatri.jpg) | ![Carved pillars](img/carved-pillar.jpg) |
 | :---: | :---: | :---: |

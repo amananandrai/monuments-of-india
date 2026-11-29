@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, cyl, at, surface, mown, chhatri, tricolour } from '../helpers.js';
-import { mountainRing } from '../parts/terrain.js';
+import { mountainRing, COUNTRY } from '../parts/terrain.js';
 import { addDetails } from '../details/kargil-war-memorial.js';
 
 // The Kargil War Memorial at Dras, after photographs. Everything the army built here is washed the
@@ -42,7 +42,7 @@ export function buildKargilMemorial() {
   g.add(box(600, 0.2, 600, mat('#9d8f78', 0.95)));
   // Tololing and the mountains around Dras (js/parts/terrain.js): bare brown-grey ridges ringing
   // the valley, highest behind the memorial, snow on their crests.
-  g.add(mountainRing({ inner: 420, outer: 720, h: 330, vary: 110, aspect: 1.1, cz: -60, snow: 300, rock: ['#7f766a', '#8f8578', '#766d62'], cover: '#9d8f78', steep: 0.82 }));
+  g.add(mountainRing({ inner: 420, outer: 720, h: 330, vary: 110, aspect: 1.1, cz: -60, snow: 300, ...COUNTRY.coldDesert, cover: '#a39479' }));
 
   // The terrace and its steps.
   f.add(box(46, T - 0.2, 30, PINK, 0, 0.2, -1));

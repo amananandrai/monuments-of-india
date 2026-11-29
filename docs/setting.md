@@ -247,6 +247,10 @@ the browser, so they are heavier than the rest of the kit.
 | :---: | :---: | :---: |
 | Height-field hill | Ring of mountains |   |
 
+| ![Boulder hills](../img/boulder-hills.jpg) | ![Cold desert](../img/cold-desert.jpg) | ![Shore](../img/shore.jpg) |
+| :---: | :---: | :---: |
+| Boulder hills | Cold desert with a braided river | Shore with surf |
+
 From `js/parts/terrain.js`: ground as one height-field mesh, in place of cones and domes. A
 monument on a hill writes a height function (`hillY(x, z)`, `ridge(x, z)`), passes it to
 `heightField`, and stands its walls and trees on the same function, so nothing floats or sinks.
@@ -272,6 +276,11 @@ Rules for a building on a hill:
 | `heightField(w, d, n, fn, { rock, cover, steep, band, snow, dense })` | Ground shaped by a height function: rock where it is steep, scrub or grass where it is not. `dense: [x, z, power]` draws the grid in towards a point, for fine ground at the monument in a field kilometres wide |
 | `terrainMaterial({ rock, cover, steep, band, snow })` | The terrain surface as a material for any mesh: a cliff's wall, a quarried face |
 | `mountainRing({ inner, outer, h, snow })` | A ring of mountains round a valley, snow above `snow` metres |
+| `COUNTRY.boulder`, `COUNTRY.coldDesert`, `COUNTRY.shore` | Colours for a kind of country, to spread into `heightField` or `mountainRing`: Hampi's tawny granite, the bare banded mountains of Ladakh and Spiti, a sandy shore |
+| `tors(x, z, { cell, h })` | A height to add to a site's own: the ground heaved into whalebacks of bare rock, as granite country is |
+| `boulders(spots, { color, heap, squat })` | Heaps of rounded boulders at `[x, z, radius, ground]`, lesser ones leaning on each great one and some with one balanced on top; dark and squat, the wave-worn rocks of a shore |
+| `braidedRiver(pts, { width, n })`, `ribbon(pts, w, y, m)` | A river parting and joining in channels over a bed of gravel, as the Indus and the Spiti run; and the strip it is made of |
+| `beach(w, z0, { side, level, sea })`, `surf(shoreEdge(w, z0))` | A strand along a straight coast: sand running out under the sea along a wandering edge, wet where the waves reach, and lines of foam beyond |
 | `rough`, `smooth`, `fbm`, `ridged` | Noise helpers for writing a height function |
 
 Rocks, hills and tree crowns blocked out in the monuments' own files are rebuilt smoother and

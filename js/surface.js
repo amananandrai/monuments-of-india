@@ -61,6 +61,7 @@ uniform vec3 sLand;
 #endif
 #if SURF_KIND == 28
 uniform vec3 tRockA, tRockB, tRockC, tCover, tSnowCol;
+uniform vec4 tWet; // a straight water's edge: its inland normal (x, z), its offset, and the width (m) of wet ground beside it (0 for none)
 uniform vec4 tPar; // the slope (normal's y) below which rock shows; the depth of a bed of rock (m); the snow line (m); how far the cover is forest canopy (0 to 1)
 #endif
 #if SURF_KIND != 9
@@ -184,12 +185,16 @@ const PATTERN = /* glsl */ `
   // being planted on every metre of it.
   float tCrown = mix(0.5, sNoise(sp * vec3(0.3, 0.12, 0.3)) * 0.65 + sNoise(sp * vec3(0.75, 0.3, 0.75)) * 0.35, 1.0 - smoothstep(0.6, 3.0, sFw));
   tC *= mix(1.0, 0.55 + 0.9 * tCrown, tPar.w);
+  // Wet ground beside the water: the cover darkens and shines for a few metres inland of the
+  // water's edge, the line wavering as the last wave left it.
+  float tWetK = tWet.w > 0.0 ? 1.0 - smoothstep(0.0, tWet.w, dot(sp.xz, tWet.xy) + tWet.z + 4.0 * (tMid - 0.5)) : 0.0;
+  tC *= mix(1.0, 0.58, tWetK);
   vec3 tCol = mix(tC, tR, tRock);
   tCol = mix(tCol, mix(tRockB, tCover, 0.35) * (0.85 + 0.3 * tFine), 2.0 * tRock * (1.0 - tRock));
   float tSnow = smoothstep(0.0, 14.0, sp.y - tPar.z - 30.0 * (tBig - 0.5) - 10.0 * (tMid - 0.5)) * smoothstep(0.35, 0.6, tUp);
   sCol = mix(tCol, tSnowCol, tSnow);
   sH = mix(tFine * 0.4 + tPar.w * tCrown * 2.5, tMid * 2.0 + tFine * 1.2 - tJoint * 1.5 - tCrack, tRock) * (1.0 - tSnow);
-  sRough = -0.25 * tSnow;
+  sRough = -0.25 * tSnow - 0.4 * tWetK * (1.0 - tRock);
   sPhotoK = tRock * (1.0 - tSnow);
 #elif SURF_KIND == 6
   // Up close the holes are cut out (see JALI_CUT); further away, where they would shimmer, the
@@ -554,7 +559,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
   shader.defines = { ...(shader.defines || {}), SURF_KIND: kind };
   if (kind === KINDS.terrain) {
     const c = (h) => ({ value: new THREE.Color(h) });
-    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector4(...terrain.par) } });
+    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector4(...terrain.par) }, tWet: { value: new THREE.Vector4(...(terrain.wet || [0, 0, 0, 0])) } });
   }
   if (edge) {
     shader.defines.SURF_PATCH = 1;

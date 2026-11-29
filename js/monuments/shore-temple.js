@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, at, rng, flat, kalash, inst, aroundRect, sheet, onFace } from '../helpers.js';
 import { templeDoorway } from '../parts/doorways.js';
+import { beach, surf, shoreEdge, boulders } from '../parts/terrain.js';
 import { nandiGeometry } from '../parts/animals.js';
 import { statueMaterial } from '../sdf.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -40,11 +41,14 @@ export function buildShoreTemple() {
   const g = new THREE.Group(), f = new THREE.Group(), R = rng(17);
   g.add(f);
   // Beach, the Bay of Bengal, and the boulder breakwater between temple and sea
-  g.add(box(220, 0.3, 160, SAND, 0, 0, 20), sheet(400, 260, M.sea, 0, 0.3, -200));
-  for (let i = 0; i < 22; i++) {
-    const r = 1.5 + R() * 2.5;
-    g.add(mesh(new THREE.IcosahedronGeometry(r, 0), ROCK, -50 + i * 4.8 + R() * 2, r * 0.4, -38 + R() * 4));
-  }
+  g.add(box(220, 0.3, 160, SAND, 0, 0, 20), sheet(400, 275, M.sea, 0, 0.3, -192.5));
+  // The strand: the sand runs out under the water along a wandering edge, wet where the waves
+  // reach, with lines of surf beyond (js/parts/terrain.js).
+  g.add(beach(400, -66, { level: 0.33, inland: 30, out: 64, cover: '#dccba4' }), surf(shoreEdge(400, -66)));
+  const rocks = [];
+  for (let i = 0; i < 22; i++) rocks.push([-50 + i * 4.8 + R() * 2, -38 + R() * 4, 1.5 + R() * 2.5, 0.2]);
+  for (let i = 0; i < 14; i++) rocks.push([-150 + R() * 300, -62 - R() * 16, 1 + R() * 1.6, -0.5]); // wave-worn rocks in the surf
+  g.add(boulders(rocks, { seed: 17, color: '#5d564d', heap: 1, squat: 0.7 }));
   // Compound wall lined with Nandi figures
   const W = 46, D = 54, nandis = [];
   for (const s of [-1, 1]) f.add(box(W, 2.4, 1.4, GRANITE, 0, 0, s * D / 2), box(1.4, 2.4, D, GRANITE, s * W / 2, 0, 0));

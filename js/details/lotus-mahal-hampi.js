@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, at, rng, pidaRoof, hemi, kalash, surface } from '../helpers.js';
 import { cuspedArchGeo, mergeByMaterial } from '../parts/components.js';
-import { heightField, fbm, ridged, smooth } from '../parts/terrain.js';
+import { heightField, fbm, ridged, smooth, tors, boulders } from '../parts/terrain.js';
 import { trees, shrubs, asiBoard, along, scatter } from '../parts/realism.js';
 import { detail } from '../detail.js';
 
@@ -58,7 +58,8 @@ function elephantStables() {
 // Hampi's ground: level lawns inside the walls, rising to the boulder hills round the royal centre.
 function groundY(x, z) {
   const r = Math.hypot(x, z), t = smooth(170, 360, r);
-  return t * (30 + 40 * ridged(x, z, { scale: 0.006, octaves: 3 })) + 0.3 * fbm(x, z, { scale: 0.04, octaves: 2 }) - 0.3;
+  // The hills are heaved into whalebacks of bare granite (tors).
+  return t * (22 + 30 * ridged(x, z, { scale: 0.006, octaves: 3 }) + tors(x, z, { cell: 75, h: 20, seed: 5 })) + 0.3 * fbm(x, z, { scale: 0.04, octaves: 2 }) - 0.3;
 }
 
 // The Zenana Enclosure: its high granite walls round a lawn, a watchtower at three corners, the
@@ -79,11 +80,9 @@ export function addDetails(f, g) {
   // The plinth of the queen's palace, all that is left of it, north-west of the pavilion.
   g.add(box(30, 1.6, 22, STONE, -24, 0, -32), box(28, 0.3, 20, TRIM, -24, 1.6, -32));
   g.add(at(elephantStables(), 10, 0, -D / 2 - 30));
-  for (let i = 0; i < 18; i++) {
-    const a = R() * Math.PI * 2, d = 120 + R() * 80, r = 4 + R() * 9, b = mesh(new THREE.IcosahedronGeometry(r, 1), BOULDER, Math.cos(a) * d, r * 0.5, Math.sin(a) * d);
-    b.scale.y = 0.75;
-    g.add(b);
-  }
+  const heaps = [];
+  for (let i = 0; i < (detail.low ? 40 : 110); i++) { const a = R() * Math.PI * 2, d = 125 + R() * 300, x = Math.cos(a) * d, z = Math.sin(a) * d; heaps.push([x, z, 2 + R() * 7, groundY(x, z)]); }
+  g.add(boulders(heaps, { seed: 13, color: '#a58868' }));
   g.add(trees([...along(6, [-40, 50], [-40, -45]), ...along(6, [40, 50], [40, -45])], { kind: 'palm', seed: 3 }));
   g.add(trees([...scatter(detail.low ? 8 : 16, [-150, 150, 70, 160], { seed: 6, gap: 14 }), ...scatter(8, [-150, -60, -140, 60], { seed: 7, gap: 14 })], { kind: 'neem', seed: 4 }));
   g.add(shrubs([...along(8, [-14, 14], [14, 14]), ...along(8, [-14, -14], [14, -14])], { size: 1, flowers: '#d9516b' }));

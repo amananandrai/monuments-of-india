@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, box, at, rng, hipRoof, TIBETAN, inst, unitBox } from '../helpers.js';
 import { tibetanDoor } from '../parts/doorways.js';
-import { mountainRing, heightField, rough, smooth } from '../parts/terrain.js';
+import { mountainRing, heightField, rough, smooth, braidedRiver, COUNTRY } from '../parts/terrain.js';
 import { quarters, hall, ganjira, roofCorners } from '../parts/tibetan.js';
 import { addDetails } from '../details/thiksey-monastery.js';
 
@@ -11,9 +11,9 @@ const OCHRE = mat('#b8562f', 0.85);
 export function buildThiksey() {
   const g = new THREE.Group(), f = new THREE.Group(), R = rng(61);
   g.add(f);
-  g.add(box(400, 0.2, 400, mat('#b49e7c', 0.95)), box(30, 0.4, 400, M.river, 120, 0, 0));
+  g.add(box(400, 0.2, 400, mat('#b49e7c', 0.95)), braidedRiver(Array.from({ length: 41 }, (_, k) => [120 + 14 * Math.sin(k * 0.3), -400 + k * 20]), { width: 64, y: 0.22 })); // the Indus, braided over its gravel
   // The bare Ladakh ranges round the Indus valley, snow on the crests (js/parts/terrain.js).
-  g.add(mountainRing({ inner: 560, outer: 900, h: 250, vary: 80, snow: 215, rock: ['#8e8172', '#9d8b78', '#857565'], cover: '#a89377', steep: 0.82 }));
+  g.add(mountainRing({ inner: 560, outer: 900, h: 250, vary: 80, snow: 215, ...COUNTRY.coldDesert }));
 
   const H = 48;
   // The rocky hill the monastery climbs: a rough, outcropping cone, the rock breaking through scree.
