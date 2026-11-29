@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, mat, box, at, onFace, rng, mesh } from '../helpers.js';
 import { templeNiche, idol, mergeByMaterial } from '../parts/components.js';
 import { figureFrieze } from '../parts/sculpture.js';
-import { heightField, fbm, smooth } from '../parts/terrain.js';
+import { heightField, fbm, smooth, boulders } from '../parts/terrain.js';
 import { trees, shrubs, asiBoard, townHouses, along, scatter } from '../parts/realism.js';
 import { detail } from '../detail.js';
 
@@ -55,12 +55,11 @@ export function addDetails(f, g) {
   // The courts paved in granite flags over the rock.
   g.add(box(73, 0.06, 85, M.path, 0, DIMS.R, 4));
   g.add(heightField(600, 600, detail.low ? 90 : 140, groundY, { cz: 40, rock: ['#8f877b', '#9a9285', '#837b70'], cover: '#9b9466', steep: 0.9 }));
-  for (let i = 0; i < 14; i++) {
-    const a = R() * Math.PI * 2, d = 48 + R() * 25, r = 2 + R() * 4;
-    const b = mesh(new THREE.IcosahedronGeometry(r, 1), ROCK, Math.cos(a) * d, r * 0.4, 4 + Math.sin(a) * d * 1.1);
-    b.scale.y = 0.6;
-    g.add(b);
-  }
+  // Kurma Saila is a low hill of grey granite: boulders lie heaped round the temple's walls and
+  // out over the ground beyond.
+  const heaps = [];
+  for (let i = 0; i < (detail.low ? 22 : 46); i++) { const a = R() * Math.PI * 2, d = 48 + R() * (i < 14 ? 25 : 150), r = 1.6 + R() * 4, x = Math.cos(a) * d, z = 4 + Math.sin(a) * d * 1.1; heaps.push([x, z, r, groundY(x, z)]); }
+  g.add(boulders(heaps.filter(([x, z]) => !(Math.abs(x) < 9 && z > 40)), { seed: 31, color: '#8f877b', squat: 0.66 }));
   // The road from the gopuram to the Nandi and on north.
   g.add(box(10, 0.1, 200, M.asphalt, 0, 0.05, 150));
   g.add(trees([...along(9, [-9, 60], [-9, 230]), ...along(9, [9, 70], [9, 230])], { kind: 'tamarind', seed: 3 }));
