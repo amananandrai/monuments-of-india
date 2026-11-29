@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { M, mat, mesh, box, at, rng, hipRoof, TIBETAN, inst, unitBox } from '../helpers.js';
 import { tibetanDoor } from '../parts/doorways.js';
-import { heightField, fbm, smooth } from '../parts/terrain.js';
+import { heightField, fbm, smooth, braidedRiver } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { quarters, hall, ganjira, roofCorners } from '../parts/tibetan.js';
 import { addDetails } from '../details/key-monastery.js';
@@ -40,8 +40,7 @@ export function buildKeyMonastery() {
   g.add(f);
   // The Spiti valley: a broad floor of gravel with the river braided across it, between bare
   // mountain walls that rise steeply in bands of rock, scored by gullies and scree fans, to snow.
-  g.add(box(760, 0.2, 1800, mat('#a89377', 0.95), -80, 0, 0), box(130, 0.3, 1800, mat('#9c958a', 0.95), -150, 0, 0));
-  for (const [x, w] of [[-182, 9], [-150, 14], [-118, 7]]) g.add(box(w, 0.4, 1800, M.river, x, 0, 0));
+  g.add(box(760, 0.2, 1800, mat('#a89377', 0.95), -80, 0, 0), braidedRiver(Array.from({ length: 73 }, (_, k) => [-150 + 16 * Math.sin(k * 0.21), -900 + k * 25]), { width: 130, n: 5, y: 0.24 }));
   g.add(mesh(valleyGeo(), VALLEY));
   // A steep conical hill of scree, and the monastery heaped up over its upper half: blocks of every
   // size crowded at irregular levels, thickest on the south face (+z) above the road, thinning

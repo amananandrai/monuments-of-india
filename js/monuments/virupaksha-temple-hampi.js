@@ -4,7 +4,7 @@ import { gopuram, wallWithGaps, dravidaVimana } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { clusterPillar } from '../parts/sculpture.js';
-import { heightField, fbm } from '../parts/terrain.js';
+import { heightField, fbm, boulders } from '../parts/terrain.js';
 import { addDetails } from '../details/virupaksha-temple-hampi.js';
 import { detail } from '../detail.js';
 
@@ -45,12 +45,9 @@ export function buildVirupaksha() {
   const rocks = [];
   for (let i = 0; i < 34; i++) { const x = -60 - R() * 180, z = -210 + R() * 280; rocks.push([x, z, 2 + R() * 4.5, hemakuta(x, z)]); }
   for (let i = 0; i < 26; i++) { const a = R() * Math.PI * 2, d = 250 + R() * 110; rocks.push([40 + Math.cos(a) * d * 0.8, -40 + Math.sin(a) * d * 1.3, 7 + R() * 12, 0]); }
-  for (const [x, z, r, y] of rocks) {
-    if (x > 190 && Math.abs(z) < 420) continue;
-    const b = mesh(new THREE.IcosahedronGeometry(r, 1), BOULDER, x, y + r * 0.5, z);
-    b.scale.y = 0.75;
-    g.add(b);
-  }
+  // More of them close on the hill, and heaps of them, some with one balanced on top.
+  for (let i = 0; i < (detail.low ? 20 : 60); i++) { const x = -40 - R() * 210, z = -230 + R() * 320; rocks.push([x, z, 1.5 + R() * 3.5, hemakuta(x, z)]); }
+  g.add(boulders(rocks.filter(([x, z]) => !(x > 190 && Math.abs(z) < 420) && !(Math.abs(x) < 70 && z > -150 && z < 190)), { seed: 27, color: '#a58868' }));
 
   // The walls of the two courts, open where the gopurams stand.
   f.add(wallWithGaps('x', 2 * W + 2, 6, 2, GRANITE, [[0, 24]], 0, 0), wallWithGaps('x', 2 * W + 2, 6, 2, GRANITE, [], 0, -L));

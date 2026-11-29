@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mat, mesh, box, photo, surface } from '../helpers.js';
-import { heightField, mountainRing, fbm, smooth } from '../parts/terrain.js';
+import { heightField, mountainRing, fbm, smooth, COUNTRY } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/leh-palace.js';
 
@@ -62,7 +62,7 @@ export function buildLehPalace() {
   g.add(f);
   // The valley floor, and the bare ranges of Ladakh round it, snow on the crests.
   g.add(box(4400, 0.2, 4400, mat('#ad9a78', 0.95), 0, -0.2, 0));
-  g.add(mountainRing({ size: 4400, inner: 1150, outer: 1750, h: 400, vary: 130, snow: 330, rock: ['#8e8172', '#9d8b78', '#857565'], cover: '#a89377', steep: 0.82 }));
+  g.add(mountainRing({ size: 4400, inner: 1150, outer: 1750, h: 400, vary: 130, snow: 330, ...COUNTRY.coldDesert }));
   g.add(heightField(1000, 800, detail.low ? 110 : 190, ground, { cx: 60, cz: -90, rock: ['#9c8463', '#8b7355', '#a58d6b', '#806a4e'], cover: '#b29c79', steep: 0.9, band: 6 }));
   for (const [x, z, w, d, y0, y1] of BLOCKS) {
     const h = y1 - y0, wt = w - 2 * LEAN * h, dt = d - 2 * LEAN * h;
