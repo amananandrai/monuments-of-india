@@ -174,9 +174,9 @@ const PATTERN = /* glsl */ `
   float tBed = (sp.y + 0.22 * sp.x + 0.09 * sp.z) / tPar.y + 0.9 * (tMid - 0.5) + 2.2 * (tBig - 0.5);
   float tPick = sHash(vec3(floor(tBed), 3.0, 7.0));
   vec3 tR = tPick < 0.34 ? tRockA : (tPick < 0.67 ? tRockB : tRockC);
-  float tJoint = (1.0 - smoothstep(0.0, 0.08, fract(tBed))) * (1.0 - smoothstep(0.1, 0.4, sFw / tPar.y));
+  float tJoint = (1.0 - smoothstep(0.0, 0.12, fract(tBed))) * (1.0 - smoothstep(0.1, 0.4, sFw / tPar.y));
   float tCrack = smoothstep(0.62, 0.8, sNoise(vec3(sp.x * 0.35, sp.y * 0.03, sp.z * 0.35))) * tFar;
-  tR *= (0.8 + 0.34 * tMid + 0.2 * (tFine - 0.5)) * (1.0 - 0.2 * tJoint) * (1.0 - 0.2 * tCrack);
+  tR *= (0.8 + 0.34 * tMid + 0.2 * (tFine - 0.5)) * (1.0 - 0.14 * tJoint) * (1.0 - 0.2 * tCrack);
   vec3 tC = tCover * (0.82 + 0.32 * tBig + 0.16 * (tMid - 0.5) + 0.12 * (tFine - 0.5));
   tC = mix(tC, tC * vec3(1.18, 1.04, 0.78), 0.6 * smoothstep(0.5, 0.75, sFbm(sp * 0.02 + 11.0)));
   vec3 tCol = mix(tC, tR, tRock);
@@ -547,7 +547,10 @@ const WATER_REFLECT = /* glsl */ `
 
 function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
   shader.defines = { ...(shader.defines || {}), SURF_KIND: kind };
-  if (kind === KINDS.terrain) for (const k of ['tRockA', 'tRockB', 'tRockC', 'tCover', 'tSnowCol', 'tPar']) shader.uniforms[k] = { value: terrain[k] };
+  if (kind === KINDS.terrain) {
+    const c = (h) => ({ value: new THREE.Color(h) });
+    Object.assign(shader.uniforms, { tRockA: c(terrain.rock[0]), tRockB: c(terrain.rock[1]), tRockC: c(terrain.rock[2]), tCover: c(terrain.cover), tSnowCol: c(terrain.snowColor), tPar: { value: new THREE.Vector3(...terrain.par) } });
+  }
   if (edge) {
     shader.defines.SURF_PATCH = 1;
     shader.uniforms.sPatchB = { value: new THREE.Vector4(...edge.bounds) };

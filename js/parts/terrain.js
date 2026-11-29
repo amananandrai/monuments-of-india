@@ -20,8 +20,9 @@ import { detail } from '../detail.js';
 // which rock shows; snow: the height of the snow line. Any mesh can wear it, not only a height
 // field: a cliff's wall, a quarried face, a boulder.
 export function terrainMaterial({ rock = ['#8c7a66', '#9a8670', '#7f7366'], band = 18, cover = '#5b7a43', steep = 0.8, snow = Infinity, snowColor = '#f2f4f6' } = {}) {
-  const m = photo(surface(mat('#ffffff', 0.95), 'terrain'), 'rock'), c = (h) => new THREE.Color(h);
-  m.userData.terrain = { tRockA: c(rock[0]), tRockB: c(rock[1] ?? rock[0]), tRockC: c(rock[2] ?? rock[0]), tCover: c(cover), tSnowCol: c(snowColor), tPar: new THREE.Vector3(steep, band, Number.isFinite(snow) ? snow : 1e9) };
+  const m = photo(surface(mat('#ffffff', 0.95), 'terrain'), 'rock');
+  // Kept as plain values, which survive a material's clone(); js/surface.js makes the uniforms.
+  m.userData.terrain = { rock: [rock[0], rock[1] ?? rock[0], rock[2] ?? rock[0]], cover, snowColor, par: [steep, band, Number.isFinite(snow) ? snow : 1e9] };
   return m;
 }
 
