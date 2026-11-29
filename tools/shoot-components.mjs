@@ -145,6 +145,16 @@ const PARTS = `
     'porch': () => group(box(18, 11, 4, M.cream, 0, 0, -2), Co.porch(12, 5, 8, { m: M.cream, trim: M.lime, cols: 4, top: 'pediment', order: 'corinthian', door: Co.classicalDoor(2.2, 4.4, { m: M.cream, trim: M.lime }), stepsDown: 0 })),
     'pediment': () => group(box(12, 5, 1.2, M.cream, 0, 0, -0.6), at(S.entablature(12, 1.2, M.lime), 0, 5, 0), at(Co.pediment(12.4, 2.8, 0.8, M.cream, M.lime), 0, 6.2, 0)),
     'balustrade': () => group(box(12, 1.2, 3, M.cream, 0, 0, -1.5), at(Co.balustrade(12, 1.1, M.lime), 0, 1.2, -0.3)),
+    // A dome on its drum: [drum r, drum h, drum options, shell profile, shell options, lantern].
+    'colonial-domes': [() => {
+      const dome = (r, h, o, profile, so, lan) => { const g = group(Co.drum(r, h, o.m, o)), s = Co.domeShell(r - 0.1, so.m, { profile, ...so }); g.add(at(s, 0, h + 0.4, 0)); if (lan) g.add(at(Co.lantern(lan[0], lan[1], o.m, { trim: o.trim, ...lan[2] }), 0, h + 0.4 + s.userData.top - 0.08, 0)); return g; };
+      return group(
+        dome(4, 4, { m: M.cream, trim: M.lime, sides: 8, win: { w: 1.2, h: 2.4, y: 0.6 }, pilasters: { w: 0.4, d: 0.18, pair: 0.6 }, cornice: [0.35, 0.4] }, 'stilted', { m: M.lime, ribs: 16 }, [0.7, 1.3]),
+        at(dome(4, 4, { m: M.cream, trim: M.lime, windows: 12, win: { w: 1, h: 2.2, y: 0.7 }, pilasters: { w: 0.4, d: 0.2 }, base: [0.2, 0.35], cornice: [0.5, 0.45] }, 'round', { m: M.cream }, [0.7, 1.3, { piers: true, finial: 1.6 }]), 11, 0, 0),
+        at(dome(4, 3, { m: M.red, trim: M.buff, windows: 10, win: { w: 0.9, h: 1.8, y: 0.5, phase: 0.5 }, columns: { n: 20, R: 4.7, r: 0.16, h: 2.8, trim: false }, cornice: [1.1, 0.35] }, 'shallow', { m: M.buff }), 22, 0, 0));
+    }, { view: [0.25, 0.22, 1], fit: 0.92 }],
+    'dome-shells': [() => group(...['round', 'stilted', 'tall', 'shallow'].map((p, i) => group(H.cyl(3.2, 3.2, 0.5, M.buff, i * 8, 0, 0, 40), at(Co.domeShell(3, M.cream, { profile: p }), i * 8, 0.5, 0)))), { view: [0, 0.18, 1], fit: 0.9 }],
+    'face-windows': [() => { const sills = []; return group(box(22, 9, 10, M.red), H.inst(H.unitBox(), Co.faceWindows(22, 10, [[1, 2.6], [5.4, 2.4]], { pitch: 3.4, ww: 1.3, skip: [[-2, 2]], sills }), M.recess), H.inst(H.unitBox(), sills, M.cream), box(22.4, 0.4, 10.4, M.cream, 0, 9, 0)); }, { view: [0.6, 0.25, 1] }],
     'tibetan-door': () => group(box(12, 7, 2, H.TIBETAN.white, 0, 0, -1), D.tibetanPortico(6, 3, 4.4, [2.2, 3.2])),
     'rabsel': () => group(box(9, 7, 2, H.TIBETAN.white, 0, 0, -1), at(Tb.rabsel(4, 2.6), 0, 2.6, 0)),
     'tibetan-block': () => H.tibetanBlock(12, 9, 8, 3),

@@ -97,6 +97,7 @@ All in `js/helpers.js`.
 | `lotusDome(r, m, { ribs, petals })` | components | An onion dome with shallow ribs, sitting in a cup of lotus petals |
 | `hemi(r, m)` | helpers | A plain hemisphere |
 | `persianDome(r, m)` | helpers | A pointed, double-curved dome |
+| `domeShell(r, m, { profile, ribs })` | colonial | A classical dome shell turned from one of `DOME_SHELLS` (`round`, `stilted`, `tall`, `shallow`) or a profile of its own, ribbed if asked; it leaves its height in `userData.top`. `drum` and `lantern` (under [Churches and colonial buildings](#churches-and-colonial-buildings)) go below and above it |
 | `pearDome(r, m)` | mughal | The pear-shaped dome, swelling past its drum to a slender neck, about 2r high; a finial goes on top |
 | `sikhDome(r, m, { finialM, petals, ribs })` | sikh | A gurdwara’s dome: a cup of lotus petals, the ribbed onion, a kalash and a gilt umbrella (chhatra) on a rod |
 | `ribbed(dome, n, amount)` | helpers | Presses `n` ribs into any turned shape |
@@ -377,6 +378,11 @@ of the wall, framed by a moulded architrave, with leaves, glazing or a screen at
   Aizawl take the same doors, columns and balustrades, and the Paradesi clock tower its `towerClock`.
 - **Civic and palace fronts** (the Raj's stations, Hazarduari, Falaknuma, Cooch Behar, the
   Viceregal Lodge): `porch`es of paired columns under pediments, `entablature`s, urns and statues.
+- **Courts, offices and colleges**: the domes of the Allahabad and Patna High Courts, the Supreme
+  Court, the Secretariat, Kolkata's GPO, IIT Roorkee, the Indian Institute of Science and the Forest
+  Research Institute are each a `drum` under a `domeShell`, most with a `lantern` on top. The plain
+  walls behind Writers' Building, the Calcutta High Court and the Municipal Corporation Building in
+  Mumbai take their rows of windows from `faceWindows`.
 
 | ![Gothic portal](../img/gothic-door.jpg) | ![Gothic window](../img/gothic-window.jpg) | ![Round window (oculus)](../img/rose-window.jpg) |
 | :---: | :---: | :---: |
@@ -387,9 +393,15 @@ of the wall, framed by a moulded architrave, with leaves, glazing or a screen at
 | Classical door | Corinthian porch under a pediment | Entablature and pediment |
 | ![Balustrade](../img/balustrade.jpg) | ![Classical columns, plain and Corinthian](../img/column.jpg) | ![Gable and lean-to roofs](../img/gable-roof.jpg) |
 | Balustrade | Classical columns, plain and Corinthian | Gable and lean-to roofs |
+| ![Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns](../img/colonial-domes.jpg) | ![Dome shells: round, stilted, tall, shallow](../img/dome-shells.jpg) | ![Windows round a plain block, with sills](../img/face-windows.jpg) |
+| Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns | Dome shells: round, stilted, tall, shallow | Windows round a plain block, with sills |
 
 | Part | File | What it is |
 | --- | --- | --- |
+| `drum(r, h, m, { sides, flare, trim, windows, win, pilasters, columns, base, cornice })` | colonial | The drum under a dome: round or `sides`-sided, round-headed windows on its faces, pilasters (single, or a pair round each corner) or a ring of columns between them, and moulded rings at its foot and top |
+| `domeShell(r, m, { profile, ribs })` | colonial | The shell: `round` (IIT Roorkee), `stilted` (Allahabad, Patna, the Secretariat), `tall` (the Indian Institute of Science) or `shallow` (the Supreme Court’s “sola topi”), from `DOME_SHELLS`; its height is left in `userData.top` |
+| `lantern(r, h, m, { trim, piers, finial })` | colonial | The lantern on a dome’s eye: a moulded foot, an eight-sided body (or dark between eight piers), a cap and a small cupola, with a gilt finial if asked |
+| `faceWindows(w, d, rows, { x, z, pitch, ww, margin, skip, faces, inside, list, sills })` | colonial | The dark windows round a plain block (or, `inside`, round a court), in rows of [sill, height], evenly spaced along each face and out of the `skip` ranges; it fills an instance list, so a building's windows make one `inst()` |
 | `gothicDoor(w, h, { orders, gable, pinnacles })` | colonial | A Gothic portal: pointed arches stepping out one inside another on colonnettes, a studded door under a carved tympanum, and above it a crocketed gable between two pinnacles |
 | `gothicWindow(w, h, { m, trim })` | colonial | A pointed Gothic window in a stone surround: glazing, a mullion dividing it into two lights with their own pointed heads, and a roundel in the head above them |
 | `oculus(R, { m, trim })` | colonial | A round window in a moulded frame, glazed, with a cross of bars and a ring of foils round its rim: the rose window of a church front, the bull’s-eye of a Baroque gable |

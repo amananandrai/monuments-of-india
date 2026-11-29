@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { M, mat, mesh, box, cyl, at, surface, ribbed } from '../helpers.js';
-import { archCurve, jali, mergeByMaterial } from './components.js';
+import { M, mat, mesh, box, cyl, lathe, at, onFace, inst, unitBox, unitCyl, surface, ribbed, finial } from '../helpers.js';
+import { archCurve, jali, mergeByMaterial, windowFrame, columnTrim } from './components.js';
 import { corinthianCapital, gothicPinnacle } from './sculpture.js';
 import { interior, doorLeaves, steps } from './doorways.js';
 
@@ -441,4 +441,123 @@ export function towerClock(d, { ring = CLOCK_RING, dial = CLOCK_DIAL, hand = CLO
   const h1 = box(0.06, r * 0.5, 0.02, hand, 0, 0, 0.15); h1.rotation.z = -0.9; const h2 = box(0.05, r * 0.75, 0.02, hand, 0, 0, 0.16); h2.rotation.z = 2.4;
   g.add(h1, h2);
   return g;
+}
+
+/* ---------- domes of the Raj's courts, offices and colleges ---------- */
+
+// The shells of classical domes, as [radius, height] for a dome 1 in radius at its springing. The
+// open ones stop at the eye a lantern stands on; `tall` and `shallow` close at the crown.
+//   round    a hemisphere a little raised (the Dome at IIT Roorkee, the Forest Research Institute)
+//   stilted  raised on a short vertical foot, rising 1.12 (Allahabad and Patna High Courts, the
+//            Secretariat)
+//   tall     rising 1.32, closed (the Indian Institute of Science)
+//   shallow  rising 0.73, closed: the "sola topi" of the Supreme Court
+export const DOME_SHELLS = {
+  round: [[1, 0], [0.985, 0.18], [0.93, 0.4], [0.82, 0.62], [0.66, 0.8], [0.45, 0.93], [0.22, 1.0], [0.17, 1.02]],
+  stilted: [[1, 0], [0.99, 0.2], [0.93, 0.45], [0.8, 0.7], [0.6, 0.9], [0.36, 1.03], [0.16, 1.09], [0.16, 1.12]],
+  tall: [[1, 0], [0.97, 0.3], [0.86, 0.62], [0.66, 0.92], [0.4, 1.15], [0.16, 1.28], [0, 1.32]],
+  shallow: [[1, 0], [0.984, 0.143], [0.905, 0.333], [0.746, 0.508], [0.524, 0.635], [0.27, 0.706], [0.079, 0.73], [0, 0.733]],
+};
+
+// A dome shell r in radius springing from y = 0, turned from a profile of DOME_SHELLS (or a list
+// of its own points for a dome 1 in radius), with `ribs` pressed into it if asked. It rises r times
+// the profile's last height, which it leaves in userData.top for what stands on it.
+export function domeShell(r, m, { profile = 'round', seg = 48, ribs = 0, rib = 0.03 } = {}) {
+  const pts = (typeof profile === 'string' ? DOME_SHELLS[profile] : profile).map(([x, y]) => [x * r, y * r]);
+  const shell = lathe(pts, m, seg);
+  if (ribs) ribbed(shell, ribs, rib);
+  shell.userData.top = pts[pts.length - 1][1];
+  return shell;
+}
+
+// The drum a dome stands on, r in radius (r + flare at its foot) and h high, on y = 0. Round, or
+// with `sides` faces turned so that one looks along +z. Round-headed windows (windowFrame, in
+// `trim`) go on its faces: `windows` of them (one to each face of a many-sided drum by default),
+// win = { w, h, y, shape, frame, screen, phase }, phase turning them round by that fraction of a
+// bay. Between the windows, `pilasters` = { w, d, pair } (pair: the gap between two of them, 0 for
+// one) or a ring of `columns` = { n, R, r, h, pair, trim } (pair: the angle between the two of a
+// pair) standing clear of it; `base` and `cornice` = [overhang, height] are moulded rings in trim.
+export function drum(r, h, m, { sides = 0, flare = 0, trim = m, windows = sides, win = {}, pilasters = null, columns = null, base = null, cornice = null } = {}) {
+  const g = new THREE.Group(), poly = sides > 0, rb = r + flare, mean = r + flare / 2;
+  const shaft = cyl(r, rb, h, m, 0, 0, 0, poly ? sides : 48);
+  if (poly) shaft.rotation.y = Math.PI / sides;
+  g.add(shaft);
+  const face = poly ? mean * Math.cos(Math.PI / sides) : mean, n = windows;
+  if (n) {
+    const { w = Math.min(1.6, (Math.PI * 2 * mean) / n * 0.35), h: wh = h * 0.6, y = h * 0.16, shape = 'round', frame = Math.min(0.26, w * 0.15), screen = null, phase = 0 } = win;
+    const one = windowFrame(w, wh, trim, { shape, frame, screen });
+    for (let k = 0; k < n; k++) g.add(onFace(at(k ? one.clone() : one, 0, y, 0), ((k + phase) / n) * Math.PI * 2, face + (poly ? 0.02 : 0)));
+  }
+  if (pilasters && n) {
+    const { w = 0.6, d = 0.3, pair = 0, y = h * 0.08, h: ph = h * 0.9 } = pilasters, list = [];
+    for (let k = 0; k < n; k++) {
+      if (poly) {
+        // At the corners: one on each face beside the corner, pair apart round it.
+        const half = mean * Math.sin(Math.PI / sides), a = (k / n) * Math.PI * 2;
+        for (const s of pair ? [-1, 1] : [1]) {
+          const lat = s * (half - (pair ? pair / 2 : 0)), x = Math.sin(a) * (face + d / 2) + Math.cos(a) * lat, z = Math.cos(a) * (face + d / 2) - Math.sin(a) * lat;
+          list.push([x, y, z, w, ph, d, a]);
+        }
+      } else {
+        const b = ((k + 0.5) / n) * Math.PI * 2, da = pair / 2 / mean;
+        for (const e of pair ? [-da, da] : [0]) list.push([Math.sin(b + e) * (mean + d / 3), y, Math.cos(b + e) * (mean + d / 3), w, ph, d, b + e]);
+      }
+    }
+    g.add(inst(unitBox(), list, trim));
+  }
+  if (columns) {
+    const { n: nc = 16, R = mean + 1.2, r: cr = 0.3, h: ch = h, pair = 0, trim: dress = true, phase = 0 } = columns, list = [];
+    for (let k = 0; k < nc; k++) for (const e of pair ? [-pair / 2, pair / 2] : [0]) {
+      const a = ((k + phase) / nc) * Math.PI * 2 + e;
+      list.push([Math.sin(a) * R, 0, Math.cos(a) * R, cr * 2, ch, cr * 2]);
+    }
+    g.add(inst(unitCyl(12), list, trim));
+    if (dress) g.add(columnTrim(list, trim));
+  }
+  if (base) g.add(cyl(rb + base[0], rb + base[0], base[1], trim, 0, 0, 0, 48));
+  if (cornice) g.add(cyl(r + cornice[0], r + cornice[0] * 0.6, cornice[1], trim, 0, h, 0, 48));
+  return g;
+}
+
+// The lantern on a dome's eye, r in radius at its body and on y = 0: a moulded foot, an eight-sided
+// body h high (dark between eight piers if `piers`), a cap and a small cupola, under a `finial`
+// (helpers' gilt one, so many metres high) or a plain knob. About h + 2.2 r high without the finial.
+export function lantern(r, h, m, { trim = m, piers = false, finial: fh = 0, finialM = M.gild } = {}) {
+  const g = new THREE.Group();
+  g.add(cyl(r * 1.45, r * 1.55, 0.3, trim, 0, 0, 0, 16));
+  if (piers) {
+    g.add(cyl(r * 0.75, r * 0.75, h, M.recess, 0, 0.3, 0, 12));
+    for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; g.add(box(r * 0.24, h, r * 0.24, m, Math.sin(a) * r, 0.3, Math.cos(a) * r)); }
+  } else g.add(cyl(r, r * 1.06, h, m, 0, 0.3, 0, 8).rotateY(Math.PI / 8));
+  g.add(cyl(r * 1.4, r * 1.15, 0.22, trim, 0, h + 0.3, 0, 16));
+  const cup = r * 1.12, y = h + 0.52;
+  g.add(at(lathe([[cup, 0], [cup * 0.88, cup * 0.45], [cup * 0.5, cup * 0.82], [cup * 0.12, cup * 1.0], [cup * 0.08, cup * 1.6], [0, cup * 1.7]], trim, 16), 0, y, 0));
+  if (fh) g.add(at(finial(fh, finialM), 0, y + cup * 1.6, 0));
+  return g;
+}
+
+// The windows of a plain block w wide and d deep, centred on (x, z): dark panes just proud of its
+// faces, for inst(unitBox(), list, M.recess). rows = [[sill height, window height], ...]; the panes
+// are ww wide, about `pitch` apart, kept `margin` from each corner and out of the `skip` ranges
+// [[from, to]] along a face (from its middle, left to right as you face it). faces: which of
+// 'front' (+z), 'back', 'left' (-x) and 'right' to fill; `inside` puts them on the inner faces of a
+// court w by d instead. They are pushed onto `list`, which is returned, so that all of a building's
+// windows can go in one instanced mesh; `sills`, if given, collects a sill under each the same way.
+export function faceWindows(w, d, rows, { x = 0, z = 0, pitch = 4, ww = 1.5, margin = pitch / 2, skip = [], faces = ['front', 'back', 'left', 'right'], inside = false, list = [], sills = null } = {}) {
+  const SIDES = { front: [0, w, d], back: [Math.PI, w, d], left: [-Math.PI / 2, d, w], right: [Math.PI / 2, d, w] };
+  for (const f of faces) {
+    const [a0, len, across] = SIDES[f], a = inside ? a0 + Math.PI : a0, out = inside ? -(across / 2 - 0.03) : across / 2 + 0.03;
+    const n = Math.max(1, Math.floor((len - 2 * margin) / pitch + 1e-6) + 1), p = n > 1 ? (len - 2 * margin) / (n - 1) : 0;
+    for (let k = 0; k < n; k++) {
+      const lat = n > 1 ? -len / 2 + margin + k * p : 0;
+      if (skip.some(([s0, s1]) => lat >= s0 && lat <= s1)) continue;
+      // Along the face as seen from outside it: inside a court, left and right swap.
+      const l = inside ? -lat : lat, px = x + Math.sin(a0) * out + Math.cos(a0) * l, pz = z + Math.cos(a0) * out - Math.sin(a0) * l;
+      for (const [y, h] of rows) {
+        list.push([px, y, pz, ww, h, 0.06, a]);
+        if (sills) sills.push([px, y - 0.18, pz, ww + 0.4, 0.18, 0.3, a]);
+      }
+    }
+  }
+  return list;
 }

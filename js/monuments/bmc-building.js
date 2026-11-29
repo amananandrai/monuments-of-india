@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, mat, photo, mesh, box, cyl, lathe, at, onFace, FACES, inst, unitBox, ribbed, finial, ONION } from '../helpers.js';
 import { mergeByMaterial, gableRoof, railing, windowFrame, cuspedArchGeo } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
-import { gothicDoor, gothicWindow, gothicTurret, oculus } from '../parts/colonial.js';
+import { gothicDoor, gothicWindow, gothicTurret, oculus, faceWindows } from '../parts/colonial.js';
 import { gothicPinnacle } from '../parts/sculpture.js';
 import { addDetails } from '../details/bmc-building.js';
 import { detail } from '../detail.js';
@@ -125,7 +125,7 @@ function front() {
 // the arcaded front, a gabled bay half way along, the end pavilion between two domed towers, the
 // plain court side and the roof.
 function wing(L, e) {
-  const { WD, Y, vd } = BM, g = new THREE.Group(), top = Y[3], hz = WD / 2, pw = 11, fl = L - pw, wins = [];
+  const { WD, Y, vd } = BM, g = new THREE.Group(), top = Y[3], hz = WD / 2, pw = 11, fl = L - pw;
   g.add(box(L, top, WD - vd, STONE, 0, 0, -vd / 2), box(L + 0.5, 0.45, WD + 0.5, TRIM, 0, top, 0), at(gableRoof(WD - 1.2, L - 1.4, 5.6, SLATE, { axis: 'x' }), 0, top + 0.45, 0));
   g.add(onFace(storeys(fl), 0, hz, -e * pw / 2));
   // The end pavilion, standing a little forward, and the end of the wing.
@@ -139,8 +139,7 @@ function wing(L, e) {
   const mx = -e * pw / 2;
   g.add(at(gablet(8.8, 6.6, 0.9, STONE), mx, top + 0.45, hz - 0.9), at(gothicWindow(2.2, 3.4, { m: STONE, trim: TRIM }), mx, top + 1.0, hz), at(gothicPinnacle(2.2, TRIM), mx, top + 7, hz - 0.45));
   // The court side: plain windows on three floors.
-  for (let x = -L / 2 + 3; x < L / 2 - 2; x += 4.3) for (const y of Y.slice(0, 3)) wins.push([x, y + 1.6, -hz - 0.03, 1.5, 3.6, 0.06]);
-  g.add(inst(unitBox(), wins, M.recess));
+  g.add(inst(unitBox(), faceWindows(L, WD, Y.slice(0, 3).map((y) => [y + 1.6, 3.6]), { faces: ['back'], pitch: 4.3, margin: 3 }), M.recess));
   return g;
 }
 

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { M, mat, photo, surface, mesh, box, cyl, lathe, at, onFace, inst, unitBox } from '../helpers.js';
-import { mergeByMaterial, chhajja, jali, windowFrame } from '../parts/components.js';
+import { M, mat, photo, surface, mesh, box, cyl, at, onFace, inst, unitBox } from '../helpers.js';
+import { mergeByMaterial, chhajja, jali } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
-import { column, classicalDoor, pediment, oculus } from '../parts/colonial.js';
+import { column, classicalDoor, pediment, oculus, drum, domeShell, lantern } from '../parts/colonial.js';
 import { entablature } from '../parts/sculpture.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/allahabad-high-court.js';
@@ -70,14 +70,10 @@ export function facade(len, ring = true) {
 function dome() {
   const g = new THREE.Group(), r = 5.5;
   g.add(box(14, 2.2, 14, STONE), box(14.6, 0.4, 14.6, LT, 0, 2.2, 0));
-  const drum = cyl(r + 0.3, r + 0.4, 4.2, STONE, 0, 2.6, 0, 8);
-  drum.rotation.y = Math.PI / 8;
-  g.add(drum, cyl(r + 0.9, r + 0.5, 0.5, LT, 0, 6.8, 0, 40), cyl(r + 0.1, r + 0.1, 0.5, STONE, 0, 7.3, 0, 40));
-  for (let k = 0; k < 8; k++) g.add(onFace(at(windowFrame(1.5, 2.6, LT, { shape: 'round', frame: 0.22 }), 0, 3.3, 0), (k / 8) * Math.PI * 2, (r + 0.35) * Math.cos(Math.PI / 8) + 0.02));
-  g.add(at(lathe([[1, 0], [0.99, 0.2], [0.93, 0.45], [0.8, 0.7], [0.6, 0.9], [0.36, 1.03], [0.16, 1.09], [0.16, 1.12]].map(([x, y]) => [x * r, y * r]), LT, 44), 0, 7.8, 0));
-  const ly = 7.8 + r * 1.1;
-  g.add(cyl(1.1, 1.2, 0.3, STONE, 0, ly, 0, 12), cyl(0.75, 0.8, 1.5, STONE, 0, ly + 0.3, 0, 8), cyl(1.1, 0.9, 0.2, LT, 0, ly + 1.8, 0, 12));
-  g.add(at(lathe([[0.9, 0], [0.8, 0.4], [0.5, 0.75], [0.12, 0.95], [0.08, 1.6], [0, 1.9]], LT, 16), 0, ly + 2.0, 0));
+  g.add(at(drum(r + 0.3, 4.2, STONE, { sides: 8, flare: 0.1, trim: LT, win: { w: 1.5, h: 2.6, y: 0.7, frame: 0.22 }, cornice: [0.6, 0.5] }), 0, 2.6, 0));
+  g.add(cyl(r + 0.1, r + 0.1, 0.5, STONE, 0, 7.3, 0, 40));
+  const shell = domeShell(r, LT, { profile: 'stilted', seg: 44 });
+  g.add(at(shell, 0, 7.8, 0), at(lantern(0.75, 1.5, STONE, { trim: LT }), 0, 7.8 + shell.userData.top - 0.06, 0));
   return mergeByMaterial(g);
 }
 

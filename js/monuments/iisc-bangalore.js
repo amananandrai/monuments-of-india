@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { mat, photo, surface, mesh, box, cyl, lathe, hemi, at, onFace, FACES, inst, unitBox } from '../helpers.js';
-import { mergeByMaterial, jali, gableRoof, windowFrame } from '../parts/components.js';
+import { mat, photo, surface, mesh, box, cyl, hemi, at, onFace, FACES, inst, unitBox } from '../helpers.js';
+import { mergeByMaterial, jali, gableRoof } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
-import { oculus } from '../parts/colonial.js';
+import { oculus, drum, domeShell } from '../parts/colonial.js';
 import { addDetails } from '../details/iisc-bangalore.js';
 import { detail } from '../detail.js';
 
@@ -89,17 +89,14 @@ function tower() {
   }
   // Cornice and blocking course, the four corner cupolas, and the dome on its drum.
   g.add(box(s3 + 0.5, 0.4, s3 + 0.5, LT, 0, y3, 0), box(s3 + 1.3, 0.35, s3 + 1.3, LT, 0, y3 + 0.4, 0), box(s3, 0.9, s3, GR, 0, y3 + 0.75, 0));
-  const yr = y3 + 1.65, slits = [], dome = (r) => lathe([[1, 0], [0.97, 0.3], [0.86, 0.62], [0.66, 0.92], [0.4, 1.15], [0.16, 1.28], [0, 1.32]].map(([x, y]) => [x * r, y * r]), LEAD, 24);
+  const yr = y3 + 1.65, slits = [], dome = (r) => domeShell(r, LEAD, { profile: 'tall', seg: 24 });
   for (const x of [-1, 1]) for (const z of [-1, 1]) {
     const cx = x * (s3 / 2 - 1.05), cz = z * (s3 / 2 - 1.05);
     g.add(cyl(0.9, 0.9, 2.0, GR, cx, yr, cz, 8).rotateY(Math.PI / 8), cyl(1.12, 1.12, 0.2, LT, cx, yr + 2.0, cz, 16), at(dome(0.95), cx, yr + 2.2, cz), cyl(0, 0.12, 0.7, LEAD, cx, yr + 3.4, cz, 6));
     for (const a of FACES) slits.push([cx + Math.sin(a) * 0.84, yr + 0.45, cz + Math.cos(a) * 0.84, 0.4, 1.15, 0.06, a]);
   }
   g.add(inst(unitBox(), slits, SHADE));
-  const drum = cyl(2.85, 2.95, 3.4, GR, 0, yr, 0, 8);
-  drum.rotation.y = Math.PI / 8;
-  g.add(drum, cyl(3.25, 3.25, 0.35, LT, 0, yr + 3.4, 0, 32));
-  for (let k = 0; k < 8; k++) g.add(onFace(at(windowFrame(0.9, 2.2, LT, { shape: 'round', frame: 0.16 }), 0, yr + 0.6, 0), (k / 8) * Math.PI * 2, 2.68));
+  g.add(at(drum(2.85, 3.4, GR, { sides: 8, flare: 0.1, trim: LT, win: { w: 0.9, h: 2.2, y: 0.6, frame: 0.16 } }), 0, yr, 0), cyl(3.25, 3.25, 0.35, LT, 0, yr + 3.4, 0, 32));
   const dy = yr + 3.75, dr = 2.95, top = dy + dr * 1.32;
   g.add(at(dome(dr), 0, dy, 0), cyl(0.5, 0.62, 1.1, LEAD, 0, top - 0.1, 0, 12), cyl(0.75, 0.75, 0.15, LEAD, 0, top + 1.0, 0, 12), cyl(0, 0.3, TOP - top - 1.15, LEAD, 0, top + 1.15, 0, 8));
   return mergeByMaterial(g);

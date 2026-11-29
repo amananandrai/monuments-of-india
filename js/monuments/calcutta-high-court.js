@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, mat, mesh, box, at, onFace, FACES, inst, unitBox, surface } from '../helpers.js';
 import { mergeByMaterial, gableRoof, jali } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
-import { gothicWindow, gothicTurret } from '../parts/colonial.js';
+import { gothicWindow, gothicTurret, faceWindows } from '../parts/colonial.js';
 import { addDetails } from '../details/calcutta-high-court.js';
 import { detail } from '../detail.js';
 
@@ -98,12 +98,8 @@ export function buildCalcuttaHighCourt() {
     b.add(at(gableRoof(R - 0.5, D - 2 * PW + 4, RH, SLATE), s * (hx - R / 2), T + 0.45, 0));
   }
   // The court's own walls: bands at the floors and three rows of dark windows.
-  const wins = [], cx = hx - R, cz = hz - R;
-  for (const y of [1.2, 8.4, 15.2]) {
-    for (let x = -cx + 2.4; x < cx; x += 4.6) for (const s of [-1, 1]) wins.push([x, y, s * (cz - 0.03), 1.6, y < 2 ? 4.4 : 3.2, 0.06]);
-    for (let z = -cz + 2.4; z < cz; z += 4.6) for (const s of [-1, 1]) wins.push([s * (cx - 0.03), y, z, 0.06, y < 2 ? 4.4 : 3.2, 1.6]);
-  }
-  b.add(inst(unitBox(), wins, M.recess));
+  const cx = hx - R, cz = hz - R;
+  b.add(inst(unitBox(), faceWindows(2 * cx, 2 * cz, [[1.2, 4.4], [8.4, 3.2], [15.2, 3.2]], { inside: true, pitch: 4.6, margin: 2.4, ww: 1.6 }), M.recess));
   for (const s of [-1, 1]) for (const y of [7, 14, T - 0.5]) b.add(box(2 * cx, 0.4, 0.2, CREAM, 0, y, s * (cz - 0.1)), box(0.2, 0.4, 2 * cz - 0.4, CREAM, s * (cx - 0.1), y, 0));
   // The outer walls between the pavilions, and between the pavilions and the tower.
   const px = hx - PW / 2 + PO, pz = hz - PW / 2 + PO, e = px - PW / 2, t = TW / 2 - 0.4;
