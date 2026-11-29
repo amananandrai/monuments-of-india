@@ -4,7 +4,7 @@ import { templeDoorway, templePorch, grandStair } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { nandi } from '../parts/animals.js';
 import { crossLegged, hold, attribute } from '../parts/figures.js';
-import { mountainRing } from '../parts/terrain.js';
+import { mountainRing, braidedRiver, glacier, COUNTRY } from '../parts/terrain.js';
 import { addDetails } from '../details/kedarnath-temple.js';
 import { townHouses, houseRow } from '../parts/realism.js';
 
@@ -71,9 +71,11 @@ export function buildKedarnath() {
   const g = new THREE.Group(), f = new THREE.Group(), R = rng(9);
   g.add(f);
   // The glacial valley: Mandakini river, meadow and the Kedarnath massif behind
-  g.add(box(240, 0.2, 240, SLOPE), box(14, 0.4, 260, M.river, 70, 0, 0));
+  g.add(box(240, 0.2, 240, SLOPE), braidedRiver(Array.from({ length: 40 }, (_, k) => [70 + 9 * Math.sin(k * 0.33), -270 + k * 20]), { width: 30, y: 0.24 }));
+  // The Chorabari glacier at the head of the valley, where the Mandakini rises from its snout.
+  g.add(glacier(Array.from({ length: 14 }, (_, k) => [70 + 14 * Math.sin(k * 0.4), -480 + k * 16]), { width: 80, y: 0.5 }));
   // The Kedar peaks: a ring of rock walls under snow (js/parts/terrain.js).
-  g.add(mountainRing({ inner: 420, outer: 760, h: 250, vary: 70, snow: 165, rock: ['#7d7a74', '#6e6b66', '#8a867f'], cover: '#6f7550', steep: 0.82, aspect: 1.2 }));
+  g.add(mountainRing({ inner: 420, outer: 760, h: 250, vary: 70, snow: 165, ...COUNTRY.himalaya, sharp: 1, aspect: 1.2 }));
 
   // The pilgrim town along the approach (js/parts/realism.js): lodges, dharamshalas and shops
   // packed close on both sides of the stone path that runs south from the Nandi, facing it, two

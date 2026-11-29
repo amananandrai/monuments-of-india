@@ -251,6 +251,14 @@ the browser, so they are heavier than the rest of the kit.
 | :---: | :---: | :---: |
 | Boulder hills | Cold desert with a braided river | Shore with surf |
 
+| ![Dunes](../img/dunes.jpg) | ![High Himalaya](../img/himalaya.jpg) | ![Aravalli ridges](../img/aravalli.jpg) |
+| :---: | :---: | :---: |
+| Desert dunes | High Himalaya with a glacier | Aravalli ridges |
+
+| ![River flat and sandbanks](../img/river-flat.jpg) | ![Paddy and canal](../img/paddy.jpg) |   |
+| :---: | :---: | :---: |
+| River sand flat and sandbanks | Paddy fields and a canal |   |
+
 From `js/parts/terrain.js`: ground as one height-field mesh, in place of cones and domes. A
 monument on a hill writes a height function (`hillY(x, z)`, `ridge(x, z)`), passes it to
 `heightField`, and stands its walls and trees on the same function, so nothing floats or sinks.
@@ -277,6 +285,14 @@ Rules for a building on a hill:
 | `terrainMaterial({ rock, cover, steep, band, snow })` | The terrain surface as a material for any mesh: a cliff's wall, a quarried face |
 | `mountainRing({ inner, outer, h, snow })` | A ring of mountains round a valley, snow above `snow` metres |
 | `COUNTRY.boulder`, `COUNTRY.coldDesert`, `COUNTRY.shore` | Colours for a kind of country, to spread into `heightField` or `mountainRing`: Hampi's tawny granite, the bare banded mountains of Ladakh and Spiti, a sandy shore |
+| `COUNTRY.dunes`, `COUNTRY.himalaya`, `COUNTRY.aravalli` | More colour sets: the open sand of the Thar (no rock, wind ripples), the grey walls and alpine turf of the high Himalaya, the dry quartzite ridges of the Aravallis |
+| `dunes(x, z, { h, len, wind })` | A height to add to a site's own: long dune crests across the wind, a gentle back and a steep slip face to each |
+| `ridges(x, z, { h, gap, strike })` | A height to add to a site's own: long parallel hills, one behind another, as the Aravallis run |
+| `mountainRing({ ..., sharp })` | `sharp` (0 to 1) draws a ring's crests up into the peaks of the high Himalaya |
+| `glacier(pts, { width })` | A tongue of ice down a valley with stripes of dark moraine, ending in a snout |
+| `riverFlat(w, z0, { side, level, inland })`, `sandbanks(spots)` | The far bank of a great river: the wide flat of sand and silt it leaves at low water, and low shoals in the stream (`COUNTRY.riverbank`) |
+| `paddy(w, d, { cell, seed })` | A block of wet rice fields between earth bunds: some flooded, some young, some full green, some ripening |
+| `canal(pts, { width })` | A canal or backwater channel between two low banks |
 | `tors(x, z, { cell, h })` | A height to add to a site's own: the ground heaved into whalebacks of bare rock, as granite country is |
 | `boulders(spots, { color, heap, squat })` | Heaps of rounded boulders at `[x, z, radius, ground]`, lesser ones leaning on each great one and some with one balanced on top; dark and squat, the wave-worn rocks of a shore |
 | `braidedRiver(pts, { width, n })`, `ribbon(pts, w, y, m)` | A river parting and joining in channels over a bed of gravel, as the Indus and the Spiti run; and the strip it is made of |
