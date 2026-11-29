@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { M, mat, mesh, surface, photo, inst, rng } from '../helpers.js';
+import { M, mat, mesh, box, surface, photo, inst, rng, unitBox, unitHemi } from '../helpers.js';
 import { detail } from '../detail.js';
 
 // Terrain as one heightfield mesh, coloured by height and slope: the shared part for hills,
@@ -135,6 +135,8 @@ export const COUNTRY = {
   himalaya: { rock: ['#7d7a74', '#6a6763', '#8c8881'], cover: '#6f7550', steep: 0.84, band: 22 },
   // The Aravallis: old, dry, worn ridges of quartzite under thorn scrub.
   aravalli: { rock: ['#8a7a5c', '#7d6f55', '#978767'], cover: '#8d8a58', steep: 0.8, band: 10 },
+  // The bed of a great river of the plains: pale grey-buff silt and sand, no rock.
+  riverbank: { rock: ['#b5aa8e', '#b5aa8e', '#b5aa8e'], cover: '#c3b898', steep: 0, band: 6 },
 };
 
 // Dunes: a height to add to a site's own. Long crests lie across the wind (which blows along
@@ -290,5 +292,49 @@ export function surf(edge, { n = 3, sea = 0.3, gap = 12 } = {}) {
     });
     g.add(ribbon(out, 2.6 + k * 1.2, sea + 0.07 + k * 0.01, FOAM, { wobble: 1.5 + k * 1.5, wave: 31 + k * 13, phase: k * 1.7 }));
   }
+  return g;
+}
+
+/* ---------- rivers of the plains, and wet fields ---------- */
+
+// The far bank of a great river: the wide flat of sand and silt it leaves at low water, as the
+// Ganga does opposite the ghats of Varanasi. A beach (above) in the river's colours: the water's
+// edge along x at z = z0, the river on its `side`, the flat rising to `level` and running `inland`.
+export function riverFlat(w, z0, { side = -1, sea = 0.3, level = sea + 1.1, inland = 260, out = 50, ...opts } = {}) {
+  return beach(w, z0, { side, sea, level, inland, out, ...COUNTRY.riverbank, ...opts });
+}
+// Sandbanks in a river, at [x, z, length, width, turn]: low shoals just clear of the water, long
+// in the line of the current. sea: the river's level.
+let shoalM = null;
+export function sandbanks(spots, { sea = 0.3 } = {}) {
+  shoalM = shoalM || terrainMaterial(COUNTRY.riverbank);
+  return inst(unitHemi(detail.low ? 10 : 18), spots.map(([x, z, len = 80, wd = 22, ry = 0]) => [x, sea - 0.12, z, len, 0.55, wd, ry]), shoalM);
+}
+
+// Paddy: a block of wet rice fields w by d, centred, on y. Small fields between low earth bunds,
+// no two alike: some just flooded and mirroring the sky, some in young rice, some full green, some
+// ripening yellow. cell: about the length of a field.
+const BUND = mat('#6d5b40', 0.95), FLOOD = surface(mat('#62725a', 0.18, 0, { envMapIntensity: 1 }), 'none');
+const RICE = [mat('#7fa647', 0.9), mat('#5f8a3c', 0.9), mat('#a5a55a', 0.9)];
+export function paddy(w, d, { cell = 30, seed = 1, y = 0 } = {}) {
+  const g = new THREE.Group(), R = rng(seed), nx = Math.max(1, Math.round(w / cell)), nz = Math.max(1, Math.round(d / (cell * 0.7))), cw = w / nx, cd = d / nz;
+  const rice = [[], [], []], bunds = [];
+  g.add(box(w, 0.08, d, FLOOD, 0, y, 0));
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const k = Math.floor(R() * 4), h = 0.1 + 0.25 * R();
+    if (k < 3) rice[k].push([-w / 2 + (i + 0.5) * cw, y + 0.08, -d / 2 + (j + 0.5) * cd, cw - 1.1, h, cd - 1.1]);
+  }
+  for (let i = 0; i <= nx; i++) bunds.push([-w / 2 + i * cw, y, 0, 0.9, 0.42, d + 0.9]);
+  for (let j = 0; j <= nz; j++) bunds.push([0, y, -d / 2 + j * cd, w + 0.9, 0.4, 0.9]);
+  rice.forEach((list, k) => { if (list.length) g.add(inst(unitBox(), list, RICE[k])); });
+  g.add(inst(unitBox(), bunds, BUND));
+  return g;
+}
+// A canal or backwater channel along the points [x, z]: still water `width` across between two
+// low earth banks. Plant its banks with palms from the same points.
+export function canal(pts, { width = 12, y = 0.1, water = M.river } = {}) {
+  const g = new THREE.Group(), off = (o) => pts.map(([x, z], k) => { const [ax, az] = pts[Math.max(0, k - 1)], [bx, bz] = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(bx - ax, bz - az) || 1; return [x - ((bz - az) / l) * o, z + ((bx - ax) / l) * o]; });
+  g.add(ribbon(pts, width, y, water));
+  for (const sd of [-1, 1]) g.add(ribbon(off(sd * (width / 2 + 1)), 2.4, y + 0.3, BUND));
   return g;
 }

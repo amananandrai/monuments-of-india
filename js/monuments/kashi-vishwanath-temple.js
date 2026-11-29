@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { riverFlat, sandbanks } from '../parts/terrain.js';
 import { M, mat, box, at, rng, onFace, archPanel, guldasta, sheet, chhatri, surface } from '../helpers.js';
 import { townHouses } from '../parts/realism.js';
 import { detail } from '../detail.js';
@@ -49,6 +50,9 @@ export function buildKashiVishwanath() {
   g.add(f);
   // The Ganga and the ghats at the foot of the Kashi Vishwanath Corridor
   g.add(sheet(600, 200, M.river, 0, 0.3, 214), box(300, 0.2, 200, M.path, 0, 0, -10));
+  // The far bank: no city, only the wide flat of sand and silt the river leaves at low water,
+  // and sandbanks off it (js/parts/terrain.js).
+  g.add(riverFlat(2600, 298, { inland: 420, out: 46, n: detail.low ? 50 : 110 }), sandbanks([[-150, 262, 130, 24, 0.06], [90, 250, 90, 18, -0.08], [330, 268, 150, 26, 0.04], [-420, 255, 110, 20, -0.05]]));
   for (let k = 0; k < 9; k++) g.add(box(120, 9 - k, 3, SHADE, 0, 0, 90 + k * 3));
   // The ghats run on along the river either side, and the old city crowds down to them.
   for (const s of [-1, 1]) for (let k = 0; k < 9; k++) g.add(box(90, 9 - k, 3, k % 3 ? SHADE : CHUNAR, s * 105, 0, 90 + k * 3));

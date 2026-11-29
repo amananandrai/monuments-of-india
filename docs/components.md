@@ -315,3 +315,7 @@ million triangles on desktops (`STATUES` in `js/detail.js`).
 | ![Dunes](../img/dunes.jpg) | ![High Himalaya](../img/himalaya.jpg) | ![Aravalli ridges](../img/aravalli.jpg) |
 | :---: | :---: | :---: |
 | Desert dunes | High Himalaya with a glacier | Aravalli ridges |
+
+| ![River flat and sandbanks](../img/river-flat.jpg) | ![Paddy and canal](../img/paddy.jpg) |   |
+| :---: | :---: | :---: |
+| River sand flat and sandbanks | Paddy fields and a canal |   |

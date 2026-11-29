@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paddy, canal } from '../parts/terrain.js';
 import { M, mat, box, at, sheet, surface, rng, inst, unitBox } from '../helpers.js';
 import { mergeByMaterial, railing, jali } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -18,6 +19,11 @@ import { P, LIME, LATERITE, TILE, TEAK, ridgeRoof } from '../monuments/cheraman-
 export function addDetails(f, g) {
   const { W, D, B } = P, STONE = surface(mat('#d6d2c6', 0.8), 'paving'), CLOTH = mat('#2f7a4a', 0.9), GREY = mat('#8d8a80', 0.9);
   g.add(box(420, 0.06, 420, M.grass, 0, -0.06, 0));
+  // Kodungallur lies among backwaters: wet rice fields either side of the mosque's compound, and
+  // behind it a canal between low banks lined with coconut palms (js/parts/terrain.js).
+  for (const sx of [-1, 1]) g.add(at(paddy(380, 460, { seed: sx > 0 ? 4 : 7 }), sx * 400, 0, -20));
+  const cut = Array.from({ length: 61 }, (_, k) => [-600 + k * 20, -232 + 7 * Math.sin(k * 0.35)]);
+  g.add(canal(cut, { width: 14 }), trees(cut.filter((_, k) => k % 2 === 0).flatMap(([x, z], k) => [[x, z + 12 + (k % 3)], [x + 7, z - 12 - (k % 2) * 2]]), { kind: 'palm', seed: 12 }));
   const X = 40, zf = D / 2 + 44, zb = -D / 2 - 26;
   // The campus's paths and yard, paved in stone, and the road in front.
   g.add(box(2 * X - 1, 0.04, zf - zb - 1, M.path, 0, 0, (zf + zb) / 2));
