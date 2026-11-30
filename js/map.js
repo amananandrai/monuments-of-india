@@ -7,6 +7,16 @@ export const TYPES = {
   civic: 'Civic & engineering',
 };
 
+// One hand-drawn silhouette per type, on a 24-unit square: a curved temple spire, a battlemented
+// gate, a domed tomb and a pedimented hall. Doorways are cut out (even-odd fill).
+export const GLYPHS = {
+  sacred: 'M12 1.2 13.2 4.4C16.3 7 17.8 11 17.8 16V16.6H21V22H3V16.6H6.2V16C6.2 11 7.7 7 10.8 4.4ZM10.2 22V18.6A1.8 1.8 0 0 1 13.8 18.6V22Z',
+  fort: 'M2.5 22V5H6.6V8H10V5H14V8H17.4V5H21.5V22ZM9.2 22V16.2A2.8 2.8 0 0 1 14.8 16.2V22Z',
+  memorial: 'M11.2 1.2H12.8V4.3C16.6 5.2 19 8.6 19 12.2 19 13.4 18.7 14.4 18.1 15.2H21.5V22H2.5V15.2H5.9C5.3 14.4 5 13.4 5 12.2 5 8.6 7.4 5.2 11.2 4.3ZM10 22V19.2L12 17 14 19.2V22Z',
+  civic: 'M12 2 22 8.4V10.2H2V8.4ZM4 11.8H7.2V18H4ZM10.4 11.8H13.6V18H10.4ZM16.8 11.8H20V18H16.8ZM2 19.4H22V22H2Z',
+};
+const glyphSvg = (k) => `<svg class="glyph t-${k}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${GLYPHS[k]}"/></svg>`;
+
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}) => {
   const e = document.createElementNS(NS, tag);
@@ -24,10 +34,10 @@ export function createMap(root, items, { onSelect }) {
     </svg>
     <div class="maphead">
       <h2>Explore by map</h2>
-      <p>Select a pin to open its 3D model. Numbered pins group monuments that sit close together; select one to zoom in.</p>
+      <p>Select a symbol to open its 3D model. Numbered pins group monuments that sit close together; select one to zoom in.</p>
       <button type="button" class="btn" id="map-reset" hidden>Show all of India</button>
     </div>
-    <ul class="legend">${Object.entries(TYPES).map(([k, v]) => `<li><span class="dot t-${k}"></span>${v}</li>`).join('')}</ul>
+    <ul class="legend">${Object.entries(TYPES).map(([k, v]) => `<li>${glyphSvg(k)}${v}</li>`).join('')}</ul>
     <div class="maptip" role="tooltip" hidden></div>`;
   const svg = root.querySelector('svg');
   const pinsG = svg.querySelector('.pins');
@@ -95,9 +105,9 @@ export function createMap(root, items, { onSelect }) {
   }
 
   function render() {
-    const s = pxPerUnit(), R = 7 / s, labelled = full.w / vb.w > 3;
+    const s = pxPerUnit(), R = 7 / s, G = 19 / s, labelled = full.w / vb.w > 3;
     pinsG.replaceChildren();
-    const cs = clusters(17 / s), fs = 12.5 / s;
+    const cs = clusters(19 / s), fs = 12.5 / s;
     const labelText = (c) => (c.members.length === 1 ? c.members[0].m.name : c.members.map((q) => q.m.name).join(' · '));
     // A label goes on the left of its pin when another pin sits where it would run on the right.
     const leftSide = (c) => {
@@ -113,15 +123,22 @@ export function createMap(root, items, { onSelect }) {
         'aria-label': single ? `${m.name}, ${m.place}` : `${c.members.length} monuments: ${c.members.map((q) => q.m.name).join(', ')}. Zoom in`,
       });
       g.dataset.ids = c.members.map((q) => q.m.id).join(' ');
-      g.appendChild(el('circle', { cx: c.x, cy: c.y, r: single ? R : R * 1.55 }));
-      if (!single) {
+      if (single) {
+        // An unseen disc keeps the whole symbol, doorway included, easy to point at.
+        g.appendChild(el('circle', { cx: c.x, cy: c.y, r: G * 0.6, class: 'hit' }));
+        g.appendChild(el('path', {
+          d: GLYPHS[m.type] || GLYPHS.civic, 'fill-rule': 'evenodd', class: 'glyph',
+          transform: `translate(${c.x - G / 2} ${c.y - G / 2}) scale(${G / 24})`,
+        }));
+      } else {
+        g.appendChild(el('circle', { cx: c.x, cy: c.y, r: R * 1.55 }));
         const t = el('text', { x: c.x, y: c.y, 'font-size': 11 / s, dy: '0.36em', 'text-anchor': 'middle' });
         t.textContent = c.members.length;
         g.appendChild(t);
       }
       // Zoomed in, there is room to name each pin.
       if (labelled) {
-        const off = R * (single ? 1.7 : 2.3), left = leftSide(c);
+        const off = R * (single ? 2 : 2.3), left = leftSide(c);
         const t = el('text', { x: c.x + (left ? -off : off), y: c.y, 'font-size': fs, dy: '0.35em', class: 'pin-label', 'text-anchor': left ? 'end' : 'start' });
         t.textContent = labelText(c);
         g.appendChild(t);

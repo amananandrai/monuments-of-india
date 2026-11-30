@@ -480,14 +480,17 @@ details.facts ul {
 .map-svg .claim { stroke: none; }
 .map-svg .outline { fill: none; stroke: var(--outline); stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
 .pin { cursor: pointer; outline: none; }
-.pin circle { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
-.pin.t-sacred circle { fill: var(--t-sacred); }
-.pin.t-fort circle { fill: var(--t-fort); }
-.pin.t-memorial circle { fill: var(--t-memorial); }
-.pin.t-civic circle { fill: var(--t-civic); }
+.pin circle, .pin .glyph { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
+.pin .glyph { stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
+.pin .hit { fill: transparent; stroke: none; }
+.pin.t-sacred .glyph, .glyph.t-sacred { fill: var(--t-sacred); }
+.pin.t-fort .glyph, .glyph.t-fort { fill: var(--t-fort); }
+.pin.t-memorial .glyph, .glyph.t-memorial { fill: var(--t-memorial); }
+.pin.t-civic .glyph, .glyph.t-civic { fill: var(--t-civic); }
 .pin.cluster circle { fill: var(--fg); }
 .pin.cluster text:not(.pin-label) { fill: var(--bg); font-family: var(--font-body); font-weight: 600; pointer-events: none; }
-.pin:hover circle, .pin:focus-visible circle, .pin.hl circle { stroke: var(--accent); stroke-width: 3.2; }
+.pin:hover circle:not(.hit), .pin:focus-visible circle:not(.hit), .pin.hl circle:not(.hit) { stroke: var(--accent); stroke-width: 3.2; }
+.pin:hover .glyph, .pin:focus-visible .glyph, .pin.hl .glyph { stroke: var(--accent); stroke-width: 4.5; }
 .pin .pin-label {
   fill: var(--fg);
   font-family: var(--font-body);
@@ -531,11 +534,7 @@ details.facts ul {
   font-size: 12.5px;
 }
 .legend li { display: flex; align-items: center; gap: 8px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.dot.t-sacred { background: var(--t-sacred); }
-.dot.t-fort { background: var(--t-fort); }
-.dot.t-memorial { background: var(--t-memorial); }
-.dot.t-civic { background: var(--t-civic); }
+.legend .glyph { width: 15px; height: 15px; flex: none; }
 .maptip {
   position: absolute;
   max-width: 260px;
