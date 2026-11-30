@@ -480,14 +480,18 @@ details.facts ul {
 .map-svg .claim { stroke: none; }
 .map-svg .outline { fill: none; stroke: var(--outline); stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
 .pin { cursor: pointer; outline: none; }
-.pin circle { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
-.pin.t-sacred circle { fill: var(--t-sacred); }
-.pin.t-fort circle { fill: var(--t-fort); }
-.pin.t-memorial circle { fill: var(--t-memorial); }
-.pin.t-civic circle { fill: var(--t-civic); }
+.pin circle, .pin .glyph { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
+.pin .glyph { stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
+.pin .hit { fill: transparent; stroke: none; }
+.glyph { fill: var(--muted); }
+.pin.t-sacred .glyph, .glyph.t-sacred { fill: var(--t-sacred); }
+.pin.t-fort .glyph, .glyph.t-fort { fill: var(--t-fort); }
+.pin.t-memorial .glyph, .glyph.t-memorial { fill: var(--t-memorial); }
+.pin.t-civic .glyph, .glyph.t-civic { fill: var(--t-civic); }
 .pin.cluster circle { fill: var(--fg); }
 .pin.cluster text:not(.pin-label) { fill: var(--bg); font-family: var(--font-body); font-weight: 600; pointer-events: none; }
-.pin:hover circle, .pin:focus-visible circle, .pin.hl circle { stroke: var(--accent); stroke-width: 3.2; }
+.pin:hover circle:not(.hit), .pin:focus-visible circle:not(.hit), .pin.hl circle:not(.hit) { stroke: var(--accent); stroke-width: 3.2; }
+.pin:hover .glyph, .pin:focus-visible .glyph, .pin.hl .glyph { stroke: var(--accent); stroke-width: 4.5; }
 .pin .pin-label {
   fill: var(--fg);
   font-family: var(--font-body);
@@ -519,10 +523,7 @@ details.facts ul {
   left: 16px;
   bottom: 16px;
   margin: 0;
-  padding: 10px 14px;
-  list-style: none;
-  display: grid;
-  gap: 4px 14px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
@@ -530,12 +531,18 @@ details.facts ul {
   -webkit-backdrop-filter: blur(10px);
   font-size: 12.5px;
 }
+.legend summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.legend ul { margin: 6px 0 2px; padding: 0; list-style: none; display: grid; gap: 4px 14px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.dot.t-sacred { background: var(--t-sacred); }
-.dot.t-fort { background: var(--t-fort); }
-.dot.t-memorial { background: var(--t-memorial); }
-.dot.t-civic { background: var(--t-civic); }
+.legend .glyph { width: 15px; height: 15px; flex: none; }
+.legend .sep { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 .maptip {
   position: absolute;
   max-width: 260px;
@@ -551,9 +558,31 @@ details.facts ul {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  z-index: 5;
 }
-.maptip strong { font-weight: 600; }
-.maptip span { color: var(--muted); }
+.maptip.is-card { width: 240px; padding: 0 0 10px; overflow: hidden; }
+.maptip.is-card > :not(.tip-img) { padding: 0 12px; }
+.maptip .tip-img { aspect-ratio: 16 / 9; margin-bottom: 8px; background: var(--active); }
+.maptip .tip-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.maptip .tip-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.maptip .glyph { width: 13px; height: 13px; flex: none; }
+.maptip .tip-name { font-weight: 600; font-size: 14px; }
+.maptip .tip-name span { color: var(--accent); font-weight: 500; font-size: 13px; }
+.maptip .tip-place, .maptip .tip-meta { color: var(--muted); }
+.maptip .tip-meta { font-size: 12px; }
+.maptip.is-card .tip-place { margin-bottom: 4px; }
+.maptip ul { margin: 4px 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.maptip li { display: flex; align-items: center; gap: 7px; }
 
 @media (max-width: 760px) {
   .side-toggle { display: none; }
@@ -618,7 +647,9 @@ details.facts ul {
   .maphead { right: 12px; top: 12px; max-width: 46%; padding: 8px 12px; }
   .maphead h2 { font-size: 18px; }
   .maphead p { display: none; }
-  .legend { left: 12px; bottom: 12px; grid-template-columns: repeat(2, auto); }
+  .legend { left: 12px; bottom: 12px; }
+  .legend ul { grid-template-columns: repeat(2, auto); }
+  .legend .sep { margin-top: 0; padding-top: 0; border-top: 0; }
   /* The stage stacks the model above the plaque, so the details never cover the monument. */
   .app { height: 100dvh; }
   .stage { display: flex; flex-direction: column; }

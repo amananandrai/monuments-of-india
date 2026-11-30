@@ -120,6 +120,7 @@ js/monuments/<id>.js        one file per monument: the masses
 js/details/<id>.js          one file per monument: finer architecture and the setting
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
+assets/thumbs               the same pictures, small, for the map's tooltip
 docs/, img/                 the guides, and a picture of every shared part
 monuments.md                all 225 monuments by state (generated)
 tools/                      headless checks and picture tools

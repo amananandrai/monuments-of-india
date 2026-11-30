@@ -7,6 +7,36 @@ export const TYPES = {
   civic: 'Civic & engineering',
 };
 
+// Hand-drawn silhouettes on a 24-unit square. One per type: a curved temple spire, a battlemented
+// gate, a domed tomb and a pedimented hall; and eight a monument can ask for with `sym`: a mosque
+// between its minarets, a church under its cross, a gurudwara's three domes, a Jain temple's
+// cluster of spires under a flag, a stepped monastery under a flared roof, a stupa with its
+// parasol, a figure on a pedestal and an arched bridge. Doorways are cut out
+// (even-odd fill).
+export const GLYPHS = {
+  sacred: 'M12 1.2 13.2 4.4C16.3 7 17.8 11 17.8 16V16.6H21V22H3V16.6H6.2V16C6.2 11 7.7 7 10.8 4.4ZM10.2 22V18.6A1.8 1.8 0 0 1 13.8 18.6V22Z',
+  fort: 'M2.5 22V5H6.6V8H10V5H14V8H17.4V5H21.5V22ZM9.2 22V16.2A2.8 2.8 0 0 1 14.8 16.2V22Z',
+  memorial: 'M11.2 1.2H12.8V4.3C16.6 5.2 19 8.6 19 12.2 19 13.4 18.7 14.4 18.1 15.2H21.5V22H2.5V15.2H5.9C5.3 14.4 5 13.4 5 12.2 5 8.6 7.4 5.2 11.2 4.3ZM10 22V19.2L12 17 14 19.2V22Z',
+  civic: 'M12 2 22 8.4V10.2H2V8.4ZM4 11.8H7.2V18H4ZM10.4 11.8H13.6V18H10.4ZM16.8 11.8H20V18H16.8ZM2 19.4H22V22H2Z',
+  mosque: 'M4.3 1.6 6 5.2V22H2.6V5.2ZM19.7 1.6 21.4 5.2V22H18V5.2ZM7.4 22V15.5H8.2C7.6 14.7 7.3 13.8 7.3 12.9 7.3 10.3 9.2 8.3 11.3 7.5V4.8H12.7V7.5C14.8 8.3 16.7 10.3 16.7 12.9 16.7 13.8 16.4 14.7 15.8 15.5H16.6V22ZM10.6 22V19.4L12 17.8 13.4 19.4V22Z',
+  church: 'M11.3 1H12.7V2.4H14.2V3.8H12.7V5.9L17.5 10.6V14.5H21V22H3V14.5H6.5V10.6L11.3 5.9V3.8H9.8V2.4H11.3ZM10.4 22V17.6A1.6 1.6 0 0 1 13.6 17.6V22Z',
+  gurudwara: 'M2.5 13.5H3A2 2 0 0 1 7 13.5H7.9C7.2 12.6 7 11.7 7 10.8 7 8.2 9.5 6.4 11.4 5.6V2.6H12.6V5.6C14.5 6.4 17 8.2 17 10.8 17 11.7 16.8 12.6 16.1 13.5H17A2 2 0 0 1 21 13.5H21.5V22H2.5ZM10.4 22V18.4A1.6 1.6 0 0 1 13.6 18.4V22Z',
+  jain: 'M2.5 22V16.5H3.5C3.5 13.4 4.4 11 6 9 6.9 10.1 7.6 11.4 8 12.8 8.3 9.3 9.4 6.3 11.5 4V0.8H12.4L15.8 1.9 12.4 3V3.9C14.5 6.2 15.7 9.3 16 12.8 16.4 11.4 17.1 10.1 18 9 19.6 11 20.5 13.4 20.5 16.5H21.5V22ZM10.4 22V18.6A1.6 1.6 0 0 1 13.6 18.6V22Z',
+  monastery: 'M2 22V15.6H4.5V10.8H7.5V7.8H4.6L7.6 5.4H10.6L12 2 13.4 5.4H16.4L19.4 7.8H16.5V10.8H19.5V15.6H22V22ZM10.6 22V18.2H13.4V22Z',
+  stupa: 'M2 22V19H4A8 8 0 0 1 10.3 11.18V8.6H11.4V7.4H7.6A4.4 3.6 0 0 1 16.4 7.4H12.6V8.6H13.7V11.18A8 8 0 0 1 20 19H22V22Z',
+  statue: 'M12 1.4A2.6 2.6 0 1 1 12 6.6 2.6 2.6 0 1 1 12 1.4ZM9 7.8H15L16.2 17H7.8ZM5 18.4H19V22H5Z',
+  bridge: 'M1 5H23V8.2H22V19.5H18.6V13.6A2.45 2.45 0 0 0 13.7 13.6V19.5H10.3V13.6A2.45 2.45 0 0 0 5.4 13.6V19.5H2V8.2H1Z',
+};
+// What the tooltip calls one monument of each kind.
+const KIND = {
+  sacred: 'Temple or shrine', fort: 'Fort or palace', memorial: 'Tomb or memorial', civic: 'Civic or engineering work',
+  mosque: 'Mosque', church: 'Church', gurudwara: 'Gurudwara', jain: 'Jain temple', monastery: 'Monastery', stupa: 'Stupa', statue: 'Statue', bridge: 'Bridge',
+};
+const SYMBOLS = { mosque: 'Mosques', church: 'Churches', gurudwara: 'Gurudwaras', jain: 'Jain temples', monastery: 'Monasteries', stupa: 'Stupas', statue: 'Statues', bridge: 'Bridges' };
+// A symbol as a small picture: `k` names the shape and `type` the colour (none: grey).
+const glyphSvg = (k, type = k in TYPES ? k : '') => `<svg class="glyph${type ? ` t-${type}` : ''}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${GLYPHS[k] || GLYPHS.civic}"/></svg>`;
+const symbolOf = (m) => (GLYPHS[m.sym] ? m.sym : m.type);
+
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}) => {
   const e = document.createElementNS(NS, tag);
@@ -24,10 +54,10 @@ export function createMap(root, items, { onSelect }) {
     </svg>
     <div class="maphead">
       <h2>Explore by map</h2>
-      <p>Select a pin to open its 3D model. Numbered pins group monuments that sit close together; select one to zoom in.</p>
+      <p>Select a symbol to open its 3D model. Numbered pins group monuments that sit close together; select one to zoom in.</p>
       <button type="button" class="btn" id="map-reset" hidden>Show all of India</button>
     </div>
-    <ul class="legend">${Object.entries(TYPES).map(([k, v]) => `<li><span class="dot t-${k}"></span>${v}</li>`).join('')}</ul>
+    <details class="legend"${matchMedia('(max-width: 760px)').matches ? '' : ' open'}><summary>Symbols</summary><ul>${Object.entries(TYPES).map(([k, v]) => `<li>${glyphSvg(k)}${v}</li>`).join('')}${Object.entries(SYMBOLS).map(([k, v], i) => `<li${i ? '' : ' class="sep"'}>${glyphSvg(k)}${v}</li>`).join('')}</ul></details>
     <div class="maptip" role="tooltip" hidden></div>`;
   const svg = root.querySelector('svg');
   const pinsG = svg.querySelector('.pins');
@@ -95,9 +125,9 @@ export function createMap(root, items, { onSelect }) {
   }
 
   function render() {
-    const s = pxPerUnit(), R = 7 / s, labelled = full.w / vb.w > 3;
+    const s = pxPerUnit(), R = 7 / s, G = 19 / s, labelled = full.w / vb.w > 3;
     pinsG.replaceChildren();
-    const cs = clusters(17 / s), fs = 12.5 / s;
+    const cs = clusters(19 / s), fs = 12.5 / s;
     const labelText = (c) => (c.members.length === 1 ? c.members[0].m.name : c.members.map((q) => q.m.name).join(' · '));
     // A label goes on the left of its pin when another pin sits where it would run on the right.
     const leftSide = (c) => {
@@ -113,15 +143,22 @@ export function createMap(root, items, { onSelect }) {
         'aria-label': single ? `${m.name}, ${m.place}` : `${c.members.length} monuments: ${c.members.map((q) => q.m.name).join(', ')}. Zoom in`,
       });
       g.dataset.ids = c.members.map((q) => q.m.id).join(' ');
-      g.appendChild(el('circle', { cx: c.x, cy: c.y, r: single ? R : R * 1.55 }));
-      if (!single) {
+      if (single) {
+        // An unseen disc keeps the whole symbol, doorway included, easy to point at.
+        g.appendChild(el('circle', { cx: c.x, cy: c.y, r: G * 0.6, class: 'hit' }));
+        g.appendChild(el('path', {
+          d: GLYPHS[m.sym] || GLYPHS[m.type] || GLYPHS.civic, 'fill-rule': 'evenodd', class: 'glyph',
+          transform: `translate(${c.x - G / 2} ${c.y - G / 2}) scale(${G / 24})`,
+        }));
+      } else {
+        g.appendChild(el('circle', { cx: c.x, cy: c.y, r: R * 1.55 }));
         const t = el('text', { x: c.x, y: c.y, 'font-size': 11 / s, dy: '0.36em', 'text-anchor': 'middle' });
         t.textContent = c.members.length;
         g.appendChild(t);
       }
       // Zoomed in, there is room to name each pin.
       if (labelled) {
-        const off = R * (single ? 1.7 : 2.3), left = leftSide(c);
+        const off = R * (single ? 2 : 2.3), left = leftSide(c);
         const t = el('text', { x: c.x + (left ? -off : off), y: c.y, 'font-size': fs, dy: '0.35em', class: 'pin-label', 'text-anchor': left ? 'end' : 'start' });
         t.textContent = labelText(c);
         g.appendChild(t);
@@ -140,28 +177,56 @@ export function createMap(root, items, { onSelect }) {
     resetBtn.hidden = vb.w >= full.w - 0.5;
   }
 
+  const div = (cls, text) => { const d = document.createElement('div'); d.className = cls; if (text) d.textContent = text; return d; };
+  // One monument: its picture, kind, names, place and a line or two of facts. A cluster: a list.
   function showTip(c, x, y) {
-    const names = c.members.map((q) => q.m.name);
-    tip.innerHTML = '';
-    const strong = document.createElement('strong');
-    const small = document.createElement('span');
+    tip.replaceChildren();
+    tip.classList.toggle('is-card', c.members.length === 1);
     if (c.members.length === 1) {
-      strong.textContent = names[0];
-      small.textContent = c.members[0].m.place;
+      const m = c.members[0].m;
+      // The picture's frame is there from the start, so the card does not jump when it arrives.
+      const frame = div('tip-img'), img = new Image();
+      img.alt = '';
+      img.addEventListener('load', () => frame.appendChild(img));
+      img.addEventListener('error', () => frame.remove());
+      img.src = `assets/thumbs/${m.id}.jpg`;
+      const kind = div('tip-kind');
+      kind.innerHTML = glyphSvg(symbolOf(m), m.type);
+      kind.append(KIND[symbolOf(m)] || '');
+      const name = div('tip-name', m.name);
+      if (m.local) {
+        const local = document.createElement('span');
+        local.lang = m.lang || '';
+        local.textContent = m.local;
+        name.append(' ', local);
+      }
+      tip.append(frame, kind, name, div('tip-place', m.place), div('tip-meta', [m.built, m.style].filter(Boolean).join(' · ')));
+      if (m.stat) tip.append(div('tip-meta', `${m.stat[0]}: ${m.stat[1]}`));
     } else {
-      strong.textContent = `${names.length} monuments`;
-      small.textContent = names.slice(0, 5).join(', ') + (names.length > 5 ? ` and ${names.length - 5} more` : '');
+      const MAX = 8, ms = c.members.map((q) => q.m);
+      tip.append(div('tip-name', `${ms.length} monuments`));
+      const ul = document.createElement('ul');
+      for (const m of ms.slice(0, MAX)) {
+        const li = document.createElement('li');
+        li.innerHTML = glyphSvg(symbolOf(m), m.type);
+        li.append(m.name);
+        ul.appendChild(li);
+      }
+      tip.append(ul);
+      if (ms.length > MAX) tip.append(div('tip-meta', `and ${ms.length - MAX} more`));
+      tip.append(div('tip-meta', 'Select to zoom in'));
     }
-    tip.append(strong, small);
     tip.hidden = false;
     moveTip(x, y);
   }
+  // Beside the pointer: on its right, or on its left where the right has no room.
   function moveTip(x, y) {
     if (tip.hidden) return;
-    const r = root.getBoundingClientRect();
-    const left = Math.min(x - r.left + 14, r.width - tip.offsetWidth - 8);
-    const top = Math.max(8, Math.min(y - r.top - tip.offsetHeight / 2, r.height - tip.offsetHeight - 8));
-    tip.style.left = `${Math.max(8, left)}px`;
+    const r = root.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x - r.left + 14;
+    if (left + w > r.width - 8) left = x - r.left - 14 - w;
+    const top = Math.max(8, Math.min(y - r.top - h / 2, r.height - h - 8));
+    tip.style.left = `${Math.max(8, Math.min(left, r.width - w - 8))}px`;
     tip.style.top = `${top}px`;
   }
   function hideTip() { tip.hidden = true; }
