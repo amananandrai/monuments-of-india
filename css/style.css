@@ -523,10 +523,7 @@ details.facts ul {
   left: 16px;
   bottom: 16px;
   margin: 0;
-  padding: 10px 14px;
-  list-style: none;
-  display: grid;
-  gap: 4px 14px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
@@ -534,6 +531,15 @@ details.facts ul {
   -webkit-backdrop-filter: blur(10px);
   font-size: 12.5px;
 }
+.legend summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.legend ul { margin: 6px 0 2px; padding: 0; list-style: none; display: grid; gap: 4px 14px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .legend .glyph { width: 15px; height: 15px; flex: none; }
 .legend .sep { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
@@ -619,7 +625,8 @@ details.facts ul {
   .maphead { right: 12px; top: 12px; max-width: 46%; padding: 8px 12px; }
   .maphead h2 { font-size: 18px; }
   .maphead p { display: none; }
-  .legend { left: 12px; bottom: 12px; grid-template-columns: repeat(2, auto); }
+  .legend { left: 12px; bottom: 12px; }
+  .legend ul { grid-template-columns: repeat(2, auto); }
   .legend .sep { margin-top: 0; padding-top: 0; border-top: 0; }
   /* The stage stacks the model above the plaque, so the details never cover the monument. */
   .app { height: 100dvh; }
