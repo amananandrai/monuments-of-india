@@ -1,5 +1,6 @@
 # Redraws the home view of a monument when that monument's own code changes, and commits the
-# picture (assets/views/<id>.png) and the state list (monuments.md).
+# picture (assets/views/<id>.png), its small copy for the map's tooltip (assets/thumbs/<id>.jpg)
+# and the state list (monuments.md).
 #
 # What starts it:
 # - a push to main, or a pull request, that changes a monument's own file: js/monuments/<name>.js
@@ -122,6 +123,19 @@ jobs:
             node shoot-views.mjs --size 800x450 --out ../assets/views $IDS
           fi
 
+      - name: Shrink them for the map's tooltip
+        if: steps.changed.outputs.all == 'true' || steps.changed.outputs.ids != ''
+        working-directory: tools
+        env:
+          ALL: ${{ steps.changed.outputs.all }}
+          IDS: ${{ steps.changed.outputs.ids }}
+        run: |
+          if [ "$ALL" = true ]; then
+            node make-thumbs.mjs
+          else
+            node make-thumbs.mjs $IDS
+          fi
+
       - name: Rewrite the state list
         working-directory: tools
         run: node update-gallery.mjs
@@ -132,7 +146,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/views monuments.md
+          git add assets/views assets/thumbs monuments.md
           if git diff --staged --quiet; then
             echo "Pictures and list already match the models."
             exit 0

@@ -558,9 +558,31 @@ details.facts ul {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  z-index: 5;
 }
-.maptip strong { font-weight: 600; }
-.maptip span { color: var(--muted); }
+.maptip.is-card { width: 240px; padding: 0 0 10px; overflow: hidden; }
+.maptip.is-card > :not(.tip-img) { padding: 0 12px; }
+.maptip .tip-img { aspect-ratio: 16 / 9; margin-bottom: 8px; background: var(--active); }
+.maptip .tip-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.maptip .tip-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.maptip .glyph { width: 13px; height: 13px; flex: none; }
+.maptip .tip-name { font-weight: 600; font-size: 14px; }
+.maptip .tip-name span { color: var(--accent); font-weight: 500; font-size: 13px; }
+.maptip .tip-place, .maptip .tip-meta { color: var(--muted); }
+.maptip .tip-meta { font-size: 12px; }
+.maptip.is-card .tip-place { margin-bottom: 4px; }
+.maptip ul { margin: 4px 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.maptip li { display: flex; align-items: center; gap: 7px; }
 
 @media (max-width: 760px) {
   .side-toggle { display: none; }

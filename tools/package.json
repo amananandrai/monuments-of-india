@@ -11,6 +11,7 @@
     "registry": "node check-registry.mjs",
     "check": "node check-all.mjs",
     "views": "node shoot-views.mjs",
+    "thumbs": "node make-thumbs.mjs",
     "components": "node shoot-components.mjs",
     "gallery": "node update-gallery.mjs"
   },
