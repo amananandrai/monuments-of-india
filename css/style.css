@@ -483,6 +483,7 @@ details.facts ul {
 .pin circle, .pin .glyph { stroke: var(--pin-ring); stroke-width: 1.6; vector-effect: non-scaling-stroke; transition: stroke 0.15s; }
 .pin .glyph { stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
 .pin .hit { fill: transparent; stroke: none; }
+.glyph { fill: var(--muted); }
 .pin.t-sacred .glyph, .glyph.t-sacred { fill: var(--t-sacred); }
 .pin.t-fort .glyph, .glyph.t-fort { fill: var(--t-fort); }
 .pin.t-memorial .glyph, .glyph.t-memorial { fill: var(--t-memorial); }
@@ -535,6 +536,7 @@ details.facts ul {
 }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .legend .glyph { width: 15px; height: 15px; flex: none; }
+.legend .sep { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 .maptip {
   position: absolute;
   max-width: 260px;
@@ -618,6 +620,7 @@ details.facts ul {
   .maphead h2 { font-size: 18px; }
   .maphead p { display: none; }
   .legend { left: 12px; bottom: 12px; grid-template-columns: repeat(2, auto); }
+  .legend .sep { margin-top: 0; padding-top: 0; border-top: 0; }
   /* The stage stacks the model above the plaque, so the details never cover the monument. */
   .app { height: 100dvh; }
   .stage { display: flex; flex-direction: column; }

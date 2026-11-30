@@ -7,14 +7,20 @@ export const TYPES = {
   civic: 'Civic & engineering',
 };
 
-// One hand-drawn silhouette per type, on a 24-unit square: a curved temple spire, a battlemented
-// gate, a domed tomb and a pedimented hall. Doorways are cut out (even-odd fill).
+// Hand-drawn silhouettes on a 24-unit square. One per type: a curved temple spire, a battlemented
+// gate, a domed tomb and a pedimented hall; and three a monument can ask for with `sym`: a mosque
+// between its minarets, a figure on a pedestal and an arched bridge. Doorways are cut out
+// (even-odd fill).
 export const GLYPHS = {
   sacred: 'M12 1.2 13.2 4.4C16.3 7 17.8 11 17.8 16V16.6H21V22H3V16.6H6.2V16C6.2 11 7.7 7 10.8 4.4ZM10.2 22V18.6A1.8 1.8 0 0 1 13.8 18.6V22Z',
   fort: 'M2.5 22V5H6.6V8H10V5H14V8H17.4V5H21.5V22ZM9.2 22V16.2A2.8 2.8 0 0 1 14.8 16.2V22Z',
   memorial: 'M11.2 1.2H12.8V4.3C16.6 5.2 19 8.6 19 12.2 19 13.4 18.7 14.4 18.1 15.2H21.5V22H2.5V15.2H5.9C5.3 14.4 5 13.4 5 12.2 5 8.6 7.4 5.2 11.2 4.3ZM10 22V19.2L12 17 14 19.2V22Z',
   civic: 'M12 2 22 8.4V10.2H2V8.4ZM4 11.8H7.2V18H4ZM10.4 11.8H13.6V18H10.4ZM16.8 11.8H20V18H16.8ZM2 19.4H22V22H2Z',
+  mosque: 'M4.3 1.6 6 5.2V22H2.6V5.2ZM19.7 1.6 21.4 5.2V22H18V5.2ZM7.4 22V15.5H8.2C7.6 14.7 7.3 13.8 7.3 12.9 7.3 10.3 9.2 8.3 11.3 7.5V4.8H12.7V7.5C14.8 8.3 16.7 10.3 16.7 12.9 16.7 13.8 16.4 14.7 15.8 15.5H16.6V22ZM10.6 22V19.4L12 17.8 13.4 19.4V22Z',
+  statue: 'M12 1.4A2.6 2.6 0 1 1 12 6.6 2.6 2.6 0 1 1 12 1.4ZM9 7.8H15L16.2 17H7.8ZM5 18.4H19V22H5Z',
+  bridge: 'M1 5H23V8.2H22V19.5H18.6V13.6A2.45 2.45 0 0 0 13.7 13.6V19.5H10.3V13.6A2.45 2.45 0 0 0 5.4 13.6V19.5H2V8.2H1Z',
 };
+const SYMBOLS = { mosque: 'Mosques', statue: 'Statues', bridge: 'Bridges' };
 const glyphSvg = (k) => `<svg class="glyph t-${k}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${GLYPHS[k]}"/></svg>`;
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -37,7 +43,7 @@ export function createMap(root, items, { onSelect }) {
       <p>Select a symbol to open its 3D model. Numbered pins group monuments that sit close together; select one to zoom in.</p>
       <button type="button" class="btn" id="map-reset" hidden>Show all of India</button>
     </div>
-    <ul class="legend">${Object.entries(TYPES).map(([k, v]) => `<li>${glyphSvg(k)}${v}</li>`).join('')}</ul>
+    <ul class="legend">${Object.entries(TYPES).map(([k, v]) => `<li>${glyphSvg(k)}${v}</li>`).join('')}${Object.entries(SYMBOLS).map(([k, v], i) => `<li${i ? '' : ' class="sep"'}>${glyphSvg(k)}${v}</li>`).join('')}</ul>
     <div class="maptip" role="tooltip" hidden></div>`;
   const svg = root.querySelector('svg');
   const pinsG = svg.querySelector('.pins');
@@ -127,7 +133,7 @@ export function createMap(root, items, { onSelect }) {
         // An unseen disc keeps the whole symbol, doorway included, easy to point at.
         g.appendChild(el('circle', { cx: c.x, cy: c.y, r: G * 0.6, class: 'hit' }));
         g.appendChild(el('path', {
-          d: GLYPHS[m.type] || GLYPHS.civic, 'fill-rule': 'evenodd', class: 'glyph',
+          d: GLYPHS[m.sym] || GLYPHS[m.type] || GLYPHS.civic, 'fill-rule': 'evenodd', class: 'glyph',
           transform: `translate(${c.x - G / 2} ${c.y - G / 2}) scale(${G / 24})`,
         }));
       } else {
