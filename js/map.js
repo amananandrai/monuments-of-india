@@ -8,8 +8,9 @@ export const TYPES = {
 };
 
 // Hand-drawn silhouettes on a 24-unit square. One per type: a curved temple spire, a battlemented
-// gate, a domed tomb and a pedimented hall; and three a monument can ask for with `sym`: a mosque
-// between its minarets, a figure on a pedestal and an arched bridge. Doorways are cut out
+// gate, a domed tomb and a pedimented hall; and five a monument can ask for with `sym`: a mosque
+// between its minarets, a church under its cross, a gurudwara's three domes, a figure on a
+// pedestal and an arched bridge. Doorways are cut out
 // (even-odd fill).
 export const GLYPHS = {
   sacred: 'M12 1.2 13.2 4.4C16.3 7 17.8 11 17.8 16V16.6H21V22H3V16.6H6.2V16C6.2 11 7.7 7 10.8 4.4ZM10.2 22V18.6A1.8 1.8 0 0 1 13.8 18.6V22Z',
@@ -17,10 +18,12 @@ export const GLYPHS = {
   memorial: 'M11.2 1.2H12.8V4.3C16.6 5.2 19 8.6 19 12.2 19 13.4 18.7 14.4 18.1 15.2H21.5V22H2.5V15.2H5.9C5.3 14.4 5 13.4 5 12.2 5 8.6 7.4 5.2 11.2 4.3ZM10 22V19.2L12 17 14 19.2V22Z',
   civic: 'M12 2 22 8.4V10.2H2V8.4ZM4 11.8H7.2V18H4ZM10.4 11.8H13.6V18H10.4ZM16.8 11.8H20V18H16.8ZM2 19.4H22V22H2Z',
   mosque: 'M4.3 1.6 6 5.2V22H2.6V5.2ZM19.7 1.6 21.4 5.2V22H18V5.2ZM7.4 22V15.5H8.2C7.6 14.7 7.3 13.8 7.3 12.9 7.3 10.3 9.2 8.3 11.3 7.5V4.8H12.7V7.5C14.8 8.3 16.7 10.3 16.7 12.9 16.7 13.8 16.4 14.7 15.8 15.5H16.6V22ZM10.6 22V19.4L12 17.8 13.4 19.4V22Z',
+  church: 'M11.3 1H12.7V2.4H14.2V3.8H12.7V5.9L17.5 10.6V14.5H21V22H3V14.5H6.5V10.6L11.3 5.9V3.8H9.8V2.4H11.3ZM10.4 22V17.6A1.6 1.6 0 0 1 13.6 17.6V22Z',
+  gurudwara: 'M2.5 13.5H3A2 2 0 0 1 7 13.5H7.9C7.2 12.6 7 11.7 7 10.8 7 8.2 9.5 6.4 11.4 5.6V2.6H12.6V5.6C14.5 6.4 17 8.2 17 10.8 17 11.7 16.8 12.6 16.1 13.5H17A2 2 0 0 1 21 13.5H21.5V22H2.5ZM10.4 22V18.4A1.6 1.6 0 0 1 13.6 18.4V22Z',
   statue: 'M12 1.4A2.6 2.6 0 1 1 12 6.6 2.6 2.6 0 1 1 12 1.4ZM9 7.8H15L16.2 17H7.8ZM5 18.4H19V22H5Z',
   bridge: 'M1 5H23V8.2H22V19.5H18.6V13.6A2.45 2.45 0 0 0 13.7 13.6V19.5H10.3V13.6A2.45 2.45 0 0 0 5.4 13.6V19.5H2V8.2H1Z',
 };
-const SYMBOLS = { mosque: 'Mosques', statue: 'Statues', bridge: 'Bridges' };
+const SYMBOLS = { mosque: 'Mosques', church: 'Churches', gurudwara: 'Gurudwaras', statue: 'Statues', bridge: 'Bridges' };
 const glyphSvg = (k) => `<svg class="glyph t-${k}" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${GLYPHS[k]}"/></svg>`;
 
 const NS = 'http://www.w3.org/2000/svg';
