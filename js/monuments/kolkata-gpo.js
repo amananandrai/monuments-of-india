@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, box, cyl, lathe, at, onFace, inst, unitBox, latheStripes, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -104,8 +105,8 @@ export function buildKolkataGpo() {
   b.add(onFace(wing(L, 1), 0, F, -c), onFace(wing(L, -1), Math.PI / 2, F, c));
   // The block in the angle of the wings (the sorting halls), a little lower, and the flat roofs.
   const iw = far + F - WD;
-  b.add(box(iw, T - 2.5, iw, WHITE, -far + iw / 2, 0, -far + iw / 2), box(iw - 1, 0.3, iw - 1, ROOF, -far + iw / 2, T - 2.5, -far + iw / 2));
-  b.add(box(far + F - 2, 0.2, WD - 2.4, ROOF, (F - far) / 2 - 0.4, T + 0.04, F - WD / 2 - 0.6), box(WD - 2.4, 0.2, far + F - 2, ROOF, F - WD / 2 - 0.6, T + 0.06, (F - far) / 2 - 0.4));
+  b.add(part('hall', box(iw, T - 2.5, iw, WHITE, -far + iw / 2, 0, -far + iw / 2), box(iw - 1, 0.3, iw - 1, ROOF, -far + iw / 2, T - 2.5, -far + iw / 2)));
+  b.add(part('hall', box(far + F - 2, 0.2, WD - 2.4, ROOF, (F - far) / 2 - 0.4, T + 0.04, F - WD / 2 - 0.6), box(WD - 2.4, 0.2, far + F - 2, ROOF, F - WD / 2 - 0.6, T + 0.06, (F - far) / 2 - 0.4)));
   // The corner behind the rotunda, joining the two wings.
   b.add(box(X0 + F - 3.4, T, X0 + F - 3.4, WHITE, (F - 3.4 - X0) / 2, 0, (F - 3.4 - X0) / 2));
   b.add(rotunda());

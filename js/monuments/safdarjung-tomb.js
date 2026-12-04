@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onFace, FACES, finial, chhatri } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails, STONE, bulbousDome } from '../details/safdarjung-tomb.js';
@@ -14,7 +15,7 @@ export function buildSafdarjung() {
   g.add(box(30, 14, 12, Rd, 0, 0, 85), onFace(iwan(9, 11, { m: Rd, trim: Bf, shade: STONE.redLight, depth: 1.8, frame: 1.6, top: 1.8 }), 0, 91));
   // Arcaded plinth: arched cells 1.3 m deep, each with a door at its back
   const cd = 1.3;
-  f.add(box(60 - 2 * cd, 8, 60 - 2 * cd, Rd), box(61, 0.6, 61, Bf, 0, 7.6));
+  f.add(part('plinth', box(60 - 2 * cd, 8, 60 - 2 * cd, Rd), box(61, 0.6, 61, Bf, 0, 7.6)));
   for (const a of FACES) f.add(onFace(arcadeSkin(a === 0 || a === Math.PI ? 60 : 60 - 2 * cd, 7.6, cellRow(9, 6.2, 0.6, 3.8, 6), cd, Rd, { trim: Bf }), a, 30 - cd));
   // The tomb: buff-framed iwans, polygonal corner towers and the bulbous dome of buff marble
   const P = 8;

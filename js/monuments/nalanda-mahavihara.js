@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, rng, inst, unitBox, surface, cyl, hemi } from '../helpers.js';
 import { addDetails } from '../details/nalanda-mahavihara.js';
 
@@ -58,11 +59,11 @@ export function buildNalanda() {
   const t = new THREE.Group();
   let y = 0, w = 40;
   for (let i = 0; i < 5; i++) {
-    t.add(box(w, 5, w, i % 2 ? BRICK_DARK : BRICK, 0, y));
+    t.add(part('stupa', box(w, 5, w, i % 2 ? BRICK_DARK : BRICK, 0, y)));
     y += 5;
     w -= 6;
   }
-  for (const x of [-1, 1]) for (const z of [-1, 1]) t.add(box(7, 9 + R() * 4, 7, BRICK, x * 17, 0, z * 17));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) t.add(part('stupa', box(7, 9 + R() * 4, 7, BRICK, x * 17, 0, z * 17)));
   for (let k = 0; k < 12; k++) t.add(box(10, (k + 1) * 2, 2.2, BRICK, 0, 0, 20 + 26 - k * 2.2));
   t.add(box(8, 3.4, 8, BRICK, -1, y, 0), box(4, 2, 5, BRICK_DARK, 1.5, y + 3.4, 1));
   f.add(at(t, 20, 0, 10));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, surface, mesh, box, cyl, at, onFace, FACES, inst, unitBox } from '../helpers.js';
 import { mergeByMaterial, windowFrame, gableRoof } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -115,9 +116,9 @@ export function buildForestResearchInstitute() {
     d.add(box(MW, h + 1, R - 1.2 + 1.4, BRICK, s * xm, PL, FZ + 1.4 - 1.2 - (R + 0.2) / 2), at(pavilion(MW, h + 1, false), s * xm, PL, FZ + 1.4));
     d.add(onFace(at(facade(D - R, !detail.low), 0, PL, 0), s * Math.PI / 2, hx, s * R / 2));
     // The end pavilion, a storey higher than the cloisters and forward of them.
-    d.add(box(EW, ET - PL, R + EP - 1.2, BRICK, s * ex, PL, FZ + EP - 1.2 - (R + EP - 1.2) / 2), box(EW + 1.5, PL, EP + 1, STONE, s * ex, 0, FZ + EP / 2));
+    d.add(part('pavilion', box(EW, ET - PL, R + EP - 1.2, BRICK, s * ex, PL, FZ + EP - 1.2 - (R + EP - 1.2) / 2), box(EW + 1.5, PL, EP + 1, STONE, s * ex, 0, FZ + EP / 2)));
     d.add(at(pavilion(EW, ET - PL, true), s * ex, PL, FZ + EP));
-    d.add(box(EW + 0.8, 0.5, R + EP - 1, STONE, s * ex, ET - 0.5, FZ + EP - 1.3 - (R + EP - 1.2) / 2));
+    d.add(part('pavilion', box(EW + 0.8, 0.5, R + EP - 1, STONE, s * ex, ET - 0.5, FZ + EP - 1.3 - (R + EP - 1.2) / 2)));
   }
   d.add(onFace(at(facade(W - 2 * vd, !detail.low), 0, PL, 0), Math.PI, hz));
 

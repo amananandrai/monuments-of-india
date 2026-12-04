@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, photo, box, cyl, at, onFace, FACES, archWall, chhatri, finial, inst, unitBox } from '../helpers.js';
 import { mergeByMaterial, chhajja, merlons, lotusDome, mughalChhatri } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -82,7 +83,7 @@ export function buildCharbagh() {
   const pc = new THREE.Group(), pw = 24, ph = 7.4;
   for (const x of [-8, 0, 8]) pc.add(at(archWall(8, ph, 1.2, x ? 5 : 5.8, x ? 5.8 : 6.4, true, RED), x, 0, PORCH - 0.6));
   for (const s of [-1, 1]) for (const z of [2.45, 7.05]) pc.add(at(archWall(4.6, ph, 1.2, 3.2, 5.6, true, RED), s * (pw / 2 - 0.6), 0, z + 0.05).rotateY(Math.PI / 2));
-  pc.add(box(pw + 0.8, 0.5, PORCH + 0.4, WHITE, 0, ph, PORCH / 2), box(pw, 0.8, PORCH, RED, 0, ph + 0.5, PORCH / 2), at(chhajja(pw + 0.4, 1.2, 0.45, 0.12, WHITE), 0, ph - 0.1, PORCH + 0.02));
+  pc.add(part('tower', box(pw + 0.8, 0.5, PORCH + 0.4, WHITE, 0, ph, PORCH / 2), box(pw, 0.8, PORCH, RED, 0, ph + 0.5, PORCH / 2), at(chhajja(pw + 0.4, 1.2, 0.45, 0.12, WHITE), 0, ph - 0.1, PORCH + 0.02)));
   pc.add(at(merlons(pw - 0.2, 0.7, 0.8, 0.3, WHITE), 0, ph + 1.3, PORCH - 0.2));
   for (const s of [-1, 1]) {
     const m = merlons(PORCH - 0.4, 0.7, 0.8, 0.3, WHITE); m.rotation.y = Math.PI / 2;

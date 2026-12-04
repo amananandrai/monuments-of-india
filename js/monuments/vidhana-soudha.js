@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, box, cyl, lathe, at, onFace, FACES, inst, unitBox, kalash } from '../helpers.js';
 import { mergeByMaterial, chhajja, chhajjaRing, jali, carved, windowFrame } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -161,7 +162,7 @@ export function buildVidhanaSoudha() {
     f.add(at(mergeByMaterial(l), 0, ly, DZ));
   }
   // A small domed kiosk on each corner of the base.
-  for (const x of [-9.8, 9.8]) for (const z of [-9.8, 9.8]) d.add(cyl(1.5, 1.6, 1.6, GR, x, by + 2.8, z, 8), at(soudhaDome(1.6), x, by + 4.4, z));
+  for (const x of [-9.8, 9.8]) for (const z of [-9.8, 9.8]) d.add(part('pavilion', cyl(1.5, 1.6, 1.6, GR, x, by + 2.8, z, 8), at(soudhaDome(1.6), x, by + 4.4, z)));
   f.add(at(mergeByMaterial(d), 0, 0, DZ));
 
   addDetails(f, g);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, FACES, chhatri, inst, unitBox, surface } from '../helpers.js';
 import { grandStair } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, railing, jharokha, banglaRoof } from '../parts/components.js';
@@ -76,14 +77,14 @@ export function buildTakhtSriPatnaSahib() {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const t = new THREE.Group(), th = 4.8;
     t.add(arcadeStorey(tw, th, 1, W, { trim: Ws, fill: 'shutters', sill: 1.2, aw: 1.7, ah: 2.8, dp: 0.3 }), eave(tw, th, 1, W, 1.1));
-    t.add(box(tw + 0.2, 0.5, tw + 0.2, W, 0, th, 0), parapetDomes(tw + 0.2, th + 0.5, 5, W, 0.27), cyl(3.1, 3.1, 0.9, W, 0, th + 0.5, 0, 24));
+    t.add(part('tower', box(tw + 0.2, 0.5, tw + 0.2, W, 0, th, 0), parapetDomes(tw + 0.2, th + 0.5, 5, W, 0.27), cyl(3.1, 3.1, 0.9, W, 0, th + 0.5, 0, 24)));
     t.add(at(lotusDome(3.5, W), 0, th + 1.4, 0));
     f.add(at(t, sx * tc, T, sz * tc));
   }
   // The pavilion at the middle of the front: three arches under a bangla roof, a small dome at
   // either end of it.
   const pv = new THREE.Group();
-  pv.add(box(7, 3.2, 2.2, W, 0, 0, -1.6), arcadeSkin(7, 3.2, cellRow(3, 2.1, 0.1, 1.4, 2.5), 0.5, W, { trim: Ws, fill: 'room' }), box(7.5, 0.25, 3.3, W, 0, 3.2, -1.1));
+  pv.add(part('pavilion', box(7, 3.2, 2.2, W, 0, 0, -1.6), arcadeSkin(7, 3.2, cellRow(3, 2.1, 0.1, 1.4, 2.5), 0.5, W, { trim: Ws, fill: 'room' }), box(7.5, 0.25, 3.3, W, 0, 3.2, -1.1)));
   pv.add(at(banglaRoof(7.2, 3, 1.3, W), 0, 3.5, -2.6));
   for (const x of [-4.4, 4.4]) pv.add(at(chhatri(0.75, 2.6, W), x, 0, -1));
   f.add(at(pv, 0, T, S / 2 - 1.2));
@@ -91,7 +92,7 @@ export function buildTakhtSriPatnaSahib() {
   const s1 = 13.4, h1 = 6, s2 = 10.6, h2 = 4.6;
   f.add(at(arcadeStorey(s1, h1, 3, W, { trim: Ws, fill: 'room', sill: 1.4, aw: 1.8, ah: 3, dp: 0.4 }), 0, T, 0), eave(s1, T + h1, 1.2, W));
   y = T + h1;
-  f.add(box(s1 + 0.2, 0.4, s1 + 0.2, W, 0, y, 0));
+  f.add(part('tower', box(s1 + 0.2, 0.4, s1 + 0.2, W, 0, y, 0)));
   for (const a of FACES) f.add(onFace(at(railing(s1 - 2, 0.85, 0.12, W, 1.6), 0, y + 0.4, 0), a, s1 / 2 - 0.05));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) f.add(at(chhatri(0.8, 3, W), sx * (s1 / 2 - 0.7), y + 0.4, sz * (s1 / 2 - 0.7)));
   // The outside stair up the front of the tower to that terrace, with its railing.

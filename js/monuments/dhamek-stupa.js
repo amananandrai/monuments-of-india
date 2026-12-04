@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, rng, inst, unitBox, onFace, surface } from '../helpers.js';
 import { addDetails } from '../details/dhamek-stupa.js';
 
@@ -19,10 +20,10 @@ export function buildDhamek() {
   }
   g.add(inst(unitBox(), walls, RUIN));
   // The stupa: a carved stone drum with eight projecting faces, and the brick cylinder above it
-  f.add(cyl(15, 15.5, 1.2, STONE, 0, 0, 0, 48), cyl(14, 14, 11, STONE, 0, 1.2, 0, 48));
+  f.add(part('stupa', cyl(15, 15.5, 1.2, STONE, 0, 0, 0, 48), cyl(14, 14, 11, STONE, 0, 1.2, 0, 48)));
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2;
-    f.add(onFace(box(5, 9, 1.4, STONE, 0, 2), a, 14), onFace(box(2.4, 2.6, 0.3, M.recess, 0, 6), a, 14.75));
+    f.add(part('stupa', onFace(box(5, 9, 1.4, STONE, 0, 2), a, 14), onFace(box(2.4, 2.6, 0.3, M.recess, 0, 6), a, 14.75)));
     // The carved register across each face, 3 cm proud so it never shares a plane with the stone.
     f.add(onFace(box(4.6, 0.55, 0.06, BAND, 0, 2.6), a, 14.76));
   }

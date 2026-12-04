@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, mesh, box, cyl, at, onFace, FACES, inst, unitBox, surface, onionDome, finial, latheStripes, ONION } from '../helpers.js';
 import { mergeByMaterial, windowFrame, beltCourse, gableRoof, arcadeScreen } from '../parts/components.js';
 import { GLASS, cutSlab, headRing, column, oculus } from '../parts/colonial.js';
@@ -144,9 +145,9 @@ export function buildSenateHouseChennai() {
   const hx = L / 2, hz = D / 2, b = new THREE.Group(), tx = hx + TW / 2 - 1.2, tz = hz - TW / 2 + TP;
   g.add(box(L + 2 * TW - 1.8, P, D + 2 * PD + 0.6, STONE, 0, 0, 0));
   // The hall: its walls banded in stone, a bracketed cornice, and the steep tiled roof.
-  b.add(box(L, H, D, BRICK), beltCourse(L, D, 0, 1.0, 0.14, STONE), beltCourse(L, D, H - 0.5, 0.5, 0.3, STONE), box(L + 1.2, 0.22, D + 1.6, STONE, 0, H, 0));
+  b.add(part('hall', box(L, H, D, BRICK), beltCourse(L, D, 0, 1.0, 0.14, STONE), beltCourse(L, D, H - 0.5, 0.5, 0.3, STONE), box(L + 1.2, 0.22, D + 1.6, STONE, 0, H, 0)));
   banding(b, L, D, 10.4, H - 1, 1.4);
-  b.add(at(gableRoof(D + 1.4, L - 0.6, RH, TILE, { axis: 'x' }), 0, H + 0.22, 0), box(L - 0.4, 0.35, 0.5, STONE, 0, H + RH + 0.1, 0));
+  b.add(part('hall', at(gableRoof(D + 1.4, L - 0.6, RH, TILE, { axis: 'x' }), 0, H + 0.22, 0), box(L - 0.4, 0.35, 0.5, STONE, 0, H + RH + 0.1, 0)));
   const br = [], cl = L - 2 * (TW - 1.2);
   for (const s of [-1, 1]) {
     // Clerestory lights over the porch roof, and the doors behind its arches.

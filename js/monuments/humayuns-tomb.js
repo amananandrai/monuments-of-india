@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onFace, FACES, finial, chhatri, chamferPrism, persianDome } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/humayuns-tomb.js';
@@ -11,11 +12,11 @@ export function buildHumayun() {
   // Arcaded plinth: a ring of arched cells 1.4 m deep, the stairs rising between them in the middle
   // of each side.
   const P = 6.5, S = 48, cd0 = 1.4;
-  f.add(box(96 - 2 * cd0, P, 96 - 2 * cd0, Rd), box(97, 0.6, 97, Mb, 0, P - 0.6, 0));
+  f.add(part('plinth', box(96 - 2 * cd0, P, 96 - 2 * cd0, Rd), box(97, 0.6, 97, Mb, 0, P - 0.6, 0)));
   for (const a of FACES) {
     const len = a === 0 || a === Math.PI ? 96 : 96 - 2 * cd0;
     f.add(onFace(arcadeSkin(len, P - 0.6, cellRow(15, 6, 0.5, 3.6, 5, [[-1, 1]]), cd0, Rd, { trim: Mb }), a, S - cd0));
-    for (let k = 0; k < 4; k++) f.add(onFace(box(10, P - k * 1.6, 2, Rd, 0, 0, 0), a, S + 1 + k * 2));
+    for (let k = 0; k < 4; k++) f.add(part('plinth', onFace(box(10, P - k * 1.6, 2, Rd, 0, 0, 0), a, S + 1 + k * 2)));
   }
   // The tomb: chamfered square with white-framed iwans
   const s = 24, c = 8, H = 18;

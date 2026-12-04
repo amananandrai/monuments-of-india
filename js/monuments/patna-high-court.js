@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, box, cyl, at, onFace, inst, unitBox, unitCyl } from '../helpers.js';
 import { mergeByMaterial, pilasters } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -67,8 +68,8 @@ export function buildPatnaHighCourt() {
   g.add(f); f.add(b);
   const { W, D, PL, G, H, PAR, vd, CW, CZ, CH, PW, PD, EW, EP, RW, BACK, DZ } = PH, hx = W / 2, s = new THREE.Group(), wins = [], wtrim = [];
   // The plinth the whole building stands on.
-  f.add(box(W + 1.2, PL, D + EP + 1.2, CREAM, 0, 0, (EP - D) / 2), box(CW + 1.2, PL, 12, CREAM, 0, 0, 6));
-  for (const sx of [-1, 1]) f.add(box(RW + 1.2, PL, BACK + 0.6, CREAM, sx * (hx - RW / 2), 0, -D - BACK / 2));
+  f.add(part('plinth', box(W + 1.2, PL, D + EP + 1.2, CREAM, 0, 0, (EP - D) / 2), box(CW + 1.2, PL, 12, CREAM, 0, 0, 6)));
+  for (const sx of [-1, 1]) f.add(part('plinth', box(RW + 1.2, PL, BACK + 0.6, CREAM, sx * (hx - RW / 2), 0, -D - BACK / 2)));
 
   /* The front range behind its verandahs, the end pavilions, and the two ranges running back. */
   const x0 = CW / 2, x1 = hx - EW, top = H + 0.2;

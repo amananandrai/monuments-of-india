@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, onFace, hipRoof, surface, FACES } from '../helpers.js';
 import { mergeByMaterial, windowFrame, beltCourse } from '../parts/components.js';
 import { cutSlab, headRing, gothicWindow } from '../parts/colonial.js';
@@ -85,7 +86,7 @@ export function buildChennaiCentral() {
   s.add(f);
   // The main block: its core behind the verandahs, an arcaded skin on the front and both ends,
   // and a steep tiled roof.
-  b.add(box(W - 7, H, D - 7, BRICK, 0, 0, 0), box(W + 1, 0.5, D + 1, WHITE, 0, -0.3, 0));
+  b.add(part('hall', box(W - 7, H, D - 7, BRICK, 0, 0, 0), box(W + 1, 0.5, D + 1, WHITE, 0, -0.3, 0)));
   for (const sx of [-1, 1]) {
     b.add(at(arcade(39), sx * 27.5, 0, D / 2));
     const e = arcade(12);
@@ -95,16 +96,16 @@ export function buildChennaiCentral() {
   const back = arcade(94);
   back.rotation.y = Math.PI;
   b.add(at(back, 0, 0, -D / 2));
-  b.add(box(W + 0.8, 0.5, D + 0.8, WHITE, 0, H, 0), at(hipRoof(W + 0.4, D + 0.4, 7, TILE), 0, H + 0.5, 0));
+  b.add(part('hall', box(W + 0.8, 0.5, D + 0.8, WHITE, 0, H, 0), at(hipRoof(W + 0.4, D + 0.4, 7, TILE), 0, H + 0.5, 0)));
   // Four corner towers, and the frontispiece under the clock tower: three doors, a great pointed
   // window, and a gable either side of the tower's foot.
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.add(at(cornerTower(7.6, 21.5, 7.5), sx * (W / 2 - 1.2), 0, sz * (D / 2 - 1.2)));
   const fw = 16, fz = D / 2 + 3;
-  b.add(box(fw, H + 1.5, 8, BRICK, 0, 0, fz - 4), box(fw + 0.5, 0.5, 8.3, WHITE, 0, H + 1.5, fz - 4));
+  b.add(part('tower', box(fw, H + 1.5, 8, BRICK, 0, 0, fz - 4), box(fw + 0.5, 0.5, 8.3, WHITE, 0, H + 1.5, fz - 4)));
   for (const x of [-5, 0, 5]) b.add(at(windowFrame(3, 5.4, WHITE, { shape: 'pointed', frame: 0.3 }), x, 0.2, fz));
   for (const x of [-5.2, 5.2]) b.add(at(gothicWindow(1.9, 4.6, { m: WHITE, trim: WHITE, depth: 0.16, frame: 0.26 }), x, H1 + 1.2, fz));
   b.add(at(gothicWindow(3.2, 5.4, { m: WHITE, trim: WHITE, depth: 0.16, frame: 0.3 }), 0, H1 + 0.9, fz));
-  for (const y of [H1 - 0.3, H - 0.55]) b.add(box(fw, 0.55, 0.14, WHITE, 0, y, fz + 0.07));
+  for (const y of [H1 - 0.3, H - 0.55]) b.add(part('tower', box(fw, 0.55, 0.14, WHITE, 0, y, fz + 0.07)));
   for (const sx of [-1, 1]) b.add(at(cornerTower(3.2, H + 5, 4.2), sx * (fw / 2), 0, fz - 0.6));
   b.add(at(clockTower(), 0, 0, D / 2 - 3.2));
   f.add(mergeByMaterial(b));

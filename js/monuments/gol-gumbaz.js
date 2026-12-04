@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onFace, FACES, onionDome, hemi, finial } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/gol-gumbaz.js';
@@ -21,14 +22,14 @@ export function buildGolGumbaz() {
   // Seven-storey octagonal towers at the corners
   for (const x of [-s, s]) for (const z of [-s, s]) {
     for (let i = 0; i < 7; i++) {
-      f.add(cyl(3.9, 4.1, 4.6, D, x, b + i * 5, z, 8));
-      f.add(cyl(4.5, 4.5, 0.4, Dl, x, b + i * 5 + 4.6, z, 8));
+      f.add(part('tower', cyl(3.9, 4.1, 4.6, D, x, b + i * 5, z, 8)));
+      f.add(part('tower', cyl(4.5, 4.5, 0.4, Dl, x, b + i * 5 + 4.6, z, 8)));
     }
     f.add(at(onionDome(3.7, Dl), x, b + 35, z), at(finial(3), x, b + 35 + 6.6, z));
   }
   // The drum, then the great dome (the ring of petals round its foot: js/details/gol-gumbaz.js)
-  f.add(cyl(23.5, 23.5, 2.6, D, 0, b + H, 0, 64));
-  f.add(at(hemi(22, Dl, 64), 0, b + H + 2.6, 0));
+  f.add(part('drum', cyl(23.5, 23.5, 2.6, D, 0, b + H, 0, 64)));
+  f.add(part('drum', at(hemi(22, Dl, 64), 0, b + H + 2.6, 0)));
   f.add(at(finial(4), 0, b + H + 2.6 + 21.9, 0));
   addDetails(f, g);
   return { group: g, focus: f };

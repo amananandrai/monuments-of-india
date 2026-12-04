@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, rng, inst, unitBox, surface, sheet } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { addDetails } from '../details/lothal.js';
@@ -121,7 +122,7 @@ export function buildLothal() {
   // The acropolis: a platform of mud brick with a facing of fired brick at its foot, and steps up
   // from the street on its north side.
   const A = ACRO, ax = (A.x0 + A.x1) / 2, az = (A.z0 + A.z1) / 2, aw = A.x1 - A.x0, ad = A.z1 - A.z0;
-  f.add(box(aw, A.h, ad, MUD, ax, 0, az), box(aw + 1, 0.8, ad + 1, BRICK_DARK, ax, 0, az));
+  f.add(part('citadel', box(aw, A.h, ad, MUD, ax, 0, az), box(aw + 1, 0.8, ad + 1, BRICK_DARK, ax, 0, az)));
   f.add(at(steps(6, A.h, 10, BRICK, 0.5), A.x1, 0, STREET.z + 22).rotateY(Math.PI / 2));
   // The warehouse: a podium of mud brick 3.5 m high carrying 64 cubical blocks 3.6 m square with
   // passages 1.2 m wide between them, which let air under the timber store that stood on them.
@@ -131,7 +132,7 @@ export function buildLothal() {
     const x = WARE.x + b0 + i * 4.8, z = WARE.z + b0 + j * 4.8, stands = i >= 4 && j >= 1 && j <= 3;
     (stands ? blocks : stumps).push([x, WARE.h, z, 3.6, stands ? 1 + (i * 7 + j * 3) % 4 * 0.2 : 0.12 + (i * 5 + j * 3) % 4 * 0.07, 3.6, 0]);
   }
-  f.add(box(WARE.s, WARE.h, WARE.s, MUD, WARE.x, 0, WARE.z), box(WARE.s + 1, 0.8, WARE.s + 1, BRICK_DARK, WARE.x, 0, WARE.z));
+  f.add(part('plinth', box(WARE.s, WARE.h, WARE.s, MUD, WARE.x, 0, WARE.z), box(WARE.s + 1, 0.8, WARE.s + 1, BRICK_DARK, WARE.x, 0, WARE.z)));
   f.add(inst(unitBox(), blocks, BRICK), inst(unitBox(), stumps, BRICK_DARK));
   // Houses of the acropolis: the ruler's quarter in the west of the platform, and the footings of
   // a public building at its east end, opposite the warehouse.

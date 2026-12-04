@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, at, archWall, hemi, finial, sheet } from '../helpers.js';
 import { addGatewayDetails, addDetails } from '../details/gateway-of-india.js';
 
@@ -8,7 +9,7 @@ export function buildGateway() {
   // The central hall is four thin faces round an open floor, so the arches show through to the
   // far side; a low pavement replaces the old sill. The side pavilions keep their 1.5 m podium.
   const p = 0.35, b = 1.5, t = 1.7;
-  f.add(box(18, p, 22, M.concrete));
+  f.add(part('hall', box(18, p, 22, M.concrete)));
   for (const s of [-1, 1]) f.add(box(16, b, 22, M.concrete, s * 17, 0, 0));
   for (const sz of [-1, 1]) f.add(at(archWall(18, 20, t, 8.5, 16, false, m), 0, p, sz * (7 - t / 2)));
   for (const sx of [-1, 1]) f.add(at(archWall(14 - 2 * t, 19.2, t, 5.2, 11, false, m), sx * (9 - t / 2), p, 0).rotateY(Math.PI / 2));
@@ -24,7 +25,7 @@ export function buildGateway() {
     const pt = 1;
     for (const sz of [-1, 1]) f.add(at(archWall(9, 11, pt, 4.2, 8.5, true, m), s * 13.5, b, sz * (4.5 - pt / 2)));
     f.add(at(archWall(9 - 2 * pt, 11, pt, 4.2, 8.5, true, m), s * (18 - pt / 2), b, 0).rotateY(Math.PI / 2));
-    f.add(box(9.8, 1, 9.8, M.plaster, s * 13.5, b + 11));
+    f.add(part('hall', box(9.8, 1, 9.8, M.plaster, s * 13.5, b + 11)));
   }
   // The turrets, lattice, eaves, attic arcade, parapets and arch mouldings: see
   // js/details/gateway-of-india.js.

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, hemi, at, onFace, FACES, archWall } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { charminarMinaret, addCharminarDetails, addDetails } from '../details/charminar.js';
@@ -23,8 +24,8 @@ export function buildCharminar() {
   // The mosque on the roof, at its western side: a prayer hall opening east in five arches, under a
   // flat roof with merlons and a small domed turret at each front corner.
   const ms = new THREE.Group();
-  ms.add(box(14, 3.4, 4.6, m, 0, 0, -0.3), at(arcadeSkin(14, 3.4, cellRow(5, 2.7, 0, 1.7, 2.6), 0.5, m, { fill: 'room' }), 0, 0, 2));
-  ms.add(box(14.4, 0.35, 5.8, m, 0, 3.4, -0.1));
+  ms.add(part('mosque', box(14, 3.4, 4.6, m, 0, 0, -0.3), at(arcadeSkin(14, 3.4, cellRow(5, 2.7, 0, 1.7, 2.6), 0.5, m, { fill: 'room' }), 0, 0, 2)));
+  ms.add(part('mosque', box(14.4, 0.35, 5.8, m, 0, 3.4, -0.1)));
   for (const x of [-6.9, 6.9]) ms.add(cyl(0.32, 0.36, 2.4, m, x, 3.75, 2.2, 12), at(hemi(0.42, m, 12), x, 6.15, 2.2));
   g.add(at(ms, -6.2, b + 31.8, 0).rotateY(Math.PI / 2));
   // The minarets, with their balconies, windows and domes, and the carving, clocks, galleries and

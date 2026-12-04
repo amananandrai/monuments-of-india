@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, FACES, inst, unitBox, unitCyl, curvedBand, chhatri } from '../helpers.js';
 import { mergeByMaterial, chhajja, chhajjaRing, jali, columnTrim, windowFrame } from '../parts/components.js';
 import { column, drum, domeShell } from '../parts/colonial.js';
@@ -144,11 +145,11 @@ export function buildSupremeCourtOfIndia() {
   for (const x of [-1, 1]) for (const z of [-1, 1]) c.add(at(chhatri(2, 5.6, BUFF, CREAM), x * (CW / 2 - 3.4), CH + 1.3, z * (hd - 3.4)));
   // The porch: its floor, the wall behind with three tall doors under a row of windows, the
   // columns between two piers, the entablature and the attic over it.
-  c.add(box(31, P, pd + 0.5, RED, 0, 0, hd + pd / 2));
+  c.add(part('portico', box(31, P, pd + 0.5, RED, 0, 0, hd + pd / 2)));
   for (const x of [-9, 0, 9]) c.add(at(windowFrame(x ? 2.4 : 3, x ? 5 : 5.6, BUFF, { shape: 'round', frame: 0.3 }), x, P + 0.05, hd + 0.02));
   for (let k = -3; k <= 3; k++) c.add(at(windowFrame(1.5, 2.2, BUFF, { shape: 'flat', frame: 0.2 }), k * 4, 8.6, hd + 0.02));
   for (let k = 0; k < 8; k++) c.add(at(column(0.62, 9.4, BUFF), -12.25 + k * 3.5, P, hd + pd - 1.2));
-  for (const s of [-1, 1]) c.add(box(1.8, 9.4, 1.8, RED, s * 14.6, P, hd + pd - 1.2), box(2.1, 0.3, 2.1, BUFF, s * 14.6, P + 9.1, hd + pd - 1.2));
+  for (const s of [-1, 1]) c.add(part('portico', box(1.8, 9.4, 1.8, RED, s * 14.6, P, hd + pd - 1.2), box(2.1, 0.3, 2.1, BUFF, s * 14.6, P + 9.1, hd + pd - 1.2)));
   c.add(box(31.2, 1.5, 2.3, BUFF, 0, 11.4, hd + pd - 1.2), box(31.2, 0.4, pd - 2.3, RED, 0, 12.5, hd + (pd - 2.3) / 2), at(chhajja(31.4, 1.3, 0.4, 0.15, BUFF), 0, 13.25, hd + pd - 0.03));
   c.add(box(31.2, 1.6, 1, RED, 0, 12.9, hd + pd - 0.55), box(31.5, 0.25, 1.2, BUFF, 0, 14.5, hd + pd - 0.55));
   // The steps, between cheek walls.

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mat, mesh, box, at, photo, doubleSided, archWall, bell } from '../helpers.js';
-import { tag } from '../anatomy.js';
+import { tag, part } from '../anatomy.js';
 import { mergeByMaterial, gableRoof } from '../parts/components.js';
 import { classicalDoor, towerClock } from '../parts/colonial.js';
 import { addDetails } from '../details/st-francis-church-kochi.js';
@@ -52,8 +52,8 @@ export function buildStFrancisChurchKochi() {
   g.add(f);
   const { W, L, H, RH, FZ } = P, z0 = FZ - L / 2;
   // The plinth, the nave and its roof; the chancel behind.
-  f.add(box(W + 1.4, 0.5, L + 1.4, TRIM, 0, 0, z0));
-  f.add(box(W, H, L, LIME, 0, 0.5, z0), box(W + 0.5, 0.45, L + 0.3, TRIM, 0, 0.5 + H - 0.45, z0 - 0.15));
+  f.add(part('plinth', box(W + 1.4, 0.5, L + 1.4, TRIM, 0, 0, z0)));
+  f.add(part('nave', box(W, H, L, LIME, 0, 0.5, z0), box(W + 0.5, 0.45, L + 0.3, TRIM, 0, 0.5 + H - 0.45, z0 - 0.15)));
   f.add(at(gableRoof(W + 2.2, L + 0.6, RH, doubleSided(TILE)), 0, 0.5 + H, z0 - 0.3));
   const cz = z0 - L / 2 - 4.5;
   f.add(box(10, H - 2, 9, LIME, 0, 0.5, cz), box(10.4, 0.4, 9.4, TRIM, 0, 0.5 + H - 2.4, cz));
@@ -71,8 +71,8 @@ export function buildStFrancisChurchKochi() {
   // The front wall up to the main cornice, its mid cornice, and the four pilasters with their
   // moulded bases and caps in each register.
   const fr = new THREE.Group(), T = 1, FW = W + 1.2, Y1 = 0.5 + 4.5, Y2 = 0.5 + H, zf = FZ + T / 2;
-  fr.add(box(FW, Y2, T, LIME, 0, 0, FZ), box(FW + 0.3, 0.6, T + 0.3, TRIM, 0, 0, FZ));
-  fr.add(box(FW + 0.5, 0.3, T + 0.5, TRIM, 0, Y1, FZ), box(FW + 0.4, 0.14, T + 0.3, TRIM, 0, Y1 - 0.2, FZ));
+  fr.add(part('facade', box(FW, Y2, T, LIME, 0, 0, FZ), box(FW + 0.3, 0.6, T + 0.3, TRIM, 0, 0, FZ)));
+  fr.add(part('facade', box(FW + 0.5, 0.3, T + 0.5, TRIM, 0, Y1, FZ), box(FW + 0.4, 0.14, T + 0.3, TRIM, 0, Y1 - 0.2, FZ)));
   fr.add(box(FW + 0.7, 0.35, T + 0.7, TRIM, 0, Y2, FZ), box(FW + 0.4, 0.16, T + 0.4, TRIM, 0, Y2 - 0.22, FZ));
   for (const x of [-7.55, -2.6, 2.6, 7.55]) for (const [y0, y1] of [[0.6, Y1 - 0.2], [Y1 + 0.3, Y2 - 0.22]]) {
     fr.add(box(0.85, y1 - y0, 0.24, LIME, x, y0, zf + 0.1), box(1.05, 0.3, 0.34, TRIM, x, y0, zf + 0.14), box(1.05, 0.2, 0.34, TRIM, x, y1 - 0.3, zf + 0.14));

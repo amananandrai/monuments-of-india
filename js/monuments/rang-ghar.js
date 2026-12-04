@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, doubleSided, surface } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/rang-ghar.js';
@@ -64,8 +65,8 @@ export function buildRangGhar() {
   g.add(f);
   const { L, W, P, H1, L2, W2, Y2, TOP, SKIN: d } = R;
   // The low plinth, and the two storeys: each a core with a face of arched cells set on every side.
-  f.add(box(L + 1.6, P, W + 1.6, BRICK_DARK));
-  f.add(box(L - 2 * d, H1, W - 2 * d, BRICK, 0, P, 0));
+  f.add(part('plinth', box(L + 1.6, P, W + 1.6, BRICK_DARK)));
+  f.add(part('hall', box(L - 2 * d, H1, W - 2 * d, BRICK, 0, P, 0)));
   f.add(box(L2 - 2 * d, TOP - Y2, W2 - 2 * d, BRICK, 0, Y2, 0));
   const storey = (len, wid, y, h, nLong, cell, endCells) => {
     for (const a of [0, Math.PI]) f.add(onFace(at(arcadeSkin(len, h, cellRow(nLong, (len - 1.6) / nLong, ...cell), d, BRICK, { trim: TRIM, fill: 'room' }), 0, y, 0), a, wid / 2 - d));
@@ -91,9 +92,9 @@ export function buildRangGhar() {
   f.add(shell(36, 16, (u, v) => [roofX(u), roofY(u, v), roofZ(v)], 0.16, ROOF));
   // The kiosk astride the ridge: a saddle carrying three small domed turrets, the middle one taller.
   const k = new THREE.Group(), yr = roofY(0.5, 0.5);
-  k.add(box(3.4, 0.7, 1.5, BRICK, 0, yr - 0.45, 0), box(3.7, 0.12, 1.8, TRIM, 0, yr + 0.25, 0));
+  k.add(part('pavilion', box(3.4, 0.7, 1.5, BRICK, 0, yr - 0.45, 0), box(3.7, 0.12, 1.8, TRIM, 0, yr + 0.25, 0)));
   for (const [x, r, h] of [[-1.15, 0.36, 0.3], [0, 0.48, 0.5], [1.15, 0.36, 0.3]]) {
-    k.add(cyl(r, r * 1.05, h, BRICK, x, yr + 0.37, 0, 12));
+    k.add(part('pavilion', cyl(r, r * 1.05, h, BRICK, x, yr + 0.37, 0, 12)));
     k.add(mesh(new THREE.SphereGeometry(r * 1.08, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2), ROOF, x, yr + 0.37 + h, 0));
     k.add(cyl(0.03, 0.07, 0.3, TRIM, x, yr + 0.37 + h + r * 1.0, 0, 6));
   }

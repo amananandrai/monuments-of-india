@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, inst, unitBox, photo, archPanel, ring, planSolid, doubleSided } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { pierced } from '../parts/mughal.js';
@@ -71,9 +72,9 @@ export function buildAgrasenKiBaoli() {
   // chamber behind, a shallow dome over it, and its openings onto the well.
   const fw = 2 * A2 + 1.2, top = [0, Y1 + 0.2, 3.6, 3.2];
   d.add(at(pierced(fw, D, [[0, 0.4, 3.4, 3.4], [0, Y2 + 0.2, 3, 3.2], top], 0.7, STONE), 0, 0, ZE));
-  d.add(box(2 * A2, D - Y1, 0.3, SHADE, 0, Y1, ZE - 0.75), at(archPanel(0.8, 1.3, true, M.recess, 0.04), 0, Y1 + 1.5, ZE - 0.6));
+  d.add(part('tower', box(2 * A2, D - Y1, 0.3, SHADE, 0, Y1, ZE - 0.75), at(archPanel(0.8, 1.3, true, M.recess, 0.04), 0, Y1 + 1.5, ZE - 0.6)));
   for (const y of [0.5, Y2 + 0.2]) d.add(at(archPanel(2, 2.7, true, M.recess, 0.04), 0, y, ZE - CH + 0.01));
-  for (let k = -3; k <= 3; k++) d.add(box(0.26, 0.34, 0.5, SHADE, k * 0.95, D - 0.5, ZE + 0.95), box(0.26, 0.16, 0.22, SHADE, k * 0.95, D - 0.66, ZE + 0.81));
+  for (let k = -3; k <= 3; k++) d.add(part('tower', box(0.26, 0.34, 0.5, SHADE, k * 0.95, D - 0.5, ZE + 0.95), box(0.26, 0.16, 0.22, SHADE, k * 0.95, D - 0.66, ZE + 0.81)));
   const dome = mesh(new THREE.SphereGeometry(A2 * 1.42, 20, 6, 0, Math.PI * 2, 0, Math.PI / 4), doubleSided(SHADE), 0, D - 0.4 - A2 * 1.42, ZE - CH / 2);
   d.add(dome);
   // Doorways from the ends of the walks into the tower.

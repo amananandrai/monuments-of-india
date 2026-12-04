@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, onFace, photo } from '../helpers.js';
 import { mergeByMaterial, gableRoof, leanTo } from '../parts/components.js';
 import { classicalDoor, oculus, pediment } from '../parts/colonial.js';
@@ -23,18 +24,18 @@ export function buildSeCathedral() {
   g.add(f);
   const { FZ, LEN, NW, NH, AW, AH, FW, T1, T2, T3, TW, TH } = S, cz = FZ - LEN / 2;
   // The nave, its gable roof, and the aisles and chapels under lean-to roofs on both sides.
-  f.add(box(NW, NH, LEN - 2, LIME, 0, 0, cz - 1), at(gableRoof(NW + 1.6, LEN - 1.5, 8, TILE), 0, NH, cz - 1.25));
+  f.add(part('nave', box(NW, NH, LEN - 2, LIME, 0, 0, cz - 1), at(gableRoof(NW + 1.6, LEN - 1.5, 8, TILE), 0, NH, cz - 1.25)));
   for (const s of [-1, 1]) {
-    f.add(box(AW, AH, LEN - 4, LIME, s * (NW / 2 + AW / 2), 0, cz - 2));
+    f.add(part('nave', box(AW, AH, LEN - 4, LIME, s * (NW / 2 + AW / 2), 0, cz - 2)));
     f.add(at(leanTo(AW + 1.2, LEN - 3.5, 3.4, TILE, s), s * NW / 2, AH, cz - 2));
   }
   // The transept arms, a bay deep, under their own gables, two-thirds of the way back.
-  for (const s of [-1, 1]) f.add(box(6, AH + 4, 16, LIME, s * (NW / 2 + AW + 3), 0, cz - 14), at(gableRoof(17, 7, 4.5, TILE).rotateY(Math.PI / 2), s * (NW / 2 + AW + 3), AH + 4, cz - 14));
+  for (const s of [-1, 1]) f.add(part('transept', box(6, AH + 4, 16, LIME, s * (NW / 2 + AW + 3), 0, cz - 14), at(gableRoof(17, 7, 4.5, TILE).rotateY(Math.PI / 2), s * (NW / 2 + AW + 3), AH + 4, cz - 14)));
   // The chancel at the back, lower and narrower than the nave.
-  f.add(box(16, 18, 12, LIME, 0, 0, FZ - LEN - 4), at(gableRoof(17.4, 12.6, 5.5, TILE), 0, 18, FZ - LEN - 4));
+  f.add(part('chancel', box(16, 18, 12, LIME, 0, 0, FZ - LEN - 4), at(gableRoof(17.4, 12.6, 5.5, TILE), 0, 18, FZ - LEN - 4)));
   // The façade: a screen of three storeys across the nave, its cornices of grey stone.
-  f.add(box(FW, T3, 2.6, LIME, 0, 0, FZ));
-  for (const y of [T1, T2]) f.add(box(FW + 0.8, 0.7, 3.2, TRIM, 0, y - 0.35, FZ));
+  f.add(part('facade', box(FW, T3, 2.6, LIME, 0, 0, FZ)));
+  for (const y of [T1, T2]) f.add(part('facade', box(FW + 0.8, 0.7, 3.2, TRIM, 0, y - 0.35, FZ)));
   f.add(box(FW + 1, 0.9, 3.4, TRIM, 0, T3 - 0.9, FZ));
   // The pediment over the top storey, and the cross at its apex.
   const ped = pediment(FW * 0.62, 5.2, 2.4, LIME, TRIM);
@@ -43,8 +44,8 @@ export function buildSeCathedral() {
   // The bell tower: the south bay of the front carried up two storeys more as a belfry, its top a
   // cornice and a low tiled pyramid. The north bay ends level with the façade's second cornice.
   const tx = FW / 2 + TW / 2 - 0.3;
-  f.add(box(TW, TH, TW, LIME, tx, 0, FZ - TW / 2 + 1.3));
-  for (const y of [T1, T2, T3, TH]) f.add(box(TW + 0.8, 0.7, TW + 0.8, TRIM, tx, y - 0.35, FZ - TW / 2 + 1.3));
+  f.add(part('tower', box(TW, TH, TW, LIME, tx, 0, FZ - TW / 2 + 1.3)));
+  for (const y of [T1, T2, T3, TH]) f.add(part('tower', box(TW + 0.8, 0.7, TW + 0.8, TRIM, tx, y - 0.35, FZ - TW / 2 + 1.3)));
   const cap = new THREE.Mesh(new THREE.ConeGeometry(TW * 0.62, 4.2, 4).rotateY(Math.PI / 4), TILE);
   cap.position.set(tx, TH + 0.35 + 2.1, FZ - TW / 2 + 1.3);
   f.add(cap, box(TW + 0.4, 0.5, TW + 0.4, TRIM, tx, TH + 0.35, FZ - TW / 2 + 1.3));

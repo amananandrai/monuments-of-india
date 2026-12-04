@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { cushionPillar } from '../parts/pillars.js';
 import { box, cyl, at, lathe } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -52,8 +53,8 @@ export function buildElephantaCaves() {
   slab(-X1, X1, 0, ZN); slab(-X2, X2, ZN, ZS);
   for (const s of [-1, 1]) { slab(Math.min(s * X2, s * X3), Math.max(s * X2, s * X3), ZA, ZB); slab(Math.min(s * X3, s * (XC + 6)), Math.max(s * X3, s * (XC + 6)), ZA, ZB, false); }
   // The north front: a deep beam over the mouth on two pillars and two half pillars, a step up.
-  fl.add(box(2 * X1, 0.8, 1.4, ROCK_LIGHT, 0, HH - 0.8, -0.7), box(2 * X1 + 2, 0.4, 3, ROCK_LIGHT, 0, -0.3, 1.5));
-  for (const s of [-1, 1]) fl.add(box(1.1, HH, 1.3, ROCK_LIGHT, s * (X1 - 0.55), 0, -0.7));
+  fl.add(part('facade', box(2 * X1, 0.8, 1.4, ROCK_LIGHT, 0, HH - 0.8, -0.7), box(2 * X1 + 2, 0.4, 3, ROCK_LIGHT, 0, -0.3, 1.5)));
+  for (const s of [-1, 1]) fl.add(part('facade', box(1.1, HH, 1.3, ROCK_LIGHT, s * (X1 - 0.55), 0, -0.7)));
   // The east and west fronts onto the courts, the same.
   for (const s of [-1, 1]) {
     fl.add(box(1.4, 0.8, ZA - ZB, ROCK_LIGHT, s * (X3 - 0.7), HH - 0.8, (ZA + ZB) / 2), box(3, 0.4, ZA - ZB + 2, ROCK_LIGHT, s * (X3 + 1.5), -0.3, (ZA + ZB) / 2));

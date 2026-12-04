@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, V, mat, mesh, cyl, strut, mown, surface } from '../helpers.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/matrimandir.js';
@@ -90,7 +91,7 @@ export function buildMatrimandir() {
       f.add(strut(foot, head, 1.5, M.gildDeep));
     }
   }
-  f.add(cyl(11.5, 12.5, 0.5, M.marble, 0, 0.2, 0, 48), cyl(9.5, 9.5, 0.06, M.water, 0, 0.7, 0, 48), cyl(0.5, 0.5, 0.5, M.marble, 0, 0.7, 0, 16));
+  f.add(part('pool', cyl(11.5, 12.5, 0.5, M.marble, 0, 0.2, 0, 48), cyl(9.5, 9.5, 0.06, M.water, 0, 0.7, 0, 48), cyl(0.5, 0.5, 0.5, M.marble, 0, 0.7, 0, 16)));
   // The twelve petals round it, and the paved ring they stand on.
   const pg = petal(P0, P1, 13.6 * deg, PH);
   for (let k = 0; k < PETALS; k++) f.add(mesh(pg, RED, 0, 0.2, 0).rotateY((k + 0.5) * 30 * deg));

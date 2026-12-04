@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, mesh, at, onFace, FACES, photo, inst, unitBox, unitSpire } from '../helpers.js';
 import { mergeByMaterial, clockFace, gableRoof } from '../parts/components.js';
 import { gothicDoor, gothicWindow, headRing, headSlab } from '../parts/colonial.js';
@@ -100,8 +101,8 @@ export function buildChristChurchShimla() {
   g.add(f);
   const { FZ, LEN, NW, WH, T, TH, PD, PW } = S, d = new THREE.Group(), wz = FZ - T, nz = wz - LEN / 2, RH = 4.3;
   // The nave under its low roof, the gables front and back, and the chancel.
-  d.add(box(NW, WH, LEN, YELLOW, 0, 0, nz), at(gableRoof(NW + 1, LEN + 0.3, RH + 0.3, ROOF), 0, WH, nz));
-  d.add(box(9, WH - 1.4, 7, YELLOW, 0, 0, nz - LEN / 2 - 3.5), at(gableRoof(9.8, 7.4, 3, ROOF), 0, WH - 1.4, nz - LEN / 2 - 3.6));
+  d.add(part('nave', box(NW, WH, LEN, YELLOW, 0, 0, nz), at(gableRoof(NW + 1, LEN + 0.3, RH + 0.3, ROOF), 0, WH, nz)));
+  d.add(part('nave', box(9, WH - 1.4, 7, YELLOW, 0, 0, nz - LEN / 2 - 3.5), at(gableRoof(9.8, 7.4, 3, ROOF), 0, WH - 1.4, nz - LEN / 2 - 3.6)));
   for (const z of [nz + LEN / 2 - 0.1, nz - LEN / 2 + 0.1]) d.add(at(gableRoof(NW + 0.3, 0.5, RH + 0.5, YELLOW), 0, WH, z));
   // The side walls: plain buttresses with a sloped coping between two-light lancets; the first
   // bay behind the west wall has a small door under a pointed head instead of a window.
@@ -124,8 +125,8 @@ export function buildChristChurchShimla() {
   // The tower: the shaft, strings between its stages, and two buttresses at each corner that step
   // back at a gabled set-off and end in tall pyramids at the foot of the belfry.
   const tz = FZ - T / 2;
-  d.add(box(T, TH, T, YELLOW, 0, 0, tz));
-  for (const y of [12, 17, TH - 0.35]) d.add(box(T + 0.3, 0.28, T + 0.3, WHITE, 0, y, tz));
+  d.add(part('tower', box(T, TH, T, YELLOW, 0, 0, tz)));
+  for (const y of [12, 17, TH - 0.35]) d.add(part('tower', box(T + 0.3, 0.28, T + 0.3, WHITE, 0, y, tz)));
   for (const a of FACES) for (const s of [-1, 1]) {
     if (a === Math.PI) continue;
     const b = onFace(buttress(1, [[7.4, 1.25], [13.4, 0.85]], 3.2), a, T / 2, s * (T / 2 - 0.5));
@@ -157,13 +158,13 @@ export function buildChristChurchShimla() {
   // The porch: four corner piers with pinnacled buttresses, a four-centred arch to the front and
   // to each side, a flat roof behind battlements.
   const pz = FZ + PD / 2, PH = 4.7;
-  d.add(at(tudorArch(PW, PH, 4.6, 3.9, 0.6, YELLOW), 0, 0, FZ + PD - 0.6), box(PW - 0.4, 0.3, PD - 0.2, YELLOW, 0, PH - 0.3, pz - 0.1));
+  d.add(part('portico', at(tudorArch(PW, PH, 4.6, 3.9, 0.6, YELLOW), 0, 0, FZ + PD - 0.6), box(PW - 0.4, 0.3, PD - 0.2, YELLOW, 0, PH - 0.3, pz - 0.1)));
   for (const s of [-1, 1]) {
     d.add(at(tudorArch(PD, PH, 3.2, 3.6, 0.6, YELLOW), s * (PW / 2 - 0.6), 0, pz).rotateY(s * Math.PI / 2));
     d.add(at(buttress(0.8, [[2.2, 0.9], [PH + 0.5, 0.6]], 1.5), s * (PW / 2 - 0.4), 0, FZ + PD));
     d.add(onFace(buttress(0.8, [[2.2, 0.9], [PH + 0.5, 0.6]], 1.5), s * Math.PI / 2, PW / 2, -s * (FZ + PD - 0.4)));
   }
-  d.add(box(PW + 0.2, 0.2, PD + 0.1, WHITE, 0, PH - 0.05, pz + 0.05), at(battlements(PW, PD, PH + 0.1, 0.45, 0.5, true), 0, 0, pz));
+  d.add(part('portico', box(PW + 0.2, 0.2, PD + 0.1, WHITE, 0, PH - 0.05, pz + 0.05), at(battlements(PW, PD, PH + 0.1, 0.45, 0.5, true), 0, 0, pz)));
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the Ridge, south-west of the tower.

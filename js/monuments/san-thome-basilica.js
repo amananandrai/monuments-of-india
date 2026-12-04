@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, photo, hipRoof, FACES } from '../helpers.js';
 import { mergeByMaterial, gableRoof, leanTo, railing } from '../parts/components.js';
 import { gothicDoor, gothicWindow, gothicTurret, headSlab } from '../parts/colonial.js';
@@ -103,7 +104,7 @@ export function buildSanThomeBasilica() {
   const ez = CZ - TW / 2, al = ez - (BZ + CH), az = ez - al / 2, ax = NW / 2 + AW, d = new THREE.Group();
   const pin = gothicPinnacle(2.6, WHITE), para = (len) => railing(len, 0.8, 0.14, WHITE, 1.4);
   // The nave under its steep red roof, a pierced parapet with pinnacles along the wall head.
-  d.add(box(NW, NH, nave, WHITE, 0, 0, nz), at(gableRoof(NW - 0.3, nave - 0.6, RH, ROOF), 0, NH, nz));
+  d.add(part('nave', box(NW, NH, nave, WHITE, 0, 0, nz), at(gableRoof(NW - 0.3, nave - 0.6, RH, ROOF), 0, NH, nz)));
   for (const s of [-1, 1]) {
     d.add(at(para(al), s * (NW / 2 - 0.07), NH, az).rotateY(Math.PI / 2), at(para(FZ - CZ - TW / 2 - 1), s * (NW / 2 - 0.07), NH, (FZ + CZ + TW / 2 - 1) / 2).rotateY(Math.PI / 2));
     // The aisles east of the transept: lean-to roofs behind a parapet, a window and a clerestory
@@ -117,8 +118,8 @@ export function buildSanThomeBasilica() {
     }
     // The transept's gabled end: a great traceried window between corner buttresses with pinnacles.
     d.add(at(gableRoof(TW + 0.4, 0.8, RH + 0.9, WHITE, { axis: 'x' }), s * (TXO - 0.4), NH, CZ), at(timberWindow(3.4, 8, { depth: 0.3 }), s * TXO, 2.6, CZ).rotateY(s * Math.PI / 2));
-    d.add(box(0.2, 1.6, 0.2, TRIM, s * (TXO - 0.4), NH + RH + 0.9, CZ), box(0.2, 0.2, 0.9, TRIM, s * (TXO - 0.4), NH + RH + 1.9, CZ));
-    for (const e of [-1, 1]) d.add(box(1.2, NH, 1.2, WHITE, s * (TXO + 0.1), 0, CZ + e * (TW / 2 + 0.1)), at(gothicPinnacle(4.4, WHITE), s * (TXO + 0.1), NH, CZ + e * (TW / 2 + 0.1)));
+    d.add(part('transept', box(0.2, 1.6, 0.2, TRIM, s * (TXO - 0.4), NH + RH + 0.9, CZ), box(0.2, 0.2, 0.9, TRIM, s * (TXO - 0.4), NH + RH + 1.9, CZ)));
+    for (const e of [-1, 1]) d.add(part('transept', box(1.2, NH, 1.2, WHITE, s * (TXO + 0.1), 0, CZ + e * (TW / 2 + 0.1)), at(gothicPinnacle(4.4, WHITE), s * (TXO + 0.1), NH, CZ + e * (TW / 2 + 0.1))));
     // The chancel's tall windows.
     for (const z of [-4, 0, 4]) d.add(at(gothicWindow(1.9, 7.2, { m: WHITE, trim: TRIM, depth: 0.25 }), s * (NW / 2 + 3), 2.6, BZ + CH / 2 + z).rotateY(s * Math.PI / 2));
     for (const z of [BZ, BZ + CH]) d.add(box(1.2, NH, 1.2, WHITE, s * (NW / 2 + 3.1), 0, z), at(gothicPinnacle(4, WHITE), s * (NW / 2 + 3.1), NH, z));
@@ -136,15 +137,15 @@ export function buildSanThomeBasilica() {
   fl.add(cyl(0.07, 0.07, 1.4, TRIM, 0, fy + 18.3, 0, 6), box(0.7, 0.12, 0.12, TRIM, 0, fy + 19.2, 0));
   d.add(at(fl, 0, 0, CZ));
   // The chancel at the east end, as high as the nave and broader, under a hipped roof.
-  d.add(box(NW + 6, NH, CH, WHITE, 0, 0, BZ + CH / 2), at(hipRoof(NW + 5.6, CH - 0.4, RH, ROOF), 0, NH, BZ + CH / 2));
+  d.add(part('chancel', box(NW + 6, NH, CH, WHITE, 0, 0, BZ + CH / 2), at(hipRoof(NW + 5.6, CH - 0.4, RH, ROOF), 0, NH, BZ + CH / 2)));
   d.add(at(timberWindow(3.4, 8, { depth: 0.3 }), 0, 2.6, BZ).rotateY(Math.PI), at(para(NW + 4.8), 0, NH, BZ + 0.07));
   // The entrance front: a gable between two octagonal turrets. Six pointed arches fill it, three
   // gabled doorways below and three tall windows above, all with red-brown timber tracery; a small
   // window in the gable, a cresting up its rakes and a cross on the apex.
   const gh = RH + 0.9, rake = Math.hypot(NW / 2 + 0.2, gh), ra = Math.atan2(gh, NW / 2 + 0.2);
-  d.add(at(gableRoof(NW + 0.4, 0.9, gh, WHITE), 0, NH, FZ - 0.45), box(NW + 0.5, 0.3, 0.3, TRIM, 0, NH - 0.3, FZ + 0.1), box(NW + 0.3, 0.25, 0.25, TRIM, 0, 5.6, FZ + 0.1));
+  d.add(part('facade', at(gableRoof(NW + 0.4, 0.9, gh, WHITE), 0, NH, FZ - 0.45), box(NW + 0.5, 0.3, 0.3, TRIM, 0, NH - 0.3, FZ + 0.1), box(NW + 0.3, 0.25, 0.25, TRIM, 0, 5.6, FZ + 0.1)));
   for (const s of [-1, 1]) {
-    d.add(at(box(rake, 0.3, 1.1, TRIM, 0, -0.15, 0), s * (NW / 4 + 0.1), NH + gh / 2 + 0.1, FZ - 0.45).rotateZ(-s * ra));
+    d.add(part('facade', at(box(rake, 0.3, 1.1, TRIM, 0, -0.15, 0), s * (NW / 4 + 0.1), NH + gh / 2 + 0.1, FZ - 0.45).rotateZ(-s * ra)));
     for (let t = 0.1; t < 0.95; t += 0.085) d.add(cyl(0, 0.13, 0.55, TRIM, s * (NW / 2 + 0.2) * (1 - t), NH + gh * t + 0.25, FZ - 0.45, 4));
     d.add(at(lanternTurret(1.1, 12, 21), s * (NW / 2 + 0.5), 0, FZ));
     d.add(at(gothicWindow(1.6, 5, { m: WHITE, trim: TRIM, depth: 0.25 }), -NW / 2, 3, FZ - 4 - (s + 1) * 2.4).rotateY(-Math.PI / 2));

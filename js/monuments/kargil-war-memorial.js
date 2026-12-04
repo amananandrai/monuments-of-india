@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, surface, mown, chhatri, tricolour } from '../helpers.js';
 import { mountainRing, COUNTRY } from '../parts/terrain.js';
 import { addDetails } from '../details/kargil-war-memorial.js';
@@ -45,13 +46,13 @@ export function buildKargilMemorial() {
   g.add(mountainRing({ inner: 420, outer: 720, h: 330, vary: 110, aspect: 1.1, cz: -60, snow: 300, ...COUNTRY.coldDesert, cover: '#a39479' }));
 
   // The terrace and its steps.
-  f.add(box(46, T - 0.2, 30, PINK, 0, 0.2, -1));
-  for (let k = 0; k < 5; k++) f.add(box(12, 0.2 * (k + 1), 0.5, PINK, 0, 0.2, 14.25 + 0.5 * (4 - k)));
+  f.add(part('terrace', box(46, T - 0.2, 30, PINK, 0, 0.2, -1)));
+  for (let k = 0; k < 5; k++) f.add(part('terrace', box(12, 0.2 * (k + 1), 0.5, PINK, 0, 0.2, 14.25 + 0.5 * (4 - k))));
   // Lawns on the terrace either side of the way to the flame.
   for (const s of [-1, 1]) f.add(mown(box(14, 0.06, 20, M.grass, s * 14.5, T, 1)));
   // The pylons at the head of the steps, each under a lantern.
   for (const s of [-1, 1]) {
-    f.add(at(taper(3.4, 2.8, 4.4, PINK), s * 8, T, 12.4), box(3.2, 0.3, 1.6, PINK_DEEP, s * 8, T + 4.4, 12.4), at(chhatri(0.7, 1.9, PINK, PINK_DEEP), s * 8, T + 4.7, 12.4));
+    f.add(part('pylon', at(taper(3.4, 2.8, 4.4, PINK), s * 8, T, 12.4), box(3.2, 0.3, 1.6, PINK_DEEP, s * 8, T + 4.4, 12.4), at(chhatri(0.7, 1.9, PINK, PINK_DEEP), s * 8, T + 4.7, 12.4)));
   }
 
   // The Amar Jawan Jyoti: two steps, the block with the verse, the urn and its flame.
@@ -60,7 +61,7 @@ export function buildKargilMemorial() {
   f.add(cyl(0.42, 0.36, 0.75, M.gild, 0, top, -1.8, 20), cyl(0.46, 0.46, 0.06, M.gild, 0, top + 0.75, -1.8, 20));
   f.add(mesh(new THREE.ConeGeometry(0.2, 0.7, 10).translate(0, 0.35, 0), FLAME, 0, top + 0.8, -1.8));
   // The pylon behind the flame, lettered OP VIJAY, under its kiosk.
-  f.add(at(taper(2.5, 1.7, 6.2, PINK), 0, T + 1.05, -4.6), box(2.1, 0.3, 2.1, PINK_DEEP, 0, T + 7.25, -4.6), at(chhatri(0.85, 2.3, PINK, PINK_DEEP), 0, T + 7.55, -4.6));
+  f.add(part('pylon', at(taper(2.5, 1.7, 6.2, PINK), 0, T + 1.05, -4.6), box(2.1, 0.3, 2.1, PINK_DEEP, 0, T + 7.25, -4.6), at(chhatri(0.85, 2.3, PINK, PINK_DEEP), 0, T + 7.55, -4.6)));
   // The four columns round it.
   for (const s of [-1, 1]) f.add(at(lanternColumn(6.4), s * 5.8, T, -1.4), at(lanternColumn(4.6), s * 3.9, T, -5.9));
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { surface } from '../surface.js';
 import { mat, box, at, onFace, rng, inst, unitBox, aroundRect, tube, pidaRoof } from '../helpers.js';
 import { onSkin, skinMatrix, normalAt } from '../sdf.js';
@@ -216,7 +217,7 @@ export function buildGommateshwara() {
   }
   g.add(inst(unitBox(), treads, GRANITE));
   // The hilltop enclosure, with pillared cloisters round the statue
-  f.add(box(40, 1, 40, GRANITE, 0, H - 0.5, 0));
+  f.add(part('enclosure', box(40, 1, 40, GRANITE, 0, H - 0.5, 0)));
   f.add(cloister(H));
   // The 17.4 m monolith of Bahubali
   f.add(at(bahubali(), 0, H + 0.5, -4));

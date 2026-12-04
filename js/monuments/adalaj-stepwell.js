@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, inst, unitBox, unitSpire, archPanel, photo, planSolid } from '../helpers.js';
 import { carvedPillar } from '../parts/temples.js';
 import { mergeByMaterial, frieze } from '../parts/components.js';
@@ -114,9 +115,9 @@ export function buildAdalajStepwell() {
   // side leads through to the round well.
   for (let k = 0; k < 3; k++) {
     const a = 3.7 - k * 0.5, b = k ? a + 0.5 : OA + 0.5, y = 0.95 - k * 0.3;
-    for (const s of [-1, 1]) d.add(box(2 * b, y, b - a, k % 2 ? SHADE : STONE, 0, 0, OZ + s * (a + b) / 2), box(b - a, y, 2 * a, k % 2 ? SHADE : STONE, s * (a + b) / 2, 0, OZ));
+    for (const s of [-1, 1]) d.add(part('pool', box(2 * b, y, b - a, k % 2 ? SHADE : STONE, 0, 0, OZ + s * (a + b) / 2), box(b - a, y, 2 * a, k % 2 ? SHADE : STONE, s * (a + b) / 2, 0, OZ)));
   }
-  d.add(box(5.4, 0.1, 5.4, M.water, 0, 0.1, OZ), box(2 * CW, 0.55, 0.6, SHADE, 0, 0, OZ + OA + 0.3), at(archPanel(2.2, 3.4, true, M.recess, 0.05), 0, 0.95, OZ - OA + 0.01));
+  d.add(part('pool', box(5.4, 0.1, 5.4, M.water, 0, 0.1, OZ), box(2 * CW, 0.55, 0.6, SHADE, 0, 0, OZ + OA + 0.3), at(archPanel(2.2, 3.4, true, M.recess, 0.05), 0, 0.95, OZ - OA + 0.01)));
   d.add(inst(unitBox(), shrines.map(([x, y, zz]) => [x, y, zz, 0.42, 0.34, 0.42]), STONE), inst(unitSpire(), shrines.map(([x, y, zz]) => [x, y + 0.34, zz, 0.4, 0.5, 0.4]), SHADE));
   // The round well beyond, its kerb and the frame for the rope.
   d.add(cyl(2.8, 2.8, 0.4, M.water, 0, 2, WZ, 32), cyl(3.4, 3.4, 0.7, SHADE, 0, D, WZ, 32));

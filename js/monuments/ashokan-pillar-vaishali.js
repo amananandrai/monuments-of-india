@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, lathe, rng, inst, unitBox, surface, sheet, ribbed } from '../helpers.js';
 import { lion } from '../parts/animals.js';
 import { addDetails } from '../details/ashokan-pillar-vaishali.js';
@@ -50,7 +51,7 @@ export function buildAshokanPillarVaishali() {
   f.add(inst(unitBox(), rails, mat('#3b3f3a', 0.6, 0.4)));
   // The Ananda stupa, north of the pillar: a low dome of brick on two stepped courses.
   const sz = 18, st = new THREE.Group();
-  st.add(cyl(11.2, 11.4, 0.5, BRICK_DARK, 0, 0, 0, 48), cyl(10.5, 10.6, 0.5, BRICK, 0, 0.5, 0, 48));
+  st.add(part('stupa', cyl(11.2, 11.4, 0.5, BRICK_DARK, 0, 0, 0, 48), cyl(10.5, 10.6, 0.5, BRICK, 0, 0.5, 0, 48)));
   st.add(at(lathe([[10, 0], [9.7, 0.8], [8.9, 1.7], [7.4, 2.6], [5.2, 3.3], [2.6, 3.62], [0, 3.7]], BRICK, 48), 0, 1, 0));
   f.add(at(st, 0, 0, sz));
   // The Markat-hrad, south of the pillar: a tank 65 m by 35 m lined with brick, stepped down in

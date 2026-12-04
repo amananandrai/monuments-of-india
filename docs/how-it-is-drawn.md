@@ -192,16 +192,15 @@ whole complex, the Qutub Minar from its foot.
 
 ### Anatomy
 
-A builder can name a monument's components: `tag(object, 'dome')` as it builds them
-(`js/anatomy.js`), and a `parts` list giving each a kind from `js/glossary.js`, a name and a note.
-The Anatomy button then tints each component in its colour, labels it on the model and lists it in
-a panel; choosing one tints it alone, flies to it and opens its note, and the address names it
-(`#taj-mahal/dome`). Carved detail is merged by material, so a component's number is written into
-its vertices before the merge and read by the surface shader. The Taj Mahal and the Qutub Minar
-are tagged by hand, with notes. Everywhere else the shared parts tag what they make by default
-(`auto` in `js/anatomy.js`: an onion dome is a dome, a gopuram a gopuram), so a monument built of
-them has an Anatomy view of those parts under their general names. `node tools/check-anatomy.mjs`
-lists what each monument has; the few built of no shared part show no Anatomy button.
+The Anatomy button tints each named component of the monument in its colour, labels it on the
+model and lists it in a panel; choosing one tints it alone, flies to it and opens its note, and
+the address names it (`#taj-mahal/dome`). The shared parts tag what they make (an onion dome is a
+dome, a gopuram a gopuram), builders tag their main masses (a temple's sanctum and halls, a fort's
+ramparts and palaces, a church's nave and tower), and the Taj Mahal and the Qutub Minar carry a
+hand-written list with notes. Carved detail is merged by material, so a component's number is
+written into its vertices before the merge and read by the surface shader. 216 of the 225
+monuments have an Anatomy view. [Views and Anatomy](anatomy.md) has the tagging functions, the
+glossary and the coverage check.
 
 ## Budgets and loading
 

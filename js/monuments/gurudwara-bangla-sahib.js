@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, chhatri, hemi, ribbed, kalash } from '../helpers.js';
 import { grandStair } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, railing, jharokha, banglaRoof, cuspedArchGeo, panel, jali } from '../parts/components.js';
@@ -69,7 +70,7 @@ export function buildGurudwaraBanglaSahib() {
   f.add(at(grandStair(P, 30, W, Ws, { n: 9, landing: 0 }), -w / 2 - 4, 0, bz).rotateY(-Math.PI / 2));
   // The hall.
   const hall = new THREE.Group();
-  hall.add(box(w - 2 * DP, H, d - 2 * DP, W));
+  hall.add(part('hall', box(w - 2 * DP, H, d - 2 * DP, W)));
   hall.add(onFace(wall(w, H1, H, 4.4, [-tw / 2, tw / 2]), 0, d / 2 - DP), onFace(wall(w, H1, H, 4.4), Math.PI, d / 2 - DP));
   for (const s of [-1, 1]) hall.add(onFace(wall(d - 2 * DP, H1, H, 4.2), s * Math.PI / 2, w / 2 - DP));
   hall.add(cornice(w, d, H, W));
@@ -81,7 +82,7 @@ export function buildGurudwaraBanglaSahib() {
   f.add(at(hall, 0, P, bz));
   // The entrance block: its front, then the sides and back where they stand clear of the hall.
   const t = new THREE.Group(), y1 = 6.5, y2 = 10.7, cols = [5.5, 8.4, 11.4];
-  t.add(box(tw - 2 * DP, TH, td - 2 * DP, W));
+  t.add(part('hall', box(tw - 2 * DP, TH, td - 2 * DP, W)));
   const front = [[0, 0.05, 3.6, 5.2, 'door']];
   for (const s of [-1, 1]) front.push([s * cols[1], 0.05, 1.7, 3.6, 'door'], [s * cols[2], 1.2, 1.4, 2.6, 'room']);
   t.add(onFace(arcadeSkin(tw, TH, front, DP, W, { trim: Ws }), 0, td / 2 - DP));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, lathe, at, onFace, FACES, chhatri, onionDome, ribbed } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, railing, jharokha, banglaRoof, petalRing } from '../parts/components.js';
@@ -45,11 +46,11 @@ export function buildTakhtSriHazurSahib() {
   g.add(f);
   // P: the plinth; W1: the block, square; Ha, Hb: its lower and upper registers; S2, H2: the dome room.
   const P = 0.6, W1 = 22, Ha = 6.4, Hb = 6, H = Ha + Hb, dp = 0.4, S2 = 9.6, H2 = 4.4, bx = 3.3, ex = 8.2;
-  f.add(box(W1 + 3, P, W1 + 3, W, 0, 0, 0), box(W1 + 3.4, 0.2, W1 + 3.4, Ws, 0, P - 0.2, 0));
+  f.add(part('plinth', box(W1 + 3, P, W1 + 3, W, 0, 0, 0), box(W1 + 3.4, 0.2, W1 + 3.4, Ws, 0, P - 0.2, 0)));
   for (const a of FACES) f.add(onFace(at(steps(a ? 5 : 12, P, 3, W), 0, 0, 0), a, W1 / 2 + 1.5));
   // The block. Front: three doorways and a blind arch at either end; above, three jali windows.
   // The other faces: a doorway in the middle between blind arches, and windows above.
-  f.add(box(W1 - 2 * dp, H, W1 - 2 * dp, W, 0, P, 0));
+  f.add(part('hall', box(W1 - 2 * dp, H, W1 - 2 * dp, W, 0, P, 0)));
   FACES.forEach((a, k) => {
     const len = k % 2 ? W1 - 2 * dp : W1, cells = [];
     for (const x of [-bx, 0, bx]) cells.push([x, 0.05, 2.1, 3.9, a === 0 || x === 0 ? 'door' : 'none'], [x, Ha + 1.3, 2.1, 3.3, 'jali']);
@@ -75,7 +76,7 @@ export function buildTakhtSriHazurSahib() {
   }
   // The pavilion at the middle of the front: three small arches under a bangla roof.
   const pv = new THREE.Group();
-  pv.add(box(4.6, 2.5, 1.8, W, 0, 0, -1.2), arcadeSkin(4.6, 2.5, cellRow(3, 1.4, 0.1, 0.95, 1.9), 0.3, W, { trim: Ws, fill: 'room' }), box(5, 0.2, 2.6, W, 0, 2.5, -0.9));
+  pv.add(part('pavilion', box(4.6, 2.5, 1.8, W, 0, 0, -1.2), arcadeSkin(4.6, 2.5, cellRow(3, 1.4, 0.1, 0.95, 1.9), 0.3, W, { trim: Ws, fill: 'room' }), box(5, 0.2, 2.6, W, 0, 2.5, -0.9)));
   pv.add(at(banglaRoof(5, 2.6, 1.1, W), 0, 2.75, -2.2));
   f.add(at(pv, 0, T, W1 / 2 - 1.2));
   // The dome room: three arched windows a side, its eave and parapet, a kiosk at each corner.

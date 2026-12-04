@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, finial, chhatri } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow, pearDome } from '../parts/mughal.js';
 import { mughalChhatri } from '../parts/components.js';
@@ -21,13 +22,13 @@ export function buildSheikhChilli() {
   g.add(f);
   // The terrace: 34 m square and T high, its four faces arcaded in red sandstone, a buff coping.
   const W = 34, cd = 1.1;
-  f.add(box(W - 2 * cd, T, W - 2 * cd, S.red), box(W + 0.6, 0.45, W + 0.6, S.redLight, 0, T - 0.45, 0));
+  f.add(part('terrace', box(W - 2 * cd, T, W - 2 * cd, S.red), box(W + 0.6, 0.45, W + 0.6, S.redLight, 0, T - 0.45, 0)));
   for (const [a, lat] of [[0, 0], [Math.PI, 0], [Math.PI / 2, 0], [-Math.PI / 2, 0]]) {
     const len = a === 0 || a === Math.PI ? W : W - 2 * cd;
     f.add(onFace(arcadeSkin(len, T - 0.45, cellRow(9, 3.5, 0.5, 2.3, 3.6), cd, S.red, { trim: S.redLight, fill: a === 0 ? 'door' : 'none' }), a, W / 2 - cd, lat));
   }
   // An octagonal kiosk at each corner of the terrace.
-  for (const x of [-1, 1]) for (const z of [-1, 1]) f.add(cyl(1.9, 2, 1.2, S.red, x * (W / 2 - 1.2), T, z * (W / 2 - 1.2), 8), at(mughalChhatri(1.7, 4.8, S.red, { domeM: S.marble }), x * (W / 2 - 1.2), T + 1.2, z * (W / 2 - 1.2)));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) f.add(part('pavilion', cyl(1.9, 2, 1.2, S.red, x * (W / 2 - 1.2), T, z * (W / 2 - 1.2), 8), at(mughalChhatri(1.7, 4.8, S.red, { domeM: S.marble }), x * (W / 2 - 1.2), T + 1.2, z * (W / 2 - 1.2))));
   // The tomb: a marble plinth, then the octagon (faces R from the centre), with an arch in each face.
   const B = T + 1, H = 8.2, oct = (r, h, m, y) => cyl(r, r, h, m, 0, y, 0, 8).rotateY(Math.PI / 8), k = 1 / Math.cos(Math.PI / 8);
   f.add(box(17, 1, 17, S.marble, 0, T), oct(R * k, H, S.marble, B), oct((R + 0.35) * k, 0.4, S.shade, B + H));

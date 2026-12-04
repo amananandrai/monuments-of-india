@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, lathe, at, onFace, FACES, archWall, planSolid } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow, pierced } from '../parts/mughal.js';
 import { petalRing, bracketGeo, placeAll, alongFace, merlons, jali, mergeByMaterial } from '../parts/components.js';
@@ -180,8 +181,8 @@ export function buildIbrahimRauza() {
   // in the middle of its north side, a square tower with a minaret at each front corner.
   const wall = new THREE.Group(), L = 137, WH = 5.2, WT = 5, GW = 13, GH = 13.4;
   for (const a of FACES) {
-    if (a === 0) for (const s of [-1, 1]) wall.add(onFace(box((L - GW) / 2, WH, WT - 1.2, STONE), a, L / 2 - WT / 2, s * (L + GW) / 4));
-    else wall.add(onFace(box(L - 2 * WT, WH, WT - 0.6, STONE), a, L / 2 - (WT - 0.6) / 2));
+    if (a === 0) for (const s of [-1, 1]) wall.add(part('enclosure', onFace(box((L - GW) / 2, WH, WT - 1.2, STONE), a, L / 2 - WT / 2, s * (L + GW) / 4)));
+    else wall.add(part('enclosure', onFace(box(L - 2 * WT, WH, WT - 0.6, STONE), a, L / 2 - (WT - 0.6) / 2)));
     if (a > 1) wall.add(onFace(box(WT, WH, WT, STONE), a, L / 2 - WT / 2, L / 2 - WT / 2));
   }
   const gate = new THREE.Group();

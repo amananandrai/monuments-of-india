@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, kalash, photo, strut, doubleSided, V as vec, FACES } from '../helpers.js';
 import { mergeByMaterial, windowFrame, frieze } from '../parts/components.js';
 import { keralaGable } from '../parts/temples.js';
@@ -52,9 +53,9 @@ export function buildCheramanJumaMasjid() {
   g.add(f);
   const { W, D, B, H, U, V, UH, ZO, NW, ND } = P, y1 = B + H, y2 = y1 + 2.5 + UH;
   // The plinth, the hall and its wall plate; the wing on the north.
-  d.add(box(W + 0.7, B, D + 0.7, LIME), box(W, H, D, LIME, 0, B, 0), box(W + 0.3, 0.25, D + 0.3, TEAK, 0, y1 - 0.25, 0));
+  d.add(part('plinth', box(W + 0.7, B, D + 0.7, LIME), box(W, H, D, LIME, 0, B, 0), box(W + 0.3, 0.25, D + 0.3, TEAK, 0, y1 - 0.25, 0)));
   const wx = W / 2 + NW / 2, wz = D / 2 - ND / 2 - 0.6;
-  d.add(box(NW + 0.4, B, ND + 0.7, LIME, wx, 0, wz), box(NW, H - 0.3, ND, LIME, wx, B, wz), box(NW + 0.3, 0.2, ND + 0.3, TEAK, wx, y1 - 0.5, wz));
+  d.add(part('prayerhall', box(NW + 0.4, B, ND + 0.7, LIME, wx, 0, wz), box(NW, H - 0.3, ND, LIME, wx, B, wz), box(NW + 0.3, 0.2, ND + 0.3, TEAK, wx, y1 - 0.5, wz)));
   // The lower roofs: the hall's, and the wing's leaning against it.
   d.add(at(ridgeRoof(W + 3.2, D + 3.2, 5.4, 12, 12, TILE), 0, y1, 0), at(ridgeRoof(ND + 2.6, 2 * NW + 5, 2.5, 6, 6, TILE), wx - NW / 2, y1 - 0.3, wz).rotateY(Math.PI / 2));
   // The upper storey rising through the roof, and its steep roof: hipped to the west, and to the
@@ -96,8 +97,8 @@ export function buildCheramanJumaMasjid() {
   // The porch: two short walls under a gabled roof with a carved front, steps up between low
   // cheek walls, the door standing open on the hall and the brass lamp hanging inside it.
   const pz = D / 2;
-  for (const s of [-1, 1]) d.add(box(0.35, H, 2, LIME, s * 1.75, B, pz + 1), box(0.5, B + 0.5, 1.6, LIME, s * 1.7, 0, pz + 2.8));
-  d.add(box(4.2, B, 2.4, LIME, 0, 0, pz + 1.2), at(steps(2.9, B, 3, LIME, 0.4), 0, 0, pz + 2.4));
+  for (const s of [-1, 1]) d.add(part('portico', box(0.35, H, 2, LIME, s * 1.75, B, pz + 1), box(0.5, B + 0.5, 1.6, LIME, s * 1.7, 0, pz + 2.8)));
+  d.add(part('portico', box(4.2, B, 2.4, LIME, 0, 0, pz + 1.2), at(steps(2.9, B, 3, LIME, 0.4), 0, 0, pz + 2.4)));
   d.add(box(3.85, 0.3, 2, TEAK, 0, y1 - 0.3, pz + 1), at(ridgeRoof(5.2, 6, 2.2, 3, 0.02, TILE), 0, y1, pz + 0.4), at(keralaGable(4.2, 1.75, 1.6, TILE, TEAK), 0, y1 + 0.3, pz + 2.9));
   d.add(at(interior(1.7, 2.3, 0.45, 0.3), 0, B, pz + 0.02), box(2.1, 0.18, 0.12, TEAK, 0, B + 2.3, pz + 0.06), at(doorLeaves(1.7, 2.3, { open: 1.35, m: TEAK, studs: false }), 0, B, pz + 0.04));
   for (const s of [-1, 1]) d.add(box(0.18, 2.48, 0.12, TEAK, s * 0.94, B, pz + 0.06));

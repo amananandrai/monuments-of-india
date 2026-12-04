@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, lathe, at, rng, inst, unitBox, photo } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { carved, windowFrame, mergeByMaterial } from '../parts/components.js';
@@ -82,11 +83,11 @@ export function buildMahmudGawanMadrasa() {
   g.add(f);
   const wz = (D - C) / 2, wx = (W - C) / 2;
   // The high basement, and the two terraces before the front.
-  f.add(box(W + 5, BH, D + 5, BASE), box(W + 5.3, 0.2, D + 5.3, DRESSED, 0, BH - 0.2, 0));
-  f.add(box(W + 5, BH * 0.62, 10, BASE, 0, 0, D / 2 + 7.5), box(W + 16, BH * 0.3, 12, BASE, 0, 0, D / 2 + 18.5));
+  f.add(part('terrace', box(W + 5, BH, D + 5, BASE), box(W + 5.3, 0.2, D + 5.3, DRESSED, 0, BH - 0.2, 0)));
+  f.add(part('terrace', box(W + 5, BH * 0.62, 10, BASE, 0, 0, D / 2 + 7.5), box(W + 16, BH * 0.3, 12, BASE, 0, 0, D / 2 + 18.5)));
   // The west, north and south wings stand; of the east wing only its north end.
-  d.add(box(W, H, wz, STONE, 0, 0, -(C + wz) / 2), box(W + 0.3, 0.45, wz + 0.3, DRESSED, 0, H, -(C + wz) / 2));
-  for (const s of [-1, 1]) d.add(box(wx, H, C, STONE, s * (C + wx) / 2, 0, 0), box(wx + 0.3, 0.45, C + 0.02, DRESSED, s * (C + wx) / 2, H, 0));
+  d.add(part('wing', box(W, H, wz, STONE, 0, 0, -(C + wz) / 2), box(W + 0.3, 0.45, wz + 0.3, DRESSED, 0, H, -(C + wz) / 2)));
+  for (const s of [-1, 1]) d.add(part('wing', box(wx, H, C, STONE, s * (C + wx) / 2, 0, 0), box(wx + 0.3, 0.45, C + 0.02, DRESSED, s * (C + wx) / 2, H, 0)));
   d.add(box(W / 2 - FX0, FH, FT, STONE, (W / 2 + FX0) / 2, 0, D / 2 - FT / 2), box(W / 2 - FX0 + 0.2, 0.4, FT + 0.2, DRESSED, (W / 2 + FX0) / 2, FH, D / 2 - FT / 2));
   // Broken masonry: the rooms behind the standing front, the south wing's east end, and the
   // stumps of the rest of the east wing, each a field of blocks with a ragged top.
@@ -137,7 +138,7 @@ export function buildMahmudGawanMadrasa() {
     d.add(iw);
   }
   // The court's floor.
-  d.add(box(C, 0.2, C, DRESSED, 0, 0, 0));
+  d.add(part('courtyard', box(C, 0.2, C, DRESSED, 0, 0, 0)));
   // The three halls' bays: half an octagon standing out of the outer wall and rising above it as
   // a drum, under a round dome.
   for (const [x, z] of [[0, -D / 2 - 1.2], [W / 2 + 1.2, 0], [-W / 2 - 1.2, 0]]) {

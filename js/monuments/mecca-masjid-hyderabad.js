@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onionDome, finial, archPanel, guldasta } from '../helpers.js';
 import { pierced, cellRow } from '../parts/mughal.js';
 import { chhajjaRing, archRing, arcadeScreen, placeAll, merlonGeo, aroundCircle, mergeByMaterial } from '../parts/components.js';
@@ -65,7 +66,7 @@ export function buildMeccaMasjidHyderabad() {
   g.add(f);
   const P = 1.2, hz = -HD / 2;
   // The plinth under hall and court.
-  f.add(box(HW + 8, P, HD + 6, STONE, 0, 0, hz), box(HW + 9, 0.3, HD + 7, TRIM, 0, P - 0.3, hz));
+  f.add(part('plinth', box(HW + 8, P, HD + 6, STONE, 0, 0, hz), box(HW + 9, 0.3, HD + 7, TRIM, 0, P - 0.3, hz)));
   // The hall, hollow: the east front and the two rows of arches behind it, a bay apart; the side
   // walls with three arches each; the qibla wall with its mihrab; the flat roof.
   const bay = (HD - D) / 3;
@@ -76,7 +77,7 @@ export function buildMeccaMasjidHyderabad() {
     side.rotation.y = s * Math.PI / 2;
     f.add(side);
   }
-  f.add(box(HW - 2 * D, WALL, 1.6, STONE, 0, P, -HD + 0.8), box(HW - 2 * D, 1, HD - D - 1.6, STONE, 0, P + EAVE - 0.4, hz - D / 2 + 0.8));
+  f.add(part('prayerhall', box(HW - 2 * D, WALL, 1.6, STONE, 0, P, -HD + 0.8), box(HW - 2 * D, 1, HD - D - 1.6, STONE, 0, P + EAVE - 0.4, hz - D / 2 + 0.8)));
   // Inside, out of the sun: the floor, the ceiling and the face of the qibla wall.
   f.add(box(HW - 2 * D, 0.06, HD - D - 1.6, SHADE, 0, P, hz - D / 2 + 0.8), box(HW - 2 * D, 0.06, HD - D - 1.6, SHADE, 0, P + EAVE - 0.47, hz - D / 2 + 0.8), box(HW - 2 * D, EAVE - 0.5, 0.06, SHADE, 0, P + 0.03, -HD + 1.63));
   f.add(at(archPanel(4.6, 8.5, true, M.recess, 0.1), 0, P, -HD + 1.7), at(archRing(4.6, 8.5, true, 0.3, 0.14, TRIM), 0, P, -HD + 1.7));
