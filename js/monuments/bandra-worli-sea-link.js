@@ -92,5 +92,12 @@ export function buildBandraWorli() {
   }
   addDetails(f, g);
   // The home view matches the best-known photograph: the main pylon and its cables from low over the bay.
-  return { group: g, focus: f, view: [0.5, 0.1, 1], zoom: 0.25, target: [0, 60, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.1, 1], zoom: 0.25, target: [0, 60, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'span', name: 'Cable-stayed span', box: [-150, 0, -16, 150, 132, 16], az: 25, el: 6 },
+  { id: 'along', name: 'Along the deck', pos: [-300, 26, 0], target: [0, 60, 0], fov: 50 },
+  { id: 'sea', name: 'From the water', pos: [150, 2, 300], target: [0, 55, 0], fov: 50 },
+];

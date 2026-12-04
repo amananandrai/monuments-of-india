@@ -32,5 +32,13 @@ export function buildHumayun() {
   f.add(cyl(12.5, 12.5, 5, Mb, 0, P + H, 0, 48), cyl(13, 13, 0.6, Rd, 0, P + H + 4.4, 0, 48));
   f.add(at(persianDome(12, Mb), 0, P + H + 5, 0), at(finial(5), 0, P + H + 5 + 15, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.9, 0.36, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.9, 0.36, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [0, 1.7, 140], target: [0, 22, 0] },
+  { id: 'dome', name: 'Dome', part: 'dome', az: 0, el: 8, pad: 1.6 },
+  { id: 'iwan', name: 'Central iwan', box: [-13, 7, 22, 13, 34, 28], az: 0, el: 4 },
+  { id: 'plinth', name: 'Arcaded plinth', box: [-56, 0, 40, 56, 9, 56], az: 25, el: 8 },
+];

@@ -94,5 +94,13 @@ export function buildGoldenTemple() {
   addDetails(f, g);
   // Seen across the pool from the south-east, the Harmandir Sahib in front and the Akal Takht behind.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
-  return { group: g, focus: f, view: [0.85, 0.34, 1.0], zoom: 0.8, batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.34, 1.0], zoom: 0.8, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'sanctum', name: 'Sanctum', box: [-10, 0, -10, 10, 27, 10], az: 55, el: 10 },
+  { id: 'causeway', name: 'Along the causeway', pos: [-74, 3.4, 0], target: [0, 9, 0] },
+  { id: 'pool', name: 'Across the sarovar', box: [-10, 0, -10, 10, 27, 10], az: 120, el: 3, pad: 3 },
+  { id: 'deori', name: 'Darshani Deori', box: [-95, 0, -10, -77, 14, 10], az: 60, el: 25 },
+];

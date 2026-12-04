@@ -126,11 +126,18 @@ export function buildJaisalmer() {
   f.add(townHouses(keep, { tanks: 0.15, seed: 61, paint: ['#c9a062', '#b98f55', '#d4ad6e', '#c19656', '#d9b878'], trim: '#dcbf86', fine: !detail.low }));
   addDetails(f, g, PAL);
   // The home view matches the best-known photograph: the fort on its hill from the desert below.
-  return { parts: NAMES, group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.5, target: [0, 70, 0] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.5, target: [0, 70, 0] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'mahal', kind: 'mahal', name: 'Raj Mahal', note: 'The royal palace over the Dussehra Chowk, seven storeys of carved yellow stone.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'desert', name: 'From the desert', az: 15, el: 2 },
+  { id: 'gate', name: 'The gates', box: [20, 60, 80, 90, 100, 115], az: 30, el: 22 },
+  { id: 'palace', name: 'Raj Mahal', part: 'mahal', az: 10, el: 14 },
 ];

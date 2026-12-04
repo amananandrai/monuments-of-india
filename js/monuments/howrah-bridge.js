@@ -67,5 +67,13 @@ export function buildHowrah() {
   // Framed on the monument itself, closer than its grounds would set.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
   // The home view matches the best-known photograph: the span from low over the Hooghly.
-  return { group: g, focus: t, view: [0.6, 0.12, 1], zoom: 0.45, batch: true };
+  return { views: VIEWS, group: g, focus: t, view: [0.6, 0.12, 1], zoom: 0.45, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'along', name: 'Along the roadway', pos: [-330, 17, 0], target: [0, 30, 0], fov: 55 },
+  { id: 'river', name: 'From the river', pos: [120, 2, 260], target: [0, 35, 0], fov: 50 },
+  { id: 'tower', name: 'Tower', box: [-250, 0, -13, -205, 92, 13], az: 20, el: 8 },
+  { id: 'above', name: 'From above', az: 40, el: 40 },
+];

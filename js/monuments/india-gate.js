@@ -58,5 +58,13 @@ export function buildIndiaGate() {
   for (const x of [-34, 34]) g.add(mown(box(48, 0.15, 260, M.grass, x, 0, 60)));
   addDetails(f, g);
   // Framed a little wider than the default, so the attic and the bowl on top stay in view.
-  return { group: g, focus: f, zoom: 1.18 };
+  return { views: VIEWS, group: g, focus: f, zoom: 1.18 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From Kartavya Path', pos: [0, 1.7, 58], target: [0, 21, 0], fov: 48 },
+  { id: 'through', name: 'Through the arch', pos: [0, 1.7, 36], target: [0, 14, -30], fov: 55 },
+  { id: 'attic', name: 'Attic and inscription', box: [-12, 30, -7, 12, 40, 7], az: 0, el: 6 },
+  { id: 'canopy', name: 'Canopy', box: [-8, 0, 60, 8, 22, 84], az: 25, el: 10 },
+];

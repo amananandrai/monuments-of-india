@@ -91,11 +91,19 @@ export function buildVictoriaMemorial() {
   // Queen Victoria, in bronze on her throne, on a tall pedestal in the forecourt facing the approach.
   g.add(part('pedestal', box(7, 1, 7, M.granite, 0, 0, 66), box(4.4, 5, 4.4, Mb, 0, 1, 66), box(5, 0.6, 5, Mb, 0, 6, 66), at(queenVictoria(), 0, 6.6, 66)));
   addDetails(f, g);
-  return { parts: NAMES, group: g, focus: f, view: [0.55, 0.3, 1.2] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.55, 0.3, 1.2] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'pedestal', kind: 'pedestal', name: 'Queen Victoria', note: 'The bronze statue of the queen on her throne, on its pedestal.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [0, 1.7, 120], target: [0, 24, 0] },
+  { id: 'dome', name: 'Dome and Angel', box: [-16, 23, -16, 16, 62, 16], az: 0, el: 8 },
+  { id: 'portico', name: 'Portico', part: 'portico', az: 0, el: 6, pad: 1.8 },
+  { id: 'statue', name: 'Queen Victoria', part: 'pedestal', az: 20, el: 8, pad: 2.5 },
 ];

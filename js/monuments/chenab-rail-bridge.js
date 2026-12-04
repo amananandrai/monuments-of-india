@@ -178,5 +178,12 @@ export function buildChenabBridge() {
   addDetails(f, g);
   // The home view: the arch and the deck across the gorge from downstream, the river far below.
   // Hundreds of separate struts: merged into a few draw calls once built (js/batch.js).
-  return { group: g, focus: f, view: [0.42, 0.03, 1], zoom: 0.4, target: [30, 262, 0], batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.03, 1], zoom: 0.4, target: [30, 262, 0], batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'arch', name: 'The arch', box: [-250, 190, -22, 320, 360, 30], az: 10, el: 3 },
+  { id: 'along', name: 'Along the deck', box: [-250, 240, -22, 320, 360, 30], az: 78, el: 6 },
+  { id: 'above', name: 'From above', box: [-250, 240, -22, 320, 360, 30], az: 30, el: 30 },
+];
