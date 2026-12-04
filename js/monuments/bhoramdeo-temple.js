@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, flat, mesh, box, at, onFace, kalash, bell, shikhara, pidaRoof, flag } from '../helpers.js';
 import { bhumijaRows, carvedPillar } from '../parts/temples.js';
 import { templeDoorway, steps, grandStair } from '../parts/doorways.js';
@@ -15,12 +16,12 @@ export function buildBhoramdeo() {
   g.add(f);
   // P: the platform; B: the moulded base of the walls; WH: the carved wall.
   const P = 1.5, B = 1, WH = 4.6, Y = P + B + WH, sz = -8, mz = 4;
-  f.add(box(20, P, 31, Sd, 0, 0, 0), box(20.5, 0.25, 31.5, S, 0, P - 0.25, 0));
+  f.add(part('jagati', box(20, P, 31, Sd, 0, 0, 0), box(20.5, 0.25, 31.5, S, 0, P - 0.25, 0)));
   f.add(at(grandStair(P, 5, Sd, S, { n: 7, landing: 0, cheek: 0.6 }), 0, 0, 15.75));
   for (const s of [-1, 1]) f.add(at(grandStair(P, 4, Sd, S, { n: 7, landing: 0, cheek: 0.6 }), s * 10.25, 0, mz).rotateY(s * Math.PI / 2));
   // Sanctum (on a stepped plan), vestibule and hall.
-  f.add(box(7.2, B + WH, 7.2, S, 0, P, sz), box(8, B + WH, 4.4, S, 0, P, sz), box(4.4, B + WH, 8, S, 0, P, sz));
-  f.add(box(5, B + WH, 3.2, S, 0, P, -3), box(11, B + WH, 11, S, 0, P, mz));
+  f.add(part('garbhagriha', box(7.2, B + WH, 7.2, S, 0, P, sz), box(8, B + WH, 4.4, S, 0, P, sz), box(4.4, B + WH, 8, S, 0, P, sz)));
+  f.add(part('mandapa', box(5, B + WH, 3.2, S, 0, P, -3), box(11, B + WH, 11, S, 0, P, mz)));
   // The eave over the walls.
   f.add(box(7.9, 0.3, 7.9, Sd, 0, Y, sz), box(8.7, 0.3, 5, Sd, 0, Y, sz), box(5, 0.3, 8.7, Sd, 0, Y, sz), box(5.6, 0.3, 3.2, Sd, 0, Y, -3), box(11.9, 0.3, 11.9, Sd, 0, Y, mz));
   // The spire: a middle band up each face, and eight rows of miniature spires in the quarters
@@ -31,7 +32,7 @@ export function buildBhoramdeo() {
   f.add(at(flag(2.6, M.saffron), 0, sy + tower.userData.top - 0.3, sz));
   // The gable over the vestibule (sukanasa), against the spire's east face.
   const suk = pidaRoof(5, 2.2, 4, 0.4, S, Sd);
-  f.add(at(suk, 0, sy, -3.2), box(1.8, 1.6, 0.5, Sd, 0, sy + suk.userData.top, -3.6));
+  f.add(part('sukanasa', at(suk, 0, sy, -3.2), box(1.8, 1.6, 0.5, Sd, 0, sy + suk.userData.top, -3.6)));
   // The hall's roof: a low pyramid of slabs under a bell and a ribbed stone.
   const roof = pidaRoof(11.4, 4.2, 6, 0.3, S, Sd), ry = sy + roof.userData.top;
   f.add(at(roof, 0, sy, mz), at(bell(1.5, S), 0, ry, mz));

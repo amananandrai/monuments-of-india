@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mesh, box, at, onFace } from '../helpers.js';
 import { dravidaVimana, dravidaDress, gopuram, wallWithGaps, nandiMandapa, carvedPillar } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -21,24 +22,24 @@ export function buildAiravatesvara() {
   g.add(f);
   const { B, VW, VH, vz, mz, az, aw, ad, AB, AH } = DIMS;
   // The sanctum: a block VW square and VH high (B of it its moulded base), the vimana over it.
-  f.add(box(VW, VH, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, VH, S, { eaveM: Sd }), 0, 0, vz));
+  f.add(part('garbhagriha', box(VW, VH, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, VH, S, { eaveM: Sd }), 0, 0, vz)));
   const vim = dravidaVimana(VW - 1.2, 5, 2.25, S, Sd, { taper: 0.5, capScale: 0.3, kalashScale: 0.55, kalashM: Sd });
   f.add(at(vim, 0, VH + 0.35, vz));
   // The vestibule and the closed hall, walled, under flat roofs with parapets of shrines.
-  f.add(box(7, VH - 1, 5, S, 0, 0, vz + VW / 2 + 2.5), at(dravidaDress(7, 5, VH - 1, S, { eaveM: Sd, hara: false }), 0, 0, vz + VW / 2 + 2.5));
-  f.add(box(14, VH - 1, 13, S, 0, 0, mz), at(dravidaDress(14, 13, VH - 1, S, { eaveM: Sd }), 0, 0, mz));
+  f.add(part('antarala', box(7, VH - 1, 5, S, 0, 0, vz + VW / 2 + 2.5), at(dravidaDress(7, 5, VH - 1, S, { eaveM: Sd, hara: false }), 0, 0, vz + VW / 2 + 2.5)));
+  f.add(part('mandapa', box(14, VH - 1, 13, S, 0, 0, mz), at(dravidaDress(14, 13, VH - 1, S, { eaveM: Sd }), 0, 0, mz)));
   f.add(at(templeDoorway(1.6, 3, { m: S, guardianH: 1.5 }), 0, AB, mz + 6.5));
   // The front hall, the chariot: a tall moulded platform AB high, rows of carved pillars AH high,
   // the beams and a flat roof.
   const ah = at(new THREE.Group(), 0, 0, az);
-  ah.add(box(aw, AB, ad, Sd), box(aw + 0.4, 0.3, ad + 0.4, S, 0, AB - 0.3, 0));
+  ah.add(part('mandapa', box(aw, AB, ad, Sd), box(aw + 0.4, 0.3, ad + 0.4, S, 0, AB - 0.3, 0)));
   const cols = new THREE.Group();
   for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) {
     const x = -aw / 2 + 1 + (i / 4) * (aw - 2), z = -ad / 2 + 1 + (j / 5) * (ad - 2);
     cols.add(at(dravidaPillar(AH, S, { d: 0.95 }), x, AB, z));
   }
   ah.add(mergeByMaterial(cols));
-  ah.add(box(aw + 1.4, 0.7, ad + 1.4, Sd, 0, AB + AH, 0), box(aw + 0.4, 0.6, ad + 0.4, S, 0, AB + AH + 0.7, 0));
+  ah.add(part('mandapa', box(aw + 1.4, 0.7, ad + 1.4, Sd, 0, AB + AH, 0), box(aw + 0.4, 0.6, ad + 0.4, S, 0, AB + AH + 0.7, 0)));
   // Its parapet of miniature shrines.
   for (const a of [0, Math.PI / 2, -Math.PI / 2]) {
     const long = Math.abs(Math.sin(a)) > 0.5;

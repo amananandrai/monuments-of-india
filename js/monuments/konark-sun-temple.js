@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, flat, mesh, box, cyl, at, onFace, FACES, kalash, bell, pidaRoof, rng } from '../helpers.js';
 import { templeDoorway, grandStair } from '../parts/doorways.js';
 import { mergeByMaterial, frieze } from '../parts/components.js';
@@ -12,7 +13,7 @@ export function buildKonark() {
   g.add(box(80, 0.25, 170, M.path, 0, 0, 10));
   // The chariot: a 6 m plinth carried on 24 carved wheels
   const L = 76, zc = -6, B = 6, zf = zc + L / 2;
-  f.add(box(32, 4.6, L, Kd, 0, 0, zc), box(29, 1.4, L - 4, K, 0, 4.6, zc));
+  f.add(part('jagati', box(32, 4.6, L, Kd, 0, 0, zc), box(29, 1.4, L - 4, K, 0, 4.6, zc)));
   // Twelve carved sundial wheels a side, standing just proud of the plinth.
   // They part either side of the stairs up to the Jagamohana's side doors: ten behind, two in front.
   const wl = [], jz = zf - 16, z0 = zc - L / 2 + 4, gap0 = jz - 6.6, gap1 = jz + 6.6;
@@ -23,7 +24,7 @@ export function buildKonark() {
   f.add(instances(carvedWheelGeo(1.95, { low: detail.low }), wl, Kd));
   for (let k = 0; k < 4; k++) f.add(box(10, B - k * 1.5, 2, K, 0, 0, zf + 1 + k * 2));
   // Jagamohana (the surviving porch) with three tiers of pida roof
-  f.add(box(26, 12, 26, K, 0, B, jz), box(30, 12, 16, K, 0, B, jz), box(16, 12, 30, K, 0, B, jz));
+  f.add(part('mandapa', box(26, 12, 26, K, 0, B, jz), box(30, 12, 16, K, 0, B, jz), box(16, 12, 30, K, 0, B, jz)));
   // Its three doorways, east (in front) and on the north and south arms
   const doors = new THREE.Group();
   for (const a of [0, Math.PI / 2, -Math.PI / 2]) doors.add(onFace(at(templeDoorway(2.2, 4.4, { m: K, bands: 4 }), 0, B, 0), a, 15.02));
@@ -59,9 +60,9 @@ export function buildKonark() {
   f.add(am, at(kalash(1.3, K), 0, y + 6.8, jz));
   // Ruined base of the collapsed main tower, and the roofless Natamandira in front
   const dz = zc - L / 2 + 16;
-  f.add(box(26, 7, 26, Kd, 0, B, dz), box(18, 3, 13, K, -2, B + 7, dz + 3), box(9, 2, 8, Kd, 5, B + 10, dz - 4));
+  f.add(part('garbhagriha', box(26, 7, 26, Kd, 0, B, dz), box(18, 3, 13, K, -2, B + 7, dz + 3), box(9, 2, 8, Kd, 5, B + 10, dz - 4)));
   const nz = zf + 26, R = rng(7);
-  f.add(box(24, 4, 24, Kd, 0, 0, nz), box(22, 1, 22, K, 0, 4, nz));
+  f.add(part('mandapa', box(24, 4, 24, Kd, 0, 0, nz), box(22, 1, 22, K, 0, 4, nz)));
   // Its pillars, broken off at different heights: on desktops square and carved (a moulded base,
   // bands of carving, a dancer on the front and the back), on phones plain stumps (js/detail.js).
   const pil = new THREE.Group();

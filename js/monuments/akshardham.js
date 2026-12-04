@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, lathe, at, kalash, shikhara, nagaraProfile, ribbed, inst, unitCyl, unitHemi, aroundRect } from '../helpers.js';
 import { templeDoorway } from '../parts/doorways.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -20,7 +21,7 @@ export function buildAkshardham() {
     // On phones (js/detail.js), bays twice as wide with plain backs and no rings.
     const bay = detail.low ? 8 : 4, r = new THREE.Group(), n = Math.floor(len / bay), cells = [];
     for (let k = 0; k < n; k++) { const x = -len / 2 + (k + 0.5) * (len / n); cells.push([x, 0.4, 2.8, 4.8], [x, 6.4, 2.6, 4.4]); }
-    r.add(box(len, 12, 2, M.red, 0, 0, -1), at(arcadeSkin(len, 12, cells, 4, M.red, { trim: M.redLight, fill: detail.low ? 'none' : 'room', ring: !detail.low }), 0, 0, 0), box(len, 0.4, 4, M.redLight, 0, 6, 2));
+    r.add(part('cloister', box(len, 12, 2, M.red, 0, 0, -1), at(arcadeSkin(len, 12, cells, 4, M.red, { trim: M.redLight, fill: detail.low ? 'none' : 'room', ring: !detail.low }), 0, 0, 0), box(len, 0.4, 4, M.redLight, 0, 6, 2)));
     return r;
   };
   for (const s of [-1, 1]) {
@@ -29,15 +30,15 @@ export function buildAkshardham() {
   }
   g.add(inst(unitHemi(16), domes, M.redLight));
   // Gajendra Pith: the plinth with its frieze of elephants
-  f.add(box(100, 5, 116, Ps));
+  f.add(part('jagati', box(100, 5, 116, Ps)));
   const eles = [];
   aroundRect(100.8, 116.8, 2.6).forEach(([x, z, ry]) => eles.push([x, 0.8, z, 2.2, 2.4, 1.1, ry]));
   f.add(instances(elephantGeo(), eles.map(([x, y, z, sx, sy, sz, ry]) => [x, y, z, sx, sy, sz, ry + Math.PI]), M.stoneDark));
-  f.add(box(88, 4, 102, P, 0, 5, 0));
+  f.add(part('jagati', box(88, 4, 102, P, 0, 5, 0)));
   // The steps stop 4 cm under the plinth top, so the top step and the plinth never share a face.
   for (let k = 0; k < 5; k++) f.add(box(24, 8.96 - k * 1.8, 3, P, 0, 0, 52.5 + k * 3));
   // The mandir: pillared body, a broad eave, nine domes and four corner spires
-  f.add(box(68, 16, 82, M.ranak, 0, 9, 0));
+  f.add(part('mandapa', box(68, 16, 82, M.ranak, 0, 9, 0)));
   const pil = [];
   aroundRect(72, 86, 3).forEach(([x, z]) => { if (!(z > 40 && Math.abs(x) < 4.5)) pil.push([x, 9, z, 1.3, 15.5, 1.3]); });
   // The main doorway, between its guardians, where the pillars part

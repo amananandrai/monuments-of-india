@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, onFace, FACES, shikhara, nagaraProfile, flag, kalash } from '../helpers.js';
 import { mergeByMaterial, chhajja, cuspedArchGeo, railing, mouldings, frieze, templeNiche, idol, lotusDome, petalRing } from '../parts/components.js';
 import { carvedPillar } from '../parts/temples.js';
@@ -71,7 +72,7 @@ export function buildPremMandir() {
   const S = WHITE, C = CARVE, g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
   // The platform: a broad low tier and the raised terrace, with steps up the middle of every face.
-  f.add(box(48, P1, 48, C), box(39, P2 - P1, 39, S, 0, P1, 0));
+  f.add(part('jagati', box(48, P1, 48, C), box(39, P2 - P1, 39, S, 0, P1, 0)));
   f.add(mouldings(39, 39, [[P1 + 0.2, 0.4, 0.12, C], [P2 - 0.7, 0.45, 0.1, frieze(C)], [P2 - 0.2, 0.2, 0.2, S]], S));
   for (const a of FACES) {
     f.add(onFace(at(steps(a === 0 ? 14 : 7, P2 - P1, 6, S), 0, P1, 0), a, 19.5));
@@ -79,7 +80,7 @@ export function buildPremMandir() {
   }
   // The ground storey: a core, the verandah arcade round it, and its four porticos.
   const y1 = P2, y2 = y1 + G + 0.9;
-  f.add(box(W0, G, W0, S, 0, y1), box(W0 + 6.2, 0.6, W0 + 6.2, C, 0, y1 - 0.01));
+  f.add(part('mandapa', box(W0, G, W0, S, 0, y1), box(W0 + 6.2, 0.6, W0 + 6.2, C, 0, y1 - 0.01)));
   f.add(at(arcade(W0 + 6, G, S, C, { open: FACES, gap: 4 }), 0, y1, 0));
   f.add(box(W0 + 6.6, 0.4, W0 + 6.6, S, 0, y1 + G + 0.01), box(W0 + 6.2, 0.5, W0 + 6.2, C, 0, y1 + G + 0.41));
   f.add(onFace(at(portico(12, 4.5, G, S, C), 0, y1, 0), 0, (W0 + 6) / 2));
@@ -90,7 +91,7 @@ export function buildPremMandir() {
   f.add(mergeByMaterial(rail));
   // The upper storey: its core and arcade, a band of niches with images round the core.
   const y3 = y2 + U;
-  f.add(box(W1 - 3, U, W1 - 3, S, 0, y2), at(arcade(W1, U, S, C), 0, y2, 0));
+  f.add(part('mandapa', box(W1 - 3, U, W1 - 3, S, 0, y2), at(arcade(W1, U, S, C), 0, y2, 0)));
   f.add(box(W1 + 2, 0.5, W1 + 2, C, 0, y3 + 0.01), box(W1 + 1.2, 1, W1 + 1.2, S, 0, y3 + 0.5));
   const nich = new THREE.Group();
   for (const a of FACES) for (const lat of [-5, 0, 5]) nich.add(onFace(at(templeNiche(1.3, 2.4, S, { figure: idol(2, C) }), 0, y2 + 1.2, 0), a, (W1 - 3) / 2, lat));

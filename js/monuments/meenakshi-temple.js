@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onionDome, inst, unitBox } from '../helpers.js';
 import { gopuram, wallWithGaps, dravidaVimana } from '../parts/temples.js';
 import { addDetails } from '../details/meenakshi-temple.js';
@@ -50,14 +51,14 @@ export function buildMeenakshi() {
     v.scale.setScalar(s);
     g.add(v);
   }
-  g.add(box(44, 7, 32, Gr, 22, 0, 30), box(34, 7, 40, Gr, -22, 0, -28));
+  g.add(part('mandapa', box(44, 7, 32, Gr, 22, 0, 30), box(34, 7, 40, Gr, -22, 0, -28)));
   // Golden Lotus Tank inside its cloister: a paved walk round the inside of the cloister wall, and
   // from it flights of steps down to the water on all four sides, a ring of treads stepping in as
   // they fall. The gilt lotus stands on its pillar in the middle of the water.
   const TX = -86, TZ = 10, WALK = 2, WATER = 0.45, NS = 8, TR = 0.5, rise = (WALK - WATER - 0.15) / NS;
-  for (const s of [-1, 1]) g.add(box(44, 4.5 + WALK, 3, S, TX, 0, TZ + s * 24.5), box(3, 4.5 + WALK, 52, S, TX + s * 22, 0, TZ));
+  for (const s of [-1, 1]) g.add(part('tank', box(44, 4.5 + WALK, 3, S, TX, 0, TZ + s * 24.5), box(3, 4.5 + WALK, 52, S, TX + s * 22, 0, TZ)));
   const ring = (ox, oz, ix, iz, h, m) => {
-    for (const s of [-1, 1]) g.add(box(ox, h, (oz - iz) / 2, m, TX, 0, TZ + s * (oz + iz) / 4), box((ox - ix) / 2, h, iz, m, TX + s * (ox + ix) / 4, 0, TZ));
+    for (const s of [-1, 1]) g.add(part('tank', box(ox, h, (oz - iz) / 2, m, TX, 0, TZ + s * (oz + iz) / 4), box((ox - ix) / 2, h, iz, m, TX + s * (ox + ix) / 4, 0, TZ)));
   };
   let ox = 41, oz = 46, ix = 35, iz = 40;
   ring(ox, oz, ix, iz, WALK, Gr);
@@ -65,13 +66,13 @@ export function buildMeenakshi() {
     ox = ix; oz = iz; ix -= 2 * TR; iz -= 2 * TR;
     ring(ox, oz, ix, iz, WALK - k * rise, Gr);
   }
-  g.add(box(ix + 0.02, 0.15, iz + 0.02, Gr, TX, 0, TZ), box(ix, WATER - 0.15, iz, M.water, TX, 0.15, TZ));
+  g.add(part('tank', box(ix + 0.02, 0.15, iz + 0.02, Gr, TX, 0, TZ), box(ix, WATER - 0.15, iz, M.water, TX, 0.15, TZ)));
   g.add(cyl(0.15, 0.15, 3, M.gild, TX, WATER, TZ, 6), at(onionDome(1, M.gild), TX, WATER + 3, TZ));
   // The Thousand Pillar Hall: a forest of square granite pillars (a grid of them here, not all 985)
   // under a flat roof on a low plinth, a solid back wall, its front open.
   const pil = [];
   for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) pil.push([66.5 + i * 2.8, 1, 68.5 + j * 2.8, 0.7, 5.6, 0.7]);
-  g.add(box(42, 1, 42, Gr, 82, 0, 84), box(42, 0.8, 42, Gr, 82, 6.6, 84), box(42, 7.4, 1, Gr, 82, 0, 104.5), inst(unitBox(), pil, Gr));
+  g.add(part('mandapa', box(42, 1, 42, Gr, 82, 0, 84), box(42, 0.8, 42, Gr, 82, 6.6, 84), box(42, 7.4, 1, Gr, 82, 0, 104.5), inst(unitBox(), pil, Gr)));
   // Roofed corridors (prakaram) round the inside of the outer wall, 10 m wide, open at the four
   // gopurams: a flat granite roof on two rows of square pillars, the inner row on the court.
   const cor = [], roofs = [];

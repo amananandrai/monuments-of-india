@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mesh, box, at, planPrism, doubleSided, curvedBand } from '../helpers.js';
 import { apsePlan as apse, brokenSpire, chandrashala } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -38,8 +39,8 @@ export function buildDurgaTempleAihole() {
   const plan = (d, n = 14) => { const p = apse(W + 2 * d, z0 - d, z1 + d, n); return [p[0], [PW / 2 + d, z1 + d], [PW / 2 + d, pz + d], [-PW / 2 - d, pz + d], [-PW / 2 - d, z1 + d], ...p.slice(1)]; };
   // The plinth, course over course: a footing, a plain course, a rounded one, the recessed band
   // that carries the carving, and the floor slab.
-  f.add(planPrism(plan(0.32), 0, 0.3, Sd), planPrism(plan(0.14), 0.3, 0.55, S), planPrism(plan(0.24), 0.85, 0.28, Sd));
-  f.add(planPrism(plan(0), 1.13, P - 1.43, S), planPrism(plan(0.07), 1.82, 0.3, frieze(Sd)), planPrism(plan(0.2), P - 0.3, 0.3, S));
+  f.add(part('jagati', planPrism(plan(0.32), 0, 0.3, Sd), planPrism(plan(0.14), 0.3, 0.55, S), planPrism(plan(0.24), 0.85, 0.28, Sd)));
+  f.add(part('jagati', planPrism(plan(0), 1.13, P - 1.43, S), planPrism(plan(0.07), 1.82, 0.3, frieze(Sd)), planPrism(plan(0.2), P - 0.3, 0.3, S)));
   // The stairs before the porch: a landing on the axis, a flight up to it from either side, and
   // the low panelled wall in front of them.
   f.add(box(2.6, P, sz - pz, S, 0, 0, (pz + sz) / 2), box(PW + 0.8, 1.25, 0.8, Sd, 0, 0, sz + 0.4), box(PW + 1, 0.15, 1, S, 0, 1.25, sz + 0.4));
@@ -47,7 +48,7 @@ export function buildDurgaTempleAihole() {
   // The sanctum and hall within: an apsidal wall on a moulded base, its door on the east with a
   // frame of six bands.
   const y1 = P + PH;
-  f.add(planPrism(apse(HW, c - HW / 2, hz), P, PH - 0.4, S), planPrism(apse(HW + 0.3, c - HW / 2 - 0.15, hz + 0.15), P, 0.4, Sd));
+  f.add(part('garbhagriha', planPrism(apse(HW, c - HW / 2, hz), P, PH - 0.4, S), planPrism(apse(HW + 0.3, c - HW / 2 - 0.15, hz + 0.15), P, 0.4, Sd)));
   f.add(at(templeDoorway(1.3, 2.5, { m: S, bands: 6, bw: 0.17, guardians: false, hood: false }), 0, P, hz + 0.02));
   // The gallery's pillars: plain square shafts, each under a long bracket with rolled ends that
   // carries the roof beam.

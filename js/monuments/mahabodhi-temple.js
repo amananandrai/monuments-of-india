@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, hemi, shikhara, rng, instBoxes, torana } from '../helpers.js';
 import { mughalDoorway } from '../parts/mughal.js';
 import { steps } from '../parts/doorways.js';
@@ -10,11 +11,11 @@ export function buildMahabodhi() {
   g.add(f);
   g.add(box(80, 0.3, 90, M.path, 0, 0, -6));
   // The lotus pond south of the railing (south is -x here): a stone-rimmed tank 30 × 36.
-  g.add(box(30, 0.3, 36, M.water, -62, 0, -6));
+  g.add(part('tank', box(30, 0.3, 36, M.water, -62, 0, -6)));
   for (const [w, d, x, z] of [[34, 2, -62, -25], [34, 2, -62, 13], [2, 36, -78, -6], [2, 36, -46, -6]]) g.add(box(w, 0.55, d, S, x, 0, z));
-  f.add(box(28, 5, 28, S), box(17, 8, 17, S, 0, 5, 0));
+  f.add(part('jagati', box(28, 5, 28, S), box(17, 8, 17, S, 0, 5, 0)));
   // The east porch's pointed doorway, a landing and steps down from the terrace
-  f.add(box(8, 7, 6, S, 0, 5, 11), at(mughalDoorway(3, 5, { m: S, depth: 0.7 }), 0, 5, 14), box(4.6, 5, 0.8, S, 0, 0, 14.4), at(steps(3, 5, 10, S), 0, 0, 14.8));
+  f.add(part('ardhamandapa', box(8, 7, 6, S, 0, 5, 11), at(mughalDoorway(3, 5, { m: S, depth: 0.7 }), 0, 5, 14), box(4.6, 5, 0.8, S, 0, 0, 14.4), at(steps(3, 5, 10, S), 0, 0, 14.8)));
   const main = shikhara(15, 38, S, (t) => 1 - 0.66 * t, 22);
   f.add(at(main, 0, 13, 0));
   for (const x of [-10.5, 10.5]) for (const z of [-10.5, 10.5]) f.add(at(shikhara(4, 13, S, (t) => 1 - 0.6 * t, 10), x, 5, z));
@@ -27,8 +28,8 @@ export function buildMahabodhi() {
   }
   f.add(instBoxes(posts, S));
   for (const y of [0.8, 1.6]) {
-    f.add(box(36, 0.25, 0.3, S, 0, y, -18));
-    for (const s of [-1, 1]) f.add(box(15.6, 0.25, 0.3, S, s * 10.2, y, 18), box(0.3, 0.25, 36, S, s * 18, y, 0));
+    f.add(part('balustrade', box(36, 0.25, 0.3, S, 0, y, -18)));
+    for (const s of [-1, 1]) f.add(part('balustrade', box(15.6, 0.25, 0.3, S, s * 10.2, y, 18), box(0.3, 0.25, 36, S, s * 18, y, 0)));
   }
   const gate = torana(S);
   gate.scale.setScalar(0.62);
@@ -40,7 +41,7 @@ export function buildMahabodhi() {
   for (let i = 0; i < 40; i++) R();
   for (let i = 0; i < 12; i++) {
     const x = (R() < 0.5 ? -1 : 1) * (22 + R() * 12), z = (R() - 0.5) * 60;
-    f.add(cyl(1.3, 1.5, 1, S, x, 0, z, 16), at(hemi(1.3, S, 16), x, 1, z), cyl(0.1, 0.1, 1.2, S, x, 2.2, z, 6));
+    f.add(part('stupa', cyl(1.3, 1.5, 1, S, x, 0, z, 16), at(hemi(1.3, S, 16), x, 1, z), cyl(0.1, 0.1, 1.2, S, x, 2.2, z, 6)));
   }
   addDetails(f, g);
   return { group: g, focus: f, view: [0.95, 0.35, 1.15] };

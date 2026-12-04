@@ -131,13 +131,14 @@ export function keepMarks(o) {
 // { ids: Map(key → number), keys: [key by number], boxes: Map(key → [Box3 in world space]), meshes }.
 export function collectParts(root) {
   root.updateMatrixWorld(true);
-  const boxes = new Map(), meshes = [];
+  const boxes = new Map(), meshes = [], joined = new Set();
   root.traverse((o) => {
     const mk = o.userData.partMark;
     if (mk) {
       const b = new THREE.Box3(new THREE.Vector3(...mk.box.slice(0, 3)), new THREE.Vector3(...mk.box.slice(3))).applyMatrix4(o.matrixWorld);
       // A default tag on something too small to point at (a finial on a railing post) is dropped.
       if (mk.auto && b.getSize(new THREE.Vector3()).length() < 0.9) return;
+      if (mk.piece) joined.add(mk.key);
       if (!boxes.has(mk.key)) boxes.set(mk.key, []);
       boxes.get(mk.key).push(b);
     }
@@ -151,6 +152,21 @@ export function collectParts(root) {
     if (o.geometry.attributes.part) meshes.push(o);
   });
   if (!boxes.size) return null;
+  // What a builder tagged in pieces that touch (the storeys of one tower, the four walls of one
+  // shrine) is one component, not several.
+  boxes.forEach((list, key) => {
+    if (!joined.has(key)) return;
+    for (let merged = true; merged;) {
+      merged = false;
+      for (let i = 0; i < list.length && !merged; i++) for (let j = i + 1; j < list.length; j++) {
+        if (!list[i].clone().expandByScalar(0.06).intersectsBox(list[j])) continue;
+        list[i].union(list[j]);
+        list.splice(j, 1);
+        merged = true;
+        break;
+      }
+    }
+  });
   const keys = [];
   ids.forEach((n, key) => { keys[n] = key; });
   return { ids: new Map(ids), keys, boxes, meshes };
@@ -162,4 +178,14 @@ export function pickPart(parts, raycaster) {
   if (!hit || !hit.face) return null;
   const n = hit.object.geometry.attributes.part.array[hit.face.a];
   return n ? parts.keys[n] || null : null;
+}
+
+// The objects of one statement in a builder, as the component `key`: what tagged() does, but the
+// shared parts among them (a doorway, a row of niches) stay components of their own.
+export function part(key, ...objects) {
+  const g = new THREE.Group();
+  g.add(...objects);
+  tag(g, key, { keep: true });
+  g.children[g.children.length - 1].userData.partMark.piece = true;
+  return g;
 }

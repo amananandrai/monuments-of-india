@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mesh, box, cyl, at, onFace, FACES, inst, starPrism, steppedPlan, planPrism, planBand } from '../helpers.js';
 import { templeDoorway, steps, guardian } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, frieze, carved } from '../parts/components.js';
@@ -26,23 +27,23 @@ export function buildHoysaleswaraTemple() {
   const { J, F, WH, xs, sz, hz, PROF, NH, SU } = DIMS;
   // The platform, its outline grown 3.5 m round the hall's, with steps up to each door.
   const hall = alongX(PROF, { cut: 0.9, notches: 3 }, hz), jag = alongX(PROF, { grow: 3.5, cut: 1.1, notches: 2 }, hz);
-  f.add(planPrism(jag, 0, J - 0.3, Sd), planPrism(jag, J - 0.3, 0.3, S));
+  f.add(part('jagati', planPrism(jag, 0, J - 0.3, Sd), planPrism(jag, J - 0.3, 0.3, S)));
   // Its eastward arms under the Nandi halls (a finger lower, as the paving steps down), the
   // southern one running on round the Surya shrine.
   for (const [x, prof] of [[xs[0], [[11.7, 10.2], [SU.z - SU.d / 2 + 0.4, 5.8], [SU.z + SU.d / 2 + 3.4, 0]]], [xs[1], [[11.7, 6.6], [31, 0]]]]) {
     const arm = steppedPlan(prof, { cut: 0.8, notches: 2 }).map(([px, pz]) => [px + x, pz]);
-    f.add(planPrism(arm, 0, J - 0.34, Sd), planPrism(arm, J - 0.34, 0.3, S));
+    f.add(part('jagati', planPrism(arm, 0, J - 0.34, Sd), planPrism(arm, J - 0.34, 0.3, S)));
   }
   // The shrines: a star of sixteen points round each sanctum, behind the halls.
   for (const x of xs) {
     f.add(at(starPrism(16, 9.4, 8.4, J, Sd), x, 0, sz), at(starPrism(16, 9.6, 8.6, 0.3, S), x, J - 0.3, sz));
-    f.add(at(starPrism(16, 6.4, 5.4, WH, S), x, J, sz), at(starPrism(16, 6.9, 5.9, 0.5, Sd), x, J + WH, sz));
+    f.add(part('garbhagriha', at(starPrism(16, 6.4, 5.4, WH, S), x, J, sz), at(starPrism(16, 6.9, 5.9, 0.5, Sd), x, J + WH, sz)));
     // The towers that rose over the two sanctums are lost: the star-shaped walls now end in a low
     // course over the eave and a flat roof, as the halls do.
     f.add(at(starPrism(16, 6.0, 5.0, 0.8, S), x, J + WH + 0.5, sz), at(starPrism(16, 6.3, 5.3, 0.25, Sd), x, J + WH + 1.3, sz));
   }
   // The joined halls: walls WH high on the jagged plan, a flat roof and a deep eave.
-  f.add(planPrism(hall, J, WH, S), planPrism(alongX(PROF, { grow: 0.3, cut: 0.9, notches: 3 }, hz), J + WH, 0.45, Sd));
+  f.add(part('mandapa', planPrism(hall, J, WH, S), planPrism(alongX(PROF, { grow: 0.3, cut: 0.9, notches: 3 }, hz), J + WH, 0.45, Sd)));
   f.add(planBand(alongX(PROF, { grow: 0.45, cut: 0.9, notches: 3 }, hz), J + WH - 0.55, 0.5, 0.7, Sd));
   const inner = PROF.map(([x, w], i) => [i === 0 ? x + 1.2 : i === PROF.length - 1 ? x - 1.2 : x, w - 1.2]);
   f.add(planPrism(alongX(inner, { cut: 0.9, notches: 2 }, hz), J + WH + 0.45, 0.6, S));
@@ -83,7 +84,7 @@ export function buildHoysaleswaraTemple() {
   for (const n of NH) f.add(at(nandiHall(n), n.x, J - 0.04, n.z));
   // The Surya shrine on the east of the southern hall, where a seven-foot Surya faces the bull and
   // the sanctum beyond it: a small walled cell under an eave.
-  f.add(box(SU.w, WH - 0.4, SU.d, S, SU.x, J - 0.04, SU.z), box(SU.w + 1.1, 0.4, SU.d + 1.1, Sd, SU.x, J + WH - 0.44, SU.z), box(SU.w - 0.8, 0.5, SU.d - 0.8, S, SU.x, J + WH - 0.04, SU.z));
+  f.add(part('garbhagriha', box(SU.w, WH - 0.4, SU.d, S, SU.x, J - 0.04, SU.z), box(SU.w + 1.1, 0.4, SU.d + 1.1, Sd, SU.x, J + WH - 0.44, SU.z), box(SU.w - 0.8, 0.5, SU.d - 0.8, S, SU.x, J + WH - 0.04, SU.z)));
   for (const a of [0, Math.PI / 2, -Math.PI / 2]) { const o = onFace(at(chhajja((a ? SU.d : SU.w) + 1.1, 0.8, 0.35, 0.1, Sd), 0, J + WH - 0.3, 0), a, (a ? SU.w : SU.d) / 2 + 0.5); o.position.x += SU.x; o.position.z += SU.z; f.add(o); }
   addDetails(f, g);
   // From the north-east, as visitors come to it: the screened front, the Nandi halls before it.

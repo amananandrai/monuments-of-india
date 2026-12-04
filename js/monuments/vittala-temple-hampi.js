@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, at, rng, pidaRoof, surface } from '../helpers.js';
 import { heightField, fbm, smooth, tors, boulders, COUNTRY } from '../parts/terrain.js';
 import { elephant } from '../parts/animals.js';
@@ -57,13 +58,13 @@ export function buildVittala() {
   }
   g.add(boulders(heaps, { seed: 21, color: '#a58868' }));
   g.add(box(110, 0.25, 160, mat('#b9a17c', 0.95)));
-  for (const s of [-1, 1]) f.add(wallWithGaps('x', 104, 4.5, 2.5, GRANITE, s > 0 ? [[0, 17]] : [], 0, s * 76), box(2.5, 4.5, 150, GRANITE, s * 52, 0, 0));
+  for (const s of [-1, 1]) f.add(part('prakara', wallWithGaps('x', 104, 4.5, 2.5, GRANITE, s > 0 ? [[0, 17]] : [], 0, s * 76), box(2.5, 4.5, 150, GRANITE, s * 52, 0, 0)));
   // The east gate, a passage through its granite base under the ruined brick gopuram
   f.add(at(trabeateGate(18, 9, 12, 4, 6, { m: GRANITE, trim: GRANITE_DARK, guardians: true }), 0, 0, 76));
-  f.add(box(15, 4, 10, BRICK, 0, 9, 76), box(12, 3.5, 8, BRICK, -0.6, 13, 76), box(7, 2.4, 6, BRICK, 1.2, 16.5, 76));
+  f.add(part('gopuram', box(15, 4, 10, BRICK, 0, 9, 76), box(12, 3.5, 8, BRICK, -0.6, 13, 76), box(7, 2.4, 6, BRICK, 1.2, 16.5, 76)));
   // The shrine and its pillared halls
   f.add(at(pillaredHall(34, 28, 6, 3.2, 3.8, { yali: true }), 0, 0, -6));
-  f.add(box(16, 9, 15.94, GRANITE, 0, 0, -28.03), at(pidaRoof(15, 6, 4, 0.9, GRANITE, GRANITE_DARK), 0, 9, -28));
+  f.add(part('garbhagriha', box(16, 9, 15.94, GRANITE, 0, 0, -28.03), at(pidaRoof(15, 6, 4, 0.9, GRANITE, GRANITE_DARK), 0, 9, -28)));
   f.add(at(templeDoorway(1.8, 3.6, { m: GRANITE, open: 0.9 }), 0, 2.6, -20));
   f.add(at(pillaredHall(20, 20, 5, 3.4, 0, { yali: true, figures: true }), -30, 0, 28), at(pillaredHall(18, 18, 5, 3.4), 30, 0, -40));
   // A flight up the east face of each hall to its floor, 2.6 m up: the maha-mandapa's between
@@ -72,13 +73,13 @@ export function buildVittala() {
   f.add(at(grandStair(2.6, 5, GRANITE_DARK, GRANITE, { cheek: 0.6 }), -30, 0, 28 + 10), at(grandStair(2.6, 5, GRANITE_DARK, GRANITE, { cheek: 0.6 }), 30, 0, -40 + 9));
   // The stone chariot (Garuda shrine) with its wheels, drawn by two elephants
   const ch = new THREE.Group();
-  ch.add(box(6, 3.6, 9, GRANITE), box(6.6, 0.6, 9.6, GRANITE_DARK, 0, 3.6));
+  ch.add(part('ratha', box(6, 3.6, 9, GRANITE), box(6.6, 0.6, 9.6, GRANITE_DARK, 0, 3.6)));
   for (const x of [-3, 3]) for (const z of [-2.8, 2.8]) {
     const w = mesh(carvedWheelGeo(1.45, { low: detail.low }), GRANITE_DARK, x, 1.5, z);
     w.rotation.y = Math.sign(x) * Math.PI / 2;
     ch.add(w);
   }
-  ch.add(box(4.6, 4.2, 6, GRANITE, 0, 4.2), at(pidaRoof(5.2, 2.6, 3, 0.6, GRANITE, GRANITE_DARK), 0, 8.4, 0));
+  ch.add(part('ratha', box(4.6, 4.2, 6, GRANITE, 0, 4.2), at(pidaRoof(5.2, 2.6, 3, 0.6, GRANITE, GRANITE_DARK), 0, 8.4, 0)));
   for (const x of [-1.8, 1.8]) ch.add(at(elephant(GRANITE, 0.75, { coarse: detail.low }), x, 0, 7));
   // Steps up the back of the chariot to the door of its shrine.
   ch.add(at(steps(2.2, 3.6, 8, GRANITE_DARK, 0.42), 0, 0, -4.5).rotateY(Math.PI));

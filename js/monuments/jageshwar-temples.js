@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { box, at, shikhara, nagaraProfile } from '../helpers.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -19,7 +20,7 @@ export function buildJageshwar() {
   const mx = -9, mz = -6, MW = 8, MH = 4.6, MT = 10.8;
   const t = new THREE.Group();
   t.add(box(MW + 1.4, 0.8, MW + 1.4, SHADE, 0, 0, 0));
-  t.add(box(MW, MH, MW, STONE, 0, 0.8, 0), box(MW + 0.6, MH, MW * 0.5, STONE, 0, 0.8, 0), box(MW * 0.5, MH, MW + 0.6, STONE, 0, 0.8, 0));
+  t.add(part('garbhagriha', box(MW, MH, MW, STONE, 0, 0.8, 0), box(MW + 0.6, MH, MW * 0.5, STONE, 0, 0.8, 0), box(MW * 0.5, MH, MW + 0.6, STONE, 0, 0.8, 0)));
   t.add(box(MW + 1.2, 0.3, MW + 1.2, SHADE, 0, 0.8 + MH - 0.3, 0));
   const sp = shikhara(MW + 0.4, MT, STONE, nagaraProfile, 22, STONE, 0.5);
   t.add(at(sp, 0, 0.8 + MH, 0));
@@ -33,7 +34,7 @@ export function buildJageshwar() {
   // a long pillared porch before the door, guarded by two tall door-keepers.
   const jx = 9, jz = -3, JW = 6.4, JH = 3.8, JT = 7.6;
   const j = new THREE.Group();
-  j.add(box(JW + 1.2, 0.7, JW + 1.2, SHADE, 0, 0, 0), box(JW, JH, JW, STONE, 0, 0.7, 0), box(JW + 0.5, JH, JW * 0.5, STONE, 0, 0.7, 0), box(JW * 0.5, JH, JW + 0.5, STONE, 0, 0.7, 0));
+  j.add(part('garbhagriha', box(JW + 1.2, 0.7, JW + 1.2, SHADE, 0, 0, 0), box(JW, JH, JW, STONE, 0, 0.7, 0), box(JW + 0.5, JH, JW * 0.5, STONE, 0, 0.7, 0), box(JW * 0.5, JH, JW + 0.5, STONE, 0, 0.7, 0)));
   j.add(box(JW + 1, 0.28, JW + 1, SHADE, 0, 0.7 + JH - 0.28, 0));
   const js = shikhara(JW + 0.2, JT, STONE, nagaraProfile, 18, STONE, 0.5);
   j.add(at(js, 0, 0.7 + JH, 0), at(spireCanopy(JW * 0.55, STONE, TIMBER), 0, 0.7 + JH + js.userData.top - 1.1, 0));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, sheet, rng, inst, unitBox, pidaRoof, kalash } from '../helpers.js';
 import { gopuram, wallWithGaps, dravidaVimana } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -65,15 +66,15 @@ export function buildVirupaksha() {
   // The inner court. The ranga mandapa (1510): an open hall of composite pillars, five bays by
   // six, on a moulded plinth; behind it the closed hall and the sanctum under its small vimana.
   const ranga = at(new THREE.Group(), 0, 0, -108), pil = new THREE.Group(), cp = clusterPillar(5, GRANITE, { low: detail.low });
-  ranga.add(box(20, 1.4, 22, GRANITE_DARK));
+  ranga.add(part('mandapa', box(20, 1.4, 22, GRANITE_DARK)));
   for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) pil.add(at(cp.clone(), -8.5 + i * 3.4, 1.4, -9.6 + j * 3.2));
-  ranga.add(mergeByMaterial(pil), box(21.4, 0.9, 23.4, GRANITE_DARK, 0, 6.4, 0), box(20, 0.7, 22, GRANITE, 0, 7.3, 0));
+  ranga.add(part('mandapa', mergeByMaterial(pil), box(21.4, 0.9, 23.4, GRANITE_DARK, 0, 6.4, 0), box(20, 0.7, 22, GRANITE, 0, 7.3, 0)));
   f.add(ranga, at(steps(6, 1.4, 5, GRANITE_DARK), 0, 0, -97));
-  f.add(box(15, 6.6, 15.96, GRANITE, 0, 0, -127), box(10.5, 7.2, 10.5, GRANITE, 0, 0, -140.2));
+  f.add(part('garbhagriha', box(15, 6.6, 15.96, GRANITE, 0, 0, -127), box(10.5, 7.2, 10.5, GRANITE, 0, 0, -140.2)));
   f.add(at(dravidaVimana(9.4, 3, 2.3, STUCCO, STUCCO, { kalashM: M.gild }), 0, 7.2, -140.2));
   f.add(at(templeDoorway(1.6, 3.2, { m: GRANITE, open: 0.9 }), 0, 1.4, -119));
   // The shrines of Pampa and Bhuvaneshwari north of the sanctum, each under a small tower.
-  for (const z of [-134, -148]) f.add(box(7, 5, 8, GRANITE, 21, 0, z), at(dravidaVimana(5, 2, 1.5, STUCCO, STUCCO, { kalashM: M.gild }), 21, 5, z));
+  for (const z of [-134, -148]) f.add(part('garbhagriha', box(7, 5, 8, GRANITE, 21, 0, z), at(dravidaVimana(5, 2, 1.5, STUCCO, STUCCO, { kalashM: M.gild }), 21, 5, z)));
   // The cloister round the inner court: two rows of pillars under a flat roof against the walls.
   const cl = [], roofs = [];
   for (const s of [-1, 1]) {
@@ -83,10 +84,10 @@ export function buildVirupaksha() {
   for (let x = -24; x <= 14; x += 3.2) cl.push([x, 0.5, -L + 6, 0.55, 4.2, 0.55]);
   roofs.push([-8, 4.7, -L + 3.9, 47, 0.6, 6.2]);
   f.add(inst(unitBox(), cl, GRANITE), inst(unitBox(), roofs, GRANITE_DARK));
-  f.add(box(6.2, 0.5, 36, GRANITE_DARK, 28.5, 0, -94.5), box(6.2, 0.5, 92, GRANITE_DARK, -28.5, 0, -122.5), box(47, 0.5, 6.2, GRANITE_DARK, -8, 0, -L + 3.9));
+  f.add(part('cloister', box(6.2, 0.5, 36, GRANITE_DARK, 28.5, 0, -94.5), box(6.2, 0.5, 92, GRANITE_DARK, -28.5, 0, -122.5), box(47, 0.5, 6.2, GRANITE_DARK, -8, 0, -L + 3.9)));
 
   // The outer court: the hundred-pillared hall on the south side, the kitchen range on the north.
-  f.add(at(plainHall(20, 30, 4.6), -19, 0, -44), box(12, 5.2, 36, GRANITE, 23, 0, -42));
+  f.add(part('mandapa', at(plainHall(20, 30, 4.6), -19, 0, -44), box(12, 5.2, 36, GRANITE, 23, 0, -42)));
 
   // Hampi Bazaar: the street running 700 m east from the gate, some 30 m wide, between long
   // colonnades of rough granite posts and beams, in places of two storeys (260 m of it here).
@@ -106,7 +107,7 @@ export function buildVirupaksha() {
   const TX = 62, TZ = -120, tank = new THREE.Group();
   for (let k = 0; k < 6; k++) {
     const ox = 44 - k * 2, oz = 56 - k * 2, h = 1.8 - k * 0.27;
-    for (const s of [-1, 1]) tank.add(box(ox, h, 1.02, GRANITE, TX, 0, TZ + s * (oz / 2 - 0.5)), box(1.02, h, oz - 2, GRANITE, TX + s * (ox / 2 - 0.5), 0, TZ));
+    for (const s of [-1, 1]) tank.add(part('tank', box(ox, h, 1.02, GRANITE, TX, 0, TZ + s * (oz / 2 - 0.5)), box(1.02, h, oz - 2, GRANITE, TX + s * (ox / 2 - 0.5), 0, TZ)));
   }
   g.add(mergeByMaterial(tank), sheet(32, 44, M.water, TX, 0.32, TZ));
 

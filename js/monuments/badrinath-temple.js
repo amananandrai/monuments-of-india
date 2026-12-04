@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, sheet, lathe, hipRoof, archWall, kalash, surface, photo, rng } from '../helpers.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -46,7 +47,7 @@ export function buildBadrinath() {
   f.add(box(46, COURT, 50, PAVE, 0, 0, 5), box(76, GHAT, 26.5, PAVE, 0, 0, 43.2));
   f.add(at(steps(16, COURT - GHAT, 12, STONE, 0.42), 0, GHAT, 30));
   // The temple's plinth and the steps of the Singh Dwar.
-  f.add(box(21, PL - COURT, 28.5, STONE_DARK, 0, COURT, -3.25), at(steps(10.5, PL - COURT, 8, STONE, 0.4), 0, COURT, 11));
+  f.add(part('jagati', box(21, PL - COURT, 28.5, STONE_DARK, 0, COURT, -3.25), at(steps(10.5, PL - COURT, 8, STONE, 0.4), 0, COURT, 11)));
 
   // The Singh Dwar: a tall front in three bays, the middle one higher, with the arched gateway
   // through it and the door to the hall at the back of the passage.
@@ -57,8 +58,8 @@ export function buildBadrinath() {
   f.add(mergeByMaterial(front));
   // The Sabha Mandap behind it, of stone under a low roof of red sheet iron; then the Garbha
   // Griha, a square stone tower under a conical roof with a gilt cupola (about 15 m in all).
-  f.add(box(13, 6.4, 11, STONE, 0, PL, -1.5), box(13.8, 0.3, 11.8, STONE_DARK, 0, PL + 6.4, -1.5), at(hipRoof(14.4, 12.4, 2.3, TIN), 0, PL + 6.7, -1.5));
-  f.add(box(8.4, 7.3, 8.4, STONE, 0, PL, -11.2), box(9, 0.35, 9, STONE_DARK, 0, PL + 7.3, -11.2));
+  f.add(part('mandapa', box(13, 6.4, 11, STONE, 0, PL, -1.5), box(13.8, 0.3, 11.8, STONE_DARK, 0, PL + 6.4, -1.5), at(hipRoof(14.4, 12.4, 2.3, TIN), 0, PL + 6.7, -1.5)));
+  f.add(part('garbhagriha', box(8.4, 7.3, 8.4, STONE, 0, PL, -11.2), box(9, 0.35, 9, STONE_DARK, 0, PL + 7.3, -11.2)));
   const cone = lathe([[5.3, 0], [5.0, 0.12], [3.7, 1.0], [2.5, 2.1], [1.6, 3.0], [1.0, 3.6], [1.0, 3.9]], SHINGLE, 8);
   cone.rotation.y = Math.PI / 8;
   f.add(at(cone, 0, PL + 7.65, -11.2));

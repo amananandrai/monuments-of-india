@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, flat, mesh, box, cyl, at, onFace, kalash, bell, shikhara, pidaRoof, flag, kalingaProfile } from '../helpers.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway } from '../parts/doorways.js';
@@ -15,7 +16,7 @@ export function buildLingaraja() {
   // and smaller gates on the north and south.
   const X = 70, Z0 = -90, Z1 = 70, wh = 6, wt = 2.3, len = Z1 - Z0, cz = (Z0 + Z1) / 2;
   g.add(box(X * 2 + 40, 0.1, len + 40, M.path, 0, 0, cz), box(X * 2, 0.08, len, M.path, 0, 0.1, cz));
-  g.add(wallWithGaps('x', X * 2 + wt, wh, wt, LATERITE, [[0, 13]], 0, Z1), box(X * 2 + wt, wh, wt, LATERITE, 0, 0, Z0));
+  g.add(part('prakara', wallWithGaps('x', X * 2 + wt, wh, wt, LATERITE, [[0, 13]], 0, Z1), box(X * 2 + wt, wh, wt, LATERITE, 0, 0, Z0)));
   for (const s of [-1, 1]) g.add(wallWithGaps('z', len, wh, wt, LATERITE, [[10, 9]], s * X, cz));
   const gateAt = (w, h, beasts, x, z, ry) => {
     const gt = new THREE.Group();
@@ -31,7 +32,7 @@ export function buildLingaraja() {
   // the tower (gandi) climbs almost upright for two thirds of its height before it curves in to
   // the neck, the great ribbed amalaka and the stone kalasha, 55 m above the court.
   const dz = -24, BH = 15, TH = 30;
-  f.add(box(15.6, BH, 15.6, m, 0, 0, dz), box(17.4, BH, 10.6, m, 0, 0, dz), box(10.6, BH, 17.4, m, 0, 0, dz));
+  f.add(part('garbhagriha', box(15.6, BH, 15.6, m, 0, 0, dz), box(17.4, BH, 10.6, m, 0, 0, dz), box(10.6, BH, 17.4, m, 0, 0, dz)));
   f.add(box(16.4, 0.5, 16.4, d, 0, BH - 0.5, dz), box(18, 0.5, 11.2, d, 0, BH - 0.5, dz), box(11.2, 0.5, 18, d, 0, BH - 0.5, dz));
   const tower = shikhara(17, TH, m, kalingaProfile, 30, m, 0.42);
   f.add(at(tower, 0, BH, dz));
@@ -51,7 +52,7 @@ export function buildLingaraja() {
     [17, 8, 27.5, [[18.5, 8, 10, 0.55]]],
   ];
   for (const [w, h, z, roofs] of halls) {
-    f.add(box(w, h, w, m, 0, 0, z), box(w + 2.4, h, w * 0.56, m, 0, 0, z), box(w * 0.56, h, w + 2.4, m, 0, 0, z));
+    f.add(part('mandapa', box(w, h, w, m, 0, 0, z), box(w + 2.4, h, w * 0.56, m, 0, 0, z), box(w * 0.56, h, w + 2.4, m, 0, 0, z)));
     let y = h;
     if (!roofs) {
       // The natamandira's flat roof: two sloping eaves and a low parapet.

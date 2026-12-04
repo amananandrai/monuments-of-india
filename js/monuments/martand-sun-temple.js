@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { box, at, inst, unitBox, rng } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -48,26 +49,26 @@ export function buildMartand() {
   g.add(colonnade(cols), cellNiches(niches));
   // The colonnade's stylobate, a step round the court.
   const sty = new THREE.Group();
-  for (const s of [-1, 1]) sty.add(box(CD + 1.2, 0.6, Z * 2 - 2, SHADE, s * (X - CD / 2), 0, 0), box(X * 2 - 2 * CD - 1.2, 0.6, CD + 1.2, SHADE, 0, 0, s * (Z - CD / 2)));
+  for (const s of [-1, 1]) sty.add(part('cloister', box(CD + 1.2, 0.6, Z * 2 - 2, SHADE, s * (X - CD / 2), 0, 0), box(X * 2 - 2 * CD - 1.2, 0.6, CD + 1.2, SHADE, 0, 0, s * (Z - CD / 2))));
   g.add(mergeByMaterial(sty));
   // The west gateway: as broad as a temple itself, its portal standing in a deep porch.
   const gate = new THREE.Group();
-  gate.add(box(14, 1.2, 9, SHADE, 0, 0, Z), at(steps(6, 1.2, 5, SHADE), 0, 0, Z + 4.5));
-  for (const s of [-1, 1]) gate.add(box(3.2, 8.2, 8, STONE, s * 5.2, 1.2, Z));
+  gate.add(part('gateway', box(14, 1.2, 9, SHADE, 0, 0, Z), at(steps(6, 1.2, 5, SHADE), 0, 0, Z + 4.5)));
+  for (const s of [-1, 1]) gate.add(part('gateway', box(3.2, 8.2, 8, STONE, s * 5.2, 1.2, Z)));
   gate.add(at(portal(7.2, 10.5, STONE, SHADE), 0, 1.2, Z + 4.05), at(portal(7.2, 10.5, STONE, SHADE), 0, 1.2, Z - 4.05).rotateY(Math.PI));
   g.add(gate);
   // The shrine: plinth (P), then the porch, the nave (antarala) and the sanctum in a line, the
   // sanctum's walls broken down highest at the back, the porch's front portal still standing.
   const P = 1.8, sz = -3;
-  f.add(box(14, P, 22, SHADE, 0, 0, sz), box(14.6, 0.3, 22.6, STONE, 0, P - 0.3, sz));
+  f.add(part('jagati', box(14, P, 22, SHADE, 0, 0, sz), box(14.6, 0.3, 22.6, STONE, 0, P - 0.3, sz)));
   f.add(at(steps(5.5, P, 8, SHADE), 0, 0, sz + 11));
   // Sanctum (west to east is +z to -z): walls 2.2 m thick, standing 7 to 9 m.
   const sw = new THREE.Group(), y = P;
-  sw.add(box(11, 8.6, 2.4, STONE, 0, y, sz - 8.6), box(2.3, 8.2, 6.4, STONE, -4.35, y, sz - 4.8), box(2.3, 7.4, 6.4, STONE, 4.35, y, sz - 4.8));
-  sw.add(box(4.8, 1.2, 2.4, STONE, 0, y + 8.6, sz - 8.6), box(2.4, 0.8, 2.4, SHADE, -1.2, y + 9.8, sz - 8.6));
+  sw.add(part('garbhagriha', box(11, 8.6, 2.4, STONE, 0, y, sz - 8.6), box(2.3, 8.2, 6.4, STONE, -4.35, y, sz - 4.8), box(2.3, 7.4, 6.4, STONE, 4.35, y, sz - 4.8)));
+  sw.add(part('garbhagriha', box(4.8, 1.2, 2.4, STONE, 0, y + 8.6, sz - 8.6), box(2.4, 0.8, 2.4, SHADE, -1.2, y + 9.8, sz - 8.6)));
   // The nave and the porch: side walls, the cross wall with its inner portal, and the front portal.
-  for (const s of [-1, 1]) sw.add(box(2.1, 6.4 - s * 0.8, 7.6, STONE, s * 4.45, y, sz + 2.2));
-  for (const s of [-1, 1]) sw.add(box(1.8, 9.5 - (s + 1) * 0.6, 2.2, STONE, s * 4.6, y, sz + 7.2));
+  for (const s of [-1, 1]) sw.add(part('antarala', box(2.1, 6.4 - s * 0.8, 7.6, STONE, s * 4.45, y, sz + 2.2)));
+  for (const s of [-1, 1]) sw.add(part('ardhamandapa', box(1.8, 9.5 - (s + 1) * 0.6, 2.2, STONE, s * 4.6, y, sz + 7.2)));
   f.add(mergeByMaterial(sw));
   f.add(at(portal(6.8, 12.2 - P, STONE, SHADE), 0, P, sz + 8.35), at(portal(5.2, 8.6, STONE, SHADE), 0, P, sz - 1.4));
   // The side chapels to north and south of the nave, on their own plinths: low ruins.

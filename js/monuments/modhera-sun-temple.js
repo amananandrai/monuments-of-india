@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, at, onFace, inst, unitBox, sheet, planPrism, pidaRoof, shikhara } from '../helpers.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -25,10 +26,10 @@ export function buildModhera() {
   // The tank: four terraces stepping down, each T wide and H below the last, round the pool.
   for (let k = 0; k < N; k++) {
     const y = D - (k + 1) * H, hx = HX - k * T, hz = HZ - k * T;
-    for (const s of [-1, 1]) f.add(box(T, y, hz * 2, S, s * (hx - T / 2), 0, cz), box((hx - T) * 2, y, T, S, 0, 0, cz + s * (hz - T / 2)));
+    for (const s of [-1, 1]) f.add(part('tank', box(T, y, hz * 2, S, s * (hx - T / 2), 0, cz), box((hx - T) * 2, y, T, S, 0, 0, cz + s * (hz - T / 2))));
   }
   const px = HX - N * T, pz = HZ - N * T;
-  f.add(box(px * 2, 0.4, pz * 2, Sd, 0, 0, cz), sheet(px * 2, pz * 2, M.water, 0, 1.1, cz));
+  f.add(part('tank', box(px * 2, 0.4, pz * 2, Sd, 0, 0, cz), sheet(px * 2, pz * 2, M.water, 0, 1.1, cz)));
   // The flights between the terraces: against every wall, small stairs that climb from both
   // sides to a landing, so each reads as a stepped triangle; and between them the little
   // shrines, each a niche under a spire. On the west the great stair comes down the middle from
@@ -71,8 +72,8 @@ export function buildModhera() {
   // The Sabhamandapa: a plinth and a roof on the star plan. Its pillars, seats and arches are in
   // the details. The roof is a stepped pyramid whose top is lost.
   const sz = -3.5, sab = at(new THREE.Group(), 0, D, sz);
-  sab.add(planPrism(starPlan(1.05), 0, 0.5, Sd), planPrism(starPlan(1), 0.5, 0.7, S));
-  sab.add(planPrism(starPlan(1), 5.4, 0.55, S), planPrism(starPlan(1.07), 5.95, 0.2, Sd));
+  sab.add(part('mandapa', planPrism(starPlan(1.05), 0, 0.5, Sd), planPrism(starPlan(1), 0.5, 0.7, S)));
+  sab.add(part('mandapa', planPrism(starPlan(1), 5.4, 0.55, S), planPrism(starPlan(1.07), 5.95, 0.2, Sd)));
   for (let k = 0; k < 6; k++) sab.add(planPrism(starPlan(0.98 - k * 0.1), 6.15 + k * 0.5, 0.36, S), planPrism(starPlan(0.93 - k * 0.1), 6.51 + k * 0.5, 0.14, Sd));
   sab.add(box(5.2, 0.5, 5.2, Sd, 0, 9.15, 0), box(3.4, 0.35, 3, S, 0.3, 9.65, -0.2));
   for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) sab.add(onFace(steps(3.6, 1.2, 5, Sd, 0.36), a, 7.5));
@@ -81,8 +82,8 @@ export function buildModhera() {
   // 24 m long, its walls 6.2 m high. The hall keeps the lowest slabs of its roof; over the
   // shrine only the stump of the spire is left.
   const B = 1.6, WH = 6.2, hz = -22, gz = -34, t = at(new THREE.Group(), 0, D, 0);
-  t.add(box(15.9, B, 24.9, Sd, 0, 0, -28), box(17.3, B, 7.1, Sd, 0, 0, hz), box(16.3, B, 6.6, Sd, 0, 0, gz), box(8.6, B, 2, Sd, 0, 0, -40.4));
-  t.add(box(15, WH, 24, S, 0, B, -28), box(16.4, WH, 6.2, S, 0, B, hz), box(15.4, WH, 5.8, S, 0, B, gz), box(7.8, WH, 1.4, S, 0, B, -40.3));
+  t.add(part('adhishthana', box(15.9, B, 24.9, Sd, 0, 0, -28), box(17.3, B, 7.1, Sd, 0, 0, hz), box(16.3, B, 6.6, Sd, 0, 0, gz), box(8.6, B, 2, Sd, 0, 0, -40.4)));
+  t.add(part('jangha', box(15, WH, 24, S, 0, B, -28), box(16.4, WH, 6.2, S, 0, B, hz), box(15.4, WH, 5.8, S, 0, B, gz), box(7.8, WH, 1.4, S, 0, B, -40.3)));
   t.add(box(15.8, 0.45, 24.8, Sd, 0, B + WH, -28), box(17.2, 0.45, 7, Sd, 0, B + WH, hz), box(16.2, 0.45, 6.6, Sd, 0, B + WH, gz));
   t.add(at(pidaRoof(13.6, 10, 3, 0.42, S, Sd), 0, B + WH + 0.45, hz), box(8.4, 0.5, 8, S, 0.3, B + WH + 2.4, hz - 0.2));
   t.add(box(12, 0.8, 10.4, S, 0, B + WH + 0.45, gz), box(8.6, 0.8, 7.4, Sd, -0.5, B + WH + 1.25, gz + 0.4), box(5, 0.7, 4.6, S, 0.6, B + WH + 2.05, gz - 0.5));

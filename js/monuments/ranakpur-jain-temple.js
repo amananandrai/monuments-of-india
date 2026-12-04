@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, group, at, onFace, FACES, shikhara, flag, nagaraProfile, inst, unitCyl, unitHemi, unitBox, aroundRect } from '../helpers.js';
 import { templeDoorway, templePorch } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -10,7 +11,7 @@ export function buildRanakpur() {
   const Mb = M.ranak, Sh = M.marbleShade, g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
   g.add(box(150, 0.2, 150, M.grass));
-  f.add(box(64, 5, 66, Sh), box(61, 0.6, 63, Sh, 0, 12, 0));
+  f.add(part('jagati', box(64, 5, 66, Sh), box(61, 0.6, 63, Sh, 0, 12, 0)));
   // The hall inside is a forest of carved pillars round the central shrine. Its west and north walls
   // are closed; on the east and south it stands open behind the outer colonnade, so the pillars can
   // be seen receding into the dim hall.

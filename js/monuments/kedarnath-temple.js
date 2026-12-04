@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, group, rng, hipRoof, kalash, flag, photo } from '../helpers.js';
 import { templeDoorway, templePorch, grandStair } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -92,18 +93,18 @@ export function buildKedarnath() {
   // The stone-paved path itself, from the Nandi to the edge of the town.
   g.add(box(16, 0.06, 86, mat('#8a8780', 0.9), 0, 0.1, 73));
   // Temple: grey stone sanctum with its curved tower, and the hall in front under a sloping roof
-  f.add(box(22, 2, 34, STONE_DARK, 0, 0, 0));
-  f.add(box(12, 9, 12, STONE, 0, 2, -9), box(12.8, 0.6, 12.8, STONE_DARK, 0, 11, -9));
+  f.add(part('jagati', box(22, 2, 34, STONE_DARK, 0, 0, 0)));
+  f.add(part('garbhagriha', box(12, 9, 12, STONE, 0, 2, -9), box(12.8, 0.6, 12.8, STONE_DARK, 0, 11, -9)));
   const t = coursedTower(11, 13, 9, STONE, STONE_DARK);
   f.add(at(t, 0, 11.6, -9), at(flag(4, M.saffron), 0, 11.6 + t.userData.top - 0.6, -9));
-  f.add(box(14, 8, 14, STONE, 0, 2, 5), at(hipRoof(16, 16, 5, STONE_DARK), 0, 10, 5), at(kalash(1.4), 0, 15, 5));
+  f.add(part('mandapa', box(14, 8, 14, STONE, 0, 2, 5), at(hipRoof(16, 16, 5, STONE_DARK), 0, 10, 5), at(kalash(1.4), 0, 15, 5)));
   // The hall's doorway in a stone porch, facing the Nandi
   f.add(mergeByMaterial(group(at(templeDoorway(2, 4, { m: STONE }), 0, 2, 12), at(templePorch(7.6, 3.2, 6.4, STONE, STONE_DARK), 0, 2, 12))));
   // A broad grey stair of ten rises from the meadow to the porch, and the Nandi at its foot.
   const st = grandStair(2, 12, STONE_DARK, STONE, { n: 10, tread: 0.42, landing: 0, cheek: 0.45 });
   f.add(at(st, 0, 0, 17));
   const nz = 17 + st.userData.run + 4.5;
-  f.add(box(4, 1, 6, STONE_DARK, 0, 0, nz), at(nandi(mat('#3b3936', 0.7), 0.7), 0, 1, nz).rotateY(Math.PI));
+  f.add(part('nandi', box(4, 1, 6, STONE_DARK, 0, 0, nz), at(nandi(mat('#3b3936', 0.7), 0.7), 0, 1, nz).rotateY(Math.PI)));
   // Bhim Shila: the boulder that shielded the temple in 2013
   const boulder = mesh(new THREE.IcosahedronGeometry(5, 1), ROCK, 0, 3.6, -24);
   boulder.scale.set(1.5, 0.75, 1);
