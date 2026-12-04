@@ -89,6 +89,10 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 9.5h13"/></svg>
         <span class="label">Hide details</span>
       </button>
+      <button class="btn" id="anatomy-toggle" type="button" aria-pressed="false" aria-controls="anatomy" hidden>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13.5V8a5 5 0 0 1 10 0v5.5M1.5 13.5h13M8 3V1.5"/><circle cx="8" cy="8.5" r="1.2"/></svg>
+        <span class="label">Anatomy</span>
+      </button>
       <button class="btn" id="rotate" type="button" aria-pressed="true">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.8-4.1"/><path d="M12 1.5v2.8H9.2"/></svg>
         <span class="label">Auto-rotate</span>
@@ -99,6 +103,20 @@
       </button>
     </div>
 
+    <!-- The names of the monument's components, tied to the model by leader lines (js/anatomy-ui.js). -->
+    <div class="labels" id="labels" hidden><svg id="leaders" aria-hidden="true"></svg></div>
+    <div class="viewbar" id="viewbar" role="group" aria-label="Camera views"></div>
+    <section class="anatomy" id="anatomy" aria-label="Components of the monument" hidden>
+      <div class="a-head">
+        <p class="eyebrow">Anatomy</p>
+        <h2 id="a-name"></h2>
+        <button class="a-close" id="a-close" type="button" aria-label="Close the Anatomy view">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <p class="a-hint">Pick a component here, by its label, or on the model.</p>
+      <ul class="a-list" id="a-list"></ul>
+    </section>
     <section class="plaque" id="plaque" aria-live="polite">
       <div class="p-head">
         <p class="eyebrow" id="p-place"></p>
@@ -123,7 +141,7 @@
         <p class="p-timeline"><a id="p-timeline" href="https://historical-atlas-of-india.vercel.app"></a></p>
       </div>
     </section>
-    <p class="hint">Drag to orbit · scroll or pinch to zoom · ← → to switch</p>
+    <p class="hint">Drag to orbit · scroll or pinch to zoom · 1–9 for views · ← → to switch</p>
   </main>
 </div>
 

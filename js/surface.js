@@ -27,6 +27,51 @@ export const reflection = { map: { value: null }, matrix: { value: new THREE.Mat
 export const SHADE_SPAN = 8;
 export const groundShade = { map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, on: { value: 0 } };
 
+// The Anatomy view (js/anatomy.js): every vertex of a tagged component carries its number, and
+// the shader tints by it. mode 0 draws the monument as it is; mode 1 tints each component with its
+// colour from `pal` (a strip of 64 colours, one per number). With `sel` set, that component alone
+// is tinted and everything else is greyed and dimmed, so it stands out.
+const PART_SLOTS = 64;
+const partPal = new THREE.DataTexture(new Uint8Array(PART_SLOTS * 4), PART_SLOTS, 1);
+partPal.colorSpace = THREE.SRGBColorSpace;
+export const partView = { mode: { value: 0 }, sel: { value: 0 }, pal: { value: partPal } };
+// colours[n] is the colour (any CSS colour three.js reads) of component number n.
+export function setPartColours(colours) {
+  const c = new THREE.Color(), d = partPal.image.data;
+  d.fill(0);
+  colours.forEach((hex, n) => {
+    if (!hex || n >= PART_SLOTS) return;
+    // The strip is read as sRGB, so it holds the colour as written (getHex gives it back so).
+    const h = c.set(hex).getHex();
+    d.set([(h >> 16) & 255, (h >> 8) & 255, h & 255, 255], n * 4);
+  });
+  partPal.needsUpdate = true;
+}
+const PART_TINT = /* glsl */ `
+  if (sPartMode > 0.5) {
+    float pN = floor(vPart + 0.5);
+    float pL = dot(outgoingLight, vec3(0.299, 0.587, 0.114));
+    vec3 pC = texture2D(sPartPal, vec2((min(pN, ${PART_SLOTS - 1}.0) + 0.5) / ${PART_SLOTS}.0, 0.5)).rgb * (0.3 + 0.9 * pL);
+    if (sPartSel > 0.5) {
+      outgoingLight = abs(pN - sPartSel) < 0.5 ? mix(outgoingLight, pC, 0.6) : mix(vec3(pL), outgoingLight, 0.3) * 0.55;
+    } else if (pN > 0.5) {
+      outgoingLight = mix(outgoingLight, pC, 0.42);
+    } else {
+      outgoingLight = mix(vec3(pL), outgoingLight, 0.55) * 0.9;
+    }
+  }`;
+function patchPart(shader) {
+  shader.uniforms.sPartMode = partView.mode;
+  shader.uniforms.sPartSel = partView.sel;
+  shader.uniforms.sPartPal = partView.pal;
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nattribute float part;\nvarying float vPart;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vPart = part;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying float vPart;\nuniform float sPartMode;\nuniform float sPartSel;\nuniform sampler2D sPartPal;')
+    .replace('#include <opaque_fragment>', PART_TINT + '\n#include <opaque_fragment>');
+}
+
 export const PHOTOS = {};
 // Sets are fetched when a material that wants one is first drawn: js/textures.js puts its loader here.
 export const photoRequest = { load: null };
@@ -648,6 +693,7 @@ export function attachSurface(m) {
     const kind = guess(m), key = m.userData.photoKey;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain);
+    patchPart(shader);
   };
   m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.reflect ? ':reflect' : '');
   return m;

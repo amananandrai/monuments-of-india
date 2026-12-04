@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { nightState } from './helpers.js';
+import { evenParts } from './anatomy.js';
 
 // Fewer draw calls: the meshes under root that share a material (and cast and take shadows alike)
 // become one mesh, kept in root's own frame. A model of many separate parts (a truss of struts, a
@@ -30,7 +31,7 @@ export function batchStatic(root, keepOut = null) {
     const keep = ['position', 'normal', ...(m.vertexColors ? ['color'] : []), ...(textured ? ['uv'] : [])];
     const geos = list.map((o) => {
       const g = o.geometry.clone();
-      for (const k of Object.keys(g.attributes)) if (!keep.includes(k)) g.deleteAttribute(k);
+      for (const k of Object.keys(g.attributes)) if (!keep.includes(k) && k !== 'part') g.deleteAttribute(k);
       if (textured && !g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
       // Every part indexed (a plain index for those without one), so shared vertices stay shared.
       if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
@@ -41,6 +42,8 @@ export function batchStatic(root, keepOut = null) {
       g.clearGroups();
       return g;
     });
+    // Component numbers (js/anatomy.js) are kept: if any part carries them, all do.
+    evenParts(geos);
     if (!geos.every((g) => keep.every((k) => g.attributes[k] && g.attributes[k].itemSize === geos[0].attributes[k].itemSize))) continue;
     const merged = mergeGeometries(geos, false);
     geos.forEach((g) => g.dispose());

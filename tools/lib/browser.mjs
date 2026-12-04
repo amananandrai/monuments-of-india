@@ -30,7 +30,9 @@ export async function openPage({ gl = false } = {}) {
       res.end(data);
     });
   }).listen(0);
-  const browser = await chromium.launch(gl ? { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : {});
+  // CHROME_PATH names a browser already on the machine, where Playwright's own cannot be downloaded.
+  const exe = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
+  const browser = await chromium.launch(gl ? { ...exe, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : exe);
   const origin = `http://127.0.0.1:${server.address().port}`;
   // A page with three.js served from node_modules (and, for the site itself, no web fonts).
   const newPage = async (options = {}) => {

@@ -4,6 +4,7 @@ import { iwan } from '../parts/mughal.js';
 import { bracketGeo, placeAll, aroundCircle, mergeByMaterial, windowFrame } from '../parts/components.js';
 import { trees, asiBoard, scatter, along } from '../parts/realism.js';
 import { TIERS } from '../monuments/qutub-minar.js';
+import { tag, tagged, join } from '../anatomy.js';
 
 // The Qutub Minar, finer detail. From photographs and descriptions: under every balcony is a ring
 // of stalactite (muqarnas) corbelling, here a deep ring of carved brackets; the first three storeys are girdled by bands of Quranic inscription carved in the red
@@ -16,14 +17,14 @@ function architecture(g) {
   let y = 1.2;
   tiers.forEach(([rb, rt, h], i) => {
     const r = (t) => rb - (rb - rt) * t;
-    if (i < 3) for (const t of [0.12, 0.45, 0.8]) d.add(cyl(r(t) * 1.085 + 0.03, r(t) * 1.085 + 0.03, 0.9, LETTERS, 0, y + h * t - 0.45, 0, 72));
+    if (i < 3) for (const t of [0.12, 0.45, 0.8]) d.add(tag(cyl(r(t) * 1.085 + 0.03, r(t) * 1.085 + 0.03, 0.9, LETTERS, 0, y + h * t - 0.45, 0, 72), 'inscription'));
     y += h;
     if (i < 4) {
       const m = i < 3 ? M.redLight : M.marble;
-      d.add(placeAll(bracketGeo(1.3, 1.2, 0.32), aroundCircle(rt * 1.04, 36, y - 1.1), m));
-      d.add(placeAll(bracketGeo(0.7, 0.7, 0.28), aroundCircle(rt * 1.04, 36, y - 2.3, Math.PI / 36), m));
+      d.add(join(placeAll(bracketGeo(1.3, 1.2, 0.32), aroundCircle(rt * 1.04, 36, y - 1.1), m), 'balcony'));
+      d.add(join(placeAll(bracketGeo(0.7, 0.7, 0.28), aroundCircle(rt * 1.04, 36, y - 2.3, Math.PI / 36), m), 'balcony'));
       // A small doorway onto the balcony from the next storey.
-      d.add(onFace(at(windowFrame(0.9, 2, m, { shape: 'pointed', frame: 0.14 }), 0, y + 0.1, 0), (i * 1.3) % (Math.PI * 2), tiers[i + 1][0] * 1.085 + 0.04));
+      d.add(onFace(at(tag(windowFrame(0.9, 2, m, { shape: 'pointed', frame: 0.14 }), 'doorway'), 0, y + 0.1, 0), (i * 1.3) % (Math.PI * 2), tiers[i + 1][0] * 1.085 + 0.04));
     }
   });
   mergeByMaterial(d);
@@ -49,15 +50,15 @@ export function addDetails(f, g) {
   cols.forEach(([x, z]) => court.add(box(0.7, 0.4, 0.7, RUIN, x, 0.4, z), cyl(0.32, 0.36, 4.4, RUIN, x, 0.8, z, 8), box(0.9, 0.4, 0.9, RUIN, x, 5.2, z)));
   for (const z of [-18, 18]) court.add(box(56, 0.6, 6, RUIN, 0, 5.6, z));
   court.add(box(6, 0.6, 32, RUIN, 24, 5.6, 0));
-  court.add(cyl(0.21, 0.22, 7.2, IRON, 0, 0.4, 0, 16), cyl(0.3, 0.24, 0.5, IRON, 0, 7.6, 0, 16), box(1.6, 0.5, 1.6, M.redLight, 0, 0.1, 0));
+  court.add(tagged('ironpillar', cyl(0.21, 0.22, 7.2, IRON, 0, 0.4, 0, 16), cyl(0.3, 0.24, 0.5, IRON, 0, 7.6, 0, 16), box(1.6, 0.5, 1.6, M.redLight, 0, 0.1, 0)));
   for (const s of [-1, 1]) court.add(box(14, 0.6, 0.15, M.steel, 0, 0.4, s * 7), box(0.15, 0.6, 14, M.steel, s * 7, 0.4, 0));
-  court.add(at(screen(), -26, 0.4, 0).rotateY(Math.PI / 2));
-  g.add(at(court, 46, 0, -36));
-  g.add(at(alaiDarwaza(), 40, 0, -8));
-  g.add(at(iltutmishTomb(), 6, 0, -62));
+  court.add(at(tag(screen(), 'screen'), -26, 0.4, 0).rotateY(Math.PI / 2));
+  g.add(at(tag(court, 'cloister'), 46, 0, -36));
+  g.add(at(tag(alaiDarwaza(), 'alai-darwaza'), 40, 0, -8));
+  g.add(at(tag(iltutmishTomb(), 'iltutmish'), 6, 0, -62));
   // The Alai Minar: Alauddin Khalji's tower, abandoned at its first storey, a rough core of rubble
   // that was never faced.
-  g.add(rubbleCore(13, 14.5, 25, -60, -60), box(30, 2, 30, RUIN, -60, 0, -60));
+  g.add(tagged('alai-minar', rubbleCore(13, 14.5, 25, -60, -60), box(30, 2, 30, RUIN, -60, 0, -60)));
   g.add(trees([...along(6, [-12, 40], [-12, 120]), ...along(6, [12, 40], [12, 120]), ...scatter(14, [-110, 110, 60, 135], { seed: 3, gap: 16, avoid: [[-16, 16, 30, 140]] })], { kind: 'neem', seed: 3 }));
   g.add(asiBoard('Qutb Minar and its Monuments', 8, 122, 0, { line2: 'WORLD HERITAGE SITE' }));
 }

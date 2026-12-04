@@ -180,6 +180,26 @@ Mahal down its garden, the Red Fort's Lahori Gate, Meenakshi's south gopuram, Ha
 front. Zooming out stops short of the hills and forests round a monument, so the camera never
 enters them.
 
+### Views
+
+Beside the home view, a bar of chips (and the keys 1 to 9) offers every monument its four
+elevations, a corner view and a plan from above (`js/views.js`), worked out from the same box. The
+elevations and the plan are taken through a long lens from far off, so proportions read as in a
+measured drawing; where a gate or a hill stands in the way the camera rises to see over it. The
+camera swings round the monument on its way to a view instead of cutting through it. A builder can
+add views of its own by returning `views`: the Taj Mahal's eye-level view from the pool and its
+whole complex, the Qutub Minar from its foot.
+
+### Anatomy
+
+A builder can name a monument's components: `tag(object, 'dome')` as it builds them
+(`js/anatomy.js`), and a `parts` list giving each a kind from `js/glossary.js`, a name and a note.
+The Anatomy button then tints each component in its colour, labels it on the model and lists it in
+a panel; choosing one tints it alone, flies to it and opens its note, and the address names it
+(`#taj-mahal/dome`). Carved detail is merged by material, so a component's number is written into
+its vertices before the merge and read by the surface shader. The Taj Mahal and the Qutub Minar
+are tagged so far; a monument with no tags shows no Anatomy button and pays nothing for it.
+
 ## Budgets and loading
 
 - **Triangles.** Each monument stays under 800,000 triangles on desktops, 1,000,000 for the twelve
