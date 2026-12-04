@@ -7,6 +7,7 @@ import {
 } from '../parts/components.js';
 import { trees, asiBoard, fountains, scatter, along } from '../parts/realism.js';
 import { detail } from '../detail.js';
+import { tag, tagged, join } from '../anatomy.js';
 
 // Taj Mahal, finer detail (1632–1653). From photographs and descriptions (tajmahal.gov.in,
 // Archnet, the Taj Mahal articles of Wikipedia and Britannica):
@@ -70,7 +71,7 @@ function pishtaq(depth) {
   // metre wide, up both sides and across the top, with a fine bead inside it. (At the Taj the
   // letters grow taller toward the top so they read the same size from the ground.)
   const z = depth;
-  for (const [w, h, x, y] of [[1.0, 27.2, -8.55, 0], [1.0, 27.2, 8.55, 0], [18.1, 1.1, 0, 26.1]]) g.add(box(w, h, 0.07, CALLIG, x, y, z));
+  g.add(tagged('calligraphy', ...[[1.0, 27.2, -8.55, 0], [1.0, 27.2, 8.55, 0], [18.1, 1.1, 0, 26.1]].map(([w, h, x, y]) => box(w, h, 0.07, CALLIG, x, y, z))));
   for (const [w, h, x, y] of [[0.12, 25.4, -7.75, 0], [0.12, 25.4, 7.75, 0], [15.62, 0.12, 0, 25.4]]) g.add(box(w, h, 0.05, MB, x, y, z));
   // Carved flowers in the spandrels, white on white.
   for (const x of [-5.6, 5.6]) {
@@ -79,9 +80,9 @@ function pishtaq(depth) {
   }
   // A carved band along the top of the frame, and merlons above it.
   g.add(box(19.6, 1.3, 0.06, frieze(SH), 0, 29.4, z));
-  g.add(at(merlons(20.4, 0.75, 1.05, 0.4, MB, 0.3), 0, 32, depth / 2));
+  g.add(join(at(merlons(20.4, 0.75, 1.05, 0.4, MB, 0.3), 0, 32, depth / 2), 'parapet'));
   // Guldastas at both edges of the frame.
-  for (const x of [-10.5, 10.5]) g.add(at(guldasta(36.5, 0.55), x, 0, depth - 0.35));
+  for (const x of [-10.5, 10.5]) g.add(at(tag(guldasta(36.5, 0.55), 'guldasta'), x, 0, depth - 0.35));
   return g;
 }
 
@@ -91,51 +92,52 @@ function alcoves(a, dist, lat, aw, P, d) {
     const n = niche(aw, 11, true, 0.9, MB, { frame: 0.5, top: 1.3, back: SH, inner: false });
     n.add(at(archSlab(aw * 0.98, 10.9, true, jali(MB), 0.05), 0, 0, 0.08));
     n.add(at(archRing(aw * 0.62, 8.4, true, 0.14, 0.05, MB), 0, 0, 0.13));
-    d.add(onFace(at(n, 0, P + y, 0), a, dist, lat));
+    d.add(onFace(at(tag(n, 'alcove'), 0, P + y, 0), a, dist, lat));
   }
 }
 
 export function addTajDetails(f, { P, s, c, H }) {
   const d = new THREE.Group(), top = P + H;
-  parapet(s, c, P, H, d);
+  const pg = new THREE.Group();
+  parapet(s, c, P, H, pg);
+  d.add(tag(pg, 'parapet'));
   const cd = (2 * s - c) / Math.SQRT2;
   for (const a of FACES) {
-    d.add(onFace(at(pishtaq(2.6), 0, P, 0), a, s));
+    d.add(onFace(at(tag(pishtaq(2.6), 'pishtaq'), 0, P, 0), a, s));
     for (const lat of [-15.3, 15.3]) alcoves(a, s, lat, 4.6, P, d);
     alcoves(a + Math.PI / 4, cd, 0, 5.2, P, d);
     // The carved dado along the foot of the walls.
     for (const lat of [-14.85, 14.85]) d.add(onFace(box(8.1, 1.3, 0.08, frieze(SH), 0, P + 0.05, 0), a, s + 0.04, lat));
     d.add(onFace(box(c * Math.SQRT2 - 0.4, 1.3, 0.08, frieze(SH), 0, P + 0.05, 0), a + Math.PI / 4, cd + 0.04));
     // Guldastas where each face meets a chamfer.
-    for (const lat of [-(s - c), s - c]) d.add(onFace(at(guldasta(H + 3.6, 0.5), 0, P, 0), a, s - 0.15, lat));
+    for (const lat of [-(s - c), s - c]) d.add(onFace(at(tag(guldasta(H + 3.6, 0.5), 'guldasta'), 0, P, 0), a, s - 0.15, lat));
   }
   // The drum: a blind arcade between two moulded rings.
   for (const [x, y, z, ry] of aroundCircle(13.95, 24, top + 1.0)) {
     const o = archSlab(2.5, 4.4, true, SH, 0.12);
     o.position.set(x, y, z);
     o.rotation.y = ry;
-    d.add(o);
+    d.add(join(o, 'drum'));
   }
-  for (const y of [top + 0.55, top + 5.75]) d.add(cyl(14.1, 14.1, 0.18, MB, 0, y, 0, 64));
+  for (const y of [top + 0.55, top + 5.75]) d.add(join(cyl(14.1, 14.1, 0.18, MB, 0, y, 0, 64), 'drum'));
   // The dome: a moulded ring at its foot and an inverted lotus at its crown.
   const dy = top + 7, R = 14.5;
-  d.add(at(mesh(new THREE.TorusGeometry(R * 0.86 + 0.1, 0.28, 8, 72), MB), 0, dy + 0.25, 0).rotateX(Math.PI / 2));
-  d.add(at(petalRing(3.25, 20, 3.4, 1.35, Math.PI - 0.82, MB, 0.25), 0, dy + R * 1.585, 0));
-  d.add(cyl(1.0, 1.6, 0.9, MB, 0, dy + R * 1.79, 0, 24));
+  d.add(join(at(mesh(new THREE.TorusGeometry(R * 0.86 + 0.1, 0.28, 8, 72), MB), 0, dy + 0.25, 0).rotateX(Math.PI / 2), 'dome'));
+  d.add(tagged('lotus', at(petalRing(3.25, 20, 3.4, 1.35, Math.PI - 0.82, MB, 0.25), 0, dy + R * 1.585, 0), cyl(1.0, 1.6, 0.9, MB, 0, dy + R * 1.79, 0, 24)));
   // Kiosks at the corners of the drum.
-  for (const x of [-16, 16]) for (const z of [-16, 16]) d.add(at(mughalChhatri(4.2, 10, MB), x, top, z));
+  for (const x of [-16, 16]) for (const z of [-16, 16]) d.add(at(tag(mughalChhatri(4.2, 10, MB), 'chhatri'), x, top, z));
   // The plinth: a blind arcade along each side and a moulded edge along its top.
   for (const a of FACES) {
-    d.add(placeAll(archSlab(2.5, 3.9, true, SH, 0.1).geometry, alongFace(a, 47.5, 92, 22, 2.3), SH));
-    d.add(onFace(box(95.3, 0.4, 0.12, frieze(MB), 0, 7.05, 0), a, 47.5));
+    d.add(join(placeAll(archSlab(2.5, 3.9, true, SH, 0.1).geometry, alongFace(a, 47.5, 92, 22, 2.3), SH), 'plinth'));
+    d.add(join(onFace(box(95.3, 0.4, 0.12, frieze(MB), 0, 7.05, 0), a, 47.5), 'plinth'));
   }
-  d.add(at(crescentFinial(10.5), 0, dy + R * 1.83, 0));
+  d.add(at(tag(crescentFinial(10.5), 'finial'), 0, dy + R * 1.83, 0));
   f.add(mergeByMaterial(d));
   // Minarets at the corners of the plinth.
   // Each minaret leans slightly outwards, away from the tomb (about 0.5°: built so, it is said, to
   // fall clear of the dome in an earthquake), tilted about its foot.
   for (const x of [-42, 42]) for (const z of [-42, 42]) {
-    const m = at(tajMinaret(Math.atan2(x, z)), x, P, z), lean = THREE.MathUtils.degToRad(0.5), r = Math.SQRT1_2;
+    const m = at(tag(tajMinaret(Math.atan2(x, z)), 'minaret'), x, P, z), lean = THREE.MathUtils.degToRad(0.5), r = Math.SQRT1_2;
     m.rotateOnWorldAxis(new THREE.Vector3(z / 42 * r, 0, -x / 42 * r), lean);
     f.add(m);
   }
@@ -158,11 +160,12 @@ export function tajMinaret(out) {
   }
   // Balconies: stepped corbelling, brackets, a floor and a pierced railing, and a door onto each.
   for (const [r, y] of [[2.46, 13.5], [2.3, 23.5], [2.14, 31.8]]) {
-    const R = r + 1.05;
-    for (let k = 0; k < 3; k++) t.add(cyl(r + 0.25 + k * 0.25, r + 0.1 + k * 0.25, 0.22, MB, 0, y - 0.95 + k * 0.22, 0, 48));
-    t.add(placeAll(bracketGeo(1.2, R - r - 0.08, 0.24), aroundCircle(r, 16, y), MB));
-    t.add(cyl(R, R, 0.25, MB, 0, y, 0, 48));
-    t.add(at(railingRing(R - 0.1, 1.0, MB), 0, y + 0.25, 0));
+    const R = r + 1.05, b = new THREE.Group();
+    for (let k = 0; k < 3; k++) b.add(cyl(r + 0.25 + k * 0.25, r + 0.1 + k * 0.25, 0.22, MB, 0, y - 0.95 + k * 0.22, 0, 48));
+    b.add(placeAll(bracketGeo(1.2, R - r - 0.08, 0.24), aroundCircle(r, 16, y), MB));
+    b.add(cyl(R, R, 0.25, MB, 0, y, 0, 48));
+    b.add(at(railingRing(R - 0.1, 1.0, MB), 0, y + 0.25, 0));
+    t.add(tag(b, 'balcony'));
     t.add(onFace(at(archSlab(0.95, 2.0, true, M.recess, 0.1), 0, y + 0.25, 0), out, r - 0.06));
     t.add(onFace(at(archRing(0.95, 2.0, true, 0.1, 0.08, MB), 0, y + 0.25, 0), out, r - 0.02));
   }
@@ -209,7 +212,7 @@ function greatGate() {
 
 export function addDetails(f, g, { G0 = 60, GL = 300, GW = 300 } = {}) {
   const G1 = G0 + GL, gc = G0 + GL / 2;
-  g.add(at(greatGate(), 0, 0, G1 + 15));
+  g.add(at(tag(greatGate(), 'gate'), 0, 0, G1 + 15));
   // The garden's red sandstone walls, with a pavilion in the middle of the east and west sides.
   for (const s of [-1, 1]) {
     g.add(box(2, 6, GL, M.red, s * (GW / 2 + 1), 0, gc), box(2.6, 0.5, GL, M.marble, s * (GW / 2 + 1), 6, gc));
@@ -224,7 +227,8 @@ export function addDetails(f, g, { G0 = 60, GL = 300, GW = 300 } = {}) {
   // jawab; the Yamuna flows behind, below a sandy bank.
   for (const s of [-1, 1]) {
     g.add(box(108, 1.5, 118, M.red, s * 113, 0, 0));
-    g.add(at(mosque(), s * 128, 1.5, 0).rotateY(-s * Math.PI / 2));
+    // The mosque stands to the west (-x), its answer, the jawab, to the east.
+    g.add(at(tag(mosque(), s < 0 ? 'mosque' : 'jawab'), s * 128, 1.5, 0).rotateY(-s * Math.PI / 2));
   }
   g.add(sheet(1400, 60, mat('#c8b48c', 0.95), 0, 0.05, -90), sheet(1400, 300, M.lake, 0, 0.1, -270));
   g.add(fountains(along(24, [0, G0 + 4], [0, G1 - 4]).filter(([, z]) => Math.abs(z - gc) > 18), { y: 0.35, h: 1.6 }));

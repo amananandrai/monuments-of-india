@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { partOf, stampPart, evenParts, keepMarks } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, surface, doubleSided, rise, ONION, ellipseWall, ribbed, finial, inst, unitBox, unitCyl } from '../helpers.js';
 import { attachSurface } from '../surface.js';
 import { detail } from '../detail.js';
@@ -495,7 +496,10 @@ export function mergeByMaterial(root) {
     const textured = !!(o.material.map || o.material.bumpMap);
     const keep = ['position', 'normal', ...(o.material.vertexColors ? ['color'] : []), ...(textured ? ['uv'] : [])];
     if (textured && !geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
-    for (const k of Object.keys(geo.attributes)) if (!keep.includes(k)) geo.deleteAttribute(k);
+    for (const k of Object.keys(geo.attributes)) if (!keep.includes(k) && k !== 'part') geo.deleteAttribute(k);
+    // The component this piece belongs to (js/anatomy.js) is written into its vertices, since the
+    // piece itself is about to disappear into the merged mesh.
+    stampPart(geo, partOf(o));
     m4.multiplyMatrices(inv, o.matrixWorld);
     geo.applyMatrix4(m4);
     // A mirrored placement turns the triangles inside out; turn them back.
@@ -507,8 +511,9 @@ export function mergeByMaterial(root) {
     e.shadow = e.shadow || o.castShadow;
     done.push(o);
   });
-  done.forEach((o) => o.parent.remove(o));
+  done.forEach((o) => { keepMarks(o); o.parent.remove(o); });
   for (const [m, { list, shadow }] of groups) {
+    evenParts(list);
     const merged = mergeGeometries(list, false);
     list.forEach((g) => g.dispose());
     const o = mesh(merged, m);
@@ -517,7 +522,7 @@ export function mergeByMaterial(root) {
   }
   // Drop the groups that are now empty.
   const empty = [];
-  root.traverse((o) => { if (o !== root && !o.isMesh && o.children.length === 0) empty.push(o); });
+  root.traverse((o) => { if (o !== root && !o.isMesh && o.children.length === 0 && !o.userData.partMark) empty.push(o); });
   empty.forEach((o) => o.parent && o.parent.remove(o));
   return root;
 }

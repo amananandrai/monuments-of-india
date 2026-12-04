@@ -21,6 +21,9 @@ import { STYLE_GROUPS, MATERIAL_GROUPS, styleMatches, materialMatches } from './
 import { createMap } from './map.js';
 import { warmSculpts } from './warmup.js';
 import { detail, chooseDetail } from './detail.js';
+import { resetParts, collectParts } from './anatomy.js';
+import { HOME_FOV, viewsFor, resolveView, flight } from './views.js';
+import { createAnatomy } from './anatomy-ui.js';
 
 // Full models on desktops and laptops, lighter ones on phones (js/detail.js).
 detail.level = chooseDetail();
@@ -59,7 +62,7 @@ renderer.toneMappingExposure = 1.05;
 loadPhotoTextures(renderer, { maps: !detail.low });
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 20000);
+const camera = new THREE.PerspectiveCamera(HOME_FOV, 1, 0.5, 20000);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
@@ -302,6 +305,8 @@ function getBuilt(i) {
       await step('fetch');
       const mod = await m.load();
       await step('build');
+      // Components the builder tags (js/anatomy.js) are numbered from 1 for each monument.
+      resetParts();
       const r = mod[m.fn]();
       r.focus = r.focus || r.group;
       // The colour of the land round the site, read before the seas are extended over it.
@@ -319,8 +324,14 @@ function getBuilt(i) {
       separateMerged(r.group);
       await step('land');
       blendIntoLand(r);
+      // The monument's named components: their vertices numbered for the shader, their boxes kept
+      // for labels and close-ups (js/anatomy.js). null where the builder tagged none.
+      r.anatomy = collectParts(r.group);
       // The box the home view frames, measured on the separate parts, before any are merged.
       r.frame = frameBox(r.focus);
+      // The box the camera views and the Anatomy view treat as the monument: the same, unless the
+      // builder names a narrower one (subject: [x0, y0, z0, x1, y1, z1]).
+      r.subject = Array.isArray(r.subject) ? new THREE.Box3(V(...r.subject.slice(0, 3)), V(...r.subject.slice(3))) : r.frame;
       // Monuments of many separate parts are merged into a few draw calls (js/batch.js).
       if (r.batch) { batchStatic(r.focus); if (r.focus !== r.group) batchStatic(r.group, r.focus); }
       r.mirror = findMirror(r.group);
@@ -396,6 +407,8 @@ function sceneryReach(r, target, dir) {
     b.setFromObject(o);
     if (b.max.y - Math.max(0, b.min.y) > 4) others.push(o);
   });
+  // Kept for the camera views, which ask whether a line of sight is clear (clearRun).
+  r.scenery = others;
   if (!others.length) return Infinity;
   const rc = new THREE.Raycaster(), el = Math.asin(dir.y);
   let near = Infinity;
@@ -408,20 +421,49 @@ function sceneryReach(r, target, dir) {
   return near;
 }
 
-function setEnvironment(h) {
-  const { dist, radius, target } = h;
-  camera.near = Math.max(0.1, dist / 300);
-  camera.far = dist * Math.max(14, h.fog * 2);
+// The lens. The home view and ordinary orbiting use a 38° lens; the elevations and the plan a long
+// one from far off (js/views.js). Distances that were set for the home lens (how near and far the
+// camera may go and can see, where the haze closes in, how wide the shadow map is) scale with how
+// much longer the lens is, so a long-lens view is as clear and as sharp as the same framing close to.
+const env = { near: 0.5, far: 20000, ground: 1, fog: 0, min: 0, max: Infinity };
+// view.min: a close-up may come nearer than the orbit usually allows, and view.max: a view of the
+// whole site may stand further off. view.floor: a view from the
+// ground looks up, below the level of its target, and the camera is then kept above this height.
+const view = { id: 'home', min: Infinity, max: 0, floor: null };
+let lens = 1;
+function applyLens() {
+  lens = Math.tan(THREE.MathUtils.degToRad(HOME_FOV) / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  camera.near = env.near * Math.max(1, lens);
+  camera.far = env.far * Math.max(1, lens);
   camera.updateProjectionMatrix();
   sky.scale.setScalar(camera.far * 0.9);
+  ground.scale.setScalar(env.ground * Math.max(1, lens));
+  // A view of the whole site from further off than the home view keeps the home view's clear air.
+  scene.fog.density = env.fog / Math.max(1, lens) / Math.max(1, view.max / (1.2 * (home ? home.dist : Infinity)));
+  controls.minDistance = Math.min(env.min, view.min) * lens;
+  controls.maxDistance = Math.max(env.max, view.max) * Math.max(1, lens);
+}
+function setLens(fov) {
+  if (Math.abs(camera.fov - fov) < 1e-4) return;
+  camera.fov = fov;
+  applyLens();
+}
+
+function setEnvironment(h) {
+  const { dist, radius, target } = h;
+  // The distances below are for the home lens; applyLens() scales them to the lens in use.
   // The land runs well past the end of the fog, so its edge is never seen.
-  ground.scale.setScalar(dist * Math.max(12, h.fog * 1.8));
   // fog: how many home distances off the haze closes in; mountain sites ask for clearer air.
   // Under 1% haze at the home distance, about two-fifths at h.fog home distances (mountain sites
   // ask for a larger h.fog, so their peaks stay clear), thickening fast beyond.
-  scene.fog.density = 0.75 / (dist * h.fog);
-  controls.minDistance = radius * 0.35;
-  controls.maxDistance = Math.max(dist * 1.15, Math.min(dist * 3, h.reach * 0.85));
+  Object.assign(env, {
+    near: Math.max(0.1, dist / 300), far: dist * Math.max(14, h.fog * 2), ground: dist * Math.max(12, h.fog * 1.8), fog: 0.75 / (dist * h.fog),
+    min: radius * 0.35, max: Math.max(dist * 1.15, Math.min(dist * 3, h.reach * 0.85)),
+  });
+  view.min = Infinity;
+  view.max = 0;
+  view.floor = null;
+  applyLens();
   controls.maxPolarAngle = Math.PI / 2 - h.minEl;
   SUN_DIR.copy(h.sun);
   const sc = sun.shadow.camera;
@@ -446,7 +488,7 @@ function setEnvironment(h) {
 const shadowFit = { extent: 0, cx: NaN, cy: NaN, cz: NaN };
 function fitShadow() {
   if (!home) return;
-  const d = camera.position.distanceTo(controls.target), r = home.radius;
+  const d = camera.position.distanceTo(controls.target) / lens, r = home.radius;
   const want = THREE.MathUtils.clamp(d * 0.75, r * 0.125, r * 1.4);
   const extent = Math.min(r * 1.4, r * 0.125 * Math.pow(1.25, Math.ceil(Math.log(want / (r * 0.125)) / Math.log(1.25) - 1e-6)));
   const g = extent / 4, t = controls.target;
@@ -479,7 +521,7 @@ function keepClear(force = false) {
   if (!r || !home || tween) return;
   const now = performance.now();
   if (!force && now - clear.at < 100) return;
-  if (camera.position.distanceTo(controls.target) > home.dist * 0.6) return;
+  if (camera.position.distanceTo(controls.target) / lens > home.dist * 0.6) return;
   clear.at = now;
   if (!r.solid) {
     r.solid = [];
@@ -570,17 +612,90 @@ function bakeGroundShade(r) {
   groundShade.on.value = 1;
 }
 
-function flyTo(h, instant) {
+// Fly the camera to `to` ({ pos, target, fov }): at once, or swinging round the monument
+// (js/views.js, flight).
+function flyTo(to, instant) {
+  const fov = to.fov || HOME_FOV;
   if (instant || reduceMotion) {
-    camera.position.copy(h.pos);
-    controls.target.copy(h.target);
+    camera.position.copy(to.pos);
+    controls.target.copy(to.target);
+    setLens(fov);
     tween = null;
     controls.update();
     return;
   }
-  tween = { t0: performance.now(), dur: 1100, fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos: h.pos, toTarget: h.target };
+  const from = { pos: camera.position.clone(), target: controls.target.clone(), fov: camera.fov }, dest = { pos: to.pos.clone(), target: to.target.clone(), fov };
+  // Longer for a long way round, so the turn is never a blur.
+  const turn = Math.abs(from.pos.clone().sub(from.target).setY(0).angleTo(dest.pos.clone().sub(dest.target).setY(0)) || 0);
+  tween = { t0: performance.now(), dur: 1100 + 500 * (turn / Math.PI), at: flight(from, dest) };
 }
-controls.addEventListener('start', () => { tween = null; });
+
+/* ---------- camera views (js/views.js) ---------- */
+// How far a ray from a point of the monument runs before it meets the scenery round it.
+const sight = new THREE.Raycaster();
+function clearRun(from, dir) {
+  const r = built.get(current);
+  if (!r || !r.scenery || !r.scenery.length) return Infinity;
+  sight.set(from, dir);
+  const hit = sight.intersectObjects(r.scenery.filter((o) => o.parent), false)[0];
+  return hit ? hit.distance : Infinity;
+}
+// The picture's centre can stand to the right of the canvas's, to clear a panel over its left
+// side (the Anatomy view's): `shift` pixels, eased towards shiftTo.
+let shift = 0, shiftTo = 0;
+function applyShift() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (Math.abs(shift) < 0.5 || !w || !h) camera.clearViewOffset();
+  else camera.setViewOffset(w, h, -shift, 0, w, h);
+}
+const viewBar = document.getElementById('viewbar');
+let views = [];
+function markView(id) {
+  view.id = id;
+  viewBar.querySelectorAll('.vchip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === id)));
+}
+// The level direction from the monument to the camera.
+function towardsCamera() {
+  const d = camera.position.clone().sub(controls.target).setY(0);
+  return d.lengthSq() < 1e-6 ? V(0, 0, 1) : d.normalize();
+}
+// Go to a view: one of the monument's (by id) or one made on the spot (a close-up of a component).
+function goView(v, instant = false) {
+  const r = built.get(current);
+  if (typeof v === 'string') v = views.find((x) => x.id === v);
+  if (!r || !home || !v) return;
+  // Framed in the part of the canvas that no panel covers.
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const to = resolveView(v, { r, home, aspect: Math.max(0.4, (w - 2 * shiftTo) / h), towards: towardsCamera(), clear: clearRun });
+  // A chosen view holds still: the turntable stops until it is asked for again.
+  if (v.id !== 'home') setAutoRotate(false);
+  // A close-up may come nearer than the orbit usually allows; a view from the ground may look up.
+  const d = to.pos.distanceTo(to.target) * (Math.tan(THREE.MathUtils.degToRad(to.fov) / 2) / Math.tan(THREE.MathUtils.degToRad(HOME_FOV) / 2));
+  view.min = v.id === 'home' ? Infinity : d * 0.5;
+  view.max = v.id === 'home' ? 0 : d * 1.2;
+  view.floor = to.pos.y < to.target.y ? Math.min(to.pos.y, 1.2) : null;
+  controls.maxPolarAngle = view.floor === null ? Math.PI / 2 - home.minEl : Math.PI * 0.85;
+  applyLens();
+  flyTo(to, instant);
+  markView(v.id || '');
+}
+function buildViewBar(r) {
+  views = viewsFor(r);
+  viewBar.replaceChildren(...views.map((v, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vchip';
+    b.dataset.view = v.id;
+    b.textContent = v.name;
+    b.setAttribute('aria-pressed', 'false');
+    if (k < 9) { b.title = `${v.name} view (press ${k + 1})`; b.setAttribute('aria-keyshortcuts', String(k + 1)); }
+    return b;
+  }));
+  markView('home');
+}
+viewBar.addEventListener('click', (e) => { const b = e.target.closest('.vchip'); if (b) goView(b.dataset.view); });
+// Dragging away from a chosen view: no view is the current one any more.
+controls.addEventListener('start', () => { tween = null; markView(''); });
 controls.addEventListener('change', () => keepClear());
 controls.addEventListener('end', () => keepClear(true));
 
@@ -634,6 +749,8 @@ async function select(i, instant = false) {
     home = computeHome(r);
   }
   setEnvironment(home);
+  buildViewBar(r);
+  anatomy.show(MONUMENTS[i], r);
   bakeGroundShade(r);
   pace.skip = 90; pace.times = [];
   if (!(r.land ? siteGround && siteGround.equals(r.land) : !siteGround)) {
@@ -731,7 +848,7 @@ function buildChips(kind, groups, field) {
     const n = MONUMENTS.filter((m) => gr.test.test(m[field])).length;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'chip';
+    b.className = 'vchip';
     b.dataset.val = gr.id;
     b.textContent = gr.label;
     b.title = `${n} monument${n === 1 ? '' : 's'}`;
@@ -911,18 +1028,27 @@ try {
 
 /* ---------- views: the map home and a monument's 3D scene ---------- */
 let mode = 'map';
+// The Anatomy view: the monument's components tinted, labelled and listed (js/anatomy-ui.js).
+const anatomy = createAnatomy({
+  stage: stageEl, canvas, camera, controls, goView,
+  setUrl: (part) => { if (mode === 'monument' && current !== -1) setUrl(part ? `${MONUMENTS[current].id}/${part}` : MONUMENTS[current].id, false); },
+  setAutoRotate: (on) => setAutoRotate(on),
+  setShift: (px) => { shiftTo = px; },
+});
 const map = createMap($('mapview'), MONUMENTS, { onSelect: (id) => showMonument(byId.get(id), { push: true }) });
 
 function setUrl(hash, push) {
   const url = hash ? `#${hash}` : location.pathname + location.search;
   try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch (e) { /* ignore */ }
 }
-function showMonument(i, { push = false, instant = false } = {}) {
+function showMonument(i, { push = false, instant = false, part = null } = {}) {
   mode = 'monument';
   stage.classList.remove('is-map');
   resize();
-  select(i, instant);
-  setUrl(MONUMENTS[i].id, push);
+  // A link to a component (#taj-mahal/dome) opens the Anatomy view on it once the model is shown.
+  anatomy.want(part);
+  select(i, instant).then(() => { if (wanted === i && current === i) anatomy.arrive(); });
+  setUrl(part ? `${MONUMENTS[i].id}/${part}` : MONUMENTS[i].id, push);
   document.title = `${MONUMENTS[i].name} · Monuments of India`;
 }
 function showMap(push = false) {
@@ -938,9 +1064,10 @@ function showMap(push = false) {
   map.render();
 }
 function route() {
-  const i = byId.get(location.hash.slice(1));
+  const [id, part = null] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const i = byId.get(id);
   if (i === undefined) showMap();
-  else showMonument(i, { instant: current === -1 });
+  else showMonument(i, { instant: current === -1, part });
 }
 addEventListener('popstate', route);
 addEventListener('hashchange', route);
@@ -955,18 +1082,22 @@ const step = (d) => {
 $('to-map').addEventListener('click', () => showMap(true));
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
-$('reset').addEventListener('click', () => { home = computeHome(built.get(current)); flyTo(home); });
+$('reset').addEventListener('click', () => { home = computeHome(built.get(current)); goView('home'); });
 const rotBtn = $('rotate');
 rotBtn.setAttribute('aria-pressed', String(controls.autoRotate));
-rotBtn.addEventListener('click', () => {
-  controls.autoRotate = !controls.autoRotate;
-  rotBtn.setAttribute('aria-pressed', String(controls.autoRotate));
-});
+function setAutoRotate(on) {
+  controls.autoRotate = on;
+  rotBtn.setAttribute('aria-pressed', String(on));
+}
+rotBtn.addEventListener('click', () => setAutoRotate(!controls.autoRotate));
 addEventListener('keydown', (e) => {
   if (mode !== 'monument' || (e.target.closest && e.target.closest('input, textarea'))) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
-  if (e.key === 'Escape') showMap(true);
+  // Escape steps back: out of a component, then out of the Anatomy view, then to the map.
+  if (e.key === 'Escape' && !anatomy.back()) showMap(true);
+  // 1 to 9: the camera views, in the order of the view bar.
+  if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && views[e.key - 1]) goView(views[e.key - 1].id);
 });
 
 /* ---------- reflections in seas, rivers and lakes ---------- */
@@ -1025,6 +1156,7 @@ function resize() {
   composer.setSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  applyShift();
   const pr = renderer.getPixelRatio() * 0.5;
   reflectRT.setSize(Math.max(1, Math.round(w * pr)), Math.max(1, Math.round(h * pr)));
 }
@@ -1062,16 +1194,21 @@ function loop(now) {
   if (mode !== 'monument' || current === -1) return;
   if (!reduceMotion) waterTime.value = skyMat.uniforms.time.value = now / 1000;
   if (tween) {
-    const k = Math.min(1, (now - tween.t0) / tween.dur), e = ease(k);
-    camera.position.lerpVectors(tween.fromPos, tween.toPos, e);
-    controls.target.lerpVectors(tween.fromTarget, tween.toTarget, e);
-    if (k >= 1) tween = null;
+    const k = Math.min(1, (now - tween.t0) / tween.dur), c = tween.at(ease(k));
+    camera.position.copy(c.pos);
+    controls.target.copy(c.target);
+    setLens(c.fov);
+    if (k >= 1) { tween = null; keepClear(true); }
   }
+  if (Math.abs(shift - shiftTo) > 0.5) { shift = reduceMotion ? shiftTo : shift + (shiftTo - shift) * 0.2; applyShift(); }
   controls.update();
+  // A view from the ground looks up from below its target; the camera stays above the ground.
+  if (view.floor !== null && camera.position.y < view.floor) camera.position.y = view.floor;
   fitShadow();
   sky.position.copy(camera.position);
   if (mirror) renderReflection();
   composer.render();
+  anatomy.frame();
   paceQuality(now);
   if (firstFrame) { firstFrame = false; statusEl.hidden = true; }
 }

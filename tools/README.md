@@ -40,3 +40,6 @@ those cannot fix (for example two parts of one merged mesh). The overlap is meas
 boxes, so a large diagonal face can be over-counted. Look at a clash in the browser (the `near`
 point) before fixing it. The usual fixes: lift an overlay 2 to 5 cm off its face, or stop a band 2 cm
 short of the face above it.
+
+`CHROME_PATH=/path/to/chrome` makes the checks use a browser already on the machine, where
+Playwright's own cannot be downloaded.

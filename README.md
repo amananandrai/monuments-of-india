@@ -47,6 +47,10 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone.
+- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, with
+  close-ups and eye-level views where a monument has them.
+- **Anatomy.** For the Taj Mahal and the Qutub Minar so far: every component (dome, drum, chhatris,
+  pishtaqs, minarets, storeys, balconies) tinted, labelled on the model and explained.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
   3D view.
@@ -118,6 +122,8 @@ js/data.js                  the 225 monuments: facts, and how to load each
 js/helpers.js, js/parts/    the shared kit every monument is built from
 js/monuments/<id>.js        one file per monument: the masses
 js/details/<id>.js          one file per monument: finer architecture and the setting
+js/views.js                 camera views: elevations, plan, close-ups, and flights between them
+js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: tagging, labels, terms
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
 assets/thumbs               the same pictures, small, for the map's tooltip

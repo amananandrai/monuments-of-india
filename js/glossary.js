@@ -1,0 +1,38 @@
+// The kinds of component the Anatomy view names (js/anatomy.js): what each is called, the word
+// used for it in India where there is one, what it is, and the colour it is tinted and labelled in.
+// A monument's `parts` list (returned by its builder) gives each of its components a kind from
+// here, a name of its own and a note on that monument's example.
+export const GLOSSARY = {
+  dome: { term: 'Dome', local: 'gumbad', colour: '#e8590c', def: 'A rounded vault roofing a chamber. Mughal domes swell out above their base before closing to a point: the onion or amrud (guava) dome.' },
+  drum: { term: 'Drum', colour: '#9c36b5', def: 'The upright cylinder a dome stands on, which lifts it clear of the roof so it is seen from the ground.' },
+  finial: { term: 'Finial', local: 'kalash', colour: '#e0a100', def: 'The ornament that ends a dome or spire, usually a stack of gilded pots and bulbs on a rod.' },
+  lotus: { term: 'Lotus crown', local: 'padma kosha', colour: '#d6336c', def: 'A ring of lotus petals turned down over the top of a dome, a form taken from temple architecture.' },
+  chhatri: { term: 'Chhatri', local: 'छतरी', colour: '#2f9e44', def: 'An open kiosk of columns under a small dome. The word means umbrella; the form came into Indo-Islamic building from Rajput architecture.' },
+  pishtaq: { term: 'Pishtaq', colour: '#c2255c', def: 'A tall rectangular frame round a deep arched recess (an iwan), which makes a gateway of a whole face of a building.' },
+  iwan: { term: 'Iwan', colour: '#c2255c', def: 'A vaulted hall or recess, walled on three sides and open at the front through one great arch.' },
+  calligraphy: { term: 'Calligraphy', colour: '#5f3dc4', def: 'Inscription used as ornament: bands of lettering inlaid or carved in the stone, here verses of the Quran.' },
+  guldasta: { term: 'Guldasta', colour: '#f08c00', def: 'A slender pinnacle rising above the roofline at a corner, ending in a bud. The word means a bouquet of flowers.' },
+  jali: { term: 'Jali', local: 'जाली', colour: '#0c8599', def: 'A screen of stone pierced in a lattice, which lets in air and a softened light and hides those behind it.' },
+  alcove: { term: 'Arched alcove', colour: '#0c8599', def: 'A pointed-arched recess in a wall face. Stacked in storeys, alcoves break a large plain surface into light and shadow.' },
+  parapet: { term: 'Parapet', local: 'kangura', colour: '#a61e4d', def: 'The low wall round the edge of a roof, often cut into a row of leaf-shaped merlons (kanguras).' },
+  chamber: { term: 'Tomb chamber', local: 'rauza', colour: '#868e96', def: 'The main body of a mausoleum, holding the cenotaph under the dome; the graves themselves lie in a crypt below.' },
+  plinth: { term: 'Plinth', local: 'kursi', colour: '#8d6e4c', def: 'The raised platform a building stands on. It lifts the building above its surroundings and gives it a level base.' },
+  minaret: { term: 'Minaret', local: 'minar', colour: '#1971c2', def: 'A tall slender tower beside a mosque or tomb, with balconies, from which the call to prayer was given.' },
+  balcony: { term: 'Balcony', colour: '#f08c00', def: 'A gallery running round a tower, carried out from the shaft on brackets or corbelling.' },
+  muqarnas: { term: 'Muqarnas corbelling', colour: '#f08c00', def: 'Tiers of small niches stepping outwards like a honeycomb or stalactites, used to carry a projection such as a balcony.' },
+  mosque: { term: 'Mosque', local: 'masjid', colour: '#862e9c', def: 'A hall for congregational prayer, its main wall facing Mecca (west, in India).' },
+  jawab: { term: 'Jawab', colour: '#ae3ec9', def: 'A building raised to balance another across an axis, for symmetry’s sake. The word means answer.' },
+  gateway: { term: 'Gateway', local: 'darwaza', colour: '#b3541e', def: 'A monumental entrance building, itself a piece of architecture, which frames the first view of what lies beyond.' },
+  charbagh: { term: 'Charbagh', local: 'चारबाग़', colour: '#d9e021', def: 'A garden divided into four by walks and water channels that cross at its centre, an image of the gardens of paradise.' },
+  pool: { term: 'Pool', local: 'hauz', colour: '#1098ad', def: 'A raised tank of water at the meeting of a garden’s channels, placed to mirror the building.' },
+  storey: { term: 'Storey', colour: '#1971c2', def: 'One stage of a tower, from one balcony to the next.' },
+  fluting: { term: 'Fluting', colour: '#1971c2', def: 'Upright ribs running the height of a shaft, rounded or angular in section, which catch the light in vertical stripes.' },
+  inscription: { term: 'Inscription band', colour: '#5f3dc4', def: 'A belt of carved lettering running round a tower or across a wall.' },
+  doorway: { term: 'Doorway', colour: '#c2255c', def: 'An arched opening through a wall or onto a balcony.' },
+  pillar: { term: 'Pillar', local: 'stambha', colour: '#495057', def: 'A free-standing column raised as a monument in its own right.' },
+  cloister: { term: 'Cloister', local: 'riwaq', colour: '#8d6e4c', def: 'A covered walk of columns round the sides of a court.' },
+  screen: { term: 'Arched screen', local: 'maqsura', colour: '#c2255c', def: 'A free-standing wall of great arches closing the prayer side of a mosque court.' },
+  tomb: { term: 'Tomb', local: 'maqbara', colour: '#868e96', def: 'A building raised over a grave.' },
+  ruin: { term: 'Unfinished tower', colour: '#7a5c3e', def: 'The rubble core of a tower that was never faced in cut stone.' },
+  cupola: { term: 'Cupola', colour: '#2f9e44', def: 'A small domed pavilion made to crown a larger building.' },
+};
