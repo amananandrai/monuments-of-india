@@ -20,7 +20,9 @@ for (const id of all) {
       const a = collectParts(r.group), own = new Map((r.parts || []).map((p) => [p.key, p.kind]));
       if (!a) return {};
       const o = {};
-      a.boxes.forEach((list, key) => { if (GLOSSARY[own.get(key) || key]) o[key] = list.length; });
+      // As the site lists them: the builder's own kinds, then the corrections of js/anatomy-fixes.js.
+      const { kindOf } = await import('/js/anatomy-fixes.js'), mo = MONUMENTS.find((x) => x.id === args.id);
+      a.boxes.forEach((list, key) => { const kind = own.get(key) || kindOf(mo, key); if (kind && GLOSSARY[kind]) o[kind === key ? key : key + '→' + kind] = list.length; });
       return o;
     `, { id });
     out[id] = parts;

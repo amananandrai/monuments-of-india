@@ -73,13 +73,23 @@ From `js/anatomy.js`:
 | `auto(fn, key)` | Wrap a shared part's maker so that what it returns is tagged by default |
 
 `key` is an entry of `js/glossary.js`: the term, the word used for it in India, a definition and a
-colour (140 kinds, from adhishthana to window). A builder's own `parts` list can give a component
+colour (142 kinds, from adhishthana to window). A builder's own `parts` list can give a component
 another kind, name, note, colour, label anchor and close-up.
 
 Carved detail is merged by material into a few meshes, so a component is rarely an object of its
 own when it is drawn. Its number is written into its vertices before the merge (a byte per vertex),
 and the surface shader tints by it; a marker object keeps its bounding box for the label and the
 close-up. Nothing is added for a monument with no tags.
+
+### Corrections
+
+A shared part tags what it makes by its name in the kit, which is not always the right word on a
+particular building. `js/anatomy-fixes.js` holds the corrections, found by reading the list
+`check-anatomy` prints: a pot finial is a kalasha on a temple and a finial on the Gateway of India;
+the pedimented surround is a framed opening, not a doorway, on colonial buildings, where it frames
+windows as often; the wheel on the Supreme Court is the Ashoka Chakra. It also keeps the local word
+to the tradition it belongs to, so a church's dome is not glossed as a gumbad. Two default tags
+that come out as the same kind are listed as one entry.
 
 ### Checking
 

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, hemi, finial, surface, inst, unitBox, unitHemi, guldasta } from '../helpers.js';
 import { addDetails } from '../details/hawa-mahal.js';
-import { arcadeSkin } from '../parts/mughal.js';
+import { arcadeSkin, baradari } from '../parts/mughal.js';
 
 // The jali in each window. Its holes are cut in the shader, so it stays opaque (a transparent
 // material would lose its surface) and casts no shadow; the stone screen around it does.
@@ -148,8 +148,7 @@ export function buildHawaMahal() {
     court.add(at(r, cx, 0, cz).rotateY(ry));
   }
   // The pavilion: twelve columns under a flat roof with a parapet.
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) if (i % 3 === 0 || j % 2 === 0) court.add(cyl(0.3, 0.3, 4, L, -4.5 + i * 3, 0.25, C0 - CD / 2 - 3 + j * 3, 8));
-  court.add(part('pavilion', box(11, 0.5, 8, L, 0, 4.25, C0 - CD / 2), box(11.4, 0.6, 8.4, P, 0, 4.75, C0 - CD / 2)));
+  court.add(at(baradari(8, 4, P, L), 0, 0.25, C0 - CD / 2));
   // The ramps: a broad sloping way up each side of the court, against the side ranges.
   for (const s of [-1, 1]) {
     const ramp = box(4, 0.4, 24, P);

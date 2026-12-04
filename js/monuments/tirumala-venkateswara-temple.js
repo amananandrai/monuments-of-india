@@ -4,7 +4,7 @@ import { M, mat, box, at, rng, surface } from '../helpers.js';
 
 // The Ananda Nilayam's gold: gilded copper sheets (js/surface.js, 'giltsheet').
 const GILT = surface(mat('#e3b54a', 0.28, 0.85), 'giltsheet');
-import { gopuram, wallWithGaps, dravidaVimana, dwajasthambha } from '../parts/temples.js';
+import { gopuram, wallWithGaps, dravidaVimana, dwajasthambha, templeTank } from '../parts/temples.js';
 import { mountainRing } from '../parts/terrain.js';
 import { townHouses, houseRow } from '../parts/realism.js';
 import { addDetails } from '../details/tirumala-venkateswara-temple.js';
@@ -36,7 +36,7 @@ export function buildTirumala() {
   g.add(townHouses(town, { seed: 47, paint: ['#f1ece0', '#e8dcc0', '#f3e3c8', '#dfe8e2', '#f1ece0', '#efd9c9'] }));
   g.add(townHouses(big, { seed: 48, paint: ['#f4efe4', '#efe4cc'] }));
   // Swami Pushkarini tank beside the temple
-  g.add(part('tank', box(36, 1, 30, M.granite, -62, 0, -4), box(30, 1.1, 24, M.water, -62, 0, -4)));
+  g.add(at(templeTank(36, 30, M.granite, { h: 1.2, n: 3, tread: 0.8 }), -62, 0, -4));
   // Walled complex with the white Mahadwara gopuram at the entrance
   for (const s of [-1, 1]) f.add(part('prakara', wallWithGaps('x', 80, 8, 2.5, LIME, s > 0 ? [[0, 21]] : [], 0, s * 52), box(2.5, 8, 104, LIME, s * 40, 0, 0)));
   f.add(at(gopuram(22, 12, 30, 7, 2, WHITE), 0, 0, 52), at(gopuram(14, 9, 18, 5, 4, WHITE), 0, 0, 22));
@@ -54,5 +54,5 @@ export function buildTirumala() {
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'garbhagriha', kind: 'garbhagriha', name: 'Ananda Nilayam', note: 'The sanctum, under its gilded vimana.' },
-  { key: 'tank', kind: 'tank', name: 'Swami Pushkarini', note: 'The temple tank beside the shrine.' },
+  { key: 'tank', kind: 'tank', name: 'Swami Pushkarini', note: 'The temple tank beside the shrine.', view: { el: 48, pad: 1.3 } },
 ];

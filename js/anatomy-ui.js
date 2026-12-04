@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLOSSARY } from './glossary.js';
+import { kindOf, localOf } from './anatomy-fixes.js';
 import { pickPart } from './anatomy.js';
 import { partView, setPartColours } from './surface.js';
 
@@ -40,8 +41,9 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
     const defs = r.anatomy ? [...(r.parts || [])] : [];
     if (r.anatomy) {
       const top = (key) => Math.max(...r.anatomy.boxes.get(key).map((b) => b.max.y));
-      [...r.anatomy.boxes.keys()].filter((key) => GLOSSARY[key] && !defs.some((d) => d.key === key)).sort((a, b) => top(b) - top(a))
-        .forEach((key) => defs.push({ key, kind: key, name: GLOSSARY[key].term }));
+      // (Under the kind that suits this monument: js/anatomy-fixes.js.)
+      [...r.anatomy.boxes.keys()].filter((key) => !defs.some((d) => d.key === key)).sort((a, b) => top(b) - top(a))
+        .forEach((key) => { const kind = kindOf(mo, key); if (kind && GLOSSARY[kind]) defs.push({ key, kind, name: GLOSSARY[kind].term }); });
     }
     const frame = r.subject, size = frame.getSize(new THREE.Vector3()), reach = Math.hypot(size.x, size.z) / 2;
     frame.getCenter(centre);
@@ -66,10 +68,21 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
       });
       return { ...d, g, colour: d.colour || g.colour, id: r.anatomy.ids.get(d.key), spots, label: null, line: null, dot: null, item: null, w: 0 };
     });
+    // Two default tags shown as one kind here (a pot finial and a spire finial: js/anatomy-fixes.js)
+    // make one entry, which counts and tints both.
+    const general = new Map(), kept = [];
+    for (const d of parts) {
+      const plain = d.name === d.g.term && !d.note, first = plain && general.get(d.kind);
+      if (first) { first.spots.push(...d.spots); first.also.push(d); continue; }
+      d.also = [];
+      if (plain) general.set(d.kind, d);
+      kept.push(d);
+    }
+    parts = kept;
     sel = hover = null;
     button.hidden = !parts.length;
     const colours = [];
-    parts.forEach((d) => { colours[d.id] = d.colour; });
+    parts.forEach((d) => { colours[d.id] = d.colour; d.also.forEach((o) => { colours[o.id] = d.colour; }); });
     setPartColours(colours);
     buildPanel();
     buildLabels();
@@ -91,14 +104,15 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
       name.className = 'a-pn';
       name.textContent = d.name + (d.spots.length > 1 ? ` ×${d.spots.length}` : '');
       kind.className = 'a-kind';
-      kind.textContent = d.g.term === d.name ? (d.g.local || '') : d.g.term;
+      const local = localOf(mo, d.kind, d.g);
+      kind.textContent = d.g.term === d.name ? local : d.g.term;
       b.append(dot, name, kind);
       more.className = 'a-more';
       more.hidden = true;
       const note = document.createElement('p'), def = document.createElement('p'), term = document.createElement('b');
       note.textContent = d.note || '';
       def.className = 'a-def';
-      term.textContent = d.g.term + (d.g.local ? ` (${d.g.local})` : '') + ': ';
+      term.textContent = d.g.term + (local ? ` (${local})` : '') + ': ';
       def.append(term, d.g.def);
       more.append(...(d.note ? [note, def] : [def]));
       li.append(b, more);
@@ -194,8 +208,8 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
     if (!on || !r || !r.anatomy || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || performance.now() - down.t > 500) return;
     const box = canvas.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1), camera);
-    const key = pickPart(r.anatomy, ray);
-    if (key && parts.some((d) => d.key === key)) { if (key !== sel) select(key); } else if (sel) { sel = null; apply(); setUrl(null); }
+    const hit = pickPart(r.anatomy, ray), owner = hit && parts.find((d) => d.key === hit || d.also.some((o) => o.key === hit)), key = owner && owner.key;
+    if (key) { if (key !== sel) select(key); } else if (sel) { sel = null; apply(); setUrl(null); }
   });
 
   /* ---------- labels ---------- */

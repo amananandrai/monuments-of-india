@@ -538,8 +538,9 @@ kind above as well; this is the index by style.
 ## Parts named by the Anatomy view
 
 Nine parts added for components that builders had been making from plain boxes. Each tags what
-it makes ([Views and Anatomy](anatomy.md)), so a monument built with one lists it by name. No
-monument uses them yet: they are for new monuments and for reworking old ones.
+it makes ([Views and Anatomy](anatomy.md)), so a monument built with one lists it by name. The
+temple tank is in use at Tirumala and Padmanabhaswamy and the baradari in the court behind the Hawa
+Mahal; the rest are for new monuments and for reworking old ones.
 
 | ![Amalaka](../img/amalaka.jpg) | ![Sukanasa](../img/sukanasa.jpg) | ![Temple tank](../img/temple-tank.jpg) |
 | :---: | :---: | :---: |

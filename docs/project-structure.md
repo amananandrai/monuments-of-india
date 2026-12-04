@@ -29,6 +29,7 @@ js/
   anatomy.js               a monument's named components: tagging, numbering, picking
   anatomy-ui.js            the Anatomy view: tints, labels on the model, the panel
   glossary.js              the kinds of component: term, local word, definition, colour
+  anatomy-fixes.js         corrections to default labels, by monument and by tradition
   batch.js                 merges a model of very many parts into a few draw calls
   warmup.js                meshes the slowest statues while the map sits idle
   parts/                   the shared kit, one file per family
