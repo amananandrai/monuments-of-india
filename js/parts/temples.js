@@ -841,3 +841,48 @@ gavaksha = auto(gavaksha, 'gavaksha');
 brokenSpire = auto(brokenSpire, 'shikhara');
 wagonRoof = auto(wagonRoof, 'vault');
 mandap = auto(mandap, 'mandapa', { keep: true });
+
+/* ---------- parts named by the Anatomy view ---------- */
+
+// An amalaka: the ribbed stone disc that caps a northern spire, r in radius, on a short neck,
+// standing on y = 0.
+export function amalaka(r, m, { ribs = 24 } = {}) {
+  const g = new THREE.Group(), geo = new THREE.SphereGeometry(r, ribs * 2, 10), p = geo.attributes.position;
+  // The ribs: the rim drawn in and out round the disc.
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), f = 1 + 0.07 * Math.cos(Math.atan2(z, x) * ribs);
+    p.setX(i, x * f);
+    p.setZ(i, z * f);
+  }
+  geo.computeVertexNormals();
+  const disc = mesh(geo, m, 0, r * 0.3 + r * 0.42, 0);
+  disc.scale.y = 0.42;
+  g.add(cyl(r * 0.62, r * 0.7, r * 0.3, m, 0, 0, 0, 24), disc);
+  return g;
+}
+
+// A sukanasa: the gabled front that stands out from a spire over the vestibule, w wide and h
+// high: a stepped block carrying a great horseshoe arch. Faces +z, its back at z = 0.
+export function sukanasa(w, h, m, shade = m) {
+  const g = new THREE.Group(), d = w * 0.35;
+  g.add(box(w, h * 0.34, d, m, 0, 0, d / 2), box(w * 1.06, h * 0.05, d + 0.2, shade, 0, h * 0.34, d / 2));
+  g.add(box(w * 0.78, h * 0.2, d * 0.8, m, 0, h * 0.39, d * 0.4), box(w * 0.84, h * 0.04, d * 0.8 + 0.2, shade, 0, h * 0.59, d * 0.4));
+  g.add(at(chandrashala(w * 0.3, m, d * 0.5, shade), 0, h * 0.63, d * 0.35));
+  return g;
+}
+
+// A temple tank w × d: a stone kerb h high, flights of steps down to the water on all four sides
+// (n treads, each `tread` deep), and the water. Centred on the origin, the ground at y = 0.
+export function templeTank(w, d, m, { h = 2.4, n = 6, tread = 0.9, waterM = M.water } = {}) {
+  const g = new THREE.Group(), rise_ = (h - 0.4) / n;
+  for (let k = 0; k <= n; k++) {
+    const iw = w - 2 * k * tread, id = d - 2 * k * tread, hh = h - k * rise_;
+    for (const s of [-1, 1]) g.add(box(iw, hh, tread, m, 0, 0, s * (id / 2 - tread / 2)), box(tread, hh, id - 2 * tread, m, s * (iw / 2 - tread / 2), 0, 0));
+  }
+  const ww = w - 2 * (n + 1) * tread, wd = d - 2 * (n + 1) * tread;
+  g.add(box(ww, 0.3, wd, waterM, 0, 0, 0));
+  return g;
+}
+amalaka = auto(amalaka, 'amalaka');
+sukanasa = auto(sukanasa, 'sukanasa');
+templeTank = auto(templeTank, 'tank');

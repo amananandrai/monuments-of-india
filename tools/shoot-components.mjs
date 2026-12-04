@@ -41,6 +41,16 @@ const PARTS = `
   const wall = (w, h, m) => box(w, h, 0.6, m, 0, 0, -0.3);
   const PARTS = {
     // ---- architecture
+    // Parts named by the Anatomy view.
+    'amalaka': () => group(box(4.2, 1.2, 4.2, M.khaj), at(T.amalaka(2.4, M.khaj), 0, 1.2, 0), at(H.kalash(1.6, M.khaj), 0, 3.9, 0)),
+    'sukanasa': () => group(box(9, 9, 1, M.khaj, 0, 0, -0.5), T.sukanasa(6, 8, M.khaj, M.khajShade)),
+    'temple-tank': () => T.templeTank(30, 24, M.granite),
+    'barbican': () => group(box(46, 9, 3, M.red, 0, 0, -1.5), F.barbican(24, 18, 7, M.red, M.redLight)),
+    'moat': () => group(box(20, 5, 16, M.granite), F.moat(20, 16, 5, M.graniteDark)),
+    'baradari': () => Mu.baradari(9, 4.6, M.marble, M.marbleShade),
+    'buttress': () => group(box(9, 11, 0.8, M.buff, 0, 0, -0.4), ...[-3, 0, 3].map((x) => at(Co.buttress(9, 1, M.buff), x, 0, 0))),
+    'colonnade': () => Co.colonnade(22, 6.5, 8, M.lime),
+    'clock-stage': () => group(box(5.4, 5, 5.4, M.buff), at(Co.clockStage(5, 6, M.buff, M.lime), 0, 5, 0)),
     'onion-dome': () => group(cyl(4.3, 4.3, 1.6, M.marble, 0, 0, 0, 40), at(H.onionDome(5, M.marble), 0, 1.6, 0), at(H.finial(4), 0, 1.6 + 5 * 1.78, 0)),
     'lotus-dome': () => group(cyl(4.2, 4.2, 1.6, M.marble, 0, 0, 0, 40), at(C.lotusDome(5, M.marble), 0, 1.6, 0), at(C.crescentFinial(4), 0, 1.6 + 5 * 1.8, 0)),
     'chhatri': () => H.chhatri(3, 8, M.red, M.marble),

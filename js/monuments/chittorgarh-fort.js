@@ -94,5 +94,12 @@ export function buildChittorgarh() {
   f.add(part('mahal', box(40, 0.6, 30, M.water, PP[0], H, PP[1]), box(10, 6, 8, mat('#efe7d6', 0.85), PP[0], H + 0.6, PP[1]), at(hemi(3, mat('#efe7d6', 0.85), 16), PP[0], H + 6.6, PP[1])));
   addDetails(f, g);
   // The home view matches the best-known photograph: the Vijay Stambh on the plateau.
-  return { group: g, focus: f, view: [0.35, 0.14, 1], zoom: 0.1, target: [-40, 108, 0] };
+  return { parts: NAMES, group: g, focus: f, view: [0.35, 0.14, 1], zoom: 0.1, target: [-40, 108, 0] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'mahal', kind: 'mahal', name: 'Padmini’s Palace', note: 'The small white palace standing in its pool.' },
+  { key: 'gateway', kind: 'gateway', name: 'The seven pols', note: 'Seven gates on the road up the hill, from Padan Pol at the foot to Ram Pol at the top.' },
+];

@@ -30,5 +30,11 @@ export function buildSanchi() {
   for (const a of FACES) f.add(onFace(torana(S), a, 23.4));
   addDetails(f, g);
   // Framed close and from low, looking through the north gateway at the dome.
-  return { group: g, focus: f, view: [0.12, 0.2, 1], zoom: 0.72 };
+  return { parts: NAMES, group: g, focus: f, view: [0.12, 0.2, 1], zoom: 0.72 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'drum', kind: 'drum', name: 'Medhi', note: 'The raised drum round the dome, with a walkway for circling the stupa.' },
+];

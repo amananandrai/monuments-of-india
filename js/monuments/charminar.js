@@ -34,5 +34,11 @@ export function buildCharminar() {
   addCharminarDetails(g, { b });
   addDetails(g, g);
   // The home view matches the best-known photograph: from the street to the south-east, the four minarets up close.
-  return { group: g, view: [0.5, 0.25, 1], zoom: 0.25, target: [0, 22, 0] };
+  return { parts: NAMES, group: g, view: [0.5, 0.25, 1], zoom: 0.25, target: [0, 22, 0] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'mosque', kind: 'mosque', name: 'Rooftop mosque', note: 'On the western side of the top floor.' },
+];

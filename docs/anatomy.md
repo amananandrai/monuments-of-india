@@ -52,8 +52,13 @@ Components come from three places:
    and palaces of a fort, the nave and tower of a church are plain boxes in the builder, so the
    builder names them: `f.add(part('mandapa', box(...), box(...)))`. Pieces that touch (the
    storeys of one tower) count as one component.
-3. **A hand-written list.** The Taj Mahal and the Qutub Minar return `parts`, a list giving each
-   component a name and a note of its own, and its close-up.
+3. **A monument's own names.** A builder can return `parts`, a list giving components a name and
+   a note of their own: Konark's hall is the Jagamohana, Agra Fort's tower the Musamman Burj.
+   The panel lists these first, with the general term beside the name, then everything else
+   under its general term. The Taj Mahal and the Qutub Minar name every component this way, with
+   close-ups; 23 more monuments name their main ones (`NAMES` at the foot of the builder). To
+   name one of several like components, tag it with a key of its own
+   (`part('jagamohana', ...)`) and give that key a `kind` from the glossary in the list.
 
 ### Tagging
 
@@ -68,7 +73,7 @@ From `js/anatomy.js`:
 | `auto(fn, key)` | Wrap a shared part's maker so that what it returns is tagged by default |
 
 `key` is an entry of `js/glossary.js`: the term, the word used for it in India, a definition and a
-colour (139 kinds, from adhishthana to window). A builder's own `parts` list can give a component
+colour (140 kinds, from adhishthana to window). A builder's own `parts` list can give a component
 another kind, name, note, colour, label anchor and close-up.
 
 Carved detail is merged by material into a few meshes, so a component is rarely an object of its
@@ -83,6 +88,5 @@ many of each, and the monuments with none. Nine have none: the four bridges, the
 terminals, the Capitol Complex, the living root bridge and the Kohima War Cemetery, which are
 built of no shared part and tagged by no builder yet.
 
-Labels follow the building block used, so a general term may stand where a monument has a name of
-its own (Konark's hall is a Mandapa here, not the Jagamohana), and a default tag can be wrong for
-a particular monument. The list from `check-anatomy` is the place to review them.
+Labels follow the building block used, so on most monuments a general term stands where the
+monument has a name of its own, and a default tag can be wrong for a particular monument. The list from `check-anatomy` is the place to review them.

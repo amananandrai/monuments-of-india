@@ -577,3 +577,46 @@ domeShell = auto(domeShell, 'dome');
 drum = auto(drum, 'drum');
 lantern = auto(lantern, 'lantern');
 towerClock = auto(towerClock, 'clock');
+
+/* ---------- parts named by the Anatomy view ---------- */
+
+// A buttress h high, w wide and d deep at its foot: a pier against a wall, stepping back in three
+// stages under sloped offsets, with a gabled cap. Faces +z, its back at z = 0.
+export function buttress(h, w, m, { d = w * 1.4 } = {}) {
+  const g = new THREE.Group();
+  let y = 0;
+  [[0.42, 1], [0.33, 0.72], [0.25, 0.46]].forEach(([part, depth], i) => {
+    const hh = h * part, dd = d * depth;
+    g.add(box(w, hh, dd, m, 0, y, dd / 2));
+    // The offset: a sloped weathering where the stage above sets back.
+    const slope = mesh(new THREE.CylinderGeometry(0.001, dd * 0.36, w, 3, 1), m, 0, y + hh, dd * (i < 2 ? 0.82 : 0.5));
+    slope.rotation.z = Math.PI / 2;
+    slope.scale.set(1, 1, 0.9);
+    g.add(slope);
+    y += hh;
+  });
+  return g;
+}
+
+// A colonnade len long: n columns hc high on a stylobate, under an entablature. Faces +z,
+// centred on x = 0, standing on y = 0.
+export function colonnade(len, hc, n, m, { order = 'plain', trim = m } = {}) {
+  const g = new THREE.Group(), rc = hc * 0.055, base = 0.5;
+  g.add(box(len + 1, base, rc * 5, trim, 0, 0, 0));
+  for (let k = 0; k < n; k++) g.add(at(column(rc, hc, m, { order }), -len / 2 + rc * 1.6 + (k / (n - 1)) * (len - rc * 3.2), base, 0));
+  g.add(box(len + 0.4, hc * 0.1, rc * 3.2, m, 0, base + hc, 0), box(len + 1, hc * 0.045, rc * 4.2, trim, 0, base + hc * 1.1, 0));
+  return g;
+}
+
+// One stage of a clock tower: a square shaft w across and h high between corner pilasters, a
+// clock face on each side, and a cornice. Standing on y = 0.
+export function clockStage(w, h, m, trim = m) {
+  const g = new THREE.Group(), d = Math.min(w * 0.62, h * 0.5);
+  g.add(box(w, h, w, m), box(w + 0.7, h * 0.05, w + 0.7, trim, 0, h, 0), box(w + 0.4, h * 0.04, w + 0.4, trim, 0, 0, 0));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(w * 0.14, h, w * 0.14, trim, sx * (w / 2 - w * 0.05), 0, sz * (w / 2 - w * 0.05)));
+  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) g.add(onFace(at(towerClock(d), 0, h * 0.58, 0), a, w / 2 + 0.02));
+  return g;
+}
+buttress = auto(buttress, 'buttress');
+colonnade = auto(colonnade, 'colonnade', { keep: true });
+clockStage = auto(clockStage, 'tower', { keep: true });

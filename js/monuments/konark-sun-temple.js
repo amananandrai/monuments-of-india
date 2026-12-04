@@ -24,7 +24,7 @@ export function buildKonark() {
   f.add(instances(carvedWheelGeo(1.95, { low: detail.low }), wl, Kd));
   for (let k = 0; k < 4; k++) f.add(box(10, B - k * 1.5, 2, K, 0, 0, zf + 1 + k * 2));
   // Jagamohana (the surviving porch) with three tiers of pida roof
-  f.add(part('mandapa', box(26, 12, 26, K, 0, B, jz), box(30, 12, 16, K, 0, B, jz), box(16, 12, 30, K, 0, B, jz)));
+  f.add(part('jagamohana', box(26, 12, 26, K, 0, B, jz), box(30, 12, 16, K, 0, B, jz), box(16, 12, 30, K, 0, B, jz)));
   // Its three doorways, east (in front) and on the north and south arms
   const doors = new THREE.Group();
   for (const a of [0, Math.PI / 2, -Math.PI / 2]) doors.add(onFace(at(templeDoorway(2.2, 4.4, { m: K, bands: 4 }), 0, B, 0), a, 15.02));
@@ -62,7 +62,7 @@ export function buildKonark() {
   const dz = zc - L / 2 + 16;
   f.add(part('garbhagriha', box(26, 7, 26, Kd, 0, B, dz), box(18, 3, 13, K, -2, B + 7, dz + 3), box(9, 2, 8, Kd, 5, B + 10, dz - 4)));
   const nz = zf + 26, R = rng(7);
-  f.add(part('mandapa', box(24, 4, 24, Kd, 0, 0, nz), box(22, 1, 22, K, 0, 4, nz)));
+  f.add(part('natamandira', box(24, 4, 24, Kd, 0, 0, nz), box(22, 1, 22, K, 0, 4, nz)));
   // Its pillars, broken off at different heights: on desktops square and carved (a moulded base,
   // bands of carving, a dancer on the front and the back), on phones plain stumps (js/detail.js).
   const pil = new THREE.Group();
@@ -76,5 +76,15 @@ export function buildKonark() {
   f.add(mergeByMaterial(pil));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [1.1, 0.38, 0.9], zoom: 0.68 };
+  return { parts: NAMES, group: g, focus: f, view: [1.1, 0.38, 0.9], zoom: 0.68 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'jagamohana', kind: 'mandapa', name: 'Jagamohana', note: 'The audience hall, and the only large building still standing: about 39 m to the top of its roof.' },
+  { key: 'pidaroof', kind: 'pidaroof', name: 'Pidha roof', note: 'Three tiers of stone slabs with terraces between, where carved musicians stand.' },
+  { key: 'garbhagriha', kind: 'garbhagriha', name: 'Deul (fallen)', note: 'The base of the main tower over the sanctum, which collapsed centuries ago.' },
+  { key: 'natamandira', kind: 'mandapa', name: 'Nata Mandira', note: 'The hall of dance in front of the temple, on its own high platform; its roof is gone.' },
+  { key: 'jagati', kind: 'jagati', name: 'Chariot plinth', note: 'The platform is carved as the chariot of Surya, the Sun god, carried on 24 wheels.' },
+];

@@ -170,5 +170,12 @@ export function buildTughlaqabadFort() {
   addDetails(f, g, { A, B, CZ, GATE_Z, TS, TH, FL });
   // The focus is the tomb, its enclosure, the causeway and the gate; the circuit is in the setting.
   // From the south-east: the tomb in its enclosure, the causeway and the fort's walls behind.
-  return { group: g, focus: f, view: [0.8, 0.3, 1], zoom: 0.46, target: [-25, 8, -75] };
+  return { parts: NAMES, group: g, focus: f, view: [0.8, 0.3, 1], zoom: 0.46, target: [-25, 8, -75] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'tomb', kind: 'tomb', name: 'Zafar Khan’s tomb', note: 'An eight-sided chamber under a small marble dome, in a bastion of the tomb enclosure.' },
+  { key: 'causeway', kind: 'causeway', name: 'Causeway', note: 'It crossed the lake that once lay between the fort and the tomb of Ghiyasuddin Tughlaq.' },
+];

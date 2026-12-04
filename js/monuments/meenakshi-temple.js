@@ -72,7 +72,7 @@ export function buildMeenakshi() {
   // under a flat roof on a low plinth, a solid back wall, its front open.
   const pil = [];
   for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) pil.push([66.5 + i * 2.8, 1, 68.5 + j * 2.8, 0.7, 5.6, 0.7]);
-  g.add(part('mandapa', box(42, 1, 42, Gr, 82, 0, 84), box(42, 0.8, 42, Gr, 82, 6.6, 84), box(42, 7.4, 1, Gr, 82, 0, 104.5), inst(unitBox(), pil, Gr)));
+  g.add(part('thousand-pillar-hall', box(42, 1, 42, Gr, 82, 0, 84), box(42, 0.8, 42, Gr, 82, 6.6, 84), box(42, 7.4, 1, Gr, 82, 0, 104.5), inst(unitBox(), pil, Gr)));
   // Roofed corridors (prakaram) round the inside of the outer wall, 10 m wide, open at the four
   // gopurams: a flat granite roof on two rows of square pillars, the inner row on the court.
   const cor = [], roofs = [];
@@ -91,5 +91,14 @@ export function buildMeenakshi() {
   // Framed on the monument itself, closer than its grounds would set.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
   // The home view matches the best-known photograph: the south gopuram towering over the street.
-  return { group: g, view: [0.35, 0.15, 1], zoom: 0.3, target: [0, 25, 130], batch: true };
+  return { parts: NAMES, group: g, view: [0.35, 0.15, 1], zoom: 0.3, target: [0, 25, 130], batch: true };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'gopuram', kind: 'gopuram', name: 'Gopurams', note: 'Fourteen in all; the southern one, about 52 m, is the tallest.' },
+  { key: 'vimana', kind: 'vimana', name: 'Gilded vimanas', note: 'Small gold towers over the shrines of Meenakshi and Sundareswarar.' },
+  { key: 'thousand-pillar-hall', kind: 'mandapa', name: 'Thousand Pillar Hall', note: 'A hall of 985 carved granite pillars.' },
+  { key: 'tank', kind: 'tank', name: 'Golden Lotus Tank', note: 'Potramarai Kulam, the temple tank inside its cloister.' },
+];

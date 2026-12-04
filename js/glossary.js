@@ -117,6 +117,7 @@ export const GLOSSARY = {
   pedestal: { term: 'Pedestal', colour: '#8d6e4c', def: 'The base a statue or a column stands on.' },
   pylon: { term: 'Pylon', colour: '#1971c2', def: 'A tall upright mass marking an entrance or a memorial.' },
   pier: { term: 'Pier', colour: '#868e96', def: 'A massive upright support of masonry, heavier than a column, carrying an arch or a span.' },
+  buttress: { term: 'Buttress', colour: '#8d6e4c', def: 'A pier built against a wall to take the thrust of a roof or vault, stepping back as it rises.' },
   arch: { term: 'Arch', local: 'mehrab', colour: '#c2255c', def: 'A curved span over an opening or, laid blind against a wall, a frame in relief. Pointed, cusped and round arches mark different traditions.' },
   vault: { term: 'Vault', colour: '#9c36b5', def: 'An arched ceiling or roof of masonry; drawn out in a line it is a barrel vault, the wagon roof of a southern temple gateway.' },
   window: { term: 'Window', colour: '#0c8599', def: 'A framed opening for light and air, often closed by a screen or shutters.' },

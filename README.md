@@ -52,7 +52,8 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Anatomy.** The components of a monument tinted, labelled on the model and explained, on 216
   of the 225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
   palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,
-  chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own.
+  chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 23
+  more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
   3D view.
@@ -162,7 +163,7 @@ The guides below are also published as a searchable site on GitHub Pages:
 
 ## Components at a glance
 
-A few of the shared parts. All 170 pictures, statues included, are in [Components](docs/components.md).
+A few of the shared parts. All 179 pictures, statues included, are in [Components](docs/components.md).
 
 | ![Onion dome](img/onion-dome.jpg) | ![Chhatri](img/chhatri.jpg) | ![Carved pillars](img/carved-pillar.jpg) |
 | :---: | :---: | :---: |

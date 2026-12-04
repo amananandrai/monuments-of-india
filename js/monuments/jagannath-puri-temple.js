@@ -85,5 +85,14 @@ export function buildJagannath() {
     }
   });
   addDetails(f, g, { B, TH, gateZ: GZ });
-  return { group: g, focus: f, view: [1.05, 0.4, 1.05] };
+  return { parts: NAMES, group: g, focus: f, view: [1.05, 0.4, 1.05] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'garbhagriha', kind: 'garbhagriha', name: 'Bada Deula', note: 'The main tower over the sanctum, about 65 m to its top.' },
+  { key: 'mandapa', kind: 'mandapa', name: 'Jagamohana, Nata Mandapa and Bhoga Mandapa', note: 'Three halls in a line before the tower: for assembly, for dance and for offerings.' },
+  { key: 'jagati', kind: 'jagati', name: 'Kurma Bedha', note: 'The inner enclosure, a stone-faced terrace reached by the Baisi Pahacha, a flight of twenty-two steps.' },
+  { key: 'gateway', kind: 'gateway', name: 'Singhadwara and the other gates', note: 'A gate on each side: the Lion Gate on the east, and the Tiger, Elephant and Horse Gates.' },
+];

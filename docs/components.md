@@ -171,6 +171,16 @@ A part that serves two traditions is shown under each.
 | ![Ring roof round a courtyard (Kerala)](../img/ring-roof.jpg) | ![Kerala gable](../img/kerala-gable.jpg) | ![Wall pierced with circles and arches](../img/pierced-wall.jpg) |
 | Ring roof round a courtyard (Kerala) | Kerala gable | Wall pierced with circles and arches |
 
+### [Parts named by the Anatomy view](architecture.md#parts-named-by-the-anatomy-view)
+
+| ![Amalaka](../img/amalaka.jpg) | ![Sukanasa](../img/sukanasa.jpg) | ![Temple tank](../img/temple-tank.jpg) |
+| :---: | :---: | :---: |
+| Amalaka | Sukanasa | Temple tank |
+| ![Barbican](../img/barbican.jpg) | ![Moat](../img/moat.jpg) | ![Baradari](../img/baradari.jpg) |
+| Barbican | Moat | Baradari |
+| ![Buttresses](../img/buttress.jpg) | ![Colonnade](../img/colonnade.jpg) | ![Clock tower stage](../img/clock-stage.jpg) |
+| Buttresses | Colonnade | Clock tower stage |
+
 ### [Stairs](architecture.md#stairs)
 
 | ![Grand stair](../img/grand-stair.jpg) | ![Plain flight of steps](../img/steps.jpg) |   |

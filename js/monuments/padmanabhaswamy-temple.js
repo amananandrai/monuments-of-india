@@ -34,5 +34,11 @@ export function buildPadmanabhaswamy() {
   mast.position.y = 1.2;
   f.add(mast);
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.4, 1.25] };
+  return { parts: NAMES, group: g, focus: f, view: [0.6, 0.4, 1.25] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'tank', kind: 'tank', name: 'Padma Theertham', note: 'The tank before the east gate.' },
+];
