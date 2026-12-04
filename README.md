@@ -89,6 +89,10 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
   panel. Pick one in the panel, by its label or on the model to see it alone, fly to it and read
   what it is. A component has its own address, such as
   [`#taj-mahal/dome`](https://monuments-of-india-nu.vercel.app/#taj-mahal/dome). Escape steps back.
+- **Guided tour:** Take the tour, in the Anatomy panel, flies the camera from one main component
+  to the next, each highlighted with its note open, pausing eight seconds at each. Step with the
+  buttons or ← and →, pause with the space bar or by taking hold of the model.
+  [`#taj-mahal/tour`](https://monuments-of-india-nu.vercel.app/#taj-mahal/tour) opens on it.
 - **Day and night:** the scene follows your device's dark mode until you press the Night button, then
   remembers your choice. At night, floodlights and festival lights come on and stars fill the sky.
 - **Links:** open any monument directly with its hash, for example

@@ -60,6 +60,16 @@ Components come from three places:
    name one of several like components, tag it with a key of its own
    (`part('jagamohana', ...)`) and give that key a `kind` from the glossary in the list.
 
+### The guided tour
+
+Take the tour, at the head of the panel, goes through the monument's main components in the order
+of the list: the camera flies to each, it is tinted alone and its note opens. It waits eight
+seconds at each stop and goes on, unless the visitor's device asks for reduced motion, in which
+case it waits to be stepped. Previous, Next and the ← and → keys step it by hand (and pause it);
+the space bar or a drag on the model pauses it; Escape or End tour leaves it. Its stops are the
+components the builder named, then the larger general ones, up to fourteen; small repeated parts
+(mouldings, windows, niches) are left to the list. `#<id>/tour` in the address starts it.
+
 ### Tagging
 
 From `js/anatomy.js`:
