@@ -18,16 +18,33 @@ import * as THREE from 'three';
 
 let ids = new Map();
 // Called before a monument is built: component numbers start again from 1.
-export function resetParts() { ids = new Map(); }
+export function resetParts() { ids = new Map(); autoIds.clear(); }
 // The number of a component's key in the monument being built: 1 to 255.
 export function partId(key) {
   if (!ids.has(key)) ids.set(key, (ids.size % 255) + 1);
   return ids.get(key);
 }
 
-// Mark `o` (a mesh or a group, already shaped but not necessarily placed) as the component `key`.
-export function tag(o, key) {
+// The shared parts every builder draws on (an onion dome, a chhatri, a gopuram: js/helpers.js and
+// js/parts/) tag what they make themselves, through auto() below, so a monument whose builder tags
+// nothing still has an Anatomy view of whatever shared parts it is made of. Such a tag is a
+// default and gives way: where one tagged part is built of others (a minaret capped by a chhatri),
+// the outer one is the component, and a builder's own tag() replaces any default inside it.
+const autoIds = new Set();
+function strip(o) {
+  const gone = [];
+  o.traverse((c) => {
+    if (c.userData.partMark) { if (c.userData.partMark.auto) gone.push(c); return; }
+    if (c.userData.partAuto) { delete c.userData.part; delete c.userData.partAuto; }
+    const a = c.isMesh && c.geometry.attributes.part;
+    if (a) { for (let i = 0; i < a.count; i++) if (autoIds.has(a.array[i])) a.array[i] = 0; a.needsUpdate = true; }
+  });
+  gone.forEach((c) => c.parent && c.parent.remove(c));
+}
+function mark(o, key, auto) {
+  strip(o);
   o.userData.part = key;
+  if (auto) { o.userData.partAuto = true; autoIds.add(partId(key)); } else delete o.userData.partAuto;
   partId(key);
   o.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(o);
@@ -35,15 +52,28 @@ export function tag(o, key) {
     // The box in o's own frame, so it follows o wherever it is placed afterwards.
     b.applyMatrix4(new THREE.Matrix4().copy(o.matrixWorld).invert());
     const mk = new THREE.Object3D();
-    mk.userData.partMark = { key, box: b };
+    // Plain numbers, so the marker survives Object3D.clone() (which copies userData as JSON).
+    mk.userData.partMark = { key, box: [...b.min.toArray(), ...b.max.toArray()], auto };
     o.add(mk);
   }
   return o;
 }
 
+// Mark `o` (a mesh or a group, already shaped but not necessarily placed) as the component `key`.
+export const tag = (o, key) => mark(o, key, false);
+
+// A shared part's maker, made to tag what it returns as `key` by default.
+export function auto(fn, key) {
+  return function (...args) {
+    const o = fn.apply(this, args);
+    return o && o.isObject3D ? mark(o, key, true) : o;
+  };
+}
+
 // Make `o` part of the component `key` without counting it as another one: the blind arcade round
 // a drum that was tagged as a plain cylinder elsewhere.
 export function join(o, key) {
+  strip(o);
   o.userData.part = key;
   partId(key);
   return o;
@@ -102,8 +132,11 @@ export function collectParts(root) {
   root.traverse((o) => {
     const mk = o.userData.partMark;
     if (mk) {
+      const b = new THREE.Box3(new THREE.Vector3(...mk.box.slice(0, 3)), new THREE.Vector3(...mk.box.slice(3))).applyMatrix4(o.matrixWorld);
+      // A default tag on something too small to point at (a finial on a railing post) is dropped.
+      if (mk.auto && b.getSize(new THREE.Vector3()).length() < 0.9) return;
       if (!boxes.has(mk.key)) boxes.set(mk.key, []);
-      boxes.get(mk.key).push(mk.box.clone().applyMatrix4(o.matrixWorld));
+      boxes.get(mk.key).push(b);
     }
     if (!o.isMesh) return;
     const id = partOf(o);

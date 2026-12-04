@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from './anatomy.js';
 import { attachSurface, surface } from './surface.js';
 import { detail } from './detail.js';
 export { surface };
@@ -845,3 +846,18 @@ export function drape(o, folds, amp, yFrom, yTo) {
   o.geometry.computeVertexNormals();
   return o;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+onionDome = auto(onionDome, 'dome');
+hemi = auto(hemi, 'dome');
+persianDome = auto(persianDome, 'dome');
+finial = auto(finial, 'finial');
+kalash = auto(kalash, 'kalasha');
+chhatri = auto(chhatri, 'chhatri');
+minaret = auto(minaret, 'minaret');
+shikhara = auto(shikhara, 'shikhara');
+stellateTower = auto(stellateTower, 'shikhara');
+pidaRoof = auto(pidaRoof, 'pidaroof');
+torana = auto(torana, 'torana');
+hipRoof = auto(hipRoof, 'hiproof');
+guldasta = auto(guldasta, 'guldasta');

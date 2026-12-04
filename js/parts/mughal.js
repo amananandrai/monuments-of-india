@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, at, rise, surface, doubleSided, lathe } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
@@ -209,3 +210,9 @@ export function cellRow(n, pitch, sill, aw, ah, skip = []) {
 export function pearDome(r, m) {
   return lathe([[0.78, 0], [0.95, 0.12], [1.1, 0.38], [1.14, 0.66], [1.05, 0.98], [0.82, 1.3], [0.52, 1.58], [0.26, 1.8], [0.1, 1.96], [0, 2.02]].map(([a, b]) => [a * r, b * r]), m, 48);
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+iwan = auto(iwan, 'iwan');
+arcadeSkin = auto(arcadeSkin, 'arcade');
+pearDome = auto(pearDome, 'dome');
+mughalDoorway = auto(mughalDoorway, 'doorway');

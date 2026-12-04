@@ -33,7 +33,7 @@ function pillarParts(h) {
   for (const t of [0.3, 0.5, 0.66, 0.8]) g.add(cyl(r * 1.22, r * 1.22, h * 0.055, frieze(S), 0, h * t, 0, 12));
   g.add(cyl(r * 1.5, r * 0.95, 0.3, S, 0, h - 0.55, 0, 12), box(0.95, 0.25, 0.95, S, 0, h - 0.25, 0));
   if (!detail.low) for (const a of FACES) g.add(onFace(mesh(bracketGeo(0.4, 0.45, 0.26), S, 0, h - 0.25, 0), a, 0.3));
-  return mergeByMaterial(g).children.map((o) => [o.geometry, o.material]);
+  return mergeByMaterial(g).children.filter((o) => o.isMesh).map((o) => [o.geometry, o.material]);
 }
 
 // The Sabhamandapa, after photographs: open on every side, a low seat wall with a sloping back

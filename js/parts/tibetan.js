@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, hemi, surface, inst, unitBox, unitCyl, onFace, FACES, TIBETAN, rng, hipRoof } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
@@ -321,3 +322,10 @@ export function chorten(s = 1, m = CHORTEN_WHITE) {
   g.add(box(3 * s, 1.2 * s, 3 * s, m), box(2.4 * s, 0.8 * s, 2.4 * s, m, 0, 1.2 * s), at(hemi(1.1 * s, m, 16), 0, 2 * s, 0), cyl(0.25 * s, 0.4 * s, 1.6 * s, CHORTEN_GILT, 0, 3 * s, 0, 8));
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+hall = auto(hall, 'dukhang');
+chorten = auto(chorten, 'chorten');
+dharmaWheel = auto(dharmaWheel, 'dharmachakra');
+gyaltsen = auto(gyaltsen, 'gyaltsen');
+ganjira = auto(ganjira, 'finial');

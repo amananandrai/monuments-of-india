@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mesh, box, cyl, at, onFace, archWall, rise, hemi, finial, inst, unitBox, unitCyl } from '../helpers.js';
 import { detail } from '../detail.js';
 import { archRing, hood, merlons, mergeByMaterial, bracketGeo } from './components.js';
@@ -234,3 +235,9 @@ export function arrowBastion(pts, i, { flank = 12, shoulder = 9, point = 22 } = 
   const F = flank, S = shoulder, P = point;
   return [[vx + ax * F, vz + az * F], [vx + ax * F + ox * S, vz + az * F + oz * S], [vx + ox * P, vz + oz * P], [vx + bx * F + ox * S, vz + bz * F + oz * S], [vx + bx * F, vz + bz * F]];
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+fortGate = auto(fortGate, 'gateway');
+rampart = auto(rampart, 'rampart');
+bastionCrowns = auto(bastionCrowns, 'bastion');
+towerDetail = auto(towerDetail, 'bastion');

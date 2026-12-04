@@ -49,8 +49,9 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
   pierced screens are drawn by the surface shader, over photo textures of real stone.
 - **Camera views.** Front, back, sides, a corner and a plan from above for every monument, with
   close-ups and eye-level views where a monument has them.
-- **Anatomy.** For the Taj Mahal and the Qutub Minar so far: every component (dome, drum, chhatris,
-  pishtaqs, minarets, storeys, balconies) tinted, labelled on the model and explained.
+- **Anatomy.** The components of a monument (domes, chhatris, gopurams, shikharas, columns, iwans)
+  tinted, labelled on the model and explained, on 211 monuments; the Taj Mahal and the Qutub Minar
+  have notes on each of their own.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
   3D view.

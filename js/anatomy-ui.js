@@ -35,7 +35,14 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
   function show(monument, built) {
     mo = monument;
     r = built;
-    const defs = (r.anatomy && r.parts) || [];
+    // The builder's own list first; then whatever else was tagged by default (the shared parts tag
+    // themselves: js/anatomy.js, auto), under the kind's general name, from the top down.
+    const defs = r.anatomy ? [...(r.parts || [])] : [];
+    if (r.anatomy) {
+      const top = (key) => Math.max(...r.anatomy.boxes.get(key).map((b) => b.max.y));
+      [...r.anatomy.boxes.keys()].filter((key) => GLOSSARY[key] && !defs.some((d) => d.key === key)).sort((a, b) => top(b) - top(a))
+        .forEach((key) => defs.push({ key, kind: key, name: GLOSSARY[key].term }));
+    }
     const frame = r.subject, size = frame.getSize(new THREE.Vector3()), reach = Math.hypot(size.x, size.z) / 2;
     frame.getCenter(centre);
     parts = defs.filter((d) => r.anatomy.boxes.has(d.key) && GLOSSARY[d.kind]).map((d) => {

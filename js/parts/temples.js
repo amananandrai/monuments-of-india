@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, rng, flat, steppedPlan, planPrism, planBand, shikhara, pidaRoof, bell, kalash, flag, onionDome, nagaraProfile, PAINT, unitBox, unitCyl, inst, bulbPoints, V, hipRoof, doubleSided, photo, surface } from '../helpers.js';
 import { frieze, mergeByMaterial, mouldings, templeNiche, pilasters, idol, placeAll, chhajja, railing, cuspedArchGeo, petalRing, rosette, windowFrame, jali } from './components.js';
 import { templeDoorway, templePorch, steps, grandStair, doorFrame, doorLeaves, guardian } from './doorways.js';
@@ -820,3 +821,16 @@ export function kakatiyaThorana(m, shade = m) {
   }
   return mergeByMaterial(g);
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+carvedPillar = auto(carvedPillar, 'column');
+dravidaVimana = auto(dravidaVimana, 'vimana');
+dwajasthambha = auto(dwajasthambha, 'flagstaff');
+gopuram = auto(gopuram, 'gopuram');
+keralaGopuram = auto(keralaGopuram, 'gopuram');
+trabeateGate = auto(trabeateGate, 'gateway');
+manastambha = auto(manastambha, 'manastambha');
+keralaGable = auto(keralaGable, 'gable');
+deepmala = auto(deepmala, 'deepmala');
+nandiMandapa = auto(nandiMandapa, 'nandi');
+kakatiyaThorana = auto(kakatiyaThorana, 'torana');

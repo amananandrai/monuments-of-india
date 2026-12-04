@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, onFace, inst, unitBox, unitCyl, surface, ribbed, finial } from '../helpers.js';
 import { archCurve, jali, mergeByMaterial, windowFrame, columnTrim } from './components.js';
 import { corinthianCapital, gothicPinnacle } from './sculpture.js';
@@ -561,3 +562,18 @@ export function faceWindows(w, d, rows, { x = 0, z = 0, pitch = 4, ww = 1.5, mar
   }
   return list;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+column = auto(column, 'column');
+balustrade = auto(balustrade, 'balustrade');
+pediment = auto(pediment, 'pediment');
+classicalDoor = auto(classicalDoor, 'doorway');
+porch = auto(porch, 'portico');
+gothicDoor = auto(gothicDoor, 'portal');
+gothicWindow = auto(gothicWindow, 'tracery');
+oculus = auto(oculus, 'oculus');
+gothicTurret = auto(gothicTurret, 'turret');
+domeShell = auto(domeShell, 'dome');
+drum = auto(drum, 'drum');
+lantern = auto(lantern, 'lantern');
+towerClock = auto(towerClock, 'clock');
