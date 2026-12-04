@@ -212,8 +212,8 @@ export function pearDome(r, m) {
 }
 
 // Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
-iwan = auto(iwan, 'iwan');
-arcadeSkin = auto(arcadeSkin, 'arcade');
+iwan = auto(iwan, 'iwan', { keep: true });
+arcadeSkin = auto(arcadeSkin, 'arcade', { keep: true });
 pearDome = auto(pearDome, 'dome');
 mughalDoorway = auto(mughalDoorway, 'doorway');
 pierced = auto(pierced, 'jali');

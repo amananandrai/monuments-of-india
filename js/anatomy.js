@@ -41,8 +41,8 @@ function strip(o) {
   });
   gone.forEach((c) => c.parent && c.parent.remove(c));
 }
-function mark(o, key, auto) {
-  strip(o);
+function mark(o, key, auto, keep = false) {
+  if (!keep) strip(o);
   o.userData.part = key;
   if (auto) { o.userData.partAuto = true; autoIds.add(partId(key)); } else delete o.userData.partAuto;
   partId(key);
@@ -60,13 +60,16 @@ function mark(o, key, auto) {
 }
 
 // Mark `o` (a mesh or a group, already shaped but not necessarily placed) as the component `key`.
-export const tag = (o, key) => mark(o, key, false);
+// keep: the shared parts it is built of stay components of their own (a porch keeps its columns).
+export const tag = (o, key, { keep = false } = {}) => mark(o, key, false, keep);
 
-// A shared part's maker, made to tag what it returns as `key` by default.
-export function auto(fn, key) {
+// A shared part's maker, made to tag what it returns as `key` by default. keep: for a part the
+// size of a building (a gopuram, a vimana, a portico), whose own parts (its niches, its columns,
+// its kalashas) stay components in their own right instead of giving way to it.
+export function auto(fn, key, { keep = false } = {}) {
   return function (...args) {
     const o = fn.apply(this, args);
-    return o && o.isObject3D ? mark(o, key, true) : o;
+    return o && o.isObject3D ? mark(o, key, true, keep) : o;
   };
 }
 

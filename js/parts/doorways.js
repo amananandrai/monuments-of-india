@@ -406,8 +406,8 @@ export function mauryanDoor(wb, h, m, { dark = CAVE_DARK } = {}) {
 steps = auto(steps, 'steps');
 grandStair = auto(grandStair, 'steps');
 templeDoorway = auto(templeDoorway, 'doorway');
-templePorch = auto(templePorch, 'portico');
-tibetanPortico = auto(tibetanPortico, 'portico');
+templePorch = auto(templePorch, 'portico', { keep: true });
+tibetanPortico = auto(tibetanPortico, 'portico', { keep: true });
 doorFrame = auto(doorFrame, 'doorway');
 tibetanDoor = auto(tibetanDoor, 'doorway');
 chaityaDoorway = auto(chaityaDoorway, 'doorway');

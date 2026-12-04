@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { auto } from '../anatomy.js';
+import { auto, tag, tagged } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, rng, flat, steppedPlan, planPrism, planBand, shikhara, pidaRoof, bell, kalash, flag, onionDome, nagaraProfile, PAINT, unitBox, unitCyl, inst, bulbPoints, V, hipRoof, doubleSided, photo, surface } from '../helpers.js';
 import { frieze, mergeByMaterial, mouldings, templeNiche, pilasters, idol, placeAll, chhajja, railing, cuspedArchGeo, petalRing, rosette, windowFrame, jali } from './components.js';
 import { templeDoorway, templePorch, steps, grandStair, doorFrame, doorLeaves, guardian } from './doorways.js';
@@ -61,7 +61,7 @@ export function nagaraTemple({
   const g = new THREE.Group();
   const sw = w * 1.15;
   const wh = w * 0.7 + (sanctumStoreys - 1) * w * 0.42;
-  g.add(box(sw, wh, sw, m, 0, plinth, 0));
+  g.add(tag(box(sw, wh, sw, m, 0, plinth, 0), 'garbhagriha'));
   const sy = plinth + wh;
   const spire = shikhara(w, h, spireM, prof, 16, finialM);
   g.add(at(spire, 0, sy, 0), at(crown || flag(Math.max(3, w * 0.45), flagM), 0, sy + spire.userData.top - 0.5, 0));
@@ -73,7 +73,7 @@ export function nagaraTemple({
   const ring = (n, dist, scale, hs) => {
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2 + (n === 4 ? 0 : Math.PI / n);
-      g.add(onFace(at(shikhara(w * scale, h * hs, spireM, prof, 10, finialM), 0, sy, 0), a, dist));
+      g.add(onFace(at(tag(shikhara(w * scale, h * hs, spireM, prof, 10, finialM), 'urushringa'), 0, sy, 0), a, dist));
     }
   };
   if (urus >= 4) ring(4, w * 0.5, uruScale, 0.62);
@@ -84,7 +84,7 @@ export function nagaraTemple({
     z += hw / 2;
     placed.push({ hw, hh, zc: z, tiers, storeys, F: Math.max(4, hh * 0.65) });
     if (storeys > 1) { z += hw / 2; continue; }
-    g.add(box(hw, hh, hw, hallM, 0, plinth, z), box(hw + 0.8, 0.6, hw + 0.8, shade, 0, plinth + hh, z));
+    g.add(tagged('mandapa', box(hw, hh, hw, hallM, 0, plinth, z), box(hw + 0.8, 0.6, hw + 0.8, shade, 0, plinth + hh, z)));
     const ry = plinth + hh + 0.6;
     if (kind === 'dome') {
       g.add(cyl(hw * 0.36, hw * 0.36, hw * 0.12, hallM, 0, ry, z, 24), at(onionDome(hw * 0.36, spireM), 0, ry + hw * 0.12, z), at(kalash(hw * 0.12, finialM), 0, ry + hw * 0.12 + hw * 0.65, z));
@@ -101,12 +101,14 @@ export function nagaraTemple({
     const T = base.tiers ?? 2, step = Math.min(1.2, Math.max(0.3, plinth * 0.35)), th = plinth / T;
     const profile = [[-sw / 2 - Math.min(a, 1.5), sw / 2 + a], ...placed.map(({ hw, zc }) => [zc - hw / 2, hw / 2 + a]), [z + 6]];
     const plan = (grow) => steppedPlan(profile, { grow, cut: base.cut ?? 0.8 });
+    const jagati = new THREE.Group();
     for (let k = 0; k < T; k++) {
       const grow = (T - 1 - k) * step;
-      g.add(planPrism(plan(grow), k * th, th, shade));
-      if (th >= 0.6) g.add(planBand(plan(grow), k * th + th * 0.3, th * 0.35, 0.05, frieze(shade)));
+      jagati.add(planPrism(plan(grow), k * th, th, shade));
+      if (th >= 0.6) jagati.add(planBand(plan(grow), k * th + th * 0.3, th * 0.35, 0.05, frieze(shade)));
     }
-  } else g.add(box(sw + apron, plinth, z + sw / 2 + 6, shade, 0, 0, (z - sw / 2) / 2 + 3));
+    g.add(tag(jagati, 'jagati'));
+  } else g.add(tag(box(sw + apron, plinth, z + sw / 2 + 6, shade, 0, 0, (z - sw / 2) / 2 + 3), 'jagati'));
 
   const e = new THREE.Group(), half = base && placed.length ? placed[0].hw / 2 + a : (sw + apron) / 2;
   let frontDoor = 0;
@@ -376,15 +378,15 @@ export function dravidaVimana(w, tiers, tierH, m, shade = m, { taper = 0.45, cap
     }
     y += th;
   }
-  g.add(mergeByMaterial(hara));
+  g.add(tag(mergeByMaterial(hara), 'hara'));
   const r = w * capScale;
-  g.add(box(r * 1.2, th * 0.5, r * 1.2, shade, 0, y));
+  g.add(tag(box(r * 1.2, th * 0.5, r * 1.2, shade, 0, y), 'griva'));
   y += th * 0.5;
   const oct = cap === 'octagon';
   const dome = mesh(new THREE.SphereGeometry(r, oct ? 8 : 20, oct ? 6 : 10, 0, Math.PI * 2, 0, Math.PI / 2), oct ? flat(m) : m, 0, y, 0);
   if (oct) dome.rotation.y = Math.PI / 8;
   const k = kalash(r * kalashScale, kalashM);
-  g.add(dome, at(k, 0, y + r, 0));
+  g.add(tag(dome, 'sikhara'), at(k, 0, y + r, 0));
   g.userData.top = y + r + r * kalashScale * 1.12;
   return g;
 }
@@ -617,11 +619,11 @@ export function nandiMandapa(w, h, m, trim = m, { roofM = m, nandiM = m, s = w /
 // round a plain block of the same size. eaveM, haraM: the eave's and the parapet's materials.
 export function dravidaDress(w, d, h, m, { eaveM = m, haraM = m, base = true, hara = true } = {}) {
   const g = new THREE.Group(), ks = Math.min(1.1, Math.max(0.6, Math.min(w, d) * 0.07));
-  if (base) g.add(mouldings(w, d, [[0, 0.45, 0.35], [0.45, 0.3, 0.18], [0.75, 0.35, 0.28]], m));
+  if (base) g.add(tag(mouldings(w, d, [[0, 0.45, 0.35], [0.45, 0.3, 0.18], [0.75, 0.35, 0.28]], m), 'adhishthana'));
   for (const a of FACES) {
     const side = Math.abs(Math.sin(a)) > 0.5, len = side ? d : w, dist = side ? w / 2 : d / 2;
     g.add(onFace(at(pilasters(len - 1.2, Math.max(2, Math.round(len / 2.6)), 0.55, h - 2.2, 0.14, m), 0, 1.15, 0), a, dist));
-    g.add(onFace(at(chhajja(len + 0.8, 1.1, 0.45, 0.14, eaveM), 0, h - 0.2, 0), a, dist));
+    g.add(onFace(at(tag(chhajja(len + 0.8, 1.1, 0.45, 0.14, eaveM), 'kapota'), 0, h - 0.2, 0), a, dist));
     if (hara && len > 4 * ks) g.add(onFace(at(haraRow(len - 2.4 * ks, ks, haraM), 0, h, 0), a, dist - 0.64 * ks));
   }
   if (hara) for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(at(kuta(ks, haraM), sx * (w / 2 - 0.64 * ks), h, sz * (d / 2 - 0.64 * ks)));
@@ -824,17 +826,18 @@ export function kakatiyaThorana(m, shade = m) {
 
 // Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
 carvedPillar = auto(carvedPillar, 'column');
-dravidaVimana = auto(dravidaVimana, 'vimana');
+dravidaVimana = auto(dravidaVimana, 'vimana', { keep: true });
 dwajasthambha = auto(dwajasthambha, 'flagstaff');
-gopuram = auto(gopuram, 'gopuram');
-keralaGopuram = auto(keralaGopuram, 'gopuram');
-trabeateGate = auto(trabeateGate, 'gateway');
+gopuram = auto(gopuram, 'gopuram', { keep: true });
+keralaGopuram = auto(keralaGopuram, 'gopuram', { keep: true });
+trabeateGate = auto(trabeateGate, 'gateway', { keep: true });
 manastambha = auto(manastambha, 'manastambha');
 keralaGable = auto(keralaGable, 'gable');
 deepmala = auto(deepmala, 'deepmala');
-nandiMandapa = auto(nandiMandapa, 'nandi');
+nandiMandapa = auto(nandiMandapa, 'nandi', { keep: true });
 kakatiyaThorana = auto(kakatiyaThorana, 'torana');
 chandrashala = auto(chandrashala, 'gavaksha');
 gavaksha = auto(gavaksha, 'gavaksha');
 brokenSpire = auto(brokenSpire, 'shikhara');
 wagonRoof = auto(wagonRoof, 'vault');
+mandap = auto(mandap, 'mandapa', { keep: true });

@@ -92,4 +92,4 @@ export function rectStorey(w, d, h, pitch, m, { trim = m, fill = 'room', dp = 0.
 // Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
 sikhDome = auto(sikhDome, 'dome');
 nishanSahib = auto(nishanSahib, 'nishan');
-arcadeStorey = auto(arcadeStorey, 'arcade');
+arcadeStorey = auto(arcadeStorey, 'arcade', { keep: true });
