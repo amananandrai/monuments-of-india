@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, onFace, hipRoof, surface } from '../helpers.js';
 import { mergeByMaterial, windowFrame, beltCourse } from '../parts/components.js';
 import { GLASS, cutSlab } from '../parts/colonial.js';
@@ -105,9 +106,9 @@ export function buildHowrahStation() {
   g.add(s);
   s.add(f);
   // The long front block on its plinth, with its bands of stone and its parapet.
-  b.add(box(LEN + 1, 1, DEPTH + 1, STONE, 0, 0, 0), box(LEN, HT - 1, DEPTH, BRICK, 0, 1, 0));
+  b.add(part('hall', box(LEN + 1, 1, DEPTH + 1, STONE, 0, 0, 0), box(LEN, HT - 1, DEPTH, BRICK, 0, 1, 0)));
   for (const y of [7.4, 12.5]) b.add(beltCourse(LEN, DEPTH, y, 0.55, 0.16, STONE));
-  b.add(box(LEN + 0.9, 0.6, DEPTH + 0.9, STONE, 0, HT - 0.5, 0), box(LEN + 0.3, 1.1, DEPTH + 0.3, BRICK, 0, HT + 0.1, 0), box(LEN + 0.6, 0.3, DEPTH + 0.6, STONE, 0, HT + 1.2, 0), box(LEN - 1.2, 0.2, DEPTH - 1.2, ROOF, 0, HT + 1.4, 0));
+  b.add(part('hall', box(LEN + 0.9, 0.6, DEPTH + 0.9, STONE, 0, HT - 0.5, 0), box(LEN + 0.3, 1.1, DEPTH + 0.3, BRICK, 0, HT + 0.1, 0), box(LEN + 0.6, 0.3, DEPTH + 0.6, STONE, 0, HT + 1.2, 0), box(LEN - 1.2, 0.2, DEPTH - 1.2, ROOF, 0, HT + 1.4, 0)));
   // Towers: the middle pair taller, the rest alike; each stands 2 m proud of the front.
   for (const x of TOWERS) {
     const mid = Math.abs(x) < 20, end = Math.abs(x) > 90;

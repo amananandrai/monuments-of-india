@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, surface, chamferPrism } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -86,7 +87,7 @@ export function buildIimAhmedabad() {
   for (let k = 0; k < 9; k++) strip.push(['rect', -8 + k * 2, 1.2, 1.1, 1.1]);
   d.add(at(cutWall(20, 3.2, 0.6, strip, { lintel: false }), 0, TH, 3.4), box(20, 3.2, 2.7, BRICK, 0, TH, 1.4), box(20.2, 0.25, 3.5, CONC, 0, TH + 3.2, 1.7));
   // A plain brick tower where the faculty block meets the library.
-  d.add(box(7, CH + 3, 9, BRICK, PW / 2 + 1, 0, 10.5), box(6.2, 0.1, 8.2, ROOF, PW / 2 + 1, CH + 2.96, 10.5));
+  d.add(part('tower', box(7, CH + 3, 9, BRICK, PW / 2 + 1, 0, 10.5), box(6.2, 0.1, 8.2, ROOF, PW / 2 + 1, CH + 2.96, 10.5)));
   // The two blocks down the sides of the plaza are not alike. West, the classrooms: a tall plain
   // wall, its windows stacked in bays, each under a white concrete lintel. East, the faculty
   // offices: deep rectangular voids and tall arched slots.

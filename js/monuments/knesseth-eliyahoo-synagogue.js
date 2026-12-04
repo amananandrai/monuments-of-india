@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, photo } from '../helpers.js';
 import { mergeByMaterial, dentils, gableRoof } from '../parts/components.js';
 import { classicalDoor, balustrade, pediment } from '../parts/colonial.js';
@@ -46,8 +47,8 @@ export function buildKnessethEliyahooSynagogue() {
   g.add(f);
   const { W, D, H, BW, PR, G, F1, F2, FH } = P, z0 = -D / 2;
   // The stone base, the hall, and the middle bay of the front standing proud.
-  d.add(box(W + 0.5, 0.5, D + 0.5, BASE, 0, 0, z0), box(BW + 0.4, 0.5, PR + 0.3, BASE, 0, 0, PR / 2 + 0.1));
-  d.add(box(W, H - 0.5, D, WHITE, 0, 0.5, z0), box(BW, H - 0.5, PR, WHITE, 0, 0.5, PR / 2));
+  d.add(part('hall', box(W + 0.5, 0.5, D + 0.5, BASE, 0, 0, z0), box(BW + 0.4, 0.5, PR + 0.3, BASE, 0, 0, PR / 2 + 0.1)));
+  d.add(part('hall', box(W, H - 0.5, D, WHITE, 0, 0.5, z0), box(BW, H - 0.5, PR, WHITE, 0, 0.5, PR / 2)));
   // The band over the ground floor, the one between the upper floors, and the main cornice with
   // its dentils, all round and breaking forward round the middle bay.
   for (const [y, h, p] of [[G, 0.4, 0.3], [F2 - 0.3, 0.3, 0.22], [H - 0.7, 0.3, 0.3], [H - 0.4, 0.4, 0.55]]) {

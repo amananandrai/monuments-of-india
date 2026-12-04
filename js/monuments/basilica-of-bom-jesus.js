@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, hipRoof, photo } from '../helpers.js';
 import { mergeByMaterial, gableRoof } from '../parts/components.js';
 import { classicalDoor, oculus } from '../parts/colonial.js';
@@ -13,7 +14,7 @@ export function buildBomJesus() {
   g.add(f);
   g.add(box(160, 0.15, 160, M.grass, 0, 0, 20), box(30, 0.2, 60, M.path, 0, 0, 50));
   // Nave under a tiled gable roof
-  f.add(box(18, 16, 56, LATERITE, 0, 0, -16), at(gableRoof(19.5, 57, 6, TILE), 0, 16, -16));
+  f.add(part('nave', box(18, 16, 56, LATERITE, 0, 0, -16), at(gableRoof(19.5, 57, 6, TILE), 0, 16, -16)));
   const nave = classicalDoor(1.8, 3.8, { m: LATERITE, trim: BASALT, fill: 'glass', top: null, depth: 0.25, frame: 0.3 }), nw = new THREE.Group();
   for (let z = -40; z <= 6; z += 7) for (const s of [-1, 1]) nw.add(at(nave.clone(), s * 9, 8.5, z).rotateY(s * Math.PI / 2));
   f.add(mergeByMaterial(nw));
@@ -41,8 +42,8 @@ export function buildBomJesus() {
   }
   f.add(box(0.4, 3.6, 0.4, BASALT, 0, 30.6, fz), box(1.8, 0.4, 0.4, BASALT, 0, 32.6, fz));
   // Bell tower behind the church, and the two-storey Professed House beside it
-  f.add(box(6, 22, 6, LATERITE, -12.5, 0, -40), box(6.6, 0.6, 6.6, BASALT, -12.5, 22, -40), at(hipRoof(6.6, 6.6, 4, TILE), -12.5, 22.6, -40));
-  f.add(box(16, 11, 48, LATERITE, 18, 0, -18), at(hipRoof(17, 49, 4, TILE), 18, 11, -18));
+  f.add(part('tower', box(6, 22, 6, LATERITE, -12.5, 0, -40), box(6.6, 0.6, 6.6, BASALT, -12.5, 22, -40), at(hipRoof(6.6, 6.6, 4, TILE), -12.5, 22.6, -40)));
+  f.add(part('tower', box(16, 11, 48, LATERITE, 18, 0, -18), at(hipRoof(17, 49, 4, TILE), 18, 11, -18)));
   const pw = classicalDoor(1.4, 2.6, { m: LATERITE, trim: BASALT, shape: 'flat', fill: 'glass', depth: 0.2, frame: 0.25 }), ph = new THREE.Group();
   for (let z = -38; z <= 2; z += 5) for (const y of [1.5, 6.5]) ph.add(at(pw.clone(), 26, y, z).rotateY(Math.PI / 2));
   f.add(mergeByMaterial(ph));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, shikhara, nagaraProfile, hemi, chhatri, finial, surface, photo } from '../helpers.js';
 import { arcadeSkin } from '../parts/mughal.js';
 import { steps } from '../parts/doorways.js';
@@ -49,12 +50,12 @@ export function buildKirtiMandir() {
   // Its front an arcade of seven pointed arches 1.4 m deep, the middle one the door
   const cells = [];
   for (let k = -3; k <= 3; k++) cells.push([k * 4.8, 0.6, 3, 6, k ? 'room' : 'door']);
-  f.add(box(40, 1, 26, SHADE), box(36, 9, 20.6, CREAM, 0, 1, -0.7), box(37, 0.8, 23, SHADE, 0, 10));
+  f.add(part('hall', box(40, 1, 26, SHADE), box(36, 9, 20.6, CREAM, 0, 1, -0.7), box(37, 0.8, 23, SHADE, 0, 10)));
   f.add(at(arcadeSkin(36, 9, cells, 1.4, CREAM, { trim: SHADE }), 0, 1, 9.6), at(steps(8, 1, 3, SHADE, 0.4), 0, 0, 13));
-  for (const x of [-14, 14]) f.add(at(hemi(3.2, CREAM, 20), x, 10.8, 0), at(finial(2), x, 14, 0));
+  for (const x of [-14, 14]) f.add(part('hall', at(hemi(3.2, CREAM, 20), x, 10.8, 0), at(finial(2), x, 14, 0)));
   for (const x of [-8, 8]) f.add(at(chhatri(1.8, 5, CREAM), x, 10.8, 7));
   // The central tower
-  f.add(box(9, 6, 9, CREAM, 0, 10.8, -2), at(shikhara(8, 5, CREAM, nagaraProfile, 10, M.gold, 0.6), 0, 16.8, -2));
+  f.add(part('tower', box(9, 6, 9, CREAM, 0, 10.8, -2), at(shikhara(8, 5, CREAM, nagaraProfile, 10, M.gold, 0.6), 0, 16.8, -2)));
   // Gandhi's birthplace house next door, the photograph: see haveli().
   f.add(at(haveli(), -31, 0, -1));
   addDetails(f, g);

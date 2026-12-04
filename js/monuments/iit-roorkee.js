@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, surface, box, cyl, at, inst, unitBox, unitCyl } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -93,11 +94,11 @@ export function buildIitRoorkee() {
   for (const s of [-1, 1]) for (const z of [CF, CB]) d.add(box(1.2, CH - PL - 1.6, 1.2, TRIM, s * (CW / 2 - 0.5), PL, z - Math.sign(z) * 0.5));
   // The portico on its podium: six columns, the entablature and the pediment; three doors behind.
   const py = PL + 0.6, door = classicalDoor(2.6, 5.4, { m: WHITE, trim: TRIM, depth: 0.45, top: 'pediment' });
-  d.add(box(PW + 1, py, PD + 0.6, WHITE, 0, 0, CF + PD / 2), at(porch(PW, PD, 10.4, { m: WHITE, trim: TRIM, cols: 6, r: 0.74, top: 'pediment', door }), 0, py, CF));
+  d.add(part('portico', box(PW + 1, py, PD + 0.6, WHITE, 0, 0, CF + PD / 2), at(porch(PW, PD, 10.4, { m: WHITE, trim: TRIM, cols: 6, r: 0.74, top: 'pediment', door }), 0, py, CF)));
   for (const x of [-6.6, 6.6]) d.add(at(classicalDoor(2, 4.6, { m: WHITE, trim: TRIM, depth: 0.35, top: 'cornice' }), x, py, CF + 0.02), at(classicalDoor(1.6, 3, { m: WHITE, trim: TRIM, fill: 'glass', depth: 0.3, top: null }), x, py + 6.4, CF + 0.02));
   d.add(at(classicalDoor(1.8, 3, { m: WHITE, trim: TRIM, fill: 'glass', depth: 0.3, top: null }), 0, py + 7.2, CF + 0.02));
   f.add(at(steps(PW - 1.5, py, 11, TRIM, 0.42), 0, 0, CF + PD + 0.3));
-  for (const s of [-1, 1]) d.add(box(1.6, py + 0.5, 5.4, WHITE, s * (PW / 2 + 0.05), 0, CF + PD + 2.7), box(1.9, 0.25, 5.7, TRIM, s * (PW / 2 + 0.05), py + 0.5, CF + PD + 2.7));
+  for (const s of [-1, 1]) d.add(part('portico', box(1.6, py + 0.5, 5.4, WHITE, s * (PW / 2 + 0.05), 0, CF + PD + 2.7), box(1.9, 0.25, 5.7, TRIM, s * (PW / 2 + 0.05), py + 0.5, CF + PD + 2.7)));
 
   /* The end pavilions and the ranges behind them. */
   for (const s of [-1, 1]) {

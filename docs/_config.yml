@@ -72,6 +72,8 @@ defaults:
     values: { title: The setting, nav_order: 5 }
   - scope: { path: "how-it-is-drawn.md" }
     values: { title: How it is drawn, nav_order: 6 }
+  - scope: { path: "anatomy.md" }
+    values: { title: Views and Anatomy, nav_order: 7 }
 
 exclude:
   - Gemfile

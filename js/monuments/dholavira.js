@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, rng, inst, unitBox, surface, sheet, photo } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -147,7 +148,7 @@ export function buildDholavira() {
   }
   f.add(faces);
   const top = h - 1.2;
-  f.add(box(w - 2 * n * set - 2, top, d - 2 * n * set - 2, STONE_DARK, 0, 0, 0), box(w - 2 * n * set - 4, 0.3, d - 2 * n * set - 4, EARTH, 0, top, 0));
+  f.add(part('citadel', box(w - 2 * n * set - 2, top, d - 2 * n * set - 2, STONE_DARK, 0, 0, 0), box(w - 2 * n * set - 4, 0.3, d - 2 * n * set - 4, EARTH, 0, top, 0)));
   // The north gate: a stair climbing from the ground between the two halves of the north face,
   // two raised chambers either side of a sunken passage, and the platform of the gate behind.
   const gz = d / 2, gate = new THREE.Group(), pf = top - 1;
@@ -158,16 +159,16 @@ export function buildDholavira() {
   // The east gate, built the same way but smaller: a sunken passage between two chambers, a
   // stair up to it from the ground outside and a short flight from its inner end to the top.
   const eg = new THREE.Group(), ep = top - 2.4;
-  for (const s of [-1, 1]) eg.add(box(4.5, top + 1.2, 15, DRESSED, s * 4.25, 0, -6.5));
-  eg.add(box(4, ep, 17, STONE_DARK, 0, 0, -7.5), at(steps(4, ep, Math.round(ep / 0.3), DRESSED, 0.42), 0, 0, 1));
+  for (const s of [-1, 1]) eg.add(part('gateway', box(4.5, top + 1.2, 15, DRESSED, s * 4.25, 0, -6.5)));
+  eg.add(part('gateway', box(4, ep, 17, STONE_DARK, 0, 0, -7.5), at(steps(4, ep, Math.round(ep / 0.3), DRESSED, 0.42), 0, 0, 1)));
   eg.add(at(steps(4, top - ep, 9, DRESSED, 0.4), 0, ep, -16));
   f.add(at(mergeByMaterial(eg), w / 2, 0, EAST_GATE.z).rotateY(Math.PI / 2));
   // Houses and halls within the castle: low walls on a grid.
   f.add(inst(unitBox(), houses(-w / 2 + 16, w / 2 - 22, -d / 2 + 16, d / 2 - 22, top + 0.3, R, 10), STONE));
   // The bailey, west of the castle: a lower walled enclosure, and its houses.
   const bx = -w / 2 - 50;
-  f.add(box(96, 5.5, d, STONE_DARK, bx, 0, 0));
-  for (const s of [-1, 1]) f.add(box(96, 2, 3, DRESSED, bx, 5.5, s * (d / 2 - 1.5)));
+  f.add(part('enclosure', box(96, 5.5, d, STONE_DARK, bx, 0, 0)));
+  for (const s of [-1, 1]) f.add(part('enclosure', box(96, 2, 3, DRESSED, bx, 5.5, s * (d / 2 - 1.5))));
   f.add(box(3, 2, d, DRESSED, bx - 46.5, 5.5, 0));
   f.add(inst(unitBox(), houses(bx - 44, bx + 22, -d / 2 + 5, d / 2 - 5, 5.5, R, 9), STONE));
   // The city wall: thick, low and ragged, with a bastion at each corner.

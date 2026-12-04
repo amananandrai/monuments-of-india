@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mesh, box, cyl, ring, onFace, FACES, instBoxes, torana } from '../helpers.js';
 import { addDetails } from '../details/sanchi-stupa.js';
 
@@ -7,7 +8,7 @@ export function buildSanchi() {
   g.add(f);
   g.add(cyl(44, 44, 0.2, M.grass, 0, 0, 0, 64), cyl(25.5, 25.5, 0.3, M.path, 0, 0, 0, 64));
   // Medhi (drum) with its walkway railing, then the hemispherical anda
-  f.add(cyl(18.3, 18.6, 4.3, S, 0, 0, 0, 64), ring(18.2, 1.1, S, 4.3, 64));
+  f.add(part('drum', cyl(18.3, 18.6, 4.3, S, 0, 0, 0, 64), ring(18.2, 1.1, S, 4.3, 64)));
   const dome = mesh(new THREE.SphereGeometry(16.5, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), S, 0, 4.3, 0);
   dome.scale.y = 0.75;
   f.add(dome);
@@ -29,5 +30,11 @@ export function buildSanchi() {
   for (const a of FACES) f.add(onFace(torana(S), a, 23.4));
   addDetails(f, g);
   // Framed close and from low, looking through the north gateway at the dome.
-  return { group: g, focus: f, view: [0.12, 0.2, 1], zoom: 0.72 };
+  return { parts: NAMES, group: g, focus: f, view: [0.12, 0.2, 1], zoom: 0.72 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'drum', kind: 'drum', name: 'Medhi', note: 'The raised drum round the dome, with a walkway for circling the stupa.' },
+];

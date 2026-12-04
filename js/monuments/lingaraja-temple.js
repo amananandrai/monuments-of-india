@@ -81,5 +81,12 @@ export function buildLingaraja() {
   f.add(mergeByMaterial(doors));
   addDetails(f, g, { BH, TH, dz, X, Z0, Z1 });
   // From the north-east, over the wall, as the temple is seen from the viewing platform.
-  return { group: g, focus: f, view: [1, 0.3, 0.8], zoom: 0.42 };
+  return { parts: NAMES, group: g, focus: f, view: [1, 0.3, 0.8], zoom: 0.42 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'garbhagriha', kind: 'garbhagriha', name: 'Sri Mandira', note: 'The rekha deul over the sanctum, about 55 m to its kalasha, rising almost upright before it curves in.' },
+  { key: 'mandapa', kind: 'mandapa', name: 'Jagamohana, Natamandira and Bhogamandapa', note: 'The assembly hall under its pyramid roof, with the dance hall and the hall of offerings added east of it.' },
+];

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { surface } from '../surface.js';
 import { M, mat, mesh, box, at, pidaRoof, kalash, hemi, inst, unitBox, unitCyl, aroundRect, sheet } from '../helpers.js';
 import { thiruvalluvarBody } from '../parts/figures.js';
@@ -78,9 +79,9 @@ export function buildVivekanandaRock() {
   // Vivekananda Mandapam: a temple-like hall under a stepped roof, and the smaller Shripada Mandapam
   const cols = [];
   aroundRect(22, 22, 2.6).forEach(([x, z]) => cols.push([x, T + 1.4, z + 4, 1.2, 8, 1.2]));
-  f.add(box(34, 1.4, 44, STONE, 0, T, 0), inst(unitCyl(10), cols, STONE), box(18, 8, 18, STONE, 0, T + 1.4, 4));
+  f.add(part('hall', box(34, 1.4, 44, STONE, 0, T, 0), inst(unitCyl(10), cols, STONE), box(18, 8, 18, STONE, 0, T + 1.4, 4)));
   const r = pidaRoof(26, 10, 5, 1, STONE, SHADE);
-  f.add(box(26, 1, 26, SHADE, 0, T + 9.4, 4), at(r, 0, T + 10.4, 4), at(hemi(4, STONE, 20), 0, T + 10.4 + r.userData.top, 4), at(kalash(2.4), 0, T + 14.4 + r.userData.top, 4));
+  f.add(part('hall', box(26, 1, 26, SHADE, 0, T + 9.4, 4), at(r, 0, T + 10.4, 4), at(hemi(4, STONE, 20), 0, T + 10.4 + r.userData.top, 4), at(kalash(2.4), 0, T + 14.4 + r.userData.top, 4)));
   f.add(box(12, 6, 10, STONE, 0, T + 1.4, -16), at(pidaRoof(12, 6, 3, 0.8, STONE, SHADE), 0, T + 7.4, -16));
   // The Thiruvalluvar statue on the neighbouring rock
   f.add(at(thiruvalluvar(), -75, 4.6, 18));

@@ -62,5 +62,11 @@ export function buildShaniwarWada() {
   f.add(at(rampart([[0, ny + nh + 0.4, WZ, gate, 0, 10, 0]], S.brick, { trim: S.trim, size: 0.7, slits: false, kerb: false, course: false, centre: [0, 0] }), 0, 0, 0));
   addDetails(f, g, { WX, WZ, WH, T, gate, GH, bastions });
   // From the north-east, the Delhi Darwaza and its bastions in front, the walls running back.
-  return { group: g, focus: f, view: [0.45, 0.22, 1], zoom: 0.42 };
+  return { parts: NAMES, group: g, focus: f, view: [0.45, 0.22, 1], zoom: 0.42 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'Delhi Darwaza', note: 'The main gate, facing north towards Delhi, its doors studded with spikes against elephants.' },
+];

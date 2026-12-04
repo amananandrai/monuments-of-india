@@ -49,9 +49,11 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
   pierced screens are drawn by the surface shader, over photo textures of real stone.
 - **Camera views.** Front, back, sides, a corner and a plan from above for every monument, with
   close-ups and eye-level views where a monument has them.
-- **Anatomy.** The components of a monument (domes, chhatris, gopurams, shikharas, columns, iwans)
-  tinted, labelled on the model and explained, on 215 monuments; the Taj Mahal and the Qutub Minar
-  have notes on each of their own.
+- **Anatomy.** The components of a monument tinted, labelled on the model and explained, on 216
+  of the 225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
+  palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,
+  chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 23
+  more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
   3D view.
@@ -80,6 +82,13 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
     (khondalite, soapstone, limestone and local stone), timber, and steel & concrete.
 - **3D view:** drag to orbit, scroll or pinch to zoom, and use ← → to move between monuments. The
   plaque gives the place, dates, style and a few facts; on a phone it folds into a bar under the model.
+- **Views:** the chips at the foot of the 3D view (or the keys 1 to 9) move the camera to the
+  classic view, the four elevations, a corner view and a plan from above, and on some monuments to
+  close-ups and an eye-level view. Reset view returns to the classic one.
+- **Anatomy:** the Anatomy button tints and labels the monument's components and lists them in a
+  panel. Pick one in the panel, by its label or on the model to see it alone, fly to it and read
+  what it is. A component has its own address, such as
+  [`#taj-mahal/dome`](https://monuments-of-india-nu.vercel.app/#taj-mahal/dome). Escape steps back.
 - **Day and night:** the scene follows your device's dark mode until you press the Night button, then
   remembers your choice. At night, floodlights and festival lights come on and stars fill the sky.
 - **Links:** open any monument directly with its hash, for example
@@ -147,13 +156,14 @@ The guides below are also published as a searchable site on GitHub Pages:
 | [Components](docs/components.md) | Every shared part and every statue in pictures, on one page |
 | [Architecture](docs/architecture.md) | The parts the buildings are made of: domes, kiosks, pillars, arches, walls, roofs, ornament and surfaces, then by tradition: temples, Mughal, forts, churches and colonial buildings, Tibetan monasteries, gurdwaras, and the early and regional styles. What each takes and where it lives |
 | [The setting](docs/setting.md) | What stands round them: the 21 kinds of tree, shrubs, lamps, flags, boats, stalls, towns and cities, traffic, trains, aircraft, animals, hills and mountains |
+| [Views and Anatomy](docs/anatomy.md) | The camera views every monument has and how a builder adds its own; how components are tagged, the glossary of terms, and the coverage check |
 | [How it is drawn](docs/how-it-is-drawn.md) | What happens when a monument is opened; surfaces, water, landscape, sculpture, lighting, the camera, budgets, and what differs on phones |
 | [Model checks](tools/README.md) | The headless checks and picture tools in `tools/` |
 | [Video](video/README.md) | Rendering the film, which covers the first 101 monuments |
 
 ## Components at a glance
 
-A few of the shared parts. All 170 pictures, statues included, are in [Components](docs/components.md).
+A few of the shared parts. All 179 pictures, statues included, are in [Components](docs/components.md).
 
 | ![Onion dome](img/onion-dome.jpg) | ![Chhatri](img/chhatri.jpg) | ![Carved pillars](img/carved-pillar.jpg) |
 | :---: | :---: | :---: |
@@ -180,7 +190,7 @@ npx serve .
 ## Checks
 
 `tools/` holds headless checks that build every model in Chromium as the site does: triangle
-budgets, flicker, heights against `refs`, the filter groups, that the lists of monuments agree, and
+budgets, flicker, heights against `refs`, the filter groups, the Anatomy view's components, that the lists of monuments agree, and
 renders of the home views and of the shared parts.
 
 ```bash

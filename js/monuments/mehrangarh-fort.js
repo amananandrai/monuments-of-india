@@ -109,5 +109,12 @@ export function buildMehrangarh() {
   f.add(inst(unitBox(), blocks, SAND));
   f.add(box(14, 8, 14, SAND_LIGHT, -164, H, 0), at(chhatri(4, 12, SAND_LIGHT), -164, H + 8, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.35, 0.22, 1.25] };
+  return { parts: NAMES, group: g, focus: f, view: [0.35, 0.22, 1.25] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'mahal', kind: 'mahal', name: 'Phool Mahal, Moti Mahal and Sheesh Mahal', note: 'The palace ranges of carved sandstone at the north end, rising above the walls.' },
+  { key: 'gateway', kind: 'gateway', name: 'Jai Pol', note: 'The gatehouse on the south side.' },
+];

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, inst, surface } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
@@ -64,10 +65,10 @@ export function buildChandBaori() {
   }
   f.add(inst(flightGeo(), flights, TREAD));
   // The pavilion side: three blocks stepping down towards the pool.
-  f.add(box(S, D, ZA + h, BUFF, 0, 0, (ZA - h) / 2), box(S, D - 4 * TIER, ZB - ZA, BUFF, 0, 0, (ZA + ZB) / 2), box(S, D - 8 * TIER, ZC - ZB, STONE, 0, 0, (ZB + ZC) / 2));
+  f.add(part('pavilion', box(S, D, ZA + h, BUFF, 0, 0, (ZA - h) / 2), box(S, D - 4 * TIER, ZB - ZA, BUFF, 0, 0, (ZA + ZB) / 2), box(S, D - 8 * TIER, ZC - ZB, STONE, 0, 0, (ZB + ZC) / 2)));
   // The floor of the pool and its green water, a metre deep over the lowest steps.
   const pz0 = ZC + 5 * RUN, pz1 = h - TIERS * RUN, pw = S - 2 * TIERS * RUN;
-  f.add(box(pw + 2 * RUN, 0.3, pz1 - pz0 + 2 * RUN, ALGAE, 0, 0.9, (pz0 + pz1) / 2));
+  f.add(part('pool', box(pw + 2 * RUN, 0.3, pz1 - pz0 + 2 * RUN, ALGAE, 0, 0.9, (pz0 + pz1) / 2)));
   addDetails(f, g);
   // From the south-east corner of the rim, down into the well and across to the pavilions.
   return { group: g, focus: f, view: [0.42, 0.8, 0.7], zoom: 0.38, target: [0, 10, -3], minElevation: 0.4 };

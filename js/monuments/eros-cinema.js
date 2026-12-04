@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, mesh, box, cyl, at, inst, unitBox } from '../helpers.js';
 import { mergeByMaterial, lettering } from '../parts/components.js';
 import { GLASS } from '../parts/colonial.js';
@@ -111,9 +112,9 @@ export function buildErosCinema() {
   }
   // The entrance block before the tower: red stone, its sides stepping down, three windows to a
   // floor, and the name across its head.
-  d.add(box(EW, EH, EZ - 5, RED, 0, 0, (EZ + 5) / 2));
+  d.add(part('hall', box(EW, EH, EZ - 5, RED, 0, 0, (EZ + 5) / 2)));
   [[1.3, 14.6, 0.5], [2.6, 11.2, 1], [3.9, 7.6, 1.5]].forEach(([w, h, back]) => d.add(box(EW + 2 * w, h, EZ - 5 - back, RED, 0, 0, (EZ - back + 5) / 2)));
-  for (let k = -2; k <= 2; k++) d.add(cyl(0.34, 0.34, 0.45, RED, k * 1.9, EH, EZ - 0.5, 12));
+  for (let k = -2; k <= 2; k++) d.add(part('hall', cyl(0.34, 0.34, 0.45, RED, k * 1.9, EH, EZ - 0.5, 12)));
   for (let fl = 0; fl < 3; fl++) for (const x of [-2.6, 0, 2.6]) {
     glass.push([x, G + fl * FL + 0.9, EZ, 1.3, 1.9, 0.08, 0]);
     cream.push([x, G + fl * FL + 0.9 - 0.12, EZ, 1.6, 0.12, 0.2, 0]);

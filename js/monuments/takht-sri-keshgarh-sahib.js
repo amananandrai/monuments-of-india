@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, chhatri, surface } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { mergeByMaterial, chhajja, chhajjaRing, railing, railingRing, banglaRoof, cuspedArchGeo, windowFrame } from '../parts/components.js';
@@ -56,14 +57,14 @@ export function buildTakhtSriKeshgarhSahib() {
   // carried round them at each floor, and on top the open pavilion under its ribbed dome.
   for (const s of [-1, 1]) {
     const t = new THREE.Group(), pw = 4.6, ph = 3.4;
-    t.add(cyl(TR, TR, R0, W, 0, 0, 0, 8).rotateY(Math.PI / 8), cyl(TR + 0.15, TR + 0.25, 0.5, Ws, 0, 0, 0, 8).rotateY(Math.PI / 8));
-    for (const y of [G, R0]) t.add(cyl(TR + 1.1, TR + 0.2, 0.5, W, 0, y - 0.5, 0, 24), at(railingRing(TR + 1, 0.95, W), 0, y, 0));
+    t.add(part('tower', cyl(TR, TR, R0, W, 0, 0, 0, 8).rotateY(Math.PI / 8), cyl(TR + 0.15, TR + 0.25, 0.5, Ws, 0, 0, 0, 8).rotateY(Math.PI / 8)));
+    for (const y of [G, R0]) t.add(part('tower', cyl(TR + 1.1, TR + 0.2, 0.5, W, 0, y - 0.5, 0, 24), at(railingRing(TR + 1, 0.95, W), 0, y, 0)));
     for (const a of [0, s * Math.PI / 4, s * Math.PI / 2]) t.add(onFace(at(windowFrame(0.9, 1.3, W, { shape: 'flat' }), 0, G + 1.7, 0), a, TR * Math.cos(Math.PI / 8) + 0.01), onFace(at(windowFrame(0.8, 1.1, W, { shape: 'flat' }), 0, 1.6, 0), a, TR * Math.cos(Math.PI / 8) + 0.01));
     t.add(at(mesh(new THREE.CircleGeometry(0.4, 16), M.recess), 0, G + 4.3, TR * Math.cos(Math.PI / 8) + 0.02));
     // The pavilion: two cusped arches a side, red-brown within, a ring eave, and the dome.
-    t.add(box(pw - 1, ph, pw - 1, RED, 0, R0, 0), box(pw + 0.3, 0.4, pw + 0.3, W, 0, R0 + ph, 0));
+    t.add(part('pavilion', box(pw - 1, ph, pw - 1, RED, 0, R0, 0), box(pw + 0.3, 0.4, pw + 0.3, W, 0, R0 + ph, 0)));
     for (const a of FACES) t.add(onFace(at(cuspedRow(pw, ph, 2, W, 1.3), 0, R0, 0), a, pw / 2 - 0.12));
-    t.add(chhajjaRing(pw * 0.62, pw * 0.62 + 1, R0 + ph + 0.4, 0.4, 0.1, W, 32), cyl(2.3, 2.5, 0.8, W, 0, R0 + ph + 0.4, 0, 24));
+    t.add(part('pavilion', chhajjaRing(pw * 0.62, pw * 0.62 + 1, R0 + ph + 0.4, 0.4, 0.1, W, 32), cyl(2.3, 2.5, 0.8, W, 0, R0 + ph + 0.4, 0, 24)));
     t.add(at(sikhDome(2.5, W, { finialM: GILT }), 0, R0 + ph + 1.2, 0));
     f.add(at(t, s * TX, 0, ZF));
   }
@@ -83,7 +84,7 @@ export function buildTakhtSriKeshgarhSahib() {
   f.add(at(arcadeStorey(tw, th, 3, W, { trim: Ws, fill: 'jali', sill: 0.6, ah: 3.2, dp: 0.5 }), 0, R0, tz));
   const top = new THREE.Group();
   for (const a of FACES) top.add(onFace(at(chhajja(tw + 1.6, 0.9, 0.4, 0.14, W), 0, y, 0), a, tw / 2));
-  top.add(box(tw + 0.4, 0.7, tw + 0.4, W, 0, y, 0), parapetDomes(tw + 0.4, y + 0.7, 5, W, 0.3), cyl(3.5, 3.5, 1.6, W, 0, y + 0.7, 0, 32), at(sikhDome(3.7, W, { finialM: GILT }), 0, y + 2.3, 0));
+  top.add(part('tower', box(tw + 0.4, 0.7, tw + 0.4, W, 0, y, 0), parapetDomes(tw + 0.4, y + 0.7, 5, W, 0.3), cyl(3.5, 3.5, 1.6, W, 0, y + 0.7, 0, 32), at(sikhDome(3.7, W, { finialM: GILT }), 0, y + 2.3, 0)));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) top.add(at(chhatri(1, 3.4, W), sx * (tw / 2 - 0.5), y + 0.7, sz * (tw / 2 - 0.5)));
   f.add(at(top, 0, 0, tz));
   // The court behind stands a storey higher: its floor meets the balcony, and a broad stair climbs

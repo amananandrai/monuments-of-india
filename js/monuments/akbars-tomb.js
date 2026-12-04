@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, at, onFace, FACES, chhatri, minaret } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/akbars-tomb.js';
@@ -22,12 +23,12 @@ export function buildAkbarsTomb() {
     for (const x of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || z) f.add(at(chhatri(2.4, 7, Rd, Mb), x * (w / 2 - 3), y, z * (w / 2 - 3)));
   }
   // The open white marble terrace on top, with screen walls and corner kiosks
-  f.add(box(40, 1, 40, Mb, 0, y), box(3, 1.2, 1.6, Mb, 0, y + 1, 0));
-  for (const s of [-1, 1]) f.add(box(40, 3.4, 0.5, Mb, 0, y + 1, s * 19.8), box(0.5, 3.4, 40, Mb, s * 19.8, y + 1, 0));
+  f.add(part('terrace', box(40, 1, 40, Mb, 0, y), box(3, 1.2, 1.6, Mb, 0, y + 1, 0)));
+  for (const s of [-1, 1]) f.add(part('terrace', box(40, 3.4, 0.5, Mb, 0, y + 1, s * 19.8), box(0.5, 3.4, 40, Mb, s * 19.8, y + 1, 0)));
   for (const x of [-19, 19]) for (const z of [-19, 19]) f.add(at(chhatri(1.7, 5, Mb), x, y + 1, z));
   // The southern gateway, the first Mughal gate with four marble minarets
   const gw = new THREE.Group();
-  gw.add(box(40, 22, 16, Rd), box(41, 1, 17, Mb, 0, 22), onFace(iwan(14, 18, { m: Mb, trim: Rl, shade: M.marbleShade, depth: 2.5, frame: 3, top: 2 }), 0, 8));
+  gw.add(part('gateway', box(40, 22, 16, Rd), box(41, 1, 17, Mb, 0, 22), onFace(iwan(14, 18, { m: Mb, trim: Rl, shade: M.marbleShade, depth: 2.5, frame: 3, top: 2 }), 0, 8)));
   for (const x of [-18, 18]) for (const z of [-6.5, 6.5]) gw.add(at(minaret(20, 1.3, Mb, { balconies: 2 }), x, 23, z));
   g.add(at(gw, 0, 0, 140));
   addDetails(f, g);

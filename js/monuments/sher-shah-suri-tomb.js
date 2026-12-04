@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, chhatri, hemi, finial, onFace, sheet } from '../helpers.js';
 import { iwan } from '../parts/mughal.js';
 import { addDetails } from '../details/sher-shah-suri-tomb.js';
@@ -35,8 +36,8 @@ export function buildSherShahSuri() {
   f.add(box(80, 4, 80, SHADE), box(66, 4, 66, STONE, 0, 4));
   for (const x of [-30, 30]) for (const z of [-30, 30]) f.add(at(chhatri(3.4, 10, STONE), x, 8, z));
   // The octagonal tomb in three tiers under its broad dome
-  f.add(at(octStorey(22, 13, STONE, 2.6), 0, 8, 0), at(octStorey(17, 7, STONE, 2), 0, 21, 0), cyl(14, 14, 3, STONE, 0, 28, 0, 32));
-  f.add(at(hemi(14, STONE, 40), 0, 31, 0), cyl(1.6, 2.4, 2.4, STONE, 0, 44.6, 0, 12), at(finial(2), 0, 46.8, 0));
+  f.add(part('chamber', at(octStorey(22, 13, STONE, 2.6), 0, 8, 0), at(octStorey(17, 7, STONE, 2), 0, 21, 0), cyl(14, 14, 3, STONE, 0, 28, 0, 32)));
+  f.add(part('chamber', at(hemi(14, STONE, 40), 0, 31, 0), cyl(1.6, 2.4, 2.4, STONE, 0, 44.6, 0, 12), at(finial(2), 0, 46.8, 0)));
   addDetails(f, g);
   return { group: g, focus: f, view: [0.55, 0.3, 1.25] };
 }

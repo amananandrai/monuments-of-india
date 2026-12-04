@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, onionDome, finial, ribbed, guldasta } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/chota-imambara.js';
@@ -23,12 +24,12 @@ export function buildChotaImambara() {
   for (const x of [-15, 15]) f.add(at(guldasta(14, 0.8, WHITE), x, 0, 76));
   // The imambara: white arcaded hall with a band of black calligraphy and a ribbed, gilded dome
   const cd = 1.2;
-  f.add(box(50, 1.2, 26, SHADE, 0, 0, -18), box(44, 12, 20 - cd, WHITE, 0, 1.2, -18 - cd / 2));
-  f.add(box(44.4, 1.1, 0.25, M.stoneDark, 0, 10.8, -7.9), box(45, 0.6, 21, SHADE, 0, 13.2, -18));
+  f.add(part('hall', box(50, 1.2, 26, SHADE, 0, 0, -18), box(44, 12, 20 - cd, WHITE, 0, 1.2, -18 - cd / 2)));
+  f.add(part('hall', box(44.4, 1.1, 0.25, M.stoneDark, 0, 10.8, -7.9), box(45, 0.6, 21, SHADE, 0, 13.2, -18)));
   // The arcade along its front: seven arches 1.2 m deep, the middle one the door.
   const cells = cellRow(7, 5.8, 0.4, 3.8, 7.6).map((c) => [...c, c[0] === 0 ? 'door' : 'jali']);
   f.add(at(arcadeSkin(44, 12, cells, cd, WHITE, { trim: SHADE }), 0, 1.2, -8 - cd));
-  f.add(cyl(7, 7, 3, WHITE, 0, 13.8, -18, 32), at(ribbed(onionDome(7.4, M.gild), 24, 0.04), 0, 16.8, -18), at(finial(6), 0, 16.8 + 13.2, -18));
+  f.add(part('colonnade', cyl(7, 7, 3, WHITE, 0, 13.8, -18, 32), at(ribbed(onionDome(7.4, M.gild), 24, 0.04), 0, 16.8, -18), at(finial(6), 0, 16.8 + 13.2, -18)));
   for (const x of [-22, 22]) for (const z of [-27.5, -8.5]) f.add(at(guldasta(18, 1, WHITE), x, 1.2, z));
   for (let x = -18; x <= 18; x += 6) f.add(at(guldasta(3, 0.35, WHITE), x, 13.8, -8.6));
   // The two small replicas of the Taj Mahal in the garden

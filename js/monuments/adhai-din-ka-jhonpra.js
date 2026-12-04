@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, inst, unitCyl, unitBox, hemi } from '../helpers.js';
 import { arcadeSkin } from '../parts/mughal.js';
 import { carved, frieze, mergeByMaterial } from '../parts/components.js';
@@ -25,7 +26,7 @@ export function buildAdhaiDinKaJhonpra() {
   g.add(f);
   const P = 6, Z0 = -HD - 1.5, Z1 = Z0 + EW;
   // The terrace under hall and court.
-  f.add(box(EW, P, EW, LIME_DARK, 0, 0, (Z0 + Z1) / 2));
+  f.add(part('terrace', box(EW, P, EW, LIME_DARK, 0, 0, (Z0 + Z1) / 2)));
   // The screen: the middle section standing a little forward, and a wing of three arches either side.
   const screen = new THREE.Group(), skin = { trim: LIME_DARK, fill: 'none', ring: false };
   screen.add(arcadeSkin(CW, CH, [[0, 0, ARCHES[0][1], ARCHES[0][2]]], SD + 0.3, LIME, skin));
@@ -39,15 +40,15 @@ export function buildAdhaiDinKaJhonpra() {
   // The stumps of the two minarets on the middle section's corners: hollow, tapering, with 24
   // flutes alternately round and angular and bands of inscription; the northern one stands higher.
   for (const [x, h] of [[-4.3, 1.1], [4.3, 2.6]]) {
-    screen.add(at(fluted(1.15, 1.06, h, 24, LIME), x, CH, SD / 2 + 0.15), cyl(0.7, 0.7, 0.04, M.recess, x, CH + h, SD / 2 + 0.15, 16));
-    for (let y = 0.55; y < h; y += 1.2) screen.add(cyl(1.19, 1.2, 0.34, carved(LIME, 'calligraphy'), x, CH + y, SD / 2 + 0.15, 24));
+    screen.add(part('minaret', at(fluted(1.15, 1.06, h, 24, LIME), x, CH, SD / 2 + 0.15), cyl(0.7, 0.7, 0.04, M.recess, x, CH + h, SD / 2 + 0.15, 16)));
+    for (let y = 0.55; y < h; y += 1.2) screen.add(part('minaret', cyl(1.19, 1.2, 0.34, carved(LIME, 'calligraphy'), x, CH + y, SD / 2 + 0.15, 24)));
   }
   f.add(at(mergeByMaterial(screen), 0, P, 0));
   // The hall behind: its floor a step above the court, the back and end walls, the beams and the
   // flat roof with its parapet.
   const F = 0.4, x0 = HL / 2, rows = [-1.5, -4.7, -7.9, -11.1], nx = 26;
-  f.add(box(HL + 3, F, HD + 1.5, LIME_DARK, 0, P, -(HD + 1.5) / 2 + 0.01));
-  f.add(box(HL + 3, HH + 0.7, 1.5, LIME_DARK, 0, P, -HD - 0.75));
+  f.add(part('prayerhall', box(HL + 3, F, HD + 1.5, LIME_DARK, 0, P, -(HD + 1.5) / 2 + 0.01)));
+  f.add(part('prayerhall', box(HL + 3, HH + 0.7, 1.5, LIME_DARK, 0, P, -HD - 0.75)));
   for (const s of [-1, 1]) f.add(box(1.5, HH + 0.7, HD, LIME_DARK, s * (x0 + 0.75), P, -HD / 2));
   f.add(box(HL + 3.4, 0.7, HD + 1.7, LIME_DARK, 0, P + HH, -(HD + 1.7) / 2), box(HL + 3, 0.5, 0.5, LIME, 0, P + HH + 0.7, -0.3));
   for (const z of rows) f.add(box(HL, 0.5, 0.55, LIME, 0, P + HH - 0.5, z));

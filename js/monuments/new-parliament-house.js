@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mesh, box, cyl, group, at, onFace, FACES, inst, unitBox, wheel, mown } from '../helpers.js';
 import { lion } from '../parts/animals.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -53,7 +54,7 @@ export function buildNewParliament() {
   // Constitution Hall at the centre, crowned by the bronze National Emblem
   const hall = cyl(20, 20, 5, Bf, 0, 23.7, 0, 3);
   hall.rotation.y = Math.PI / 6;
-  f.add(hall, box(4, 2, 4, Bf, 0, 28.7, 0), cyl(2.4, 3, 1.4, M.bronze, 0, 30.7, 0, 16), cyl(2.7, 2.7, 0.9, M.bronze, 0, 32.1, 0, 16));
+  f.add(part('hall', hall, box(4, 2, 4, Bf, 0, 28.7, 0), cyl(2.4, 3, 1.4, M.bronze, 0, 30.7, 0, 16), cyl(2.7, 2.7, 0.9, M.bronze, 0, 32.1, 0, 16)));
   // The emblem itself, the Lion Capital of Ashoka in bronze: four lions seated back to back on the
   // round abacus, which carries a wheel (the Dharma Chakra) on each of four sides.
   for (const a of FACES) {

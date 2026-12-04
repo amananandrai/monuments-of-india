@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, flat, box, cyl, at, lathe, onionDome, finial, archPanel } from '../helpers.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
 import { mughalChhatri, cuspedArchGeo, placeAll, archRing, chhajjaRing, petalRing, medallion, panel, railing, bracketGeo, mergeByMaterial } from '../parts/components.js';
@@ -105,7 +106,7 @@ export function buildTajUlMasajid() {
   // The plinth of the court, with the hall at its west end; shops in a row of arches round its
   // foot on the north, south and east.
   const W = 100, z0 = -36, z1 = 56, HZ = z0 - HD / 2;
-  f.add(box(W + 18, P, z1 - HZ + 26, PINK, 0, 0, (z1 + HZ) / 2 - 5), box(W - 2, 0.12, z1 - z0 - 2, PINK_LIGHT, 0, P, (z1 + z0) / 2));
+  f.add(part('plinth', box(W + 18, P, z1 - HZ + 26, PINK, 0, 0, (z1 + HZ) / 2 - 5), box(W - 2, 0.12, z1 - z0 - 2, PINK_LIGHT, 0, P, (z1 + z0) / 2)));
   const shops = (len) => arcadeSkin(len, P - 0.5, cellRow(Math.floor(len / 5), len / Math.floor(len / 5), 0, 2.6, 3.6), 0.3, PINK, { trim: PINK_LIGHT, fill: 'door' });
   for (const s of [-1, 1]) f.add(at(shops(z1 - HZ + 24), s * (W / 2 + 9), 0, (z1 + HZ) / 2 - 5).rotateY(s * Math.PI / 2));
   for (const s of [-1, 1]) f.add(at(shops(42), s * 38, 0, z1 + 8));
@@ -113,8 +114,8 @@ export function buildTajUlMasajid() {
   // the front wall above the heads of its arches; inside, in shade, the marble floor and the two
   // rows of massive pillars with cusped arches between them.
   const zf = z0 - T / 2, hall = new THREE.Group();
-  hall.add(box(HW, HH, 1.5, PINK, 0, 0, z0 - HD + 0.75), box(HW, 1, HD - 1.5, PINK, 0, HH - 1, HZ + 0.75), box(HW + 0.6, 0.6, HD + 0.6, PINK_LIGHT, 0, HH, HZ));
-  for (const s of [-1, 1]) hall.add(box(1.5, HH - 1, HD - 1.5 - T, PINK, s * (HW / 2 - 0.75), 0, HZ + 0.75 - T / 2));
+  hall.add(part('prayerhall', box(HW, HH, 1.5, PINK, 0, 0, z0 - HD + 0.75), box(HW, 1, HD - 1.5, PINK, 0, HH - 1, HZ + 0.75), box(HW + 0.6, 0.6, HD + 0.6, PINK_LIGHT, 0, HH, HZ)));
+  for (const s of [-1, 1]) hall.add(part('prayerhall', box(1.5, HH - 1, HD - 1.5 - T, PINK, s * (HW / 2 - 0.75), 0, HZ + 0.75 - T / 2)));
   hall.add(box(HW - 3, 0.08, HD - 1.5, SHADE, 0, 0.1, HZ + 0.75), box(HW - 3, 0.06, HD - 1.5 - T, SHADE, 0, HH - 1.06, HZ + 0.75 - T / 2), box(HW - 3, HH - 1.2, 0.06, SHADE, 0, 0.1, z0 - HD + 1.53));
   for (let k = -5; k <= 5; k++) hall.add(at(archPanel(4.4, 8.4, true, M.recess, 0.06), k * 7.1, 0.2, z0 - HD + 1.6), at(archRing(4.4, 8.4, true, 0.28, 0.1, PINK), k * 7.1, 0.2, z0 - HD + 1.6));
   const bay = (HD - 1.5 - T) / 3, span = HW / 9, inner = [];
@@ -146,8 +147,8 @@ export function buildTajUlMasajid() {
   // The frontispiece: 23 m wide, standing 2.4 m forward of the front and 5 m above it, its cusped
   // arch 12.5 m wide under a spandrel of white marble; in its recess the arch into the hall.
   const FW = 23, FH = 19.8, FA = 12.5, FT = 18.1, FD = 4.4, zc = z0 + 2.4 - FD / 2;
-  for (const s of [-1, 1]) hall.add(box((FW - FA) / 2, FH, FD, PINK, s * (FW + FA) / 4, 0, zc));
-  hall.add(box(FA, FH - FT, FD, PINK, 0, FT, zc), at(new THREE.Mesh(cuspedArchGeo(FA, 8, FD), PINK), 0, FT, zc), box(FW + 0.5, 0.6, FD + 0.5, PINK_LIGHT, 0, FH, zc));
+  for (const s of [-1, 1]) hall.add(part('facade', box((FW - FA) / 2, FH, FD, PINK, s * (FW + FA) / 4, 0, zc)));
+  hall.add(part('facade', box(FA, FH - FT, FD, PINK, 0, FT, zc), at(new THREE.Mesh(cuspedArchGeo(FA, 8, FD), PINK), 0, FT, zc), box(FW + 0.5, 0.6, FD + 0.5, PINK_LIGHT, 0, FH, zc)));
   const sp = at(new THREE.Mesh(cuspedArchGeo(FA, 8, 0.1), MARBLE), 0, FT + 0.9, z0 + 2.45);
   sp.scale.set(1.06, 0.88, 1);
   hall.add(sp, box(FA * 1.06 + 0.5, 0.25, 0.14, PINK_LIGHT, 0, FT + 0.9, z0 + 2.47), box(FW, FH, 5, PINK, 0, 0, z0 - T - 2.5));
@@ -174,7 +175,7 @@ export function buildTajUlMasajid() {
   const CH = 7, CD = 7;
   const cloister = (len) => {
     const c = new THREE.Group();
-    c.add(box(len, CH, CD - 1.2, PINK, 0, 0, -CD / 2 - 0.6), box(len + 0.4, 0.5, CD + 0.4, PINK_LIGHT, 0, CH, -CD / 2));
+    c.add(part('colonnade', box(len, CH, CD - 1.2, PINK, 0, 0, -CD / 2 - 0.6), box(len + 0.4, 0.5, CD + 0.4, PINK_LIGHT, 0, CH, -CD / 2)));
     const n = Math.floor(len / 4.6);
     c.add(at(arcadeSkin(len, CH, cellRow(n, len / n, 0.4, 2.8, 5), 1.2, PINK, { trim: PINK_LIGHT, fill: 'room' }), 0, 0, -1.2));
     // The outer face: a row of blind arches, each with a small window.

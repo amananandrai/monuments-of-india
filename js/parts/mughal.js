@@ -216,3 +216,34 @@ iwan = auto(iwan, 'iwan', { keep: true });
 arcadeSkin = auto(arcadeSkin, 'arcade', { keep: true });
 pearDome = auto(pearDome, 'dome');
 mughalDoorway = auto(mughalDoorway, 'doorway');
+
+/* ---------- parts named by the Anatomy view ---------- */
+
+// A baradari: an open pavilion w square and h to its roof, on a low plinth, three arched bays to
+// a side between piers (twelve doors in all, which is what the name means), under a flat roof with
+// a deep eave and a parapet. Standing on y = 0.
+export function baradari(w, h, m, trim = m) {
+  const g = new THREE.Group(), p = 0.8, bay = (w - 0.9) / 3;
+  g.add(box(w + 2.4, p, w + 2.4, trim), box(w, 0.5, w, m, 0, p + h, 0), box(w + 2, 0.18, w + 2, trim, 0, p + h + 0.5, 0));
+  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+    for (let k = 0; k < 3; k++) {
+      // The piers: one at the start of each bay, so the four faces share the corners.
+      const o = box(0.9, h, 0.9, m, 0, p, 0), lat = -w / 2 + 0.45 + k * bay;
+      o.position.x = Math.sin(a) * (w / 2 - 0.45) + Math.cos(a) * lat;
+      o.position.z = Math.cos(a) * (w / 2 - 0.45) - Math.sin(a) * lat;
+      g.add(o);
+    }
+    for (let k = 0; k < 3; k++) {
+      const r = archRing(bay - 0.9, h * 0.86, true, 0.22, 0.5, trim);
+      r.position.set(Math.sin(a) * (w / 2 - 0.7) + Math.cos(a) * (-w / 2 + 0.45 + (k + 0.5) * bay), p, Math.cos(a) * (w / 2 - 0.7) - Math.sin(a) * (-w / 2 + 0.45 + (k + 0.5) * bay));
+      r.rotation.y = a;
+      g.add(r);
+    }
+    const mer = merlons(w + 1.2, 0.5, 0.7, 0.3, trim);
+    mer.position.set(Math.sin(a) * (w / 2 + 0.7), p + h + 0.68, Math.cos(a) * (w / 2 + 0.7));
+    mer.rotation.y = a;
+    g.add(mer);
+  }
+  return g;
+}
+baradari = auto(baradari, 'pavilion', { keep: true });

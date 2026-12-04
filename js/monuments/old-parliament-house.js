@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, group, at, hemi, inst, unitBox, unitCyl, mown } from '../helpers.js';
 import { addOldParliamentDetails, addDetails } from '../details/old-parliament-house.js';
 
@@ -12,8 +13,8 @@ export function buildOldParliament() {
   for (let k = 0; k < 144; k++) { const a = (k / 144) * Math.PI * 2; cols.push([Math.sin(a) * 84.4, 10.8, Math.cos(a) * 84.4, 1.5, 8.98, 1.5]); }
   f.add(inst(unitBox(), wins, M.recess), inst(unitCyl(14), cols, Bf));
   // The verandah's back wall is in the shade of the colonnade and its eave.
-  f.add(cyl(86, 86, 0.8, Rd, 0, 10, 0, 96), cyl(81, 81, 10, M.khajShade, 0, 10, 0, 96));
-  f.add(cyl(86.2, 86.2, 1.6, Bf, 0, 19.8, 0, 96));
+  f.add(part('colonnade', cyl(86, 86, 0.8, Rd, 0, 10, 0, 96), cyl(81, 81, 10, M.khajShade, 0, 10, 0, 96)));
+  f.add(part('colonnade', cyl(86.2, 86.2, 1.6, Bf, 0, 19.8, 0, 96)));
   f.add(cyl(80.5, 80.5, 0.6, M.concrete, 0, 20, 0, 96));
   // Three chambers radiating from the domed Central Hall
   for (let k = 0; k < 3; k++) {

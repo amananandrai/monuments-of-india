@@ -81,5 +81,12 @@ export function buildRedFort() {
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
   // The home view matches the best-known photograph: the barbican and the Lahori Gate rising
   // behind it, from the open ground to the west.
-  return { group: g, focus: f, view: [0.07, 0.06, 1], zoom: 0.52, target: [0, 14, 30], batch: true };
+  return { parts: NAMES, group: g, focus: f, view: [0.07, 0.06, 1], zoom: 0.52, target: [0, 14, 30], batch: true };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'Lahori Gate', note: 'The main gate, on the west; the national flag is raised here each Independence Day.' },
+  { key: 'barbican', kind: 'barbican', name: 'Barbican', note: 'The walled court before the Lahori Gate, added by Aurangzeb, so that the gate is entered round a corner.' },
+];

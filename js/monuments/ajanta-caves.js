@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, hemi, lathe, inst, unitBox, unitCyl, archWall, barrelVault, surface, curvedBand } from '../helpers.js';
 import { addDetails } from '../details/ajanta-caves.js';
 import { heightField, terrainMaterial, rough, smooth } from '../parts/terrain.js';
@@ -188,7 +189,7 @@ export function buildAjanta() {
     } else caves.push([x + ux * 0.2, y, z + uz * 0.2, 8, 5, 1, ry]);
     const cols = hall ? (hall[0] === 'vihara' ? [-3, -1, 1, 3] : []) : caveFront(i).cols || [];
     for (const c of cols) porch.push([x + ux * 1.4 + Math.cos(ry) * c, y, z + uz * 1.4 - Math.sin(ry) * c, 0.8, 5, 0.8]);
-    f.add(at(box(10, 0.8, 4, ROCK_LIGHT), x + ux * 2, y - 0.8, z + uz * 2).rotateY(ry));
+    f.add(part('facade', at(box(10, 0.8, 4, ROCK_LIGHT), x + ux * 2, y - 0.8, z + uz * 2).rotateY(ry)));
   }
   f.add(inst(unitBox(), caves, DARK), inst(unitCyl(8), porch, ROCK_LIGHT));
   addDetails(f, g);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, archPanel, hemi, chhatri, sheet, surface } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
 import { wallWithGaps } from '../parts/temples.js';
@@ -60,7 +61,7 @@ export function buildGoldenTemple() {
     }
   }
   // The Darshani Deori: a passage through the gateway, its silver doors standing open
-  f.add(at(fortGate(16, 9, 14, 4.2, 7, { m: W, trim: G, crest: false, spikes: false, leafM: SILVER }), -86, 0.8, 0).rotateY(-Math.PI / 2), box(12.5, 3.5, 14.5, G, -86, 9.8, 0));
+  f.add(part('gateway', at(fortGate(16, 9, 14, 4.2, 7, { m: W, trim: G, crest: false, spikes: false, leafM: SILVER }), -86, 0.8, 0).rotateY(-Math.PI / 2), box(12.5, 3.5, 14.5, G, -86, 9.8, 0)));
   for (const z of [-5, 5]) f.add(at(chhatri(1.4, 4.4, G), -86, 13.3, z));
   // The Har ki Pauri: steps down from the back of the temple's platform into the water.
   f.add(at(steps(6, b, 6, W, 0.42), 10, 0, 0).rotateY(Math.PI / 2));

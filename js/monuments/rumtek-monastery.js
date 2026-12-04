@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, lathe, at, hipRoof, tibetanBlock, TIBETAN, inst, unitBox } from '../helpers.js';
 import { tibetanPortico } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -40,7 +41,7 @@ export function buildRumtek() {
   }
   f.add(inst(unitBox(), frames, mat('#2a2220', 0.8)), inst(unitBox(), wins, M.recess), inst(unitBox(), doors, mat('#9a2b22', 0.7)), inst(unitBox(), bands, TIBETAN.maroon));
   // The main shrine hall: four storeys under a gilded roof with its golden finial
-  f.add(at(tibetanBlock(28, 14, 22, 3), 0, 0, -12), box(18, 5, 14, TIBETAN.white, 0, 14, -14), box(18.4, 0.8, 14.4, TIBETAN.maroon, 0, 18.2, -14));
+  f.add(part('hall', at(tibetanBlock(28, 14, 22, 3), 0, 0, -12), box(18, 5, 14, TIBETAN.white, 0, 14, -14), box(18.4, 0.8, 14.4, TIBETAN.maroon, 0, 18.2, -14)));
   // The gilded roof that marks Rumtek from across the valley: a broad lower roof, a clerestory, and
   // an upper roof, crowned by the golden gyaltsen (a bell-shaped victory banner) and a finial.
   f.add(at(hipRoof(23, 19, 3.4, GILT), 0, 19, -14), box(10, 2.6, 8, TIBETAN.white, 0, 22.2, -14), box(10.4, 0.5, 8.4, TIBETAN.maroon, 0, 24.6, -14));

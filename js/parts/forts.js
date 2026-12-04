@@ -242,3 +242,34 @@ rampart = auto(rampart, 'rampart', { keep: true });
 bastionCrowns = auto(bastionCrowns, 'bastion');
 towerDetail = auto(towerDetail, 'bastion');
 slitRow = auto(slitRow, 'loophole');
+
+/* ---------- parts named by the Anatomy view ---------- */
+
+// A barbican: the walled court thrown forward of a gate, w wide, d deep and h high, a round tower
+// at each front corner and the way in through one side, so the approach has to turn. Its open
+// back (z = 0) stands against the fort wall; its front faces +z.
+export function barbican(w, d, h, m, trim = m) {
+  const g = new THREE.Group(), t = Math.max(1.6, h * 0.22), gw = Math.min(d * 0.4, 5);
+  g.add(box(w, h, t, m, 0, 0, d - t / 2), at(merlons(w - 2, 0.7, 1, 0.35, trim), 0, h, d - 0.3));
+  // The side walls: the right-hand one parted for the gate.
+  g.add(box(t, h, d - t, m, -w / 2 + t / 2, 0, (d - t) / 2));
+  const side = (d - t - gw) / 2;
+  for (const s of [-1, 1]) g.add(box(t, h, side, m, w / 2 - t / 2, 0, (d - t) / 2 + s * (gw / 2 + side / 2)));
+  g.add(box(t, h * 0.3, gw, m, w / 2 - t / 2, h * 0.7, (d - t) / 2));
+  for (const s of [-1, 1]) g.add(cyl(t * 1.3, t * 1.45, h + 1.6, m, s * (w / 2 - t / 2), 0, d - t / 2, 16), cyl(t * 1.4, t * 1.4, 0.4, trim, s * (w / 2 - t / 2), h + 1.2, d - t / 2, 16));
+  return g;
+}
+
+// A moat round a rectangle w × d: a ditch `width` across filled with water, between stone kerbs.
+// Centred on the origin, the water a little above y = 0.
+export function moat(w, d, width, m, waterM = M.water) {
+  const g = new THREE.Group(), W = w + 2 * width, D = d + 2 * width;
+  for (const s of [-1, 1]) {
+    g.add(box(W, 0.3, width, waterM, 0, 0, s * (d / 2 + width / 2)), box(width, 0.3, d, waterM, s * (w / 2 + width / 2), 0, 0));
+    g.add(box(W + 1.2, 0.5, 0.6, m, 0, 0, s * (D / 2 + 0.3)), box(0.6, 0.5, D, m, s * (W / 2 + 0.3), 0, 0));
+    g.add(box(w + 0.6, 0.5, 0.6, m, 0, 0, s * (d / 2 - 0.3)), box(0.6, 0.5, d - 0.6, m, s * (w / 2 - 0.3), 0, 0));
+  }
+  return g;
+}
+barbican = auto(barbican, 'barbican', { keep: true });
+moat = auto(moat, 'moat');

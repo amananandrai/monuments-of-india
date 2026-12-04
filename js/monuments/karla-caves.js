@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, at, lathe, archWall, barrelVault, surface, photo, hemi, doubleSided } from '../helpers.js';
 import { lionCapital } from '../parts/animals.js';
 import { heightField, fbm, smooth, ridged } from '../parts/terrain.js';
@@ -51,8 +52,8 @@ export function buildKarlaCaves() {
   f.add(rock);
   // The screen wall at the back of the porch: three doorways below, the great window above.
   const sz = -vd - 0.5, sc = new THREE.Group();
-  sc.add(box(vw, 0.4, vd, ROCK_LIGHT, 0, 0, -vd / 2));
-  for (const [x0, x1] of [[-vw / 2, -5.8], [-4.2, -1.3], [1.3, 4.2], [5.8, vw / 2]]) sc.add(box(x1 - x0, 6.4, 1, ROCK_LIGHT, (x0 + x1) / 2, 0, sz));
+  sc.add(part('portico', box(vw, 0.4, vd, ROCK_LIGHT, 0, 0, -vd / 2)));
+  for (const [x0, x1] of [[-vw / 2, -5.8], [-4.2, -1.3], [1.3, 4.2], [5.8, vw / 2]]) sc.add(part('portico', box(x1 - x0, 6.4, 1, ROCK_LIGHT, (x0 + x1) / 2, 0, sz)));
   for (const [x, w] of [[0, 2.6], [-5, 1.6], [5, 1.6]]) sc.add(box(w, 6.4 - (x ? 3.6 : 4.4), 1, ROCK_LIGHT, x, x ? 3.6 : 4.4, sz));
   // A gallery ledge over the doors, then the window: a horseshoe 10 m wide whose crown meets the vault.
   sc.add(box(vw, 0.6, 1.8, ROCK_LIGHT, 0, 6.4, sz + 0.4));
@@ -76,7 +77,7 @@ export function buildKarlaCaves() {
   // The hall: floor, the nave's two rows of pillars and the seven piers of the apse, the ribbed
   // vault and the half-dome over the stupa, the aisles' flat roofs.
   const hall = new THREE.Group(), n = 15, ph = 8.4, zc = z0 - 2.2 - (n - 1) * 2 - 0.75, nave = [], plain = [];
-  hall.add(box(hw, 0.2, hl, ROCK_LIGHT, 0, 0, z0 - hl / 2));
+  hall.add(part('hall', box(hw, 0.2, hl, ROCK_LIGHT, 0, 0, z0 - hl / 2)));
   for (const s of [-1, 1]) for (let k = 0; k < n; k++) (k < 2 ? plain : nave).push([s * 4.4, z0 - 2.2 - k * 2, s]);
   // The four under the entrance gallery are plainer, without the animals.
   for (const [x, z] of plain) hall.add(box(1.1, 0.5, 1.1, ROCK_LIGHT, x, 0.2, z), cyl(0.42, 0.45, ph - 1.3, ROCK_LIGHT, x, 0.7, z, 8), box(1.2, 0.8, 1.2, ROCK_LIGHT, x, ph - 0.6, z));
@@ -90,8 +91,8 @@ export function buildKarlaCaves() {
   // The stupa: a drum of two storeys, each ringed with a railing, the dome, the harmika spreading
   // in steps, and the wooden umbrella on its shaft.
   const st = zc - 0.4;
-  hall.add(cyl(2.55, 2.6, 1.5, ROCK_LIGHT, 0, 0.2, st, 24), cyl(2.64, 2.64, 0.45, frieze(ROCK_LIGHT), 0, 1.25, st, 24), cyl(2.3, 2.3, 1.4, ROCK_LIGHT, 0, 1.7, st, 24), cyl(2.38, 2.38, 0.45, frieze(ROCK_LIGHT), 0, 2.65, st, 24), at(hemi(2.2, ROCK_LIGHT, 24), 0, 3.1, st));
-  hall.add(box(1, 0.7, 1, ROCK_LIGHT, 0, 5.2, st), box(1.3, 0.2, 1.3, ROCK_LIGHT, 0, 5.9, st), box(1.6, 0.2, 1.6, ROCK_LIGHT, 0, 6.1, st), box(1.9, 0.2, 1.9, ROCK_LIGHT, 0, 6.3, st));
+  hall.add(part('stupa', cyl(2.55, 2.6, 1.5, ROCK_LIGHT, 0, 0.2, st, 24), cyl(2.64, 2.64, 0.45, frieze(ROCK_LIGHT), 0, 1.25, st, 24), cyl(2.3, 2.3, 1.4, ROCK_LIGHT, 0, 1.7, st, 24), cyl(2.38, 2.38, 0.45, frieze(ROCK_LIGHT), 0, 2.65, st, 24), at(hemi(2.2, ROCK_LIGHT, 24), 0, 3.1, st)));
+  hall.add(part('stupa', box(1, 0.7, 1, ROCK_LIGHT, 0, 5.2, st), box(1.3, 0.2, 1.3, ROCK_LIGHT, 0, 5.9, st), box(1.6, 0.2, 1.6, ROCK_LIGHT, 0, 6.1, st), box(1.9, 0.2, 1.9, ROCK_LIGHT, 0, 6.3, st)));
   hall.add(cyl(0.06, 0.06, 2, TEAK, 0, 6.5, st, 6), cyl(1.6, 1.4, 0.15, TEAK, 0, 8.5, st, 20));
   hall.add(box(hw - 0.2, 0.05, hl, DARK, 0, hh + 0.9, z0 - hl / 2));
   f.add(hall);

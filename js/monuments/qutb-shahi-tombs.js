@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, onFace, FACES, lathe, finial, guldasta, minaret } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { addDetails } from '../details/qutb-shahi-tombs.js';
@@ -34,7 +35,7 @@ export function buildQutbShahiTombs() {
   g.add(box(260, 0.06, 220, M.grass));
   for (const [x, z, s] of [[0, 0, 1.3], [-60, -20, 1], [56, -24, 1.05], [-40, 50, 0.85], [40, 54, 0.9], [-90, 40, 0.7], [90, 20, 0.75]]) f.add(at(tomb(s), x, 0, z));
   // The great mosque, with its two minarets
-  f.add(box(40, 12, 13, PLASTER, 0, 0, -70.5));
+  f.add(part('mosque', box(40, 12, 13, PLASTER, 0, 0, -70.5)));
   f.add(at(arcadeSkin(40, 12, cellRow(7, 5.4, 0.4, 3.6, 8).map((c) => [...c, c[0] === 0 ? 'door' : 'room']), 1, PLASTER), 0, 0, -64));
   for (const x of [-20, 20]) f.add(at(minaret(28, 1.6, PLASTER, { cap: 'onion' }), x, 0, -63));
   addDetails(f, g);

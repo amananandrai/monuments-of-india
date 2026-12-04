@@ -73,5 +73,14 @@ export function buildBrihadeeswara() {
   g.add(at(gopuram(24, 13, 26, 3, 3, STONE), 0, 0, 120), at(gopuram(30, 16, 36, 5, 4, STONE), 0, 0, 168));
   addDetails(g, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, view: [1.0, 0.42, 1.0], zoom: 0.65 };
+  return { parts: NAMES, group: g, view: [1.0, 0.42, 1.0], zoom: 0.65 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'vimana', kind: 'vimana', name: 'Sri Vimana', note: 'Thirteen diminishing storeys over the sanctum, about 66 m to the top.' },
+  { key: 'sikhara', kind: 'sikhara', name: 'Crowning dome', note: 'The eight-sided dome at the top, on a granite block estimated at 80 tonnes.' },
+  { key: 'nandi', kind: 'nandi', name: 'Nandi Mandapa', note: 'The pavilion sheltering the great monolithic Nandi, which faces the shrine.' },
+  { key: 'gopuram', kind: 'gopuram', name: 'Keralantakan and Rajarajan gopurams', note: 'Two gateways on the east: the outer of five storeys, the inner of three.' },
+];

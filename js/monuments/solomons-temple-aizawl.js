@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, at, photo, onFace, FACES, unitSpire } from '../helpers.js';
 import { mergeByMaterial, gableRoof, arcadeScreen } from '../parts/components.js';
 import { classicalDoor } from '../parts/colonial.js';
@@ -58,18 +59,18 @@ export function buildSolomonsTempleAizawl() {
   g.add(f);
   const { H, E, G, PD, VH, P, PW, S1, S2, SP, T, TH, TS } = S, d = new THREE.Group(), W = H + 2 * PD;
   // The podium, the hall, and its two roofs crossing: marble gables under grey slopes.
-  d.add(box(W + 8, P, W + 8, SHADE, 0, 0, 0), box(W + 8.4, 0.2, W + 8.4, MARBLE, 0, P - 0.2, 0));
-  d.add(box(H, E, H, MARBLE, 0, P, 0));
+  d.add(part('plinth', box(W + 8, P, W + 8, SHADE, 0, 0, 0), box(W + 8.4, 0.2, W + 8.4, MARBLE, 0, P - 0.2, 0)));
+  d.add(part('hall', box(H, E, H, MARBLE, 0, P, 0)));
   for (const axis of ['z', 'x']) {
     d.add(at(gableRoof(H, H, G, MARBLE, { axis }), 0, P + E, 0), at(gableRoof(H + 0.9, H - 0.5, G + 0.14, SHADE, { axis }), 0, P + E, 0));
   }
   // The verandah: a flat roof on square marble piers, twelve bays to a side.
-  d.add(box(W, 0.6, W, MARBLE, 0, P + VH, 0), box(W + 0.5, 0.22, W + 0.5, SHADE, 0, P + VH + 0.6, 0));
+  d.add(part('colonnade', box(W, 0.6, W, MARBLE, 0, P + VH, 0), box(W + 0.5, 0.22, W + 0.5, SHADE, 0, P + VH + 0.6, 0)));
   const ord = { m: MARBLE, trim: SHADE, fill: 'glass', top: null, depth: 0.25 };
   const rake = Math.hypot(H / 2, G), slope = Math.atan(G / (H / 2));
   for (const a of FACES) {
     const p = new THREE.Group();
-    for (let k = 3; k <= 9; k++) if (Math.abs(k - 6) > 1) p.add(box(0.9, VH, 0.9, MARBLE, -W / 2 + 0.6 + k * (W - 1.2) / 12, P, W / 2 - 0.6));
+    for (let k = 3; k <= 9; k++) if (Math.abs(k - 6) > 1) p.add(part('colonnade', box(0.9, VH, 0.9, MARBLE, -W / 2 + 0.6 + k * (W - 1.2) / 12, P, W / 2 - 0.6)));
     // The raking cornices of the gable, and the belt at the eaves.
     for (const s of [-1, 1]) {
       const o = at(box(rake + 0.5, 0.45, 0.8, MARBLE), s * H / 4, P + E + G / 2 - 0.1, H / 2 + 0.05);
@@ -85,8 +86,8 @@ export function buildSolomonsTempleAizawl() {
     for (const s of [-1, 1]) p.add(box(0.8, S1 - 0.4, 0.3, MARBLE, s * (PW / 2 - 0.4), P, pz + 2.6), box(0.6, S2 - S1 - 0.35, 0.25, MARBLE, s * (PW / 2 - 1.7), P + S1, pz + 2.1));
     p.add(pyramid(PW - 2.8, 4, SP, MARBLE, 0, P + S2, pz));
     // The porch before the doors: a higher flat roof on piers, stepping out beyond the verandah.
-    p.add(box(14, 0.7, 6.4, MARBLE, 0, P + VH + 0.5, W / 2 + 2.2), box(14.5, 0.22, 6.9, SHADE, 0, P + VH + 1.2, W / 2 + 2.2));
-    for (const x of [-6.3, -2.1, 2.1, 6.3]) p.add(box(1, VH + 0.5, 1, MARBLE, x, P, W / 2 + 4.7), box(1.3, 0.5, 1.3, SHADE, x, P, W / 2 + 4.7));
+    p.add(part('portico', box(14, 0.7, 6.4, MARBLE, 0, P + VH + 0.5, W / 2 + 2.2), box(14.5, 0.22, 6.9, SHADE, 0, P + VH + 1.2, W / 2 + 2.2)));
+    for (const x of [-6.3, -2.1, 2.1, 6.3]) p.add(part('portico', box(1, VH + 0.5, 1, MARBLE, x, P, W / 2 + 4.7), box(1.3, 0.5, 1.3, SHADE, x, P, W / 2 + 4.7)));
     for (const s of [-1, 1]) p.add(box(1, VH + 0.5, 1, MARBLE, s * 6.3, P, W / 2 - 0.4));
     p.add(at(steps(13, P, 4, MARBLE, 0.45), 0, 0, W / 2 + 5.4));
     // Three arched doors, and four windows either side of them, in the wall behind the verandah.
@@ -100,9 +101,9 @@ export function buildSolomonsTempleAizawl() {
   const tier = (TH - VH - 0.6) / 2, screen = arcadeScreen(T - 2.4, tier, 3, 1.75, 2.75, 0.6, MARBLE, { pointed: false, sill: 0.35 });
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const t = new THREE.Group();
-    for (const cx of [-1, 1]) for (const cz of [-1, 1]) t.add(box(1.3, TH, 1.3, MARBLE, cx * (T / 2 - 0.6), P, cz * (T / 2 - 0.6)));
+    for (const cx of [-1, 1]) for (const cz of [-1, 1]) t.add(part('tower', box(1.3, TH, 1.3, MARBLE, cx * (T / 2 - 0.6), P, cz * (T / 2 - 0.6))));
     for (const a of FACES) {
-      for (const s of [-1, 1]) t.add(onFace(box(0.9, VH, 0.9, MARBLE, 0, P, 0), a, T / 2 - 0.55, s * 1.6));
+      for (const s of [-1, 1]) t.add(part('tower', onFace(box(0.9, VH, 0.9, MARBLE, 0, P, 0), a, T / 2 - 0.55, s * 1.6)));
       for (const k of [0, 1]) t.add(onFace(at(screen.clone(), 0, P + VH + 0.6 + k * tier, 0), a, T / 2 - 0.4));
     }
     for (const y of [VH + 0.6 + tier - 0.2, TH - 0.3]) t.add(box(T - 0.4, 0.3, T - 0.4, MARBLE, 0, P + y, 0));

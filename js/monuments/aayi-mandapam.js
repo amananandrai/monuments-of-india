@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, at, onFace, FACES, hemi, archWall, planPrism, ribbed, lathe, surface, group } from '../helpers.js';
 import { pediment } from '../parts/colonial.js';
 import { detail } from '../detail.js';
@@ -45,14 +46,14 @@ export function buildAayiMandapam() {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const q = [[G, in_], [in_, in_], [in_, G], [e + 0.3, G], [e + 0.3, a + 0.3], [c + 0.3, a + 0.3], [c + 0.3, c + 0.3], [a + 0.3, c + 0.3], [a + 0.3, e + 0.3], [G, e + 0.3]].map(([x, z]) => [sx * x, sz * z]);
     if (sx * sz < 0) q.reverse();
-    f.add(planPrism(q, 0, P, WHITE));
+    f.add(part('plinth', planPrism(q, 0, P, WHITE)));
   }
   // The porticoes: two pairs of columns before pilasters on the wall, and the entablature block
   // they carry.
   for (const ang of FACES) {
     const face = new THREE.Group();
-    for (const s of [-1, 1]) for (const dx of [1.6, 2.55]) face.add(at(doric(0.4, CH, WHITE), s * dx, P, PJ - 0.5), box(0.74, CH, 0.14, WHITE, s * dx, P, 0.07));
-    face.add(box(PW, K - E, PJ, WHITE, 0, E, PJ / 2));
+    for (const s of [-1, 1]) for (const dx of [1.6, 2.55]) face.add(part('portico', at(doric(0.4, CH, WHITE), s * dx, P, PJ - 0.5), box(0.74, CH, 0.14, WHITE, s * dx, P, 0.07)));
+    face.add(part('portico', box(PW, K - E, PJ, WHITE, 0, E, PJ / 2)));
     f.add(onFace(face, ang, c));
   }
   // The cornice round the cross, its soffit stained by the monsoon, and the attic above it with

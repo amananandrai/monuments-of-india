@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, photo, onFace, FACES } from '../helpers.js';
 import { mergeByMaterial, gableRoof } from '../parts/components.js';
 import { classicalDoor, balustrade, pediment } from '../parts/colonial.js';
@@ -32,17 +33,17 @@ export function buildImmaculateConceptionPanaji() {
   g.add(f);
   const { H0, FZ, FW, TW, TH, NW, NH, LEN, STEP, LEVELS } = S, d = new THREE.Group(), c = new THREE.Group();
   // The terrace the church stands on: laterite retaining walls, plastered white across the front.
-  d.add(box(FW + 16, H0, LEN + 20, WHITE, 0, 0, FZ - LEN / 2 - 2), box(FW + 16.4, 0.6, LEN + 20.4, LAT, 0, 0, FZ - LEN / 2 - 2));
+  d.add(part('terrace', box(FW + 16, H0, LEN + 20, WHITE, 0, 0, FZ - LEN / 2 - 2), box(FW + 16.4, 0.6, LEN + 20.4, LAT, 0, 0, FZ - LEN / 2 - 2)));
   d.add(box(FW + 16, 0.3, 7.1, M.path, 0, H0, FZ + 4.45));
   // The nave and its tiled roof, the sacristy behind, and the side chapels.
-  c.add(box(NW, NH, LEN, WHITE, 0, 0, FZ - 1 - LEN / 2), at(gableRoof(NW + 1.2, LEN, 5.2, TILE), 0, NH, FZ - 1 - LEN / 2));
-  for (const s of [-1, 1]) c.add(box(4, 8, LEN - 12, WHITE, s * (NW / 2 + 2), 0, FZ - 8 - (LEN - 12) / 2), at(gableRoof(4.6, LEN - 11.4, 1.6, TILE), s * (NW / 2 + 2), 8, FZ - 8 - (LEN - 12) / 2));
+  c.add(part('nave', box(NW, NH, LEN, WHITE, 0, 0, FZ - 1 - LEN / 2), at(gableRoof(NW + 1.2, LEN, 5.2, TILE), 0, NH, FZ - 1 - LEN / 2)));
+  for (const s of [-1, 1]) c.add(part('nave', box(4, 8, LEN - 12, WHITE, s * (NW / 2 + 2), 0, FZ - 8 - (LEN - 12) / 2), at(gableRoof(4.6, LEN - 11.4, 1.6, TILE), s * (NW / 2 + 2), 8, FZ - 8 - (LEN - 12) / 2)));
   c.add(box(10, 9, 8, WHITE, 0, 0, FZ - LEN - 4), at(gableRoof(10.8, 8.6, 3, TILE), 0, 9, FZ - LEN - 4));
   // The façade, set a little forward of the nave: three storeys of white between pilastered
   // towers, cornices across the whole width at each floor.
   const zf = FZ + 0.9;
-  c.add(box(FW - 2 * TW, 14.2, 1.8, WHITE, 0, 0, FZ));
-  for (const s of [-1, 1]) c.add(box(TW, TH, TW, WHITE, s * (FW / 2 - TW / 2), 0, FZ - TW / 2 + 0.9));
+  c.add(part('facade', box(FW - 2 * TW, 14.2, 1.8, WHITE, 0, 0, FZ)));
+  for (const s of [-1, 1]) c.add(part('facade', box(TW, TH, TW, WHITE, s * (FW / 2 - TW / 2), 0, FZ - TW / 2 + 0.9)));
   for (const y of [7.2, 14.2]) c.add(box(FW + 0.6, 0.55, 2.6, TRIM, 0, y - 0.55, FZ), box(FW + 0.6, 0.55, TW + 0.6, TRIM, 0, y - 0.55, FZ - TW / 2 + 0.9));
   for (const s of [-1, 1]) c.add(box(TW + 0.6, 0.55, TW + 0.6, TRIM, s * (FW / 2 - TW / 2), TH - 0.55, FZ - TW / 2 + 0.9));
   for (const x of [-FW / 2 + 0.3, -FW / 2 + TW - 0.3, FW / 2 - TW + 0.3, FW / 2 - 0.3]) c.add(box(0.7, TH - 0.6, 0.3, TRIM, x, 0, zf + 0.12));
@@ -65,8 +66,8 @@ export function buildImmaculateConceptionPanaji() {
     for (const a of FACES) c.add(at(onFace(classicalDoor(1.8, 3.6, { ...op, fill: 'room', top: null, depth: 0.3 }), a, TW / 2), x + Math.sin(a) * TW / 2, 15.4, tz + Math.cos(a) * TW / 2));
     // The towers end flat: a balustrade round the top between four corner pinnacles (no domes).
     for (const a of FACES) c.add(at(onFace(balustrade(TW - 1, 1, TRIM), a, 0), x + Math.sin(a) * (TW / 2 - 0.3), TH, tz + Math.cos(a) * (TW / 2 - 0.3)));
-    for (const cx of [-1, 1]) for (const cz of [-1, 1]) c.add(box(0.75, 1.1, 0.75, WHITE, x + cx * (TW / 2 - 0.3), TH, tz + cz * (TW / 2 - 0.3)), at(pinnacle(1.5, TRIM), x + cx * (TW / 2 - 0.3), TH + 1.1, tz + cz * (TW / 2 - 0.3)));
-    c.add(box(TW - 0.6, 0.12, TW - 0.6, TILE, x, TH, tz));
+    for (const cx of [-1, 1]) for (const cz of [-1, 1]) c.add(part('tower', box(0.75, 1.1, 0.75, WHITE, x + cx * (TW / 2 - 0.3), TH, tz + cz * (TW / 2 - 0.3)), at(pinnacle(1.5, TRIM), x + cx * (TW / 2 - 0.3), TH + 1.1, tz + cz * (TW / 2 - 0.3))));
+    c.add(part('tower', box(TW - 0.6, 0.12, TW - 0.6, TILE, x, TH, tz)));
   }
   // A bell hangs in the front arch of the left tower.
   c.add(at(mesh(bellGeo, BRONZE), -FW / 2 + TW / 2, 16.6, zf - 0.5), box(1.8, 0.14, 0.14, M.wood, -FW / 2 + TW / 2, 17.7, zf - 0.5));
@@ -79,8 +80,8 @@ export function buildImmaculateConceptionPanaji() {
   for (const s of [-1, 1]) {
     const v = at(mesh(new THREE.ExtrudeGeometry(scroll, { depth: 1, bevelEnabled: false, curveSegments: 10 }), WHITE), s * AW / 2, 14.2, FZ + (s > 0 ? -0.5 : 0.5));
     v.rotation.y = s > 0 ? 0 : Math.PI;
-    c.add(v, at(cyl(0.62, 0.62, 1.1, TRIM, 0, 0, 0, 16).rotateX(Math.PI / 2), s * (AW / 2 + 1.1), 14.2 + 0.75, FZ));
-    c.add(box(0.6, 6.25, 0.25, TRIM, s * (AW / 2 - 0.3), 14.2, zf + 0.1), box(0.5, 5.2, 0.22, TRIM, s * 2.25, TH, zf + 0.1));
+    c.add(part('tower', v, at(cyl(0.62, 0.62, 1.1, TRIM, 0, 0, 0, 16).rotateX(Math.PI / 2), s * (AW / 2 + 1.1), 14.2 + 0.75, FZ)));
+    c.add(part('tower', box(0.6, 6.25, 0.25, TRIM, s * (AW / 2 - 0.3), 14.2, zf + 0.1), box(0.5, 5.2, 0.22, TRIM, s * 2.25, TH, zf + 0.1)));
   }
   c.add(box(AW, TH - 14.2, 1.8, WHITE, 0, 14.2, FZ), box(AW + 0.6, 0.5, 2.5, TRIM, 0, TH - 0.5, FZ));
   c.add(at(classicalDoor(1.1, 2.2, { ...op, fill: 'glass', top: 'cornice', depth: 0.22 }), 0, 17, zf), box(1.8, 0.7, 0.08, TRIM, 0, 15.6, zf + 0.04));

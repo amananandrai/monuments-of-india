@@ -25,6 +25,10 @@ js/
   coplanar.js              gives faces that share a plane a depth offset, so they don't flicker
   landscape.js             fades a site's ground into the open land; runs seas to the horizon
   framing.js               the box the home view frames
+  views.js                 camera views: elevations, plan, close-ups, and the flights between them
+  anatomy.js               a monument's named components: tagging, numbering, picking
+  anatomy-ui.js            the Anatomy view: tints, labels on the model, the panel
+  glossary.js              the kinds of component: term, local word, definition, colour
   batch.js                 merges a model of very many parts into a few draw calls
   warmup.js                meshes the slowest statues while the map sits idle
   parts/                   the shared kit, one file per family
@@ -105,12 +109,16 @@ One object in `MONUMENTS` in `js/data.js`:
 3. **Detail and setting.** Write `js/details/<id>.js`, exporting `addDetails(f, g)`: the finer
    architecture on `f`, the trees, town and water on `g`. Build from the shared parts in
    [Architecture](architecture.md) and [The setting](setting.md).
-4. **The film's list.** Add the builder's import to `js/builders.js`.
-5. **Check.** From `tools/`: `npm run check -- <id>` runs the registry, filter, height, budget and
+4. **Components.** Name the main masses as you add them, so the Anatomy view lists them:
+   `f.add(part('mandapa', box(...)))`, with a kind from `js/glossary.js` (add one if none fits).
+   Shared parts tag themselves. `node tools/check-anatomy.mjs <id>` lists what it has. Add
+   `views` for any close-up or eye-level view worth having. See [Views and Anatomy](anatomy.md).
+5. **The film's list.** Add the builder's import to `js/builders.js`.
+6. **Check.** From `tools/`: `npm run check -- <id>` runs the registry, filter, height, budget and
    flicker checks. Look at it with `node shoot-views.mjs --site <id>`.
-6. **Pictures and counts.** `node shoot-views.mjs --size 800x450 --out ../assets/views <id>` and
+7. **Pictures and counts.** `node shoot-views.mjs --size 800x450 --out ../assets/views <id>` and
    `node update-gallery.mjs` (the workflow does both on a push). Update the counts in `README.md`.
-7. **Share.** If you wrote a helper that another monument could use, move it to `js/helpers.js` or
+8. **Share.** If you wrote a helper that another monument could use, move it to `js/helpers.js` or
    the right file in `js/parts/`, add a row to [Architecture](architecture.md) and an entry to
    `PARTS` in `tools/shoot-components.mjs`, and run that for its picture.
 

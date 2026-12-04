@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, at, photo, finial, surface, FACES } from '../helpers.js';
 import { mergeByMaterial, gableRoof, railing, clockFace, louvredShutter } from '../parts/components.js';
 import { gothicDoor, gothicWindow, gothicTurret, oculus } from '../parts/colonial.js';
@@ -82,8 +83,8 @@ export function buildStPaulsCathedralKolkata() {
   const { FZ, LEN, NW, WH, CZ, TW, TD, VD, T, TH, TT, BAYS } = S, BZ = FZ - LEN, WZ = FZ - VD, hz = (BZ + WZ) / 2, hl = WZ - BZ;
   const ez = CZ - TD / 2, bl = (ez - BZ) / BAYS, wz = CZ + TD / 2, tr = new THREE.Group();
   // The hall and the transept, each under a low slate roof behind its parapet.
-  tr.add(box(NW, WH, hl, WALL, 0, 0, hz), at(gableRoof(NW - 1.2, hl - 1, 3.4, SLATE), 0, WH - 0.2, hz));
-  tr.add(box(TW, WH, TD, WALL, 0, 0, CZ), at(gableRoof(TD - 1.2, TW - 1.2, 4.6, SLATE, { axis: 'x' }), 0, WH - 0.2, CZ));
+  tr.add(part('nave', box(NW, WH, hl, WALL, 0, 0, hz), at(gableRoof(NW - 1.2, hl - 1, 3.4, SLATE), 0, WH - 0.2, hz)));
+  tr.add(part('nave', box(TW, WH, TD, WALL, 0, 0, CZ), at(gableRoof(TD - 1.2, TW - 1.2, 4.6, SLATE, { axis: 'x' }), 0, WH - 0.2, CZ)));
   const side = (o, s, z) => { o.position.set(s * (o.userData.x ?? NW / 2), o.position.y, z); o.rotation.y = s * Math.PI / 2; tr.add(o); };
   for (const s of [-1, 1]) {
     // Eight bays east of the transept and one west of it: a buttress with a pinnacle between each
@@ -100,9 +101,9 @@ export function buildStPaulsCathedralKolkata() {
     side(Object.assign(at(ogeeHood(2.8, 6.6, 0.35), 0, 4.4, 0), { userData: X }), s, CZ);
     side(Object.assign(gothicDoor(1.8, 3.2, { m: WALL, trim: TRIM, orders: 2, gable: false, pinnacles: false, stepsDown: 0 }), { userData: X }), s, CZ);
     for (const e of [-1.5, -0.5, 0.5, 1.5]) side(Object.assign(buttress(WH, Math.abs(e) > 1 ? 5.4 : 4), { userData: X }), s, CZ + e * 6.2 + Math.sign(e) * (Math.abs(e) > 1 ? 0.1 : 0));
-    tr.add(at(gableRoof(TD, 0.8, gh, WALL, { axis: 'x' }), s * (TW / 2 - 0.4), WH, CZ), box(0.9, 0.3, TD + 0.3, TRIM, s * (TW / 2 - 0.35), WH - 0.1, CZ));
+    tr.add(part('transept', at(gableRoof(TD, 0.8, gh, WALL, { axis: 'x' }), s * (TW / 2 - 0.4), WH, CZ), box(0.9, 0.3, TD + 0.3, TRIM, s * (TW / 2 - 0.35), WH - 0.1, CZ)));
     tr.add(at(oculus(1.7, { m: WALL, trim: TRIM, depth: 0.3 }), s * TW / 2, WH + 0.5, CZ).rotateY(s * Math.PI / 2));
-    for (let t = 0.06; t < 0.97; t += 0.075) for (const e of [-1, 1]) tr.add(box(0.5, 0.75, 0.7, WALL, s * (TW / 2 - 0.4), WH + gh * t - 0.1, CZ + e * (TD / 2) * (1 - t)));
+    for (let t = 0.06; t < 0.97; t += 0.075) for (const e of [-1, 1]) tr.add(part('transept', box(0.5, 0.75, 0.7, WALL, s * (TW / 2 - 0.4), WH + gh * t - 0.1, CZ + e * (TD / 2) * (1 - t))));
     tr.add(at(gothicPinnacle(3, WALL), s * (TW / 2 - 0.4), WH + gh - 0.2, CZ));
     // The transept's short returns.
     for (const z of [ez, wz]) tr.add(at(battlement((TW - NW) / 2), s * (NW / 2 + (TW - NW) / 4), WH + 0.2, z));
@@ -129,8 +130,8 @@ export function buildStPaulsCathedralKolkata() {
   // corner turrets, a stage of two-light windows above the roofs and a taller stage of paired
   // lancets with a clock face between them on every side, a battlemented parapet, the turrets
   // carried up to crocketed pinnacles with flagstaffs, and a tall mast in the middle.
-  tr.add(box(T, TH, T, WALL, 0, 0, CZ));
-  for (const y of [WH + 2.4, 21.4, TH - 0.4]) tr.add(box(T + 0.4, 0.35, T + 0.4, TRIM, 0, y, CZ));
+  tr.add(part('tower', box(T, TH, T, WALL, 0, 0, CZ)));
+  for (const y of [WH + 2.4, 21.4, TH - 0.4]) tr.add(part('tower', box(T + 0.4, 0.35, T + 0.4, TRIM, 0, y, CZ)));
   const low = gothicWindow(1.5, 3.6, { m: WALL, trim: TRIM, depth: 0.25 }), lan = gothicWindow(1.5, 7.4, { m: WALL, trim: TRIM, depth: 0.3, sill: false });
   for (const a of FACES) {
     const o = new THREE.Group();

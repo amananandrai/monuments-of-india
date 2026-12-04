@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, ring, inst, unitBox, unitCyl, surface } from '../helpers.js';
 import { addDetails } from '../details/rani-ki-vav.js';
 
@@ -35,7 +36,7 @@ export function buildRaniKiVav() {
   for (const lv of [0.3, 0.55, 0.8]) {
     const z = z0 - lv * (L - 12), floor = D * (1 - lv);
     for (const x of [-8, -3, 3, 8]) for (const dz of [-3, 3]) cols.push([x, floor, z + dz, 0.9, D - floor, 0.9]);
-    for (let y = floor + 4; y < D; y += 4) f.add(box(W, 0.8, 7, SAND, 0, y, z));
+    for (let y = floor + 4; y < D; y += 4) f.add(part('pavilion', box(W, 0.8, 7, SAND, 0, y, z)));
   }
   f.add(inst(unitCyl(10), cols, SAND));
   // The well shaft at the far end

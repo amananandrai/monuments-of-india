@@ -12,7 +12,7 @@ one is, what you pass it, and which file it lives in. A file name in a table (`h
 - [Primitives](#primitives) · [Domes](#domes) · [Kiosks and turrets](#kiosks-and-turrets) · [Pillars and columns](#pillars-and-columns)
 - [Arches, doors and windows](#arches-doors-and-windows) · [Walls, eaves and parapets](#walls-eaves-and-parapets) · [Roofs](#roofs) · [Ornament](#ornament) · [Surfaces](#surfaces)
 - By tradition: [Temples](#temples) · [Mughal and Indo-Islamic](#mughal-and-indo-islamic) · [Forts](#forts) · [Churches and colonial buildings](#churches-and-colonial-buildings) · [Tibetan monasteries](#tibetan-monasteries) · [Gurdwaras](#gurdwaras) · [Early and regional styles](#early-and-regional-styles)
-- [Stairs](#stairs) · [Sculpture](#sculpture) · [Checking a change](#checking-a-change)
+- [Parts named by the Anatomy view](#parts-named-by-the-anatomy-view) · [Stairs](#stairs) · [Sculpture](#sculpture) · [Checking a change](#checking-a-change)
 
 ## How a monument is put together
 
@@ -534,6 +534,32 @@ kind above as well; this is the index by style.
 | `M.laterite` | helpers | The red laterite of the Konkan and Malabar coasts, cut in blocks: one shared stone for Goa’s churches and fort and Kerala’s palace and mosque |
 | `piercedWall(w, h, t, holes, m)` | components | A wall pierced by great circles `[x, y, r]` and round-headed arches `['arch', x, y0, r, spring]`, as in Louis Kahn’s brick screens at IIM Ahmedabad |
 | `planSolid(outer, holes, h, topM, sideM)` | helpers | A block on any plan with holes cut through it, its top and its walls as separate meshes: the ground round a stepwell with the well cut out (Adalaj, Agrasen ki Baoli) |
+
+## Parts named by the Anatomy view
+
+Nine parts added for components that builders had been making from plain boxes. Each tags what
+it makes ([Views and Anatomy](anatomy.md)), so a monument built with one lists it by name. No
+monument uses them yet: they are for new monuments and for reworking old ones.
+
+| ![Amalaka](../img/amalaka.jpg) | ![Sukanasa](../img/sukanasa.jpg) | ![Temple tank](../img/temple-tank.jpg) |
+| :---: | :---: | :---: |
+| Amalaka | Sukanasa | Temple tank |
+| ![Barbican](../img/barbican.jpg) | ![Moat](../img/moat.jpg) | ![Baradari](../img/baradari.jpg) |
+| Barbican | Moat | Baradari |
+| ![Buttresses](../img/buttress.jpg) | ![Colonnade](../img/colonnade.jpg) | ![Clock tower stage](../img/clock-stage.jpg) |
+| Buttresses | Colonnade | Clock tower stage |
+
+| Part | File | What it is |
+| --- | --- | --- |
+| `amalaka(r, m, { ribs })` | temples | The ribbed stone disc that caps a northern spire, on a short neck |
+| `sukanasa(w, h, m, shade)` | temples | The gabled front on a spire over the vestibule: a stepped block under a great horseshoe arch |
+| `templeTank(w, d, m, { h, n, tread })` | temples | A stone-kerbed tank with flights of steps down to the water on all four sides |
+| `barbican(w, d, h, m, trim)` | forts | A walled court before a gate, a round tower at each front corner, entered through one side |
+| `moat(w, d, width, m)` | forts | A water-filled ditch between stone kerbs round a rectangle |
+| `baradari(w, h, m, trim)` | mughal | An open pavilion on a plinth, three arched bays to a side, under an eave and a parapet |
+| `buttress(h, w, m, { d })` | colonial | A pier against a wall, stepping back in three stages under sloped offsets |
+| `colonnade(len, hc, n, m, { order })` | colonial | A row of columns on a stylobate under an entablature |
+| `clockStage(w, h, m, trim)` | colonial | One stage of a clock tower: a square shaft between corner pilasters, a clock on each face |
 
 ## Stairs
 

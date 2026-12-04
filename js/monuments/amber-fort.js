@@ -91,5 +91,13 @@ export function buildAmberFort() {
   aroundRect(24, 14, 3).forEach(([x, z]) => cols.push([x + 22, 23, z - 26, 1, 6, 1]));
   f.add(part('durbar', inst(unitBox(), cols, mat('#c98a7a', 0.85)), box(26, 1, 16, M.marble, 22, 29, -26)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.35, 1.25] };
+  return { parts: NAMES, group: g, focus: f, view: [0.6, 0.35, 1.25] };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'Ganesh Pol', note: 'The painted gate into the private palaces, named for the Ganesha over its arch.' },
+  { key: 'courtyard', kind: 'courtyard', name: 'Jaleb Chowk', note: 'The first great court, where the army paraded.' },
+  { key: 'durbar', kind: 'durbar', name: 'Diwan-i-Aam', note: 'The open pillared hall of public audience.' },
+];

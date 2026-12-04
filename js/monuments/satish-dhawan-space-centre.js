@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, lathe, sheet, photo, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { track } from '../parts/transport.js';
@@ -135,9 +136,9 @@ export function buildSriharikota() {
   // The track: twin lines on a causeway level with the deck, from the pad west to the assembly
   // building, which stands on the same level: a plain tall block, its door the height of the rocket.
   const L = -VAB.x - 42;
-  g.add(box(L, DECK, 30, CONCRETE, -42 - L / 2, 0.2, 0));
+  g.add(part('hall', box(L, DECK, 30, CONCRETE, -42 - L / 2, 0.2, 0)));
   for (const z of [-7, 7]) g.add(at(track(L + 46, { ballast: false }), -19 - L / 2, DECK + 0.2, z));
-  g.add(box(VAB.w + 30, DECK, VAB.d + 40, CONCRETE, VAB.x - VAB.w / 2, 0.2, 0), box(VAB.w, VAB.h, VAB.d, WHITE, VAB.x - VAB.w / 2, DECK + 0.2, 0));
+  g.add(part('hall', box(VAB.w + 30, DECK, VAB.d + 40, CONCRETE, VAB.x - VAB.w / 2, 0.2, 0), box(VAB.w, VAB.h, VAB.d, WHITE, VAB.x - VAB.w / 2, DECK + 0.2, 0)));
   addDetails(f, g);
   return { group: g, focus: f, view: [0.32, 0.1, 1], zoom: 0.5, target: [0, 44, 0] };
 }

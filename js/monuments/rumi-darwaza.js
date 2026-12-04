@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, archWall, chhatri, guldasta, inst } from '../helpers.js';
 import { jali, archSlab, archRing } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -41,7 +42,7 @@ export function buildRumiDarwaza() {
   // Arcaded wings stepping down to either side
   for (const s of [-1, 1]) {
     // Each wing: four arched cells 1 m deep, each with a door at its back.
-    f.add(box(26, 7, 4, LIME, s * 21, 0, -0.5), box(26.4, 0.6, 5.4, LIME_DARK, s * 21, 7, 0));
+    f.add(part('wing', box(26, 7, 4, LIME, s * 21, 0, -0.5), box(26.4, 0.6, 5.4, LIME_DARK, s * 21, 7, 0)));
     const cells = [0, 1, 2, 3].map((k) => [s * (6 * k - 10), 0.4, 3.4, 5]);
     f.add(at(arcadeSkin(26, 7, cells, 1, LIME, { trim: LIME_DARK }), s * 21, 0, 1.5));
     for (const x of [s * 9, s * 34]) f.add(at(guldasta(7, 0.7, LIME), x, 7.6, 0));

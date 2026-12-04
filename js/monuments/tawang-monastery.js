@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, group, rng, inst, unitBox, hipRoof, TIBETAN } from '../helpers.js';
 import { tibetanPortico, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -69,7 +70,7 @@ export function buildTawang() {
   }
   // The Kakaling: the gate house on the spur below the compound, the way in.
   const kx = CW / 2 + 85;
-  f.add(at(hall(10, 7, 9, { floors: 2, door: 0, doorW: 3.4 }), kx, spurBase(kx, 0, 10, 9), 0).rotateY(Math.PI / 2), box(0.2, 4, 3.4, WINDOW, kx + 4.6, spurBase(kx, 0, 10, 9), 0));
+  f.add(part('gateway', at(hall(10, 7, 9, { floors: 2, door: 0, doorW: 3.4 }), kx, spurBase(kx, 0, 10, 9), 0).rotateY(Math.PI / 2), box(0.2, 4, 3.4, WINDOW, kx + 4.6, spurBase(kx, 0, 10, 9), 0)));
   f.add(inst(unitBox(), blocks, WHITE));
   f.add(inst(unitBox(), blocks.map(([x, y, z, sx, sy, sz, ry]) => [x, y + sy, z, sx + 0.2, 0.7, sz + 0.2, ry]), MAROON));
   // Windows, doors, beam ends and roofs for the houses (js/parts/tibetan.js).

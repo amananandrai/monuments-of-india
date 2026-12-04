@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, surface, box, cyl, lathe, at, archWall, barrelVault, mown } from '../helpers.js';
 import { addIndiaGateDetails, addCanopyDetails, addDetails } from '../details/india-gate.js';
 
@@ -21,7 +22,7 @@ export function buildIndiaGate() {
   f.add(at(barrelVault(4.4, 8.4, m), 0, b + 17.4, 0));
   // The cross passage through each pier, walled and vaulted so the pier reads as solid stone.
   for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) f.add(box(5.2, 10.1, 0.6, m, sx * 7.6, b, sz * 2.5));
+    for (const sz of [-1, 1]) f.add(part('pier', box(5.2, 10.1, 0.6, m, sx * 7.6, b, sz * 2.5)));
     f.add(at(barrelVault(2.2, 5.2, m), sx * 7.6, b + 9.7, 0).rotateY(Math.PI / 2));
   }
   for (const s of [-1, 1]) for (const z of [-6.15, 6.15]) f.add(box(1.4, 30, 0.4, m, s * 8.4, b, z));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, onFace, hipRoof, photo } from '../helpers.js';
 import { mergeByMaterial, windowFrame, jali, louvredShutter } from '../parts/components.js';
 import { classicalDoor } from '../parts/colonial.js';
@@ -31,8 +32,8 @@ export function buildParadesiSynagogue() {
   g.add(f);
   const { W, D, H, FZ, T, TX, TZ, TH } = P, bz = FZ - 6;
   // The plinth; the sanctuary, its cornice and its roof.
-  f.add(box(W + 1, 0.5, D + 1, TRIM, 0, 0, 0));
-  f.add(box(W, H, D, LIME, 0, 0.5, 0), box(W + 2.2, 0.14, D + 2.2, EAVE, 0, 0.5 + H - 0.1, 0));
+  f.add(part('plinth', box(W + 1, 0.5, D + 1, TRIM, 0, 0, 0)));
+  f.add(part('hall', box(W, H, D, LIME, 0, 0.5, 0), box(W + 2.2, 0.14, D + 2.2, EAVE, 0, 0.5 + H - 0.1, 0)));
   f.add(at(hipRoof(W + 2.6, D + 2.6, 3.2, TILE), 0, 0.5 + H, 0));
   // The entrance block before it: a wider, lower range of two storeys.
   f.add(box(W + 5, 5, 12, LIME, -1.5, 0.3, bz), box(W + 7, 0.14, 14, EAVE, -1.5, 5.2, bz));
@@ -40,8 +41,8 @@ export function buildParadesiSynagogue() {
   // The clock tower closing the lane: the shaft in three stages, each a hand's breadth narrower,
   // and the hip roof over the clock storey. Its dials, windows and cupola are in the detail file.
   const t = new THREE.Group();
-  t.add(box(T + 0.5, 0.25, T + 0.5, LIME, 0, 0, 0), box(T + 0.24, 3.4, T + 0.24, LIME, 0, 0, 0), box(T + 0.12, 2.4, T + 0.12, LIME, 0, 3.4, 0), box(T, TH - 5.8, T, LIME, 0, 5.8, 0));
-  t.add(box(T + 2.5, 0.16, T + 2.5, EAVE, 0, TH, 0), at(hipRoof(T + 2.8, T + 2.8, 1.9, TILE), 0, TH + 0.16, 0));
+  t.add(part('tower', box(T + 0.5, 0.25, T + 0.5, LIME, 0, 0, 0), box(T + 0.24, 3.4, T + 0.24, LIME, 0, 0, 0), box(T + 0.12, 2.4, T + 0.12, LIME, 0, 3.4, 0), box(T, TH - 5.8, T, LIME, 0, 5.8, 0)));
+  t.add(part('tower', box(T + 2.5, 0.16, T + 2.5, EAVE, 0, TH, 0), at(hipRoof(T + 2.8, T + 2.8, 1.9, TILE), 0, TH + 0.16, 0)));
   towerDress(t);
   f.add(at(mergeByMaterial(t), TX, 0, TZ));
   // Tall windows down the sanctuary's sides, in blue-grey frames under lattice transoms.

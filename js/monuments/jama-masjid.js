@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onionDome, finial, chhatri, minaret, latheStripes, ONION } from '../helpers.js';
 import { iwan, arcadeSkin } from '../parts/mughal.js';
 import { addDetails } from '../details/jama-masjid.js';
@@ -49,7 +50,7 @@ export function buildJamaMasjid() {
   f.add(cloisters(P));
   const gate = (big) => {
     const w = big ? 24 : 18, h = big ? 18 : 15, gr = new THREE.Group();
-    gr.add(box(w, h, 14, Rd), box(w + 0.4, 0.6, 14.4, Mb, 0, h - 0.6), at(iwan(w * 0.42, h * 0.75, { m: Rd, trim: Mb, shade: M.redLight, depth: 1.8, frame: w * 0.08, top: h * 0.1 }), 0, 0, 7));
+    gr.add(part('enclosure', box(w, h, 14, Rd), box(w + 0.4, 0.6, 14.4, Mb, 0, h - 0.6), at(iwan(w * 0.42, h * 0.75, { m: Rd, trim: Mb, shade: M.redLight, depth: 1.8, frame: w * 0.08, top: h * 0.1 }), 0, 0, 7)));
     for (const x of [-w / 2 + 2, w / 2 - 2]) gr.add(at(chhatri(1.8, 5.5, Rd, Mb), x, h, 5));
     gr.add(at(onionDome(3.2, Mb), 0, h, 0));
     return gr;
@@ -64,14 +65,14 @@ export function buildJamaMasjid() {
   const hz = -40;
   // Its front: the great marble iwan, and five open arches either side, 1.4 m deep.
   const cd = 1.4;
-  f.add(box(80, 14, 24 - cd, Rd, 0, P, hz - cd / 2), box(80.4, 0.6, 24.4, Mb, 0, P + 13.4, hz));
+  f.add(part('prayerhall', box(80, 14, 24 - cd, Rd, 0, P, hz - cd / 2), box(80.4, 0.6, 24.4, Mb, 0, P + 13.4, hz)));
   f.add(at(iwan(12, 17, { m: Mb, trim: Mb, shade: M.marbleShade, depth: 2.4 + cd, frame: 3, top: 3 }), 0, P, hz + 12 - cd));
   for (const s of [-1, 1]) {
     const cells = [0, 1, 2, 3, 4].map((k) => [s * (14 + k * 5.6) - s * 24.5, 0.5, 4.4, 8.5]);
     f.add(at(arcadeSkin(31, 13.4, cells, cd, Rd, { trim: Mb, fill: 'room' }), s * 24.5, P, hz + 12 - cd));
   }
   [[-18, 7], [0, 9.5], [18, 7]].forEach(([x, r]) => {
-    f.add(cyl(r * 0.92, r * 0.92, 3, Mb, x, P + 14, hz - 2, 32));
+    f.add(part('prayerhall', cyl(r * 0.92, r * 0.92, 3, Mb, x, P + 14, hz - 2, 32)));
     // Black marble inlaid in vertical stripes from the base of each dome to its apex.
     const stripes = latheStripes(ONION.map(([a, b]) => [a * r, b * r]), 20, 0.16, M.stoneDark, 2, 0.06);
     f.add(at(onionDome(r, Mb), x, P + 17, hz - 2), at(stripes, x, P + 17, hz - 2), at(finial(r * 0.6), x, P + 17 + r * 1.78, hz - 2));
@@ -79,7 +80,7 @@ export function buildJamaMasjid() {
   // The minarets are striped lengthwise with white marble over the red sandstone, one stripe on
   // each of the shaft's 16 arrises.
   for (const s of [-1, 1]) f.add(at(minaret(34, 2.2, Rd, { capM: Mb }), s * 40, P, hz + 12), at(latheStripes([[2.2, 34 * 0.04], [2.2 * 0.86, 34 * 0.8]], 16, 0.22, Mb, 1, 0.05), s * 40, P, hz + 12));
-  f.add(box(16, 0.6, 12, Mb, 0, P, 8), box(14, 0.7, 10, M.water, 0, P, 8));
+  f.add(part('minaret', box(16, 0.6, 12, Mb, 0, P, 8), box(14, 0.7, 10, M.water, 0, P, 8)));
   for (const x of [-51, 51]) f.add(at(chhatri(3, 8, Rd, Mb), x, P + 7.5, 51));
   addDetails(f, g);
   // The home view matches the best-known photograph: from above the east gate's steps, over the court to the domes.

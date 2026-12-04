@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, rng, inst, unitBox, onFace, onionDome, finial, hemi, minaret, guldasta } from '../helpers.js';
 import { iwan, arcadeSkin } from '../parts/mughal.js';
 import { addDetails } from '../details/bara-imambara.js';
@@ -56,9 +57,9 @@ export function buildBaraImambara() {
   g.add(f);
   g.add(box(240, 0.15, 230, M.grass, 0, 0, 30), box(14, 0.2, 120, M.path, 0, 0, 50));
   // The imambara: the great vaulted hall, with the Bhool Bhulaiya maze in the roof above it
-  f.add(box(90, 1.2, 34, LIME_DARK, 0, 0, -10), at(range(82, 17, 26), 0, 1.2, -10));
+  f.add(part('hall', box(90, 1.2, 34, LIME_DARK, 0, 0, -10), at(range(82, 17, 26), 0, 1.2, -10)));
   for (const x of [-41, 41]) for (const z of [-23, 3]) f.add(at(guldasta(24, 1.6, LIME), x, 1.2, z));
-  for (const x of [-22, 0, 22]) f.add(box(12, 4, 10, LIME, x, 19, -12), at(hemi(4, LIME, 20), x, 23, -12), at(finial(2.4), x, 27, -12));
+  for (const x of [-22, 0, 22]) f.add(part('hall', box(12, 4, 10, LIME, x, 19, -12), at(hemi(4, LIME, 20), x, 23, -12), at(finial(2.4), x, 27, -12)));
   // The Bhool Bhulaiya on the roof: a labyrinth of narrow passages between walls a man's height,
   // laid out (here, generated) round the three roof pavilions.
   f.add(inst(unitBox(), mazeWalls(-39, -21.5, 78, 23, 2.6, rng(29), [[-29, -15, -18, -6], [-7, 7, -18, -6], [15, 29, -18, -6]]).map(([x, z, w, d]) => [x, 19, z, w, 2.4, d]), LIME));
@@ -67,7 +68,7 @@ export function buildBaraImambara() {
   f.add(onFace(iwan(9, 12, { m: LIME, trim: LIME_DARK, shade: LIME_DARK, depth: 1.6, frame: 1.4, top: 1.6 }), 0, 67));
   // The Asfi Mosque: three domes between two minarets
   const m = new THREE.Group();
-  m.add(box(40, 3, 22, LIME_DARK), at(range(36, 13, 16), 0, 3, 0));
+  m.add(part('mosque', box(40, 3, 22, LIME_DARK), at(range(36, 13, 16), 0, 3, 0)));
   [[-11, 4.2], [0, 5.6], [11, 4.2]].forEach(([x, r]) => m.add(at(onionDome(r, LIME), x, 16.8, -1), at(finial(r * 0.8), x, 16.8 + r * 1.78, -1)));
   for (const x of [-20, 20]) m.add(at(minaret(32, 1.6, LIME, { cap: 'onion' }), x, 3, 8));
   m.rotation.y = Math.PI / 2;

@@ -83,5 +83,11 @@ export function buildKailasa() {
     f.add(at(elephant(ROCK, 1.4), x, 0, 16));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.45, 0.85, 1.05], minElevation: 0.32 };
+  return { parts: NAMES, group: g, focus: f, view: [0.45, 0.85, 1.05], minElevation: 0.32 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'pillar', kind: 'pillar', name: 'Dhvajastambhas', note: 'Two free-standing pillars in the court, cut from the same rock as the temple.' },
+];

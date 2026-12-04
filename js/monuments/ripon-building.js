@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, lathe, at, onFace, FACES, inst, unitBox, unitCyl, surface } from '../helpers.js';
 import { mergeByMaterial, windowFrame, beltCourse } from '../parts/components.js';
 import { GLASS, cutSlab, headRing, pediment } from '../parts/colonial.js';
@@ -155,8 +156,8 @@ export function buildRiponBuilding() {
   g.add(f);
   const hx = W / 2, hz = D / 2, px = hx - PW / 2 + 1, pz = hz - PW / 2 + 1, b = new THREE.Group();
   // The plinth, the core behind the verandahs and its flat roof.
-  g.add(box(W + 3, P, D + 3, TR, 0, 0, 0));
-  b.add(box(W - 2 * V, T, D - 2 * V, WH), box(W - 2, 0.3, D - 2, ROOF, 0, T + 0.02, 0));
+  g.add(part('plinth', box(W + 3, P, D + 3, TR, 0, 0, 0)));
+  b.add(part('hall', box(W - 2 * V, T, D - 2 * V, WH), box(W - 2, 0.3, D - 2, ROOF, 0, T + 0.02, 0)));
   // The verandahs between the corner pavilions and the frontispiece, and the pavilions.
   const fx0 = CW / 2, fx1 = px - PW / 2, walls = new THREE.Group();
   for (const s of [-1, 1]) {
@@ -187,8 +188,8 @@ export function buildRiponBuilding() {
   // Smaller towers behind the pediment's ends, either side of the clock tower's foot.
   const lesser = new THREE.Group();
   for (const s of [-1, 1]) {
-    lesser.add(box(4.6, 3.6, 4.6, WH, s * 10.6, T + 0.3, hz - 4), beltCourse(4.6, 4.6, T + 3.6, 0.3, 0.3, TR).translateX(s * 10.6).translateZ(hz - 4));
-    lesser.add(cyl(1.9, 2.0, 1.1, WH, s * 10.6, T + 4.2, hz - 4, 8), at(riponDome(1.9), s * 10.6, T + 5.3, hz - 4));
+    lesser.add(part('tower', box(4.6, 3.6, 4.6, WH, s * 10.6, T + 0.3, hz - 4), beltCourse(4.6, 4.6, T + 3.6, 0.3, 0.3, TR).translateX(s * 10.6).translateZ(hz - 4)));
+    lesser.add(part('tower', cyl(1.9, 2.0, 1.1, WH, s * 10.6, T + 4.2, hz - 4, 8), at(riponDome(1.9), s * 10.6, T + 5.3, hz - 4)));
   }
   b.add(lesser);
   f.add(mergeByMaterial(b));

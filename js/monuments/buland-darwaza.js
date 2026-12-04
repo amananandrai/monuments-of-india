@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, onFace, FACES, chhatri, onionDome, hemi, finial, aroundRect } from '../helpers.js';
 import { iwan, arcadeSkin } from '../parts/mughal.js';
 import { D, jali, chhajja, bracketGeo, placeAll, inlayBorder, merlons } from '../parts/components.js';
@@ -10,12 +11,12 @@ export function buildBulandDarwaza() {
   g.add(box(260, 0.2, 340, M.path, 0, 0, -50));
   // The high platform and its broad flight of steps
   const P = 13;
-  f.add(box(70, P, 30, Rd, 0, 0, -4));
-  for (let k = 0; k < 10; k++) f.add(box(48 - k * 0.8, P - k * 1.3, 3, Rl, 0, 0, 12.5 + k * 3));
+  f.add(part('plinth', box(70, P, 30, Rd, 0, 0, -4)));
+  for (let k = 0; k < 10; k++) f.add(part('plinth', box(48 - k * 0.8, P - k * 1.3, 3, Rl, 0, 0, 12.5 + k * 3)));
   // The gate: a great iwan 6 m deep under its half-dome, outlined in white marble, with the
   // doorway and a screened window at its back; flanked by angled wings
-  f.add(box(42, 38, 14, Rd, 0, P, -5), box(43, 1, 21, Mb, 0, P + 38, -2));
-  for (const s of [-1, 1]) f.add(box(5.5, 38, 6, Rd, s * 18.25, P, 5));
+  f.add(part('gateway', box(42, 38, 14, Rd, 0, P, -5), box(43, 1, 21, Mb, 0, P + 38, -2)));
+  for (const s of [-1, 1]) f.add(part('gateway', box(5.5, 38, 6, Rd, s * 18.25, P, 5)));
   f.add(box(31, 3, 6, Rd, 0, P + 35, 5));
   f.add(at(iwan(26, 32, { m: Rd, trim: Mb, shade: Rl, depth: 6, frame: 2.5, top: 3, door: [6, 8.5], rosettes: true }), 0, P, 2));
   for (const s of [-1, 1]) {

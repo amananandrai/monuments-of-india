@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, mesh, box, cyl, at, inst, unitBox, archWall, lathe, tricolour } from '../helpers.js';
 import { mergeByMaterial, gableRoof, medallion } from '../parts/components.js';
 import { classicalDoor } from '../parts/colonial.js';
@@ -83,8 +84,8 @@ export function buildViceregalLodgeShimla() {
   g.add(f);
   const { L, D, FL, EH, RH, CX, VX0, VX1, VD, EX, TX, TZ, TW, TH, PX } = P, fz = D / 2, out = { glass: [], frame: [] }, ey = 1 + EH;
   // A plinth on the levelled hilltop, and the main block under its tiled ridge roof.
-  d.add(box(L + 4, 1, D + 4, DRESSED, 0, 0, 0));
-  d.add(box(L, EH, D, STONE, 0, 1, 0));
+  d.add(part('plinth', box(L + 4, 1, D + 4, DRESSED, 0, 0, 0)));
+  d.add(part('hall', box(L, EH, D, STONE, 0, 1, 0)));
   for (const y of [1 + FL, 1 + 2 * FL]) d.add(box(L + 0.3, 0.3, D + 0.3, DRESSED, 0, y, 0));
   d.add(box(L + 0.8, 0.5, D + 0.8, DRESSED, 0, ey, 0), at(gableRoof(D + 1.6, L + 1, RH, TILE, { axis: 'x' }), 0, ey + 0.5, 0));
   for (const s of [-1, 1]) d.add(at(gableWall(D, RH - 0.3, 0.6, STONE), s * (L / 2 + 0.25), ey + 0.5, 0).rotateY(s * Math.PI / 2));
@@ -117,8 +118,8 @@ export function buildViceregalLodgeShimla() {
   // cornice with obelisks at the angles, a lantern storey, and the ogee cupola of blue-grey lead
   // with its cresting, finial and weather vane.
   const ct = new THREE.Group(), r8 = 5.4, ap = r8 * Math.cos(Math.PI / 8), cz = fz + 0.6;
-  ct.add(cyl(r8 + 0.3, r8 + 0.3, 1, DRESSED, 0, 0, 0, 8), cyl(r8, r8, EH, STONE, 0, 1, 0, 8), cyl(r8 + 0.5, r8 + 0.15, 0.7, DRESSED, 0, ey, 0, 8));
-  for (const y of [1 + FL, 1 + 2 * FL]) ct.add(cyl(r8 + 0.15, r8 + 0.15, 0.3, DRESSED, 0, y, 0, 8));
+  ct.add(part('tower', cyl(r8 + 0.3, r8 + 0.3, 1, DRESSED, 0, 0, 0, 8), cyl(r8, r8, EH, STONE, 0, 1, 0, 8), cyl(r8 + 0.5, r8 + 0.15, 0.7, DRESSED, 0, ey, 0, 8)));
+  for (const y of [1 + FL, 1 + 2 * FL]) ct.add(part('tower', cyl(r8 + 0.15, r8 + 0.15, 0.3, DRESSED, 0, y, 0, 8)));
   ct.add(cyl(r8 - 0.6, r8 - 0.6, 4.6, STONE, 0, ey + 0.7, 0, 8), cyl(r8 - 0.1, r8 - 0.45, 0.6, DRESSED, 0, ey + 5.3, 0, 8));
   const R = r8 - 0.7, ogee = [[1, 0], [1.02, 0.25], [0.97, 0.9], [0.84, 1.7], [0.62, 2.5], [0.4, 3.2], [0.24, 3.9], [0.13, 4.7], [0.07, 5.4], [0.001, 5.6]];
   ct.add(at(lathe(ogee.map(([r, y]) => [r * R, y]), SLATE, 8), 0, ey + 5.9, 0), cyl(0.2, 0.32, 0.9, SLATE, 0, ey + 11.3, 0, 8), at(mesh(new THREE.SphereGeometry(0.3, 10, 8), SLATE), 0, ey + 12.4, 0));
@@ -147,14 +148,14 @@ export function buildViceregalLodgeShimla() {
   // The main tower behind it, raised under Curzon: square, a stage of windows above the roofs, a
   // shaped gable on every face, octagonal shafts at the corners and a ring of obelisk pinnacles;
   // the flag on its staff.
-  d.add(box(TW, TH - 1, TW, STONE, TX, 1, TZ), box(TW + 0.5, 0.4, TW + 0.5, DRESSED, TX, TH - 8.2, TZ), box(TW + 0.9, 0.6, TW + 0.9, DRESSED, TX, TH - 0.6, TZ), box(TW + 0.5, 1.2, TW + 0.5, STONE, TX, TH, TZ), box(TW + 0.7, 0.2, TW + 0.7, DRESSED, TX, TH + 1.2, TZ));
+  d.add(part('tower', box(TW, TH - 1, TW, STONE, TX, 1, TZ), box(TW + 0.5, 0.4, TW + 0.5, DRESSED, TX, TH - 8.2, TZ), box(TW + 0.9, 0.6, TW + 0.9, DRESSED, TX, TH - 0.6, TZ), box(TW + 0.5, 1.2, TW + 0.5, STONE, TX, TH, TZ), box(TW + 0.7, 0.2, TW + 0.7, DRESSED, TX, TH + 1.2, TZ)));
   [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => {
     const ax = Math.sin(a), az = Math.cos(a), h = TW / 2;
     d.add(at(shapedGable(5.6, 4.8, 0.6, STONE, DRESSED), TX + ax * (h + 0.25), TH, TZ + az * (h + 0.25)).rotateY(a));
     for (const lat of [-2.4, 2.4]) { win(out, TX + ax * h + az * lat, TH - 6.6, TZ + az * h - ax * lat, a, 1.6, 2.8, 1); d.add(at(obelisk(1.5, DRESSED), TX + ax * (h + 0.05) + az * lat * 1.55, TH + 1.4, TZ + az * (h + 0.05) - ax * lat * 1.55)); }
     win(out, TX + ax * h, TH - 1.9 + 2.2, TZ + az * h, a, 1.2, 1.4, 1);
     const kx = ax + az, kz = az - ax;
-    d.add(cyl(0.85, 0.85, 10.6, STONE, TX + kx * h, TH - 8.2, TZ + kz * h, 8), cyl(1.05, 0.9, 0.4, DRESSED, TX + kx * h, TH + 2.4, TZ + kz * h, 8), at(obelisk(2.6, DRESSED), TX + kx * h, TH + 2.8, TZ + kz * h));
+    d.add(part('tower', cyl(0.85, 0.85, 10.6, STONE, TX + kx * h, TH - 8.2, TZ + kz * h, 8), cyl(1.05, 0.9, 0.4, DRESSED, TX + kx * h, TH + 2.4, TZ + kz * h, 8), at(obelisk(2.6, DRESSED), TX + kx * h, TH + 2.8, TZ + kz * h)));
   });
   for (const y of [ey + 3.2, TH - 12.6]) win(out, TX, y, TZ + TW / 2, 0, 1.6, 2.6, 1);
   d.add(at(tricolour(8, 2.4), TX, TH + 1.2, TZ));

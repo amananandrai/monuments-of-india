@@ -44,5 +44,6 @@ short of the face above it.
 `CHROME_PATH=/path/to/chrome` makes the checks use a browser already on the machine, where
 Playwright's own cannot be downloaded.
 
-`node check-anatomy.mjs [id ...]` lists the components each monument has tagged for the Anatomy view,
-and the monuments with none.
+`node check-anatomy.mjs [id ...] [--json file]` lists the components each monument has tagged for the
+Anatomy view (the shared parts' own tags and the builder's), with how many of each, and the monuments
+with none. A worklist, not a test: see [Views and Anatomy](../docs/anatomy.md).
