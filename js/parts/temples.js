@@ -834,3 +834,7 @@ keralaGable = auto(keralaGable, 'gable');
 deepmala = auto(deepmala, 'deepmala');
 nandiMandapa = auto(nandiMandapa, 'nandi');
 kakatiyaThorana = auto(kakatiyaThorana, 'torana');
+chandrashala = auto(chandrashala, 'gavaksha');
+gavaksha = auto(gavaksha, 'gavaksha');
+brokenSpire = auto(brokenSpire, 'shikhara');
+wagonRoof = auto(wagonRoof, 'vault');

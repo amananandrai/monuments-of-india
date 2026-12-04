@@ -241,3 +241,4 @@ fortGate = auto(fortGate, 'gateway');
 rampart = auto(rampart, 'rampart');
 bastionCrowns = auto(bastionCrowns, 'bastion');
 towerDetail = auto(towerDetail, 'bastion');
+slitRow = auto(slitRow, 'loophole');

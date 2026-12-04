@@ -329,3 +329,6 @@ chorten = auto(chorten, 'chorten');
 dharmaWheel = auto(dharmaWheel, 'dharmachakra');
 gyaltsen = auto(gyaltsen, 'gyaltsen');
 ganjira = auto(ganjira, 'finial');
+quarters = auto(quarters, 'quarters');
+maniWheels = auto(maniWheels, 'mani');
+rabsel = auto(rabsel, 'rabsel');

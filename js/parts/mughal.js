@@ -216,3 +216,4 @@ iwan = auto(iwan, 'iwan');
 arcadeSkin = auto(arcadeSkin, 'arcade');
 pearDome = auto(pearDome, 'dome');
 mughalDoorway = auto(mughalDoorway, 'doorway');
+pierced = auto(pierced, 'jali');

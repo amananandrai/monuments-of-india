@@ -50,7 +50,7 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Camera views.** Front, back, sides, a corner and a plan from above for every monument, with
   close-ups and eye-level views where a monument has them.
 - **Anatomy.** The components of a monument (domes, chhatris, gopurams, shikharas, columns, iwans)
-  tinted, labelled on the model and explained, on 211 monuments; the Taj Mahal and the Qutub Minar
+  tinted, labelled on the model and explained, on 215 monuments; the Taj Mahal and the Qutub Minar
   have notes on each of their own.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
