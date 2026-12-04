@@ -198,7 +198,10 @@ The Anatomy button then tints each component in its colour, labels it on the mod
 a panel; choosing one tints it alone, flies to it and opens its note, and the address names it
 (`#taj-mahal/dome`). Carved detail is merged by material, so a component's number is written into
 its vertices before the merge and read by the surface shader. The Taj Mahal and the Qutub Minar
-are tagged so far; a monument with no tags shows no Anatomy button and pays nothing for it.
+are tagged by hand, with notes. Everywhere else the shared parts tag what they make by default
+(`auto` in `js/anatomy.js`: an onion dome is a dome, a gopuram a gopuram), so a monument built of
+them has an Anatomy view of those parts under their general names. `node tools/check-anatomy.mjs`
+lists what each monument has; the few built of no shared part show no Anatomy button.
 
 ## Budgets and loading
 

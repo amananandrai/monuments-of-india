@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mesh, box, cyl, at, lathe, nagaraProfile, finial, inst, ribbed, ellipsoid, face } from '../helpers.js';
 import { petalRing, bracketGeo, placeAll, frieze, mergeByMaterial } from './components.js';
@@ -598,3 +599,8 @@ export function bullColumn(h, m, trim = m) {
   g.add(box(3.4, 0.25, 1.1, trim, 0, h - 0.25, 0));
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+statue = auto(statue, 'statue');
+figureFrieze = auto(figureFrieze, 'frieze');
+gothicPinnacle = auto(gothicPinnacle, 'pinnacle');

@@ -387,7 +387,9 @@ function computeHome(r) {
   const vfov = THREE.MathUtils.degToRad(camera.fov);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
   // A builder can ask for a closer home view (zoom < 1) where the whole site need not fit.
-  const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 1.1 * (r.zoom || 1);
+  // (The sphere round the box is a loose fit; 0.95 of its distance still holds the monument, and
+  // shows it larger than the 1.1 used before.)
+  const dist = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 0.95 * (r.zoom || 1);
   const dir = V(...(r.view || [0.9, 0.34, 1.25])).normalize();
   // A builder can aim the home view at a point of its own (target: [x, y, z]), to frame one
   // building in a larger site as its best-known photograph does.

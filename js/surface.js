@@ -51,7 +51,10 @@ const PART_TINT = /* glsl */ `
   if (sPartMode > 0.5) {
     float pN = floor(vPart + 0.5);
     float pL = dot(outgoingLight, vec3(0.299, 0.587, 0.114));
-    vec3 pC = texture2D(sPartPal, vec2((min(pN, ${PART_SLOTS - 1}.0) + 0.5) / ${PART_SLOTS}.0, 0.5)).rgb * (0.3 + 0.9 * pL);
+    vec4 pT = texture2D(sPartPal, vec2((min(pN, ${PART_SLOTS - 1}.0) + 0.5) / ${PART_SLOTS}.0, 0.5));
+    // A number with no colour set is a component the view does not list: drawn as untagged.
+    if (pT.a < 0.5) pN = 0.0;
+    vec3 pC = pT.rgb * (0.3 + 0.9 * pL);
     if (sPartSel > 0.5) {
       outgoingLight = abs(pN - sPartSel) < 0.5 ? mix(outgoingLight, pC, 0.6) : mix(vec3(pL), outgoingLight, 0.3) * 0.55;
     } else if (pN > 0.5) {

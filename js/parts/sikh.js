@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, clothGeometry, onionDome, ribbed, kalash, surface } from '../helpers.js';
 import { petalRing } from './components.js';
 import { arcadeSkin, cellRow } from './mughal.js';
@@ -87,3 +88,7 @@ export function rectStorey(w, d, h, pitch, m, { trim = m, fill = 'room', dp = 0.
   }
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+sikhDome = auto(sikhDome, 'dome');
+nishanSahib = auto(nishanSahib, 'nishan');

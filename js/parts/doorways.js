@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, surface, pidaRoof, bell, kalash, inst, unitBox } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
@@ -400,3 +401,10 @@ export function mauryanDoor(wb, h, m, { dark = CAVE_DARK } = {}) {
   g.add(mesh(new THREE.ExtrudeGeometry(fr, { depth: 0.015, bevelEnabled: false }), m));
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+steps = auto(steps, 'steps');
+grandStair = auto(grandStair, 'steps');
+templeDoorway = auto(templeDoorway, 'doorway');
+templePorch = auto(templePorch, 'portico');
+tibetanPortico = auto(tibetanPortico, 'portico');

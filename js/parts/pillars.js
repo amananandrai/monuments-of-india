@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { box, cyl, lathe, mesh, at, onFace, FACES, inst, ribbed } from '../helpers.js';
 import { frieze, bracketGeo, petalRing, mergeByMaterial } from './components.js';
 import { detail } from '../detail.js';
@@ -148,6 +149,17 @@ export function pillarsAt(make, spots) {
     if (!sizes.has(key)) sizes.set(key, { d, h, at: [] });
     sizes.get(key).at.push([x, y, z, 1, 1, 1, ry]);
   }
-  for (const { d, h, at: list } of sizes.values()) for (const o of mergeByMaterial(make(h, d)).children) g.add(inst(o.geometry, list, o.material));
+  for (const { d, h, at: list } of sizes.values()) for (const o of mergeByMaterial(make(h, d)).children) if (o.isMesh) g.add(inst(o.geometry, list, o.material));
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+khajurahoPillar = auto(khajurahoPillar, 'column');
+hoysalaPillar = auto(hoysalaPillar, 'column');
+jainPillar = auto(jainPillar, 'column');
+dravidaPillar = auto(dravidaPillar, 'column');
+cushionPillar = auto(cushionPillar, 'column');
+shahjahaniColumn = auto(shahjahaniColumn, 'column');
+delhiOrderColumn = auto(delhiOrderColumn, 'column');
+toranaArch = auto(toranaArch, 'torana');
+pillarsAt = auto(pillarsAt, 'column');

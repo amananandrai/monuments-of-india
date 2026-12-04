@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { partOf, stampPart, evenParts, keepMarks } from '../anatomy.js';
+import { partOf, stampPart, evenParts, keepMarks, auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, surface, doubleSided, rise, ONION, ellipseWall, ribbed, finial, inst, unitBox, unitCyl } from '../helpers.js';
 import { attachSurface } from '../surface.js';
 import { detail } from '../detail.js';
@@ -524,6 +524,8 @@ export function mergeByMaterial(root) {
   const empty = [];
   root.traverse((o) => { if (o !== root && !o.isMesh && o.children.length === 0 && !o.userData.partMark) empty.push(o); });
   empty.forEach((o) => o.parent && o.parent.remove(o));
+  // Component markers (js/anatomy.js) go last, so the merged meshes are the first children as before.
+  root.children.sort((x, y) => (x.userData.partMark ? 1 : 0) - (y.userData.partMark ? 1 : 0));
   return root;
 }
 
@@ -1024,3 +1026,17 @@ export function trishul(h, m = TRISHUL) {
   g.add(at(dam, 0.45, h * 0.7, 0));
   return mergeByMaterial(g);
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+chhajja = auto(chhajja, 'chhajja');
+chhajjaRing = auto(chhajjaRing, 'chhajja');
+jharokha = auto(jharokha, 'jharokha');
+lotusDome = auto(lotusDome, 'dome');
+mughalChhatri = auto(mughalChhatri, 'chhatri');
+merlons = auto(merlons, 'parapet');
+banglaRoof = auto(banglaRoof, 'bangla');
+gableRoof = auto(gableRoof, 'gable');
+templeNiche = auto(templeNiche, 'niche');
+arcadeScreen = auto(arcadeScreen, 'arcade');
+crescentFinial = auto(crescentFinial, 'finial');
+railing = auto(railing, 'balustrade');
