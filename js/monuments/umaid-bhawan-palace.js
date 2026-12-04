@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, box, cyl, lathe, at, inst, unitBox, chhatri } from '../helpers.js';
 import { mergeByMaterial, chhajja, jharokha, jali } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -82,10 +83,10 @@ export function buildUmaidBhawanPalace() {
   const col = (x, y, z, w, h) => { cols.push([x, y, z, w * 1.35, 0.5, w * 1.35], [x, y + 0.5, z, w, h - 1.1, w], [x, y + h - 0.6, z, w * 1.2, 0.25, w * 1.2], [x, y + h - 0.35, z, w * 1.45, 0.35, w * 1.45]); };
   // The terrace the palace stands on, a storey of plain masonry with a moulded top.
   const TW = CW + 2 * WL + 2 * EW + 8;
-  d.add(box(TW, 1.6, 58, Sd, 0, 0, 0), box(TW + 0.6, 0.35, 58.6, S, 0, 1.3, 0));
+  d.add(part('terrace', box(TW, 1.6, 58, Sd, 0, 0, 0), box(TW + 0.6, 0.35, 58.6, S, 0, 1.3, 0)));
   const B = 1.6, fz = CW / 2;
   // The Durbar block: plain walls in courses under a cornice, a band of small openings below it.
-  d.add(box(CW, CH, CW, S, 0, B, 0));
+  d.add(part('durbar', box(CW, CH, CW, S, 0, B, 0)));
   for (const y of [B + FL, B + 2 * FL, B + 3 * FL]) d.add(box(CW + 0.5, 0.45, CW - 0.5, Sd, 0, y, -0.5));
   d.add(box(CW + 1.2, 0.95, CW + 1.2, Sd, 0, B + CH - 0.9, 0));
   add(windowRows(CW - 16, 0, -fz, -1, { pitch: 4.6, floors: 4 }));
@@ -95,7 +96,7 @@ export function buildUmaidBhawanPalace() {
   // window, a balcony on brackets near the top and a small dome. The front pair flank the portico.
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const x = sx * (CW / 2 - 3.2), z = sz * (CW / 2 - 2.2), a = sz > 0 ? 0 : Math.PI, th = CH + 9.5;
-    d.add(box(8.4, th, 8.4, S, x, B, z), box(9, 0.6, 9, Sd, x, B + CH - 0.9, z), box(9.2, 0.7, 9.2, Sd, x, B + th - 0.7, z), at(eaves(8.6, B + th - 0.7, 1.3, Sd), x, 0, z), at(cap(3.5, S, Sd), x, B + th, z));
+    d.add(part('turret', box(8.4, th, 8.4, S, x, B, z), box(9, 0.6, 9, Sd, x, B + CH - 0.9, z), box(9.2, 0.7, 9.2, Sd, x, B + th - 0.7, z), at(eaves(8.6, B + th - 0.7, 1.3, Sd), x, 0, z), at(cap(3.5, S, Sd), x, B + th, z)));
     d.add(box(2.6, 10, 0.1, jali(Sd), x, B + 4, z + sz * 4.22), box(3.4, 0.5, 0.4, Sd, x, B + 14, z + sz * 4.3), box(3.4, 0.4, 0.5, Sd, x, B + 3.6, z + sz * 4.3));
     holes.push([x, B + 4, z + sz * 4.21, 2.6, 10, 0.02], [x + sx * 4.22, B + CH + 3.4, z, 0.06, 3, 1.6]);
     if (!detail.low) d.add(at(jharokha(3, 3.6, S, { roof: 'flat', trim: Sd, d: 1.3 }), x, B + CH + 3, z + sz * 4.2).rotateY(a));
@@ -103,7 +104,7 @@ export function buildUmaidBhawanPalace() {
   }
   // The portico on the east: ten square columns in a row at the head of a flight of steps as wide
   // as itself, an entablature under a deep chhajja, a parapet, and three tall doors in the wall.
-  d.add(box(PW, 0.3, PD, Sd, 0, B, fz + PD / 2), box(PW + 0.6, 1.5, PD + 0.3, S, 0, B + PH, fz + PD / 2), box(PW + 1, 0.4, PD + 0.6, Sd, 0, B + PH + 1.5, fz + PD / 2 + 0.1), box(PW + 0.4, 1.4, PD, S, 0, B + PH + 1.9, fz + PD / 2));
+  d.add(part('portico', box(PW, 0.3, PD, Sd, 0, B, fz + PD / 2), box(PW + 0.6, 1.5, PD + 0.3, S, 0, B + PH, fz + PD / 2), box(PW + 1, 0.4, PD + 0.6, Sd, 0, B + PH + 1.5, fz + PD / 2 + 0.1), box(PW + 0.4, 1.4, PD, S, 0, B + PH + 1.9, fz + PD / 2)));
   d.add(at(chhajja(PW + 3.6, 2, 0.7, 0.2, Sd), 0, B + PH + 1.5, fz + PD + 0.3));
   for (const s of [-1, 1]) d.add(at(chhajja(PD, 2, 0.7, 0.2, Sd), s * (PW / 2 + 0.3), B + PH + 1.5, fz + PD / 2).rotateY(s * Math.PI / 2));
   for (let k = 0; k < 10; k++) col(-PW / 2 + 0.8 + k * (PW - 1.6) / 9, B + 0.3, fz + PD - 0.8, 1.1, PH - 0.3);
@@ -116,7 +117,7 @@ export function buildUmaidBhawanPalace() {
   // storey, and an attic of small openings under the cornice.
   for (const s of [-1, 1]) {
     const cx = s * (CW / 2 + WL / 2), lz = WD / 2 - 0.7, n = 12;
-    d.add(box(WL - 0.04, WH, WD - 3.2, S, cx, B, -1.6));
+    d.add(part('wing', box(WL - 0.04, WH, WD - 3.2, S, cx, B, -1.6)));
     for (let t = 0; t < 2; t++) {
       d.add(box(WL, 0.5, 3.4, Sd, cx, B + (t + 1) * F2 - 0.5, WD / 2 - 1.6), at(chhajja(WL, 1.9, 0.65, 0.2, Sd), cx, B + (t + 1) * F2 - 0.1, WD / 2 + 0.1));
       for (let k = 0; k <= n; k++) col(cx - WL / 2 + 0.7 + k * (WL - 1.4) / n, B + t * F2, lz, 0.85, F2 - 0.5);
@@ -137,7 +138,7 @@ export function buildUmaidBhawanPalace() {
     }
     // The end pavilion, a little higher than the wing, under an octagonal kiosk.
     const ex = s * (CW / 2 + WL + EW / 2);
-    d.add(box(EW, EH, EW + 6, S, ex, B, 0), box(EW + 1, 0.95, EW + 7, Sd, ex, B + EH - 0.9, 0));
+    d.add(part('pavilion', box(EW, EH, EW + 6, S, ex, B, 0), box(EW + 1, 0.95, EW + 7, Sd, ex, B + EH - 0.9, 0)));
     for (const y2 of [B + FL, B + 2 * FL]) d.add(box(EW + 0.4, 0.4, EW + 6.4, Sd, ex, y2, 0));
     add(windowRows(EW - 6, ex, (EW + 6) / 2, 1, { floors: 3, pitch: 4 }));
     add(windowRows(EW - 6, ex, -(EW + 6) / 2, -1, { floors: 3, pitch: 4 }));
@@ -156,7 +157,7 @@ export function buildUmaidBhawanPalace() {
     d.add(box(7, 10.5, 7, S, x, BY, z), box(7.6, 0.6, 7.6, Sd, x, BY + 9.9, z), at(eaves(7.2, BY + 9.9, 1.2, Sd), x, 0, z), at(chhatri(2.5, 5.6, S, S), x, BY + 10.5, z));
     holes.push([x, BY + 5.6, z + sz * 3.52, 1.4, 2.8, 0.06], [x + sx * 3.52, BY + 5.6, z, 0.06, 2.8, 1.4]);
   }
-  d.add(cyl(R, R, DH, S, 0, DY, 0, 48), cyl(R + 0.7, R + 0.7, 0.9, Sd, 0, DY + DH, 0, 48));
+  d.add(part('drum', cyl(R, R, DH, S, 0, DY, 0, 48), cyl(R + 0.7, R + 0.7, 0.9, Sd, 0, DY + DH, 0, 48)));
   const drumWin = [], drumPil = [];
   for (let k = 0; k < 16; k++) {
     const a = (k / 16) * Math.PI * 2, a2 = a + Math.PI / 16;

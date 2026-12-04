@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, at, inst, unitBox, unitCyl, photo } from '../helpers.js';
 import { fortGate, rampart, bastionCrowns } from '../parts/forts.js';
 import { heightField, rough, smooth, fbm, ridged, ridges, COUNTRY } from '../parts/terrain.js';
@@ -71,7 +72,7 @@ export function buildKumbhalgarh() {
   // The Ram Pol, in the saddle at the front: a tall gate between two great bastions.
   const gy = hill(GATE[0], GATE[1]);
   f.add(at(fortGate(17, 13, 9, 5, 8, { m: STONE, trim: TRIM, box: true, towers: { r: 5, h: 15, cap: 'merlons', seg: 16 } }), GATE[0], gy - 0.2, GATE[1]));
-  f.add(box(17, 3, 9, TRIM, GATE[0], gy - 3.2, GATE[1]));
+  f.add(part('gateway', box(17, 3, 9, TRIM, GATE[0], gy - 3.2, GATE[1])));
   // Kartargarh: the terraced rings of wall round the peak, with round bastions.
   const ring = [], rt = [];
   RINGS.forEach(([r, y0], i) => {
@@ -88,7 +89,7 @@ export function buildKumbhalgarh() {
   const ramp = [];
   for (let k = 0; k < 40; k++) { const z = 175 - k * 3.6, x = 14 + 10 * Math.sin(k * 0.3), y = hill(x, z); ramp.push([x, y - 2, z, 5, 2.3, 3.8, 0]); }
   g.add(inst(unitBox(), ramp, TRIM));
-  f.add(cyl(R0 + 1, R0 + 3, 4, TRIM, 0, H - 4, 0, 32));
+  f.add(part('citadel', cyl(R0 + 1, R0 + 3, 4, TRIM, 0, H - 4, 0, 32)));
   addDetails(f, g, { gy });
   // From the south-east, the wall climbing the hills either side of the Ram Pol and the Badal
   // Mahal on the peak behind.

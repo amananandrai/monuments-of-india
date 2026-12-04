@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, lathe, at, ribbed, inst, unitBox, surface } from '../helpers.js';
 import { arcadeSkin } from '../parts/mughal.js';
 import { classicalDoor, porch, column, pediment } from '../parts/colonial.js';
@@ -33,7 +34,7 @@ export function buildCoochBehar() {
   // Two storeys of round-arched arcades 1.6 m deep in brick, open onto verandahs, between white
   // pilasters and cornices
   const W = 120, D = 30, H = 18, dd = 1.6, pil = [], cells = [];
-  f.add(box(W - 2 * dd, H, D - 2 * dd, BRICK), box(W + 1.2, 1.2, D + 1.2, WHITE, 0, H));
+  f.add(part('mahal', box(W - 2 * dd, H, D - 2 * dd, BRICK), box(W + 1.2, 1.2, D + 1.2, WHITE, 0, H)));
   // The back and the ends: two storeys of round-arched windows, 1.6 m deep, in the brick.
   f.add(at(arcadeSkin(W, H, windowCells(W, H), dd, BRICK, { trim: WHITE, pointed: false, fill: 'room' }), 0, 0, -D / 2 + dd).rotateY(Math.PI));
   for (const sx of [-1, 1]) f.add(at(arcadeSkin(D - 2 * dd, H, windowCells(D - 2 * dd, H), dd, BRICK, { trim: WHITE, pointed: false, fill: 'room' }), sx * (W / 2 - dd), 0, 0).rotateY(sx * Math.PI / 2));
@@ -54,7 +55,7 @@ export function buildCoochBehar() {
   const door = classicalDoor(4, 8, { m: BRICK, trim: WHITE, depth: 0.5, frame: 0.7 });
   f.add(at(porch(26, 10, H + 3, { m: BRICK, trim: WHITE, colM: WHITE, cols: 6, paired: true, r: 0.9, top: 'pediment', door, stepsDown: 0.5, order: 'corinthian' }), 0, 0.5, D / 2));
   f.add(box(28, 0.5, 10, WHITE, 0, 0, D / 2 + 5));
-  f.add(cyl(9, 9, 8, WHITE, 0, H + 1.2, 0, 32), cyl(9.6, 9.6, 0.8, BRICK, 0, H + 9.2, 0, 32));
+  f.add(part('drum', cyl(9, 9, 8, WHITE, 0, H + 1.2, 0, 32), cyl(9.6, 9.6, 0.8, BRICK, 0, H + 9.2, 0, 32)));
   // Coupled Corinthian columns standing round the drum, under a ring of cornice, in the manner of
   // St Peter's, which the Durbar Hall's dome follows.
   for (let k = 0; k < 12; k++) for (const da of [-0.06, 0.06]) {

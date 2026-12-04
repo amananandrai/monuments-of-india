@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mesh, box, at, planPrism, planBand, pidaRoof, kalash, offsetPlan } from '../helpers.js';
 import { cuspedArchGeo, chhajja, mergeByMaterial } from '../parts/components.js';
 import { addDetails, STUCCO as S, TRIM as T, STONE, RECESS, PLAN, H } from '../details/lotus-mahal-hampi.js';
@@ -42,7 +43,7 @@ export function buildLotusMahal() {
   g.add(f);
   const { base, g1, g2, archLow, archHigh } = H;
   // The moulded stone base and its steps.
-  f.add(planPrism(offsetPlan(PLAN, 1.4), 0, base, STONE), planBand(offsetPlan(PLAN, 1.4), base - 0.25, 0.25, 0.08, T));
+  f.add(part('plinth', planPrism(offsetPlan(PLAN, 1.4), 0, base, STONE), planBand(offsetPlan(PLAN, 1.4), base - 0.25, 0.25, 0.08, T)));
   f.add(planPrism(PLAN, base - 0.02, 0.06, T));
   // The open lower storey and its ceiling.
   f.add(storey(base, g1, archLow));
@@ -62,14 +63,14 @@ export function buildLotusMahal() {
   f.add(mergeByMaterial(ev));
   // The walled upper storey and its roof slab.
   f.add(storey(y2, g2, archHigh, { closed: true }));
-  f.add(planPrism(PLAN.map(([x, z]) => [x * 0.88, z * 0.88]), y2, g2, S));
+  f.add(part('mahal', planPrism(PLAN.map(([x, z]) => [x * 0.88, z * 0.88]), y2, g2, S)));
   const ry = y2 + g2;
   f.add(planPrism(offsetPlan(PLAN, 0.35), ry, 0.6, T));
   // The nine towers: a stepped pyramid of curved-edged tiers on a square drum, a ribbed stone and a
   // pot. The middle tower is the tallest.
   const tower = (w, n, u) => {
     const t = new THREE.Group(), r = pidaRoof(w, w * 0.32, n, u, S, T);
-    t.add(box(w * 1.05, 0.7, w * 1.05, T), at(r, 0, 0.7, 0));
+    t.add(part('tower', box(w * 1.05, 0.7, w * 1.05, T), at(r, 0, 0.7, 0)));
     const top = 0.7 + r.userData.top, am = mesh(new THREE.SphereGeometry(w * 0.2, 16, 6), S, 0, top + w * 0.08, 0);
     am.scale.y = 0.45;
     t.add(am, at(kalash(w * 0.12, T), 0, top + w * 0.15, 0));

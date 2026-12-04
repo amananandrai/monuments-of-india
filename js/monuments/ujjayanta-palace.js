@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { V, mat, box, cyl, lathe, at, onFace, FACES, archWall, chhatri, finial, ribbed, bulbPoints } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -36,8 +37,8 @@ export function buildUjjayanta() {
 
   /* The plinth and the long range: verandahs 2.2 m deep behind the arches of both floors. */
   const dd = 2.2, top = b + H;
-  f.add(box(W + 2, b, D + 2, SHADE, 0, 0, 0));
-  f.add(box(W, H, D - dd - 0.6, WHITE, 0, b, -(dd - 0.6) / 2));
+  f.add(part('plinth', box(W + 2, b, D + 2, SHADE, 0, 0, 0)));
+  f.add(part('mahal', box(W, H, D - dd - 0.6, WHITE, 0, b, -(dd - 0.6) / 2)));
   const mid = (x) => Math.abs(x) < CW / 2 || Math.abs(Math.abs(x) - PX) < PW / 2;
   f.add(at(arcadeSkin(W, H, bays(W, 26, { skip: mid }), dd, WHITE, { trim: SHADE, pointed: false }), 0, b, FZ - dd));
   f.add(at(arcadeSkin(W, H, bays(W, 26, { low: 'shutters', aw: 2.0 }), 0.6, WHITE, { trim: SHADE, pointed: false, fill: 'room' }), 0, b, -D / 2 + 0.6).rotateY(Math.PI));
@@ -47,7 +48,7 @@ export function buildUjjayanta() {
   /* Two wings run back from the range round the court behind. */
   for (const s of [-1, 1]) {
     const w = new THREE.Group(), L = 34, wd = 13;
-    w.add(box(L, H, wd - 1.2, WHITE, 0, b, 0), box(L + 0.6, 0.6, wd + 0.6, SHADE, 0, top, 0), box(L + 1, b, wd + 1, SHADE));
+    w.add(part('wing', box(L, H, wd - 1.2, WHITE, 0, b, 0), box(L + 0.6, 0.6, wd + 0.6, SHADE, 0, top, 0), box(L + 1, b, wd + 1, SHADE)));
     for (const z of [-1, 1]) w.add(at(arcadeSkin(L, H, bays(L, 8, { low: 'shutters', aw: 2.0 }), 0.6, WHITE, { trim: SHADE, pointed: false, fill: 'room' }), 0, b, z * (wd / 2 - 0.6)).rotateY(z > 0 ? 0 : Math.PI));
     f.add(at(w, s * 40, 0, -D / 2 - L / 2).rotateY(Math.PI / 2));
   }
@@ -63,15 +64,15 @@ export function buildUjjayanta() {
   // The third storey, 16 × 14, and the fourth, 11 square, each with arched windows on every face.
   const y3 = top + 0.9, y4 = y3 + 3.9, y5 = y4 + 3.4, tz = 5;
   const face = (w, h, n, aw, ah) => arcadeSkin(w, h, Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * (w / n), 0.7, aw, ah, 'room']), 0.5, WHITE, { trim: SHADE, pointed: false });
-  c.add(box(15, 3.9, 13, WHITE, 0, y3, tz), box(16.8, 0.5, 14.8, SHADE, 0, y4 - 0.1, tz));
-  c.add(box(10, 3.4, 10, WHITE, 0, y4 + 0.4, tz), box(11.8, 0.5, 11.8, SHADE, 0, y5 + 0.1, tz));
+  c.add(part('tower', box(15, 3.9, 13, WHITE, 0, y3, tz), box(16.8, 0.5, 14.8, SHADE, 0, y4 - 0.1, tz)));
+  c.add(part('tower', box(10, 3.4, 10, WHITE, 0, y4 + 0.4, tz), box(11.8, 0.5, 11.8, SHADE, 0, y5 + 0.1, tz)));
   for (const a of FACES) {
     const side = Math.abs(Math.sin(a)) > 0.5;
     c.add(at(new THREE.Group().add(onFace(at(face(side ? 14 : 16, 3.8, side ? 3 : 5, 1.7, 2.6), 0, y3, 0), a, side ? 7.5 : 6.5)), 0, 0, tz));
     c.add(at(new THREE.Group().add(onFace(at(face(11, 3.3, 3, 1.6, 2.2), 0, y4 + 0.4, 0), a, 5)), 0, 0, tz));
   }
   // The drum, eight-sided, and the great dome with its finial.
-  c.add(cyl(4.9, 5.1, 1.2, WHITE, 0, y5 + 0.6, tz, 8), cyl(5.3, 5.3, 0.3, SHADE, 0, y5 + 1.8, tz, 32));
+  c.add(part('drum', cyl(4.9, 5.1, 1.2, WHITE, 0, y5 + 0.6, tz, 8), cyl(5.3, 5.3, 0.3, SHADE, 0, y5 + 1.8, tz, 32)));
   c.add(at(palaceDome(4.6), 0, y5 + 2.1, tz), cyl(0.3, 0.5, 0.5, DOME, 0, y5 + 2.1 + 5.0, tz, 10), at(finial(1.2, DOME), 0, y5 + 2.1 + 5.4, tz));
   // Domed kiosks on the corners of the third storey's roof.
   for (const x of [-6.9, 6.9]) for (const z of [-5.9, 5.9]) c.add(at(chhatri(0.85, 2.8, WHITE, DOME), x, y4 + 0.4, tz + z));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, chhatri, onFace, FACES, archPanel, hemi, inst, unitBox, unitCyl, photo } from '../helpers.js';
 import { heightField, rough, smooth, fbm } from '../parts/terrain.js';
 import { detail } from '../detail.js';
@@ -90,7 +91,7 @@ export function buildChittorgarh() {
   const ruins = [];
   for (const [x, z, w, d, h] of RUINS) ruins.push([x, H, z, w, h, d]);
   f.add(inst(unitBox(), ruins, RUIN));
-  f.add(box(40, 0.6, 30, M.water, PP[0], H, PP[1]), box(10, 6, 8, mat('#efe7d6', 0.85), PP[0], H + 0.6, PP[1]), at(hemi(3, mat('#efe7d6', 0.85), 16), PP[0], H + 6.6, PP[1]));
+  f.add(part('mahal', box(40, 0.6, 30, M.water, PP[0], H, PP[1]), box(10, 6, 8, mat('#efe7d6', 0.85), PP[0], H + 0.6, PP[1]), at(hemi(3, mat('#efe7d6', 0.85), 16), PP[0], H + 6.6, PP[1])));
   addDetails(f, g);
   // The home view matches the best-known photograph: the Vijay Stambh on the plateau.
   return { group: g, focus: f, view: [0.35, 0.14, 1], zoom: 0.1, target: [-40, 108, 0] };

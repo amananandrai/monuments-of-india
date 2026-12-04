@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, onFace, FACES, inst, photo, archWall, archPanel, rise, rng, planPrism } from '../helpers.js';
 import { rampart, bastionCrowns, batteredGeo } from '../parts/forts.js';
 import { archRing, archCurve, merlons, carved, jali, mergeByMaterial } from '../parts/components.js';
@@ -116,16 +117,16 @@ export function buildTughlaqabadFort() {
   g.add(inst(bastionGeo(), upper, RUBBLE_D), bastionCrowns(upper.map(([x, y, z, d]) => [x, y + 5.5, z, d * 0.4]), RUBBLE, { size: 1.1 }));
   // The south gate: two great bastions flanking a deep arched passage.
   const gate = new THREE.Group();
-  gate.add(at(archWall(26, 17, 14, 6, 10, true, RUBBLE), 0, 0, 0), box(26.4, 0.8, 14.4, RUBBLE_D, 0, 16.2, 0));
-  for (const s of [-1, 1]) gate.add(cyl(8.5, 10.5, 19, RUBBLE_D, s * 16, 0, 2, 24));
+  gate.add(part('gateway', at(archWall(26, 17, 14, 6, 10, true, RUBBLE), 0, 0, 0), box(26.4, 0.8, 14.4, RUBBLE_D, 0, 16.2, 0)));
+  for (const s of [-1, 1]) gate.add(part('gateway', cyl(8.5, 10.5, 19, RUBBLE_D, s * 16, 0, 2, 24)));
   f.add(at(gate, 0, 0, GATE_Z));
   // The causeway: 27 arches on piers, about 200 m from the enclosure to the gate.
   const cw = new THREE.Group(), z0 = -45.5, z1 = GATE_Z + 8, n = 27, step = (z0 - z1) / n, CH = 4.2;
   // The road (js/details) cuts through it at z = -120.
   for (let k = 0; k < n; k++) { const z = z1 + (k + 0.5) * step; if (Math.abs(z + 120) > 9) cw.add(at(archWall(step, CH, 6, step * 0.6, 3.4, true, RUBBLE), 0, 0, z).rotateY(Math.PI / 2)); }
   for (const [a, b] of [[z1, -128.6], [-111.4, z0]]) {
-    cw.add(box(7, 0.6, b - a, RUBBLE_D, 0, CH, (a + b) / 2));
-    for (const s of [-1, 1]) cw.add(box(0.5, 1, b - a, RUBBLE, s * 3.25, CH + 0.6, (a + b) / 2));
+    cw.add(part('causeway', box(7, 0.6, b - a, RUBBLE_D, 0, CH, (a + b) / 2)));
+    for (const s of [-1, 1]) cw.add(part('causeway', box(0.5, 1, b - a, RUBBLE, s * 3.25, CH + 0.6, (a + b) / 2)));
   }
   f.add(mergeByMaterial(cw));
   // The enclosure: battered walls round the five sides, bastions at the corners (the north-western
@@ -145,11 +146,11 @@ export function buildTughlaqabadFort() {
   });
   f.add(inst(batteredGeo(), es, RUBBLE), inst(bastionGeo(), et.map(([x, z, d]) => [x, 0, z, d, WE + 1.5, d]), RUBBLE_D), mergeByMaterial(cells));
   f.add(rampart(es.map(([x, y, z, l, h, t, r]) => [x, y, z, l, h, t * 0.55, r]), RUBBLE, { size: 0.75, kerb: false, slits: false }), bastionCrowns(et.map(([x, z, d]) => [x, WE + 1.5, z, d * 0.4]), RUBBLE, { size: 0.75 }));
-  f.add(planPrism(ENC, 0, FL, LAWN));
+  f.add(part('courtyard', planPrism(ENC, 0, FL, LAWN)));
   // The gateway: a tall block of red sandstone, its arch outlined in marble over a door under a
   // lintel, merlons on top; a flight of steps climbs to it from the causeway.
   const tg = new THREE.Group(), GH = 7.2;
-  tg.add(box(9, FL, 5, RED, 0, 0, 0), at(archWall(9, GH, 5, 2.6, 4.6, true, RED), 0, FL, 0), box(9.4, 0.4, 5.4, RED, 0, FL + GH, 0));
+  tg.add(part('gateway', box(9, FL, 5, RED, 0, 0, 0), at(archWall(9, GH, 5, 2.6, 4.6, true, RED), 0, FL, 0), box(9.4, 0.4, 5.4, RED, 0, FL + GH, 0)));
   for (const zs of [-1, 1]) {
     const fc = new THREE.Group();
     fc.add(at(archRing(2.6, 4.6, true, 0.3, 0.08, MARBLE, false), 0, 0, 0), box(3.0, 0.4, 0.3, MARBLE, 0, 2.75, -0.1), box(4.4, 0.18, 0.06, MARBLE, 0, 5.2, 0.03), at(merlons(8.6, 0.6, 0.8, 0.3, RED, 0.22), 0, GH + 0.4, -0.3));
@@ -161,7 +162,7 @@ export function buildTughlaqabadFort() {
   // Zafar Khan's tomb in the north-western bastion: an eight-sided chamber of red sandstone under
   // a small marble dome, a marble slab inscribed over its door.
   const zk = new THREE.Group(), [zx, zz] = ENC[4], za = Math.atan2(-zx, -zz);
-  zk.add(cyl(4.6, 4.8, 3.2, RED, 0, 0, 0, 8), cyl(4.9, 4.9, 0.3, MARBLE, 0, 3.2, 0, 8), cyl(4.2, 4.2, 0.7, RED, 0, 3.5, 0, 16));
+  zk.add(part('tomb', cyl(4.6, 4.8, 3.2, RED, 0, 0, 0, 8), cyl(4.9, 4.9, 0.3, MARBLE, 0, 3.2, 0, 8), cyl(4.2, 4.2, 0.7, RED, 0, 3.5, 0, 16)));
   zk.add(at(lathe(Array.from({ length: 13 }, (_, k) => [3.9 * Math.cos((k / 12) * Math.PI / 2), 3.7 * Math.sin((k / 12) * Math.PI / 2)]), MARBLE, 32), 0, 4.2, 0));
   zk.add(at(lathe([[0.5, 0], [0.62, 0.15], [0.3, 0.35], [0.45, 0.7], [0.15, 1.0], [0, 1.3]], RED, 12), 0, 7.85, 0));
   for (let k = 0; k < 8; k += 2) zk.add(onFace(at(archPanel(1.2, 2.3, true, M.recess, 0.05), 0, 0.1, 0), k * Math.PI / 4 + Math.PI / 8, 4.36), onFace(box(1.6, 0.4, 0.08, carved(MARBLE, 'calligraphy'), 0, 2.55, 0), k * Math.PI / 4 + Math.PI / 8, 4.36));

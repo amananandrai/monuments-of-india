@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, onFace, surface } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { banglaRoof, mergeByMaterial } from '../parts/components.js';
@@ -36,14 +37,14 @@ export function buildTalatalGhar() {
   g.add(f);
   const [s0, s1, s2, s3] = T.storeys;
   // The plinth, and the four storeys stepping back.
-  f.add(box(s0[0] + 3, 0.8, s0[1] + 3, BRICK_DARK));
+  f.add(part('plinth', box(s0[0] + 3, 0.8, s0[1] + 3, BRICK_DARK)));
   const body = new THREE.Group();
   body.add(storey(...s0, 4, { skip: [[-3, 3]] }), storey(...s1, 4), storey(...s2, 3.6), storey(...s3, 3.4));
   // Two wings rising a storey above the ground floor at the ends of the front, as the ruin stands.
   for (const x of [-41, 41]) body.add(at(storey(10, 14, s1[2], s1[3], 3.4), x, 0, 9));
   f.add(mergeByMaterial(body));
   // The main entrance in the middle of the front: a taller arch in a projecting frontispiece.
-  f.add(box(9, 5.4, 1.4, BRICK, 0, 0.8, s0[1] / 2 + 0.7), box(9.6, 0.5, 1.8, BRICK_DARK, 0, 6.2, s0[1] / 2 + 0.7));
+  f.add(part('gateway', box(9, 5.4, 1.4, BRICK, 0, 0.8, s0[1] / 2 + 0.7), box(9.6, 0.5, 1.8, BRICK_DARK, 0, 6.2, s0[1] / 2 + 0.7)));
   f.add(at(arcadeSkin(9, 5.4, [[0, 0, 3.4, 4.6]], 0.6, BRICK, { trim: TRIM, pointed: true, fill: 'room' }), 0, 0.8, s0[1] / 2 + 1.4));
   // The pavilion on top under the Ahom roof, curved like an upturned boat.
   const [w3, d3] = s3, ry = s3[2] + s3[3] + 0.45;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box } from '../helpers.js';
 import { kakatiyaThorana } from '../parts/temples.js';
 import { addDetails } from '../details/warangal-fort.js';
@@ -23,8 +24,8 @@ export function buildWarangalFort() {
     f.add(t);
   }
   // The temple's plinth: stepped courses on a cruciform plan, the rest of it gone.
-  f.add(box(34, 0.5, 34, SHADE, 0, 0, 0), box(30, 0.6, 30, STONE, 0, 0.5, 0), box(20, 0.6, 36, STONE, 0, 0.5, 0), box(36, 0.6, 20, STONE, 0, 0.5, 0));
-  f.add(box(16, 0.8, 16, STONE, 0, 1.1, -4), box(10, 0.6, 10, SHADE, 0, 1.9, -6));
+  f.add(part('jagati', box(34, 0.5, 34, SHADE, 0, 0, 0), box(30, 0.6, 30, STONE, 0, 0.5, 0), box(20, 0.6, 36, STONE, 0, 0.5, 0), box(36, 0.6, 20, STONE, 0, 0.5, 0)));
+  f.add(part('jagati', box(16, 0.8, 16, STONE, 0, 1.1, -4), box(10, 0.6, 10, SHADE, 0, 1.9, -6)));
   addDetails(f, g);
   // From the south-east, the south gateway in front and the other three beyond the plinth.
   return { group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.42, target: [0, 5, 10] };

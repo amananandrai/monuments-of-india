@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, cyl, at, inst, unitBox, planPrism, photo, hipRoof, archWall, surface } from '../helpers.js';
 import { arrowBastion } from '../parts/forts.js';
 import { addDetails } from '../details/moti-daman-fort.js';
@@ -52,7 +53,7 @@ export function buildMotiDamanFort() {
   });
   f.add(inst(unitBox(), wall, STONE));
   // The bastions, a little higher than the curtain.
-  for (let i = 0; i < n; i++) f.add(planPrism(bastionPlan(i), 0, H + 0.6, STONE_DARK));
+  for (let i = 0; i < n; i++) f.add(part('bastion', planPrism(bastionPlan(i), 0, H + 0.6, STONE_DARK)));
   // The gate towers: a block through the wall, 1.6 m higher than it, with a round-arched passage
   // 4.4 m wide and 6 m to its crown. Their fronts are in the detail file.
   for (const q of GATES) {
@@ -67,29 +68,29 @@ export function buildMotiDamanFort() {
   // three arches stepping up towards the gable.
   const church = new THREE.Group(), cw = 16, cl = 42, ch = 11, front = new THREE.Shape();
   front.moveTo(-cw / 2 - 0.7, 0); front.lineTo(cw / 2 + 0.7, 0); front.lineTo(cw / 2 + 0.7, ch + 0.6); front.lineTo(0, 22.5); front.lineTo(-cw / 2 - 0.7, ch + 0.6); front.closePath();
-  church.add(box(cw, ch, cl, CREAM, 0, 0, -cl / 2), at(hipRoof(cw + 1.2, cl + 0.6, 5.2, TILE), 0, ch, -cl / 2 - 0.4));
-  church.add(mesh(new THREE.ExtrudeGeometry(front, { depth: 1.2, bevelEnabled: false }), CREAM, 0, 0, 0.4), box(cw + 1.5, 1.6, 1.3, DADO, 0, 0, 1));
-  church.add(box(7, ch + 0.5, 5, CREAM, -12.1, 0, -3.5), box(5.5, 7, 4, CREAM, -11.5, 0, 0.6), box(5.6, 1.6, 4.1, DADO, -11.5, 0, 0.6));
+  church.add(part('chapel', box(cw, ch, cl, CREAM, 0, 0, -cl / 2), at(hipRoof(cw + 1.2, cl + 0.6, 5.2, TILE), 0, ch, -cl / 2 - 0.4)));
+  church.add(part('chapel', mesh(new THREE.ExtrudeGeometry(front, { depth: 1.2, bevelEnabled: false }), CREAM, 0, 0, 0.4), box(cw + 1.5, 1.6, 1.3, DADO, 0, 0, 1)));
+  church.add(part('chapel', box(7, ch + 0.5, 5, CREAM, -12.1, 0, -3.5), box(5.5, 7, 4, CREAM, -11.5, 0, 0.6), box(5.6, 1.6, 4.1, DADO, -11.5, 0, 0.6)));
   for (let k = 0; k < 3; k++) church.add(at(archWall(2.3, 3.6 + k, 1.2, 1.1, 2.6 + k * 0.8, false, CREAM), -14.4 + k * 2.3, ch + 0.5, -2));
   church.add(box(12, 1, 6, CREAM, 0, 0, -cl - 3), box(cw - 4, ch - 1, 8, CREAM, 0, 0, -cl - 4));
   f.add(at(church, -40, 0, 30));
   // The chapel of Our Lady of the Rosary, near the river gate.
   const chapel = new THREE.Group();
-  chapel.add(box(9, 7, 20, LIME, 0, 0, -10), at(hipRoof(9.8, 20.6, 3.4, TILE), 0, 7, -10.3), box(10.5, 10, 1.4, LIME, 0, 0, 0.4), box(4, 2.4, 1.2, LIME, 0, 10, 0.4));
+  chapel.add(part('chapel', box(9, 7, 20, LIME, 0, 0, -10), at(hipRoof(9.8, 20.6, 3.4, TILE), 0, 7, -10.3), box(10.5, 10, 1.4, LIME, 0, 0, 0.4), box(4, 2.4, 1.2, LIME, 0, 10, 0.4)));
   f.add(at(chapel, 40, 0, -60).rotateY(Math.PI));
   // The old lighthouse: a squat round tower of weathered plaster on the bastion at the river's
   // mouth, two string courses round it and an iron railing on its flat top.
   const bp = bastionPlan(1), [ox, oz] = [(bp[1][0] + bp[2][0] + bp[3][0] + PTS[1][0]) / 4, (bp[1][1] + bp[2][1] + bp[3][1] + PTS[1][1]) / 4], oy = H + 0.6, old = new THREE.Group();
-  old.add(cyl(2.7, 3.1, 8.4, OLD_LIME, 0, 0, 0, 24), cyl(3.3, 3.3, 0.3, OLD_LIME, 0, 0, 0, 24), cyl(3.15, 3.15, 0.3, OLD_LIME, 0, 3.4, 0, 24), cyl(3.0, 2.9, 0.35, OLD_LIME, 0, 6.6, 0, 24), cyl(2.95, 2.95, 0.3, OLD_LIME, 0, 8.1, 0, 24));
+  old.add(part('lighthouse', cyl(2.7, 3.1, 8.4, OLD_LIME, 0, 0, 0, 24), cyl(3.3, 3.3, 0.3, OLD_LIME, 0, 0, 0, 24), cyl(3.15, 3.15, 0.3, OLD_LIME, 0, 3.4, 0, 24), cyl(3.0, 2.9, 0.35, OLD_LIME, 0, 6.6, 0, 24), cyl(2.95, 2.95, 0.3, OLD_LIME, 0, 8.1, 0, 24)));
   old.add(mesh(new THREE.TorusGeometry(2.6, 0.04, 4, 24).rotateX(Math.PI / 2), BLACK, 0, 9.4, 0), mesh(new THREE.TorusGeometry(2.6, 0.03, 4, 24).rotateX(Math.PI / 2), BLACK, 0, 8.9, 0), cyl(0.25, 0.3, 0.5, DADO, 0, 8.4, 0, 8));
   for (let k = 0; k < 12; k++) old.add(cyl(0.03, 0.03, 1, BLACK, Math.cos(k * Math.PI / 6) * 2.6, 8.4, Math.sin(k * Math.PI / 6) * 2.6, 4));
   f.add(at(old, ox, oy, oz));
   // The modern lighthouse just inside the wall: a tapering tower in black and white bands, a
   // double gallery, a white lantern room and the radar on its roof.
   const lh = new THREE.Group(), bands = [[0, 3, BLACK], [3, 10, WHITE], [10, 16, BLACK], [16, 22, WHITE], [22, 24.2, BLACK]], rad = (y) => 3 - y * 0.03;
-  for (const [y0, y1, m] of bands) lh.add(cyl(rad(y1), rad(y0), y1 - y0, m, 0, y0, 0, 24));
-  lh.add(cyl(3.5, 2.6, 1.3, BLACK, 0, 24.2, 0, 24), cyl(3.1, 3.1, 0.9, BLACK, 0, 25.5, 0, 24), cyl(3.4, 3.4, 0.5, BLACK, 0, 26.4, 0, 24), cyl(3.3, 3.3, 1.3, WHITE, 0, 26.9, 0, 24));
-  lh.add(cyl(1.5, 1.5, 2.2, mat('#2f3a40', 0.3, 0.4), 0, 28.2, 0, 16), cyl(0.3, 1.7, 0.8, WHITE, 0, 30.4, 0, 16), cyl(0.05, 0.05, 2.4, WHITE, 0, 31.2, 0, 6), box(2.2, 0.25, 0.3, WHITE, 0, 32.6, 0));
+  for (const [y0, y1, m] of bands) lh.add(part('lighthouse', cyl(rad(y1), rad(y0), y1 - y0, m, 0, y0, 0, 24)));
+  lh.add(part('lighthouse', cyl(3.5, 2.6, 1.3, BLACK, 0, 24.2, 0, 24), cyl(3.1, 3.1, 0.9, BLACK, 0, 25.5, 0, 24), cyl(3.4, 3.4, 0.5, BLACK, 0, 26.4, 0, 24), cyl(3.3, 3.3, 1.3, WHITE, 0, 26.9, 0, 24)));
+  lh.add(part('lighthouse', cyl(1.5, 1.5, 2.2, mat('#2f3a40', 0.3, 0.4), 0, 28.2, 0, 16), cyl(0.3, 1.7, 0.8, WHITE, 0, 30.4, 0, 16), cyl(0.05, 0.05, 2.4, WHITE, 0, 31.2, 0, 6), box(2.2, 0.25, 0.3, WHITE, 0, 32.6, 0)));
   lh.add(mesh(new THREE.TorusGeometry(3.25, 0.04, 4, 24).rotateX(Math.PI / 2), WHITE, 0, 29.2, 0));
   f.add(at(lh, LIGHT[0], 0, LIGHT[1]));
   // The ruined Dominican monastery: roofless stone walls cut by arches.

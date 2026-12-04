@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, hemi, finial, ellipseWall, inst, unitBox, photo } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
 import { heightField, rough, smooth } from '../parts/terrain.js';
@@ -37,7 +38,7 @@ export function buildDaulatabad() {
   g.add(f);
   g.add(box(500, 0.2, 500, mat('#a39a72', 0.95)));
   // The conical hill, its base cut away into a sheer scarp above a moat
-  g.add(cyl(70, 74, 0.5, M.water, 0, 0, 0, 40));
+  g.add(part('moat', cyl(70, 74, 0.5, M.water, 0, 0, 0, 40)));
   // Devagiri: the lower 24 m of the hill was cut away into a sheer scarp all round, so nothing could
   // climb it; above the scarp the natural rock rises unevenly, in spurs and gullies, to a summit set
   // towards the north-east. The rings of wall up the hill follow its ground.
@@ -56,7 +57,7 @@ export function buildDaulatabad() {
     }
   }
   f.add(inst(unitBox(), segs, STONE));
-  f.add(box(10, 6, 8, STONE, 6, 91, -5), at(hemi(3, STONE, 16), 6, 97, -5));
+  f.add(part('pavilion', box(10, 6, 8, STONE, 6, 91, -5), at(hemi(3, STONE, 16), 6, 97, -5)));
   // Outer walls on the plain, with the Chand Minar inside them
   // open at the gate, whose doors still carry their elephant spikes
   const ga = 1.2;

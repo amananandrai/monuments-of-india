@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, hemi, finial, surface, inst, unitBox, unitHemi, guldasta } from '../helpers.js';
 import { addDetails } from '../details/hawa-mahal.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -136,19 +137,19 @@ export function buildHawaMahal() {
   // side, an open pavilion at its middle, and the ramps (not stairs) that climb to the upper
   // floors, built for palanquins.
   const court = new THREE.Group(), C0 = -D - 2, CD = 34, CW = 46;
-  court.add(box(CW, 0.25, CD, M.path, 0, 0, C0 - CD / 2));
+  court.add(part('courtyard', box(CW, 0.25, CD, M.path, 0, 0, C0 - CD / 2)));
   for (const [cx, cz, len, ry] of [[0, C0 - CD - 4, CW + 16, 0], [-(CW / 2 + 4), C0 - CD / 2, CD, -Math.PI / 2], [CW / 2 + 4, C0 - CD / 2, CD, Math.PI / 2]]) {
     const cells = [], n = Math.floor(len / 4);
     for (let k = 0; k < n; k++) { const x = -len / 2 + (k + 0.5) * (len / n); cells.push([x, 0.3, 2.4, 3.2, 'room'], [x, 4.3, 2, 2.6, 'jali']); }
     const r = new THREE.Group();
     // The court side opens in an arcade; the outer side has two rows of windows.
     const outer = cells.map(([x, sl, w, h]) => [x, sl + 0.6, w * 0.6, h * 0.7, 'room']);
-    r.add(box(len, 7.4, 5.6, P, 0, 0, -4), at(arcadeSkin(len, 7.4, cells, 1.2, P, { trim: L }), 0, 0, -1.2), at(arcadeSkin(len, 7.4, outer, 1.2, P, { trim: L, fill: 'room' }), 0, 0, -6.8).rotateY(Math.PI), box(len + 0.4, 0.5, 8, L, 0, 7.4, -4));
+    r.add(part('wing', box(len, 7.4, 5.6, P, 0, 0, -4), at(arcadeSkin(len, 7.4, cells, 1.2, P, { trim: L }), 0, 0, -1.2), at(arcadeSkin(len, 7.4, outer, 1.2, P, { trim: L, fill: 'room' }), 0, 0, -6.8).rotateY(Math.PI), box(len + 0.4, 0.5, 8, L, 0, 7.4, -4)));
     court.add(at(r, cx, 0, cz).rotateY(ry));
   }
   // The pavilion: twelve columns under a flat roof with a parapet.
   for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) if (i % 3 === 0 || j % 2 === 0) court.add(cyl(0.3, 0.3, 4, L, -4.5 + i * 3, 0.25, C0 - CD / 2 - 3 + j * 3, 8));
-  court.add(box(11, 0.5, 8, L, 0, 4.25, C0 - CD / 2), box(11.4, 0.6, 8.4, P, 0, 4.75, C0 - CD / 2));
+  court.add(part('pavilion', box(11, 0.5, 8, L, 0, 4.25, C0 - CD / 2), box(11.4, 0.6, 8.4, P, 0, 4.75, C0 - CD / 2)));
   // The ramps: a broad sloping way up each side of the court, against the side ranges.
   for (const s of [-1, 1]) {
     const ramp = box(4, 0.4, 24, P);

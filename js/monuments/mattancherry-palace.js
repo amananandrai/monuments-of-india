@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, at, onFace, hipRoof, kalash, photo, doubleSided } from '../helpers.js';
 import { mergeByMaterial, windowFrame, jali } from '../parts/components.js';
 import { classicalDoor } from '../parts/colonial.js';
@@ -24,21 +25,21 @@ export function buildMattancherry() {
   g.add(f);
   const { W, D, WD, H, OV, RH } = P;
   // The plinth, and the four wings round the courtyard.
-  f.add(box(W + 1.2, 0.6, D + 1.2, LATERITE));
+  f.add(part('plinth', box(W + 1.2, 0.6, D + 1.2, LATERITE)));
   for (const s of [-1, 1]) {
-    f.add(box(W, H, WD, LIME, 0, 0.6, s * (D / 2 - WD / 2)));
-    f.add(box(WD, H, D - 2 * WD, LIME, s * (W / 2 - WD / 2), 0.6, 0));
+    f.add(part('wing', box(W, H, WD, LIME, 0, 0.6, s * (D / 2 - WD / 2))));
+    f.add(part('wing', box(WD, H, D - 2 * WD, LIME, s * (W / 2 - WD / 2), 0.6, 0)));
   }
   // The band between the storeys, and the timber wall plate under the eaves.
   f.add(box(W + 0.3, 0.35, D + 0.3, LIME, 0, 0.6 + H / 2, 0));
   f.add(box(W + 0.5, 0.4, D + 0.5, TEAK, 0, 0.6 + H - 0.4, 0));
   f.add(at(ringRoof(W, D, WD, OV, RH, TILE), 0, 0.6 + H, 0));
   // The courtyard's floor, paved with laterite.
-  f.add(box(W - 2 * WD - 0.04, 0.05, D - 2 * WD - 0.04, LATERITE, 0, 0.6, 0));
+  f.add(part('courtyard', box(W - 2 * WD - 0.04, 0.05, D - 2 * WD - 0.04, LATERITE, 0, 0.6, 0)));
   // The shrine of Pazhayannur Bhagavathi in the courtyard: a square sanctum on a moulded laterite
   // base under a pyramid of tiles and a copper finial.
   const sh = new THREE.Group();
-  sh.add(box(6.4, 0.9, 6.4, LATERITE, 0, 0.6, 0), box(5, 3.4, 5, LIME, 0, 1.5, 0), box(5.3, 0.3, 5.3, TEAK, 0, 4.6, 0));
+  sh.add(part('garbhagriha', box(6.4, 0.9, 6.4, LATERITE, 0, 0.6, 0), box(5, 3.4, 5, LIME, 0, 1.5, 0), box(5.3, 0.3, 5.3, TEAK, 0, 4.6, 0)));
   sh.add(at(hipRoof(8, 8, 3.8, TILE), 0, 4.9, 0), at(kalash(0.5, COPPER), 0, 8.5, 0));
   sh.add(onFace(at(classicalDoor(1.2, 2.2, { m: LIME, trim: TEAK, shape: 'flat', top: null, depth: 0.25, frame: 0.2 }), 0, 1.5, 0), 0, 2.5));
   f.add(sh);
@@ -56,9 +57,9 @@ export function buildMattancherry() {
   // The entrance: a porch of European round arches on the ground floor of the front, a storey
   // high, under a tiled lean-to.
   const pz = D / 2, porch = new THREE.Group();
-  porch.add(box(12, 0.6, 4, LATERITE, 0, 0, pz + 2));
-  for (const x of [-6, -2, 2, 6]) porch.add(box(0.9, 4, 0.9, LIME, x, 0.6, pz + 3.5));
-  porch.add(box(12.9, 0.8, 1, LIME, 0, 4.6, pz + 3.5));
+  porch.add(part('portico', box(12, 0.6, 4, LATERITE, 0, 0, pz + 2)));
+  for (const x of [-6, -2, 2, 6]) porch.add(part('portico', box(0.9, 4, 0.9, LIME, x, 0.6, pz + 3.5)));
+  porch.add(part('portico', box(12.9, 0.8, 1, LIME, 0, 4.6, pz + 3.5)));
   for (const x of [-4, 0, 4]) porch.add(at(new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.25, 6, 16, Math.PI), LIME), x, 3.6, pz + 3.5));
   porch.add(at(classicalDoor(2.2, 3.2, { m: LIME, trim: TEAK, top: null, depth: 0.3, frame: 0.3 }), 0, 0.6, pz + 0.01));
   const lean = new THREE.Shape();
