@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, flat, mesh, box, cyl, at, kalash, bell, shikhara, pidaRoof, flag, kalingaProfile } from '../helpers.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, grandStair } from '../parts/doorways.js';
@@ -12,8 +13,8 @@ export function buildJagannath() {
   // on it; the front of the wall is open where the Baisi Pahacha arrives.
   const B = 4.5, SW = 12;
   const ASHTADHATU = mat('#9c7b52', 0.45, 0.75);
-  g.add(box(92, B, 120, d, 0, 0, 0), box(86, 0.1, 114, M.path, 0, B, 0));
-  for (const [w, dd, x, z] of [[90, 2, 0, -59], [2, 120, -45, 0], [2, 120, 45, 0], [45 - SW, 2, -(SW + 45) / 2, 59], [45 - SW, 2, (SW + 45) / 2, 59]]) g.add(box(w, 5.5, dd, d, x, B, z));
+  g.add(part('jagati', box(92, B, 120, d, 0, 0, 0), box(86, 0.1, 114, M.path, 0, B, 0)));
+  for (const [w, dd, x, z] of [[90, 2, 0, -59], [2, 120, -45, 0], [2, 120, 45, 0], [45 - SW, 2, -(SW + 45) / 2, 59], [45 - SW, 2, (SW + 45) / 2, 59]]) g.add(part('prakara', box(w, 5.5, dd, d, x, B, z)));
   // The Baisi Pahacha: twenty-two broad steps, each about 21 m long, 1.8 m deep and 0.2 m high,
   // from inside the Lion Gate up to the terrace.
   const stair = grandStair(B, 21, d, m, { n: 22, tread: 1.8 });
@@ -37,7 +38,7 @@ export function buildJagannath() {
   gateAt(14, 'horse', -OX, cz, -Math.PI / 2);
   // Rekha deula (main sanctum tower)
   const dz = -30;
-  f.add(box(22, 16, 22, m, 0, B, dz), box(26, 16, 14, m, 0, B, dz), box(14, 16, 26, m, 0, B, dz));
+  f.add(part('garbhagriha', box(22, 16, 22, m, 0, B, dz), box(26, 16, 14, m, 0, B, dz), box(14, 16, 26, m, 0, B, dz)));
   f.add(box(27, 1, 27, d, 0, B + 15, dz));
   // The temple stands 65 m to the top of the Nila Chakra: the spire rises from the sanctum's walls
   // to a small kalash under the wheel, 3.5 m across, with the flags on their mast above it.
@@ -62,7 +63,7 @@ export function buildJagannath() {
   for (const s of [-1, 1]) doors.add(at(templeDoorway(1.8, 3.8, { m, guardians: false }), s * 11, B, 15).rotateY(s * Math.PI / 2));
   f.add(mergeByMaterial(doors));
   halls.forEach(([w, h, flights, z], i) => {
-    f.add(box(w, h, w, m, 0, B, z), box(w + 4, h, w * 0.6, m, 0, B, z), box(w * 0.6, h, w + 4, m, 0, B, z));
+    f.add(part('mandapa', box(w, h, w, m, 0, B, z), box(w + 4, h, w * 0.6, m, 0, B, z), box(w * 0.6, h, w + 4, m, 0, B, z)));
     let ry = B + h;
     flights.forEach(([w0, w1, n, u], k) => {
       const roof = pidaRoof(w0, w1, n, u, m, d);

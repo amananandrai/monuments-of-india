@@ -237,7 +237,8 @@ export function arrowBastion(pts, i, { flank = 12, shoulder = 9, point = 22 } = 
 }
 
 // Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
-fortGate = auto(fortGate, 'gateway');
-rampart = auto(rampart, 'rampart');
+fortGate = auto(fortGate, 'gateway', { keep: true });
+rampart = auto(rampart, 'rampart', { keep: true });
 bastionCrowns = auto(bastionCrowns, 'bastion');
 towerDetail = auto(towerDetail, 'bastion');
+slitRow = auto(slitRow, 'loophole');

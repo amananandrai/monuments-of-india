@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, cyl, at, chhatri, tricolour, inst, unitBox, mown } from '../helpers.js';
 import { fortGate, rampart } from '../parts/forts.js';
 import { mughalChhatri, arcadeScreen } from '../parts/components.js';
@@ -21,7 +22,7 @@ export function buildRedFort() {
   // Every length of wall, [x, y, z, len, h, t, ry]: the battlements are set on all of them at once.
   const segs = [];
   const wall = (x0, x1) => {
-    f.add(box(x1 - x0, 18, 10, Rd, (x0 + x1) / 2, 0, 0));
+    f.add(part('rampart', box(x1 - x0, 18, 10, Rd, (x0 + x1) / 2, 0, 0)));
     segs.push([(x0 + x1) / 2, 0, 0, x1 - x0, 18, 10, 0]);
   };
   const bastion = (x, t) => t.add(cyl(8, 9, 20, Rd, x, 0, 2, 24), cyl(8.4, 8.4, 0.8, Rl, x, 19.2, 2, 24), at(chhatri(4.5, 10, Rd, Rd), x, 20, 2));
@@ -46,15 +47,15 @@ export function buildRedFort() {
   // The barbican: a walled court thrown forward of the gate, so the gate is entered round a
   // corner. Its front is a broad rampart filled with earth and turfed on top, between two
   // octagonal bastions that carry domed pavilions; its side walls run back to the fort wall.
-  f.add(box(2 * BX, BH, 16, Rd, 0, 0, BZ - 8), mown(box(2 * BX - 6, 0.3, 11, M.grass, 0, BH, BZ - 9.5)));
+  f.add(part('barbican', box(2 * BX, BH, 16, Rd, 0, 0, BZ - 8), mown(box(2 * BX - 6, 0.3, 11, M.grass, 0, BH, BZ - 9.5))));
   segs.push([0, 0, BZ - 2.5, 2 * BX, BH, 5, 0]);
   for (const s of [-1, 1]) {
     // The north side (-x) is in two lengths, either side of the barbican's own gate.
     for (const [z0, z1] of s < 0 ? [[5, 24], [40, BZ - 16]] : [[5, BZ - 16]]) {
-      f.add(box(5, BH, z1 - z0, Rd, s * BX, 0, (z0 + z1) / 2));
+      f.add(part('barbican', box(5, BH, z1 - z0, Rd, s * BX, 0, (z0 + z1) / 2)));
       segs.push([s * BX, 0, (z0 + z1) / 2, z1 - z0, BH, 5, Math.PI / 2]);
     }
-    f.add(cyl(6.6, 7.2, BH + 2.5, Rd, s * BX, 0, BZ - 1, 8), cyl(7, 7, 0.7, Rl, s * BX, BH + 1.8, BZ - 1, 8), at(mughalChhatri(4.6, 9.5, Rd, { domeM: Rd, crescent: false }), s * BX, BH + 2.5, BZ - 1));
+    f.add(part('bastion', cyl(6.6, 7.2, BH + 2.5, Rd, s * BX, 0, BZ - 1, 8), cyl(7, 7, 0.7, Rl, s * BX, BH + 1.8, BZ - 1, 8), at(mughalChhatri(4.6, 9.5, Rd, { domeM: Rd, crescent: false }), s * BX, BH + 2.5, BZ - 1)));
   }
   const bg = at(fortGate(16, BH + 4, 7, 5, 8, { m: Rd, trim: M.marble, crest: false }), -BX, 0, 32);
   bg.rotation.y = -Math.PI / 2;
@@ -66,9 +67,9 @@ export function buildRedFort() {
   // open pavilion; along the top, between two slender minarets, a screen of small arches under
   // seven little kiosks with white marble domes; and the flag.
   f.add(at(fortGate(32, 23, 18, 6.5, 11, { m: Rd, trim: M.marble, iwan: { w: 13, h: 22, depth: 4 }, crest: false }), 0, 0, 2));
-  f.add(box(32.6, 1, 18.6, Rl, 0, 23, 2));
+  f.add(part('gateway', box(32.6, 1, 18.6, Rl, 0, 23, 2)));
   for (const x of [-17.5, 17.5]) {
-    f.add(cyl(4, 4.3, 26, Rd, x, 0, 9, 8));
+    f.add(part('gateway', cyl(4, 4.3, 26, Rd, x, 0, 9, 8)));
     for (const y of [8, 16, 23]) f.add(cyl(4.6, 4.6, 0.5, Rl, x, y, 9, 8));
     f.add(cyl(4.5, 4.2, 1.6, Rd, x, 26, 9, 8), at(mughalChhatri(3.3, 8, Rd, { domeM: Rd, crescent: false }), x, 27.6, 9));
   }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { flat, mesh, box, at, onFace, FACES, kalash } from '../helpers.js';
 import { dravidaDress, trabeateGate, wallWithGaps, chandrashala } from '../parts/temples.js';
 import { nandiGeometry } from '../parts/animals.js';
@@ -24,15 +25,15 @@ export function buildGangaikondaCholapuram() {
   g.add(f);
   const { VW, H1, H2, vz, az, aw, al, mz, mw, ml, MH } = DIMS;
   // The sanctum: a lower storey H1 high on its moulded base, an upper storey set back a little.
-  f.add(box(VW, H1, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, H1, S, { eaveM: Sd, hara: false }), 0, 0, vz));
+  f.add(part('garbhagriha', box(VW, H1, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, H1, S, { eaveM: Sd, hara: false }), 0, 0, vz)));
   const W2 = VW - 1.6;
-  f.add(box(W2, H2, W2, S, 0, H1, vz), at(dravidaDress(W2, W2, H2, S, { eaveM: Sd, base: false }), 0, H1, vz));
+  f.add(part('garbhagriha', box(W2, H2, W2, S, 0, H1, vz), at(dravidaDress(W2, W2, H2, S, { eaveM: Sd, base: false }), 0, H1, vz)));
   // The vimana's seven upper storeys, narrowing on a curve: quickly at first, then slowly, so that
   // the profile is concave. On the ledge of each, its parapet of miniature shrines: a kuta at each
   // corner, a shala in the middle of each side and (desktops) a smaller shrine between them.
   const hara = new THREE.Group(), T = tiers(), top = T.at(-1).y + T.at(-1).h;
   T.forEach(({ y, h, w }, i) => {
-    f.add(box(w, h * 0.72, w, S, 0, y, vz), box(w + 0.9, h * 0.28, w + 0.9, Sd, 0, y + h * 0.72, vz));
+    f.add(part('vimana', box(w, h * 0.72, w, S, 0, y, vz), box(w + 0.9, h * 0.28, w + 0.9, Sd, 0, y + h * 0.72, vz)));
     const k = Math.max(0.8, w * 0.075), ky = y + h;
     if (i === T.length - 1) return;
     for (const x of [-1, 1]) for (const z of [-1, 1]) hara.add(at(kuta(k, S), x * (w / 2 - k / 2), ky, vz + z * (w / 2 - k / 2)));
@@ -47,7 +48,7 @@ export function buildGangaikondaCholapuram() {
   // The neck (griva), a Nandi lying at each of its corners, and the octagonal dome (shikhara) with
   // its kalash; on each side of the dome a horseshoe gable crowned by a kirtimukha.
   const neck = at(new THREE.Group(), 0, 0, vz);
-  neck.add(box(6.4, 2.6, 6.4, Sd, 0, top, 0));
+  neck.add(part('griva', box(6.4, 2.6, 6.4, Sd, 0, top, 0)));
   for (const a of FACES) {
     const bull = mesh(nandiGeometry(false), S);
     bull.scale.setScalar(0.55);
@@ -65,7 +66,7 @@ export function buildGangaikondaCholapuram() {
   // The vestibule: its lower storey walled like the sanctum's, an upper storey of plastered brick
   // over it; on its north and south, the side entrances up their flights of steps, a door guardian
   // twice a man's height on each side of each door.
-  f.add(box(aw, H1, al, S, 0, 0, az), at(dravidaDress(aw, al, H1, S, { eaveM: Sd, hara: false }), 0, 0, az));
+  f.add(part('antarala', box(aw, H1, al, S, 0, 0, az), at(dravidaDress(aw, al, H1, S, { eaveM: Sd, hara: false }), 0, 0, az)));
   f.add(box(aw - 1.4, H2 - 0.9, al - 0.2, PLASTER, 0, H1, az - 0.1), box(aw - 0.9, 0.5, al + 0.2, Sd, 0, H1 + H2 - 0.9, az - 0.1), box(aw - 1.6, 0.7, al - 0.4, PLASTER, 0, H1 + H2 - 0.4, az - 0.1));
   for (const s of [-1, 1]) {
     const e = new THREE.Group();
@@ -79,7 +80,7 @@ export function buildGangaikondaCholapuram() {
   }
   // The great hall: long and low, its flat roof edged with miniature shrines; its east door up a
   // flight of steps, between its own pair of guardians.
-  f.add(box(mw, MH, ml, S, 0, 0, mz), at(dravidaDress(mw, ml, MH, S, { eaveM: Sd }), 0, 0, mz));
+  f.add(part('mandapa', box(mw, MH, ml, S, 0, 0, mz), at(dravidaDress(mw, ml, MH, S, { eaveM: Sd }), 0, 0, mz)));
   f.add(box(mw - 6, 1.2, ml - 6, Sd, 0, MH + 0.1, mz));
   f.add(box(9, 2, 5, Sd, 0, 0, mz + ml / 2 + 2.5), at(steps(6, 2, 6, S), 0, 0, mz + ml / 2 + 5));
   const east = new THREE.Group();

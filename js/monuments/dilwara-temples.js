@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, V, mat, mesh, doubleSided, box, cyl, lathe, group, at, kalash, bell, shikhara, pidaRoof, nagaraProfile, inst, unitBox, unitCyl, aroundRect, hoopArch } from '../helpers.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -14,7 +15,7 @@ export function buildDilwara() {
   g.add(f);
   g.add(box(260, 0.2, 170, M.grass, 20, 0, 0));
   // The plain outer wall, with the gateway in its middle
-  f.add(box(48, 1.5, 70, Sh), at(wallWithGaps('x', 48.6, 5, 0.8, M.plaster, [[0, 7.6]], 0, 35), 0, 1.5, 0));
+  f.add(part('prakara', box(48, 1.5, 70, Sh), at(wallWithGaps('x', 48.6, 5, 0.8, M.plaster, [[0, 7.6]], 0, 35), 0, 1.5, 0)));
   f.add(at(trabeateGate(8, 6.5, 3, 2.6, 4, { m: M.plaster, trim: Mb, bands: 2 }), 0, 1.5, 35));
   // Rows of shrine cells (devakulikas) with little spires, behind a pillared cloister
   const cells = aroundRect(44, 66, 3.2, 1.6), cellList = [], spires = [], posts = [];
@@ -29,13 +30,13 @@ export function buildDilwara() {
   f.add(at(group(...[[44, 3.6, -29.4], [44, 3.6, 29.4]].map(([w, d, z]) => box(w - 6, 0.4, d, Sh, 0, 5.1, z)), ...[-19.4, 19.4].map((x) => box(3.6, 0.4, 60, Sh, x, 5.1, 0)))));
   // Main shrine, closed hall and the open Ranga Mandapa with its low dome and hoop arches. The
   // spires at Abu are kept low, no higher than the domes, and the outsides are plain.
-  f.add(box(10, 8, 10, Mb, 0, 1.5, -16), at(shikhara(9, 5.5, Mb, nagaraProfile, 8), 0, 9.5, -16));
+  f.add(part('garbhagriha', box(10, 8, 10, Mb, 0, 1.5, -16), at(shikhara(9, 5.5, Mb, nagaraProfile, 8), 0, 9.5, -16)));
   const gm = pidaRoof(10, 5, 4, 0.8, Mb, Sh);
-  f.add(box(10, 7, 10, Mb, 0, 1.5, -5), at(gm, 0, 8.5, -5), at(bell(2.6, Mb), 0, 8.5 + gm.userData.top, -5));
+  f.add(part('mandapa', box(10, 7, 10, Mb, 0, 1.5, -5), at(gm, 0, 8.5, -5), at(bell(2.6, Mb), 0, 8.5 + gm.userData.top, -5)));
   f.add(at(templeDoorway(1.6, 3.2, { m: Mb, bands: 4 }), 0, 2.5, 0));
   const rz = 9, pc = [];
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) pc.push([-6 + i * 4, 2.5, rz - 6 + j * 4, 0.9, 6.5, 0.9]);
-  f.add(box(17, 1, 17, Sh, 0, 1.5, rz), pillarsAt((h, d) => jainPillar(h, Mb, { d }), pc));
+  f.add(part('mandapa', box(17, 1, 17, Sh, 0, 1.5, rz), pillarsAt((h, d) => jainPillar(h, Mb, { d }), pc)));
   // A short flight from the court up onto the mandapa's platform, the way to the doorway.
   f.add(at(steps(6, 1, 4, Sh, 0.4), 0, 1.5, rz + 8.5));
   for (const j of [0, 3]) for (let i = 0; i < 3; i++) f.add(hoopArch(V(-6 + i * 4, 7.3, rz - 6 + j * 4), V(-2 + i * 4, 7.3, rz - 6 + j * 4), Mb));

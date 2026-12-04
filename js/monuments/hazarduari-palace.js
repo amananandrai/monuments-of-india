@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, lathe, at, onFace, inst, unitBox, photo } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { classicalDoor, porch, pediment } from '../parts/colonial.js';
@@ -30,7 +31,7 @@ export function buildHazarduari() {
   g.add(f);
   const { W, D, FL, H, PW, PD, SKIN: d } = P, fz = D / 2;
   // The block, its four faces cut into storeys of shuttered windows.
-  f.add(box(W - 2 * d, H, D - 2 * d, WASH));
+  f.add(part('mahal', box(W - 2 * d, H, D - 2 * d, WASH)));
   f.add(at(arcadeSkin(W, H, windowCells(W, 4.6, [[-PW / 2 - 0.5, PW / 2 + 0.5]]), d, WASH, { trim: WHITE, pointed: false }), 0, 0, fz - d));
   f.add(at(arcadeSkin(W, H, windowCells(W, 4.6), d, WASH, { trim: WHITE, pointed: false }), 0, 0, -fz + d).rotateY(Math.PI));
   for (const s of [-1, 1]) f.add(at(arcadeSkin(D - 2 * d, H, windowCells(D - 2 * d, 4.6), d, WASH, { trim: WHITE, pointed: false }), s * (W / 2 - d), 0, 0).rotateY(s * Math.PI / 2));
@@ -42,7 +43,7 @@ export function buildHazarduari() {
   for (let k = 0; k <= 9; k++) { const x = -W / 2 + k * (W / 9); if (Math.abs(x) > PW / 2) pil.push([x, 0, fz + 0.15, 1.1, H, 0.3]); }
   for (const s of [-1, 1]) {
     const px = s * (W / 2 - 7.5);
-    f.add(box(15, H + 2.2, 2.2, WASH, px, 0, fz + 1.1), box(15.8, 0.8, 3, WHITE, px, H, fz + 1.1));
+    f.add(part('pavilion', box(15, H + 2.2, 2.2, WASH, px, 0, fz + 1.1), box(15.8, 0.8, 3, WHITE, px, H, fz + 1.1)));
     f.add(at(pediment(15.8, 2.8, 3, WASH, WHITE), px, H + 2.2, fz - 0.4));
     for (const ex of [-7, 7]) pil.push([px + ex, 0, fz + 2.3, 1.2, H, 0.3]);
     for (let fl = 0; fl < 3; fl++) f.add(at(classicalDoor(2.2, 4.2, { m: WASH, trim: WHITE, fill: 'glass', top: fl === 1 ? 'pediment' : 'cornice', depth: 0.3, frame: 0.35 }), px, fl * FL + 1.1, fz + 2.2));
@@ -50,7 +51,7 @@ export function buildHazarduari() {
   f.add(inst(unitBox(), pil, WHITE));
   // The podium a storey high under the portico, the flight of steps down from it, and the portico:
   // eight tall columns through the two upper storeys carrying a pediment.
-  f.add(box(PW + 2, FL, PD, WASH, 0, 0, fz + PD / 2), box(PW + 2.4, 0.4, PD + 0.4, WHITE, 0, FL - 0.4, fz + PD / 2));
+  f.add(part('portico', box(PW + 2, FL, PD, WASH, 0, 0, fz + PD / 2), box(PW + 2.4, 0.4, PD + 0.4, WHITE, 0, FL - 0.4, fz + PD / 2)));
   for (const x of [-PW / 2 + 3, -6, 6, PW / 2 - 3]) f.add(onFace(classicalDoor(3, 4.4, { m: WASH, trim: WHITE, top: null, fill: 'room', depth: 0.3 }), 0, fz + PD, x));
   const stair = grandStair(FL, 33, WHITE, WASH, { n: 37, tread: 0.34, cheek: 0.9 });
   f.add(at(stair, 0, 0, fz + PD));
@@ -59,7 +60,7 @@ export function buildHazarduari() {
   for (const x of [-11, 11]) f.add(at(classicalDoor(2.6, 5, { m: WASH, trim: WHITE, depth: 0.35, top: 'cornice' }), x, FL, fz + 0.02));
   // The dome over the Durbar Hall: a drum ringed by windows, a white dome and a finial.
   const dz = 2;
-  f.add(cyl(7, 7, 3.2, WASH, 0, H + 2.2, dz, 36), cyl(7.5, 7.5, 0.6, WHITE, 0, H + 5.4, dz, 36));
+  f.add(part('drum', cyl(7, 7, 3.2, WASH, 0, H + 2.2, dz, 36), cyl(7.5, 7.5, 0.6, WHITE, 0, H + 5.4, dz, 36)));
   for (let k = 0; k < 12; k++) {
     const a = (k / 12) * Math.PI * 2;
     f.add(at(box(1, 2, 0.2, WHITE), Math.sin(a) * 7.02, H + 2.8, dz + Math.cos(a) * 7.02).rotateY(a));

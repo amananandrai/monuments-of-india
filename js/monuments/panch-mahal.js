@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, box, at, chhatri, inst, unitCyl } from '../helpers.js';
 import { addDetails } from '../details/panch-mahal.js';
 
@@ -12,14 +13,14 @@ export function buildPanchMahal() {
   const Rd = M.red, Rl = M.redLight, g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
   g.add(box(120, 0.2, 100, M.path), box(30, 0.6, 24, M.water, -40, 0, 20));
-  f.add(box(50, 1.2, 32, Rd));
+  f.add(part('plinth', box(50, 1.2, 32, Rd)));
   // Five open storeys on 84, 56, 20, 12 and 4 columns: 176 in all
   let y = 1.2, top = LEVELS[0];
   for (const lv of LEVELS) {
     const [nx, nz, cx, cz] = lv, w = (nx - 1) * GAP, d = (nz - 1) * GAP, cols = [];
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) cols.push([cx - w / 2 + i * GAP, y, cz - d / 2 + j * GAP, 0.7, H, 0.7]);
     f.add(inst(unitCyl(8), cols, Rd));
-    f.add(box(w + 2.6, 0.5, d + 2.6, Rl, cx, y + H, cz), box(w + 1.4, 0.5, d + 1.4, Rd, cx, y + H + 0.5, cz));
+    f.add(part('pavilion', box(w + 2.6, 0.5, d + 2.6, Rl, cx, y + H, cz), box(w + 1.4, 0.5, d + 1.4, Rd, cx, y + H + 0.5, cz)));
     y += H + 1;
     top = lv;
   }

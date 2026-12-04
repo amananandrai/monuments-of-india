@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, at, rng, hipRoof, finial, photo } from '../helpers.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { trees as plantTrees } from '../parts/realism.js';
@@ -23,7 +24,7 @@ export function buildHidimba() {
   }
   g.add(plantTrees(trunks, { kind: 'deodar', seed: 31 }));
   // Stone base, carved timber walls and three square shingle roofs under a brass cone
-  f.add(box(16, 1.2, 18, STONE, 0, 0, 0), box(11, 6, 11, STONE, 0, 1.2, 0), box(11.4, 0.6, 11.4, WOOD, 0, 7.2, 0));
+  f.add(part('garbhagriha', box(16, 1.2, 18, STONE, 0, 0, 0), box(11, 6, 11, STONE, 0, 1.2, 0), box(11.4, 0.6, 11.4, WOOD, 0, 7.2, 0)));
   // The carved timber doorway, and steps up from the ground
   f.add(at(templeDoorway(1.5, 3, { m: WOOD, bands: 4, guardians: false, moon: false }), 0, 1.2, 5.5), at(steps(4, 1.2, 3, STONE), 0, 0, 9));
   let y = 7.8;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, lathe, ribbed, finial, surface, inst, unitBox, unitCyl } from '../helpers.js';
 import { detail } from '../detail.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -263,13 +264,13 @@ export function buildLaxmiVilas() {
   // The tower: square and banded, 8.5 m, rising to 46 m (60 m to the top of its finial), well above the great dome; a corbelled balcony, then an arcaded
   // octagonal lantern under a dome, with a kiosk at each corner of the balcony.
   const T = new THREE.Group(), tw = 8.5, th = 46;
-  T.add(box(tw, th, tw, STONE));
+  T.add(part('tower', box(tw, th, tw, STONE)));
   for (const y of [6, 11.8, 18, 24, 30, 36, 42]) T.add(box(tw + 0.5, 0.6, tw + 0.5, DARK, 0, y));
-  T.add(box(tw + 2.2, 1, tw + 2.2, DARK, 0, th), box(tw + 0.4, 0.8, tw + 0.4, PINK, 0, th - 2));
+  T.add(part('tower', box(tw + 2.2, 1, tw + 2.2, DARK, 0, th), box(tw + 0.4, 0.8, tw + 0.4, PINK, 0, th - 2)));
   // The top, after the photograph: a narrower square stage with three slits to a face, then an
   // open octagonal pavilion of eight columns under a broad eave, a drum and the dome.
   const s2 = tw - 2.6;
-  T.add(box(s2, 3.4, s2, STONE, 0, th + 1, 0), box(s2 + 0.9, 0.5, s2 + 0.9, DARK, 0, th + 4.4, 0));
+  T.add(part('tower', box(s2, 3.4, s2, STONE, 0, th + 1, 0), box(s2 + 0.9, 0.5, s2 + 0.9, DARK, 0, th + 4.4, 0)));
   for (const a of FACES) for (const k of [-1.2, 0, 1.2]) T.add(onFace(box(0.45, 1.5, 0.06, M.recess, 0, th + 2, 0), a, s2 / 2 + 0.02, k));
   for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + Math.PI / 8; T.add(cyl(0.2, 0.24, 3.6, STONE, Math.sin(a) * 2.5, th + 4.9, Math.cos(a) * 2.5, 8)); }
   T.add(cyl(1.5, 1.5, 3.6, M.recess, 0, th + 4.9, 0, 8), cyl(3.7, 3.1, 0.35, DARK, 0, th + 8.5, 0, 8), cyl(2.5, 2.6, 1.0, STONE, 0, th + 8.85, 0, 8));

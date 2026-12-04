@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { townHouses, houseRow } from '../parts/realism.js';
 import { mat, box, at, rng, inst, unitBox, unitCyl, chhatri, photo } from '../helpers.js';
 import { fortGate, rampart } from '../parts/forts.js';
@@ -105,7 +106,7 @@ export function buildJaisalmer() {
   // the town of houses and havelis along lanes everywhere else.
   const [px, pz] = onOutline(GATE_A, 0.55);
   const PAL = { x: px, z: pz - 26 };
-  f.add(box(56, 26, 22, GOLD, PAL.x, H, PAL.z), box(56.8, 0.8, 22.8, GOLD_DARK, PAL.x, H + 26, PAL.z));
+  f.add(part('mahal', box(56, 26, 22, GOLD, PAL.x, H, PAL.z), box(56.8, 0.8, 22.8, GOLD_DARK, PAL.x, H + 26, PAL.z)));
   for (const dx of [-24, -12, 0, 12, 24]) f.add(at(chhatri(2.4, 6, GOLD), PAL.x + dx, H + 26.8, PAL.z + 8));
   const jain = [[-120, -18, 9, 22], [-104, -30, 7, 17], [-136, -34, 7, 16], [-118, -46, 6, 14], [-96, -10, 6, 15], [-140, -4, 6, 14], [-150, -22, 5, 12]];
   f.add(inst(unitBox(), jain.map(([x, z, w, h]) => [x, H, z, w + 2, h * 0.55, w + 2]), GOLD), inst(miniSpireGeo(), jain.map(([x, z, w, h]) => [x, H + h * 0.55, z, w, h, w]), GOLD));

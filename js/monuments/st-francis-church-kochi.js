@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mat, mesh, box, at, photo, doubleSided, archWall, bell } from '../helpers.js';
+import { tag } from '../anatomy.js';
 import { mergeByMaterial, gableRoof } from '../parts/components.js';
 import { classicalDoor, towerClock } from '../parts/colonial.js';
 import { addDetails } from '../details/st-francis-church-kochi.js';
@@ -88,7 +89,7 @@ export function buildStFrancisChurchKochi() {
   for (const s of [-1, 1]) fr.add(at(steppedPinnacle(1.1, 3), s * 7.5, GY + 1.15, FZ));
   // The bell-cote: a single arch with its bell, a cornice, a stepped pyramidal cap and a cross.
   const by = GY + 6.4;
-  fr.add(at(archWall(1.6, 2.1, 0.9, 0.7, 1.5, false, LIME), 0, by, FZ), box(1.9, 0.2, 1.1, TRIM, 0, by + 2.1, FZ), at(bell(0.26, BRONZE), 0, by + 0.75, FZ), box(0.08, 0.5, 0.08, BRONZE, 0, by + 1.0, FZ));
+  fr.add(at(archWall(1.6, 2.1, 0.9, 0.7, 1.5, false, LIME), 0, by, FZ), box(1.9, 0.2, 1.1, TRIM, 0, by + 2.1, FZ), at(tag(bell(0.26, BRONZE), 'bell'), 0, by + 0.75, FZ), box(0.08, 0.5, 0.08, BRONZE, 0, by + 1.0, FZ));
   for (let k = 0; k < 4; k++) fr.add(box(1.5 - k * 0.36, 0.3, 0.9 - k * 0.2, LIME, 0, by + 2.3 + k * 0.3, FZ));
   fr.add(box(0.1, 1.0, 0.1, BRONZE, 0, by + 3.5, FZ), box(0.5, 0.1, 0.1, BRONZE, 0, by + 4.1, FZ));
   f.add(mergeByMaterial(fr));

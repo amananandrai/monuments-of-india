@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, hipRoof, kalash, photo, doubleSided, strut, inst, unitBox, FACES } from '../helpers.js';
 import { mergeByMaterial, windowFrame, jali, frieze } from '../parts/components.js';
 import { figureGeo } from '../parts/sculpture.js';
@@ -153,8 +154,8 @@ export function buildVadakkunnathanTemple() {
   // base, the lattice screen of the lamp gallery between timber posts.
   const cl = new THREE.Group();
   for (const s of [-1, 1]) {
-    cl.add(box(CW, CH, 0.8, LIME, 0, 0.8, s * CD / 2), box(0.8, CH, CD, LIME, s * CW / 2, 0.8, 0));
-    cl.add(box(CW - 2 * WD, CH - 1, 0.5, LIME, 0, 0.8, s * (CD / 2 - WD)), box(0.5, CH - 1, CD - 2 * WD, LIME, s * (CW / 2 - WD), 0.8, 0));
+    cl.add(part('cloister', box(CW, CH, 0.8, LIME, 0, 0.8, s * CD / 2), box(0.8, CH, CD, LIME, s * CW / 2, 0.8, 0)));
+    cl.add(part('cloister', box(CW - 2 * WD, CH - 1, 0.5, LIME, 0, 0.8, s * (CD / 2 - WD)), box(0.5, CH - 1, CD - 2 * WD, LIME, s * (CW / 2 - WD), 0.8, 0)));
     cl.add(box(CW + 1.2, CH - 1.3, 0.12, jali(TEAK), 0, 1.7, s * (CD / 2 + 0.55)), box(0.12, CH - 1.3, CD + 1.2, jali(TEAK), s * (CW / 2 + 0.55), 1.7, 0));
     cl.add(box(CW + 1.3, 0.9, 0.3, LATERITE, 0, 0.8, s * (CD / 2 + 0.55)), box(0.3, 0.9, CD + 1.3, LATERITE, s * (CW / 2 + 0.55), 0.8, 0));
     cl.add(box(CW + 1.6, 0.3, 1.5, TEAK, 0, 0.8 + CH - 0.3, s * (CD / 2 + 0.05)), box(1.5, 0.3, CD + 1.6, TEAK, s * (CW / 2 + 0.05), 0.8 + CH - 0.3, 0));
@@ -191,8 +192,8 @@ export function buildVadakkunnathanTemple() {
   // a long hall of timber lattice between pillars on a laterite base, under a steep hipped roof
   // of copper sheets with a gable at each end and three finials on its ridge.
   const lw = windowFrame(1.6, 1.4, TEAK, { shape: 'flat', screen: jali(TEAK), frame: 0.14 }), k = new THREE.Group(), spots = [];
-  k.add(box(26, 1.2, 16, LATERITE, 0, 0, 0), box(22, 4.2, 12, LIME, 0, 1.2, 0), box(22.4, 0.35, 12.4, frieze(TEAK), 0, 5.05, 0));
-  k.add(at(hipRoof(27, 17, 8.6, PALE_COPPER), 0, 5.4, 0), box(5.4, 0.25, 0.3, PALE_COPPER, 0, 13.75, 0));
+  k.add(part('mandapa', box(26, 1.2, 16, LATERITE, 0, 0, 0), box(22, 4.2, 12, LIME, 0, 1.2, 0), box(22.4, 0.35, 12.4, frieze(TEAK), 0, 5.05, 0)));
+  k.add(part('mandapa', at(hipRoof(27, 17, 8.6, PALE_COPPER), 0, 5.4, 0), box(5.4, 0.25, 0.3, PALE_COPPER, 0, 13.75, 0)));
   for (const j of [-1, 0, 1]) k.add(at(kalash(0.4, BRASS), j * 2, 13.95, 0));
   for (const a of [Math.PI / 2, -Math.PI / 2]) { const gb = keralaGable(6, 3, 4.4, PALE_COPPER, TEAK); gb.position.set(Math.sin(a) * 10.3, 7.2, 0); gb.rotation.y = a; k.add(gb); }
   for (const a of [0, Math.PI]) for (let j = -3; j <= 3; j++) { k.add(onFace(at(lw.clone(), 0, 2.4, 0), a, 6.01, j * 3)); spots.push([j * 3 + 1.5, Math.cos(a) * 6, 0, Math.cos(a)]); }

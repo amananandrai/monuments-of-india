@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, V, mat, surface, box, cyl, mesh, lathe, at, onFace, ONION, onionDome, finial, chhatri, bulbPoints, ribbed } from '../helpers.js';
 import { mergeByMaterial, jharokha } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -67,11 +68,11 @@ export function buildMysorePalace() {
   };
   // The lawns and the red-brick approach (js/details/mysore-palace.js adds its railings and lamps).
   g.add(box(260, 0.15, 150, M.grass, 0, 0, 80), box(16, 0.2, 108, mat('#9a5646', 0.9), 0, 0, 80));
-  f.add(box(130, b, 50, S, 0, 0, 1.5));
+  f.add(part('plinth', box(130, b, 50, S, 0, 0, 1.5)));
 
   /* The main range, 83.6 wide, from z = -20 to the front. */
   const W = 83.6, H = 16.4;
-  f.add(box(W - 4, H, 37.6, CREAM, 0, b, 0.8));
+  f.add(part('mahal', box(W - 4, H, 37.6, CREAM, 0, b, 0.8)));
   // The front: the ground floor's arches, the Durbar Hall's arcade over them and the gallery's
   // windows above that, all cut in one skin 2.4 deep; the central bay is built forward of it.
   const cells = [];
@@ -118,7 +119,7 @@ export function buildMysorePalace() {
   const tz = 12, tower = new THREE.Group();
   // A face w wide and h high of a square block, with rows [sill, width, height, count] of arches.
   const face = (w, h, rows, d = 0.7, m = CREAM) => arcadeSkin(w, h, rows.flatMap(([y, aw, ah, n]) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * (w / n), y, aw, ah, 'room'])), d, m, { trim: L, pointed: false });
-  tower.add(box(9.6, 10, 9.6, TOWERM, 0, 18, 0), box(6.8, 5, 6.8, TOWERM, 0, 28, 0));
+  tower.add(part('tower', box(9.6, 10, 9.6, TOWERM, 0, 18, 0), box(6.8, 5, 6.8, TOWERM, 0, 28, 0)));
   for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) tower.add(onFace(at(face(11, 10, [[0.8, 2, 3.6, 3], [5.5, 2, 3.6, 3]], 0.7, TOWERM), 0, 18, 0), a, 4.8), onFace(at(face(8, 5, [[0.8, 1.8, 3.4, 3]], 0.6, TOWERM), 0, 28, 0), a, 3.4));
   for (const y of [22.8, 27.6]) tower.add(box(11.6, 0.5, 11.6, L, 0, y, 0));
   tower.add(box(8.6, 0.5, 8.6, L, 0, 32.8, 0));
@@ -126,7 +127,7 @@ export function buildMysorePalace() {
   for (const x of [-4.9, 4.9]) for (const z of [-4.9, 4.9]) tower.add(cyl(1.0, 1.1, 11.2, TOWERM, x, 18, z, 8), cyl(1.25, 1.25, 0.3, L, x, 29.2, z, 8), at(bulb(1.2, DOMEGREY, 8), x, 29.5, z), at(finial(1.2, DOMEGREY), x, 29.5 + 1.2 * 1.6, z));
   // A third, narrower stage, then the drum and the gilded dome: nearly a ball, with a small open
   // lantern on its crown under a dome of its own and the spire. The tower tapers in steps to 44 m.
-  tower.add(box(5.2, 2.8, 5.2, TOWERM, 0, 33.3, 0), box(5.9, 0.35, 5.9, L, 0, 36.1, 0));
+  tower.add(part('tower', box(5.2, 2.8, 5.2, TOWERM, 0, 33.3, 0), box(5.9, 0.35, 5.9, L, 0, 36.1, 0)));
   for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) tower.add(onFace(at(face(5.2, 2.8, [[0.4, 1.1, 2.0, 2]], 0.4, TOWERM), 0, 33.3, 0), a, 2.6));
   // The gilded dome is in two tiers: the great dome, and on its crown an open lantern of eight
   // posts carrying a second, smaller dome, with the spire on that.
@@ -159,7 +160,7 @@ export function buildMysorePalace() {
   // One end tower, w wide and 9 deep, its front towards +z, standing on y = 0.
   const endTower = (w) => {
     const t = new THREE.Group();
-    t.add(box(w, 23.6, 9, TAN, 0, 0, 0));
+    t.add(part('tower', box(w, 23.6, 9, TAN, 0, 0, 0)));
     // The front: two arched windows on the ground floor, three under the cornice; the bands.
     t.add(at(arcadeSkin(w, 23.6, [[-w / 4, 1, 1.7, 3.6, 'room'], [w / 4, 1, 1.7, 3.6, 'room'], [-w * 0.3, 18.6, 1.4, 3.0, 'room'], [0, 18.6, 1.4, 3.0, 'room'], [w * 0.3, 18.6, 1.4, 3.0, 'room']], 0.6, TAN, { trim: L, pointed: false }), 0, 0, 4.5));
     for (const y of [6.0, 17.4, 23.4]) t.add(box(w + 0.5, 0.45, 9.5, L, 0, y, 0));
@@ -193,11 +194,11 @@ export function buildMysorePalace() {
     f.add(at(arcadeSkin(7.2, 19.2, rows(3, 2.2, 1.3, [[1.2, 3.8], [7.6, 3.3], [13.6, 3.3]]), 0.5, TAN, { trim: L, pointed: false }), s * 63.9, b, 11.3).rotateY(s * Math.PI / 2));
     // Behind the towers the palace runs back in a yellow range of three storeys, a square turret
     // standing out of the middle of its side.
-    f.add(box(20.5, 15.5, 20, YELLOW, s * 52.25, b, -10.2), box(21.8, 0.5, 20.6, L, s * 52.5, b + 15.5, -10.2), box(21.2, 0.9, 20.2, YELLOW, s * 52.5, b + 16, -10.2));
+    f.add(part('wing', box(20.5, 15.5, 20, YELLOW, s * 52.25, b, -10.2), box(21.8, 0.5, 20.6, L, s * 52.5, b + 15.5, -10.2), box(21.2, 0.9, 20.2, YELLOW, s * 52.5, b + 16, -10.2)));
     // (On phones the range's side is a plain wall.)
     if (detail.low) f.add(box(0.6, 15.5, 20, YELLOW, s * 62.8, b, -10.2));
     else f.add(at(arcadeSkin(20, 15.5, rows(5, 3.6, 1.6, [[1.2, 3.6], [6.6, 3.2], [11.4, 3.0]]), 0.6, YELLOW, { trim: L, pointed: false }), s * 62.5, b, -10.2).rotateY(s * Math.PI / 2));
-    f.add(box(5.6, 21.5, 5.6, YELLOW, s * 61, b, -10.2), box(6.2, 0.45, 6.2, L, s * 61, b + 21.5, -10.2), box(5.2, 1.1, 5.2, YELLOW, s * 61, b + 21.95, -10.2));
+    f.add(part('turret', box(5.6, 21.5, 5.6, YELLOW, s * 61, b, -10.2), box(6.2, 0.45, 6.2, L, s * 61, b + 21.5, -10.2), box(5.2, 1.1, 5.2, YELLOW, s * 61, b + 21.95, -10.2)));
     if (!detail.low) f.add(at(arcadeSkin(5.6, 21.5, rows(2, 2.2, 1.2, [[17, 3]]), 0.4, YELLOW, { trim: L, pointed: false }), s * 63.4, b, -10.2).rotateY(s * Math.PI / 2));
     const cx = s * 53.65, r = new THREE.Group();
     r.add(box(6.8, 19.2, 7.6, TAN, 0, 0, 0), at(arcadeSkin(6.8, 19.2, [[0, 0.5, 4.4, 9.4, 'room'], [-1.6, 12.6, 1.3, 3, 'room'], [0, 12.6, 1.3, 3, 'room'], [1.6, 12.6, 1.3, 3, 'room']], 0.6, CREAM, { trim: L, pointed: false }), 0, 0, 3.8), box(7.2, 0.5, 8.2, L, 0, 19.2, 0));

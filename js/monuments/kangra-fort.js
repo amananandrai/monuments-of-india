@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, inst, unitBox, unitCyl, photo, sheet } from '../helpers.js';
 import { fortGate, rampart, bastionCrowns } from '../parts/forts.js';
 import { heightField, rough, smooth, fbm, ridged } from '../parts/terrain.js';
@@ -74,7 +75,7 @@ export function buildKangraFort() {
     gate.rotation.y = -Math.PI / 2;
     f.add(gate);
     const half = (w - 13) / 2;
-    for (const s of [-1, 1]) f.add(box(3, 9, half + 1, STONE, x + 1, y - 1, 4 + s * (6.5 + half / 2)));
+    for (const s of [-1, 1]) f.add(part('gateway', box(3, 9, half + 1, STONE, x + 1, y - 1, 4 + s * (6.5 + half / 2))));
   }
   addDetails(f, g);
   // From the south-east, above the Banganga: the walls along the cliff, the gates climbing the

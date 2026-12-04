@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { box, at, onFace, shikhara, nagaraProfile } from '../helpers.js';
 import { dravidaVimana, dravidaDress, nandiMandapa, trabeateGate, wallWithGaps, carvedPillar } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -60,7 +61,7 @@ export function buildPattadakal() {
   v.add(at(nandiMandapa(6.2, 3.6, S, Sd), 0, 0, 30));
   const cw = 31.5, cd = 67, cz = 8;
   v.add(at(wallWithGaps('x', cw, 3.2, 1.2, Sd, [[0, 6]]), 0, 0, cz + cd / 2), at(wallWithGaps('x', cw, 3.2, 1.2, Sd, [[0, 4]]), 0, 0, cz - cd / 2));
-  for (const s of [-1, 1]) v.add(box(1.2, 3.2, cd, Sd, s * cw / 2, 0, cz));
+  for (const s of [-1, 1]) v.add(part('prakara', box(1.2, 3.2, cd, Sd, s * cw / 2, 0, cz)));
   v.add(at(trabeateGate(10, 5.5, 5, 2.6, 4, { m: S, trim: Sd, guardians: true }), 0, 0, cz + cd / 2));
   v.add(at(shala(8, 4, S), 0, 5.5, cz + cd / 2), at(haraRow(9.4, 0.9, S), 0, 5.5, cz + cd / 2 + 2.1));
   f.add(v);

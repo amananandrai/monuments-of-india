@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, inst, unitCyl, unitBox, aroundRect, sheet } from '../helpers.js';
 import { gopuram, wallWithGaps, dravidaVimana } from '../parts/temples.js';
 import { addDetails } from '../details/ramanathaswamy-temple.js';
@@ -26,8 +27,8 @@ export function buildRamanathaswamy() {
   for (const [w, d] of [[124, 172], [96, 132], [70, 96]]) {
     for (const off of [0, 14]) aroundRect(w - off, d - off, R).forEach(([x, z]) => { cols.push([x, PH, z, 1.1, 7 - PH, 1.1]); caps.push([x, 6.3, z, 1.8, 0.7, 1.8]); });
     for (const s of [-1, 1]) {
-      f.add(box(w + 2, 1, 9, GRANITE, 0, 7, s * (d - 7) / 2), box(9, 1, d + 2, GRANITE, s * (w - 7) / 2, 7, 0));
-      for (const off of [0, 14]) f.add(box(w - off + 2.4, PH, 2.4, GRANITE, 0, 0, s * (d - off) / 2), box(2.4, PH, d - off - 2.4, GRANITE, s * (w - off) / 2, 0, 0));
+      f.add(part('cloister', box(w + 2, 1, 9, GRANITE, 0, 7, s * (d - 7) / 2), box(9, 1, d + 2, GRANITE, s * (w - 7) / 2, 7, 0)));
+      for (const off of [0, 14]) f.add(part('cloister', box(w - off + 2.4, PH, 2.4, GRANITE, 0, 0, s * (d - off) / 2), box(2.4, PH, d - off - 2.4, GRANITE, s * (w - off) / 2, 0, 0)));
     }
     aroundRect(w - 7, d - 7, R).forEach(([x, z]) => meds.push([x, 6.985, z]));
   }
@@ -38,7 +39,7 @@ export function buildRamanathaswamy() {
   // Shrines of Ramanathaswamy and Parvatavardhini, each under a granite vimana
   const CORNICE = mat('#8d826b', 0.9);
   for (const [x, w] of [[-10, 14], [18, 10]]) {
-    f.add(box(w * 1.1, 8, w * 1.1, LIME, x, 0, -14), at(dravidaVimana(w, 4, 1.7, GRANITE, CORNICE, { kalashM: M.gold, kalashScale: 0.65, taper: 0.5 }), x, 8, -14));
+    f.add(part('garbhagriha', box(w * 1.1, 8, w * 1.1, LIME, x, 0, -14), at(dravidaVimana(w, 4, 1.7, GRANITE, CORNICE, { kalashM: M.gold, kalashScale: 0.65, taper: 0.5 }), x, 8, -14)));
   }
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.

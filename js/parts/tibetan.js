@@ -324,8 +324,11 @@ export function chorten(s = 1, m = CHORTEN_WHITE) {
 }
 
 // Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
-hall = auto(hall, 'dukhang');
+hall = auto(hall, 'dukhang', { keep: true });
 chorten = auto(chorten, 'chorten');
 dharmaWheel = auto(dharmaWheel, 'dharmachakra');
 gyaltsen = auto(gyaltsen, 'gyaltsen');
 ganjira = auto(ganjira, 'finial');
+quarters = auto(quarters, 'quarters', { keep: true });
+maniWheels = auto(maniWheels, 'mani');
+rabsel = auto(rabsel, 'rabsel');

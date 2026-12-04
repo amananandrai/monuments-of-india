@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, hemi, finial, inst, unitBox, surface, ellipseWall } from '../helpers.js';
 import { elephant } from '../parts/animals.js';
 import { fortGate } from '../parts/forts.js';
@@ -46,10 +47,10 @@ export function buildGwaliorFort() {
   const p = new THREE.Group();
   f.add(p);
   const z = 62, len = 120, towers = 7, tiles = [];
-  p.add(box(len, 18, 10, SAND, 0, H - 2, z - 5), box(len + 0.6, 1, 10.6, SAND_DARK, 0, H + 16, z - 5));
+  p.add(part('mahal', box(len, 18, 10, SAND, 0, H - 2, z - 5), box(len + 0.6, 1, 10.6, SAND_DARK, 0, H + 16, z - 5)));
   for (let k = 0; k < towers; k++) {
     const x = -len / 2 + (k / (towers - 1)) * len;
-    p.add(cyl(4.2, 4.6, 22, SAND, x, H - 2, z, 20), cyl(4.8, 4.8, 0.8, SAND_DARK, x, H + 20, z, 20));
+    p.add(part('tower', cyl(4.2, 4.6, 22, SAND, x, H - 2, z, 20), cyl(4.8, 4.8, 0.8, SAND_DARK, x, H + 20, z, 20)));
     for (let c = 0; c < 6; c++) {
       const a = (c / 6) * Math.PI * 2;
       p.add(cyl(0.25, 0.25, 3, SAND, x + Math.cos(a) * 3.4, H + 20.8, z + Math.sin(a) * 3.4, 6));

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, at, inst, rng, photo, nagaraProfile, shikhara, flag, M } from '../helpers.js';
 import { carvedPillar } from '../parts/temples.js';
 import { steps } from '../parts/doorways.js';
@@ -110,12 +111,12 @@ export function buildBateshwarTemples() {
   // spire 8.6 m high, and before it a low, wide hall of short carved pillars under a flat roof.
   const b = new THREE.Group(), P = 1, BW = 4.8, BH = 3.4;
   b.add(box(BW + 2, P, BW + 2, OLD, 0, 0, 0), box(12.4, P, 5.6, OLD, 0, 0, 5.4), box(12.7, 0.18, 5.9, NEW, 0, P - 0.18, 5.4));
-  b.add(box(BW, BH, BW, NEW, 0, P, 0), box(BW + 0.6, BH, BW * 0.5, NEW, 0, P, 0), box(BW * 0.5, BH, BW + 0.6, NEW, 0, P, 0));
+  b.add(part('garbhagriha', box(BW, BH, BW, NEW, 0, P, 0), box(BW + 0.6, BH, BW * 0.5, NEW, 0, P, 0), box(BW * 0.5, BH, BW + 0.6, NEW, 0, P, 0)));
   b.add(mouldings(BW + 0.61, BW + 0.61, [[P, 0.28, 0.12, OLD], [P + 0.28, 0.22, 0.06, NEW], [P + BH - 0.28, 0.28, 0.14, OLD]], NEW));
   const sp = shikhara(BW + 0.2, 8.6, NEW_CARVED, nagaraProfile, 18, NEW, 0.6);
   b.add(at(sp, 0, P + BH, 0), at(flag(2.2, M.saffron), 0, P + BH + sp.userData.top - 0.2, 0));
   for (const x of [-5.25, -3.15, -1.05, 1.05, 3.15, 5.25]) for (const z of [3.9, 6.9]) b.add(at(carvedPillar(2.5, NEW), x, P, z));
-  b.add(box(12, 0.36, 4.6, NEW, 0, P + 2.5, 5.4), box(12.9, 0.16, 5.5, OLD, 0, P + 2.86, 5.4), box(4.4, 0.3, 3, NEW, 0, P + 3.02, 5.2));
+  b.add(part('mandapa', box(12, 0.36, 4.6, NEW, 0, P + 2.5, 5.4), box(12.9, 0.16, 5.5, OLD, 0, P + 2.86, 5.4), box(4.4, 0.3, 3, NEW, 0, P + 3.02, 5.2)));
   b.add(at(steps(3.6, P, 4, OLD), 0, 0, 8.2));
   f.add(at(mergeByMaterial(b), BHUTESHWAR[0], 0, BHUTESHWAR[1]));
   addDetails(f, site, { R, P, BW, BH, land: g });

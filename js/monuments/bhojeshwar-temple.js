@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, at, onFace, lathe } from '../helpers.js';
 import { mergeByMaterial, mouldings, frieze, bracketGeo, placeAll } from '../parts/components.js';
 import { doorFrame, steps } from '../parts/doorways.js';
@@ -33,18 +34,18 @@ export function buildBhojeshwar() {
   const S = SAND, Sd = SAND_DK, g = new THREE.Group(), f = new THREE.Group();
   g.add(f);
   // The platform with a moulded edge, and a flight of steps up the middle of its front.
-  f.add(box(PW, PH, PL, Sd), mouldings(PW, PL, [[0, 0.5, 0.25, S], [PH - 0.7, 0.45, 0.15, S]], Sd));
+  f.add(part('jagati', box(PW, PH, PL, Sd), mouldings(PW, PL, [[0, 0.5, 0.25, S], [PH - 0.7, 0.45, 0.15, S]], Sd)));
   f.add(at(steps(8, PH, 14, S, 0.45), 0, 0, PL / 2 + 0.01));
   for (const s of [-1, 1]) f.add(box(1.2, PH, 6.3, Sd, s * 4.6, 0, PL / 2 + 3.15));
   // The sanctum: four walls round a hollow square, set back on the platform towards its rear,
   // a doorway through the front wall.
   const cz = -3, y0 = PH, half = TW / 2, inner = TW - 2 * WT, DW = 4.4, DH = 10.6;
   const walls = new THREE.Group();
-  walls.add(box(TW, WH, WT, S, 0, y0, cz - half + WT / 2));
-  for (const s of [-1, 1]) walls.add(box(WT, WH, TW - 2 * WT, S, s * (half - WT / 2), y0, cz));
+  walls.add(part('garbhagriha', box(TW, WH, WT, S, 0, y0, cz - half + WT / 2)));
+  for (const s of [-1, 1]) walls.add(part('garbhagriha', box(WT, WH, TW - 2 * WT, S, s * (half - WT / 2), y0, cz)));
   const side = (TW - DW) / 2;
-  for (const s of [-1, 1]) walls.add(box(side, WH, WT, S, s * (DW / 2 + side / 2), y0, cz + half - WT / 2));
-  walls.add(box(DW, WH - DH, WT, S, 0, y0 + DH, cz + half - WT / 2));
+  for (const s of [-1, 1]) walls.add(part('garbhagriha', box(side, WH, WT, S, s * (DW / 2 + side / 2), y0, cz + half - WT / 2)));
+  walls.add(part('garbhagriha', box(DW, WH - DH, WT, S, 0, y0 + DH, cz + half - WT / 2)));
   // The base mouldings of the walls (vedibandha) and the cornice.
   walls.add(at(mouldings(TW, TW, [[0, 0.6, 0.3, Sd], [0.6, 0.5, 0.18, S], [1.1, 0.35, 0.1, frieze(S)], [WH - 1.2, 0.5, 0.2, Sd], [WH - 0.7, 0.7, 0.35, S]], S), 0, y0, cz));
   f.add(mergeByMaterial(walls));
@@ -66,10 +67,10 @@ export function buildBhojeshwar() {
   const balc = new THREE.Group(), by = y0 + 5.2;
   for (const a of [Math.PI / 2, Math.PI, -Math.PI / 2]) {
     const b = new THREE.Group();
-    b.add(box(6.8, 0.6, 2.4, S, 0, 0, 1.2), box(6.8, 1.1, 0.3, Sd, 0, 0.6, 2.25));
+    b.add(part('balcony', box(6.8, 0.6, 2.4, S, 0, 0, 1.2), box(6.8, 1.1, 0.3, Sd, 0, 0.6, 2.25)));
     b.add(placeAll(bracketGeo(1.6, 2.2, 0.5), [-2.8, -1.4, 0, 1.4, 2.8].map((x) => [x, 0, 0]), Sd));
     for (const s of [-1, 1]) b.add(at(carvedPillar(3.2, S), s * 2.9, 0.6, 1.8));
-    b.add(box(7.6, 0.45, 3, S, 0, 3.8, 1.3), box(6.6, 0.6, 2.4, Sd, 0, 4.25, 1.1));
+    b.add(part('balcony', box(7.6, 0.45, 3, S, 0, 3.8, 1.3), box(6.6, 0.6, 2.4, Sd, 0, 4.25, 1.1)));
     const o = onFace(at(b, 0, by, 0), a, half);
     o.position.z += cz;
     balc.add(o);

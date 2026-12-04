@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { tag, tagged } from '../anatomy.js';
 import { M, mat, mesh, box, at, rng, flat, kalash, inst, aroundRect, sheet, onFace } from '../helpers.js';
 import { templeDoorway } from '../parts/doorways.js';
 import { beach, surf, shoreEdge, boulders } from '../parts/terrain.js';
@@ -51,14 +52,14 @@ export function buildShoreTemple() {
   g.add(boulders(rocks, { seed: 17, color: '#5d564d', heap: 1, squat: 0.7 }));
   // Compound wall lined with Nandi figures
   const W = 46, D = 54, nandis = [];
-  for (const s of [-1, 1]) f.add(box(W, 2.4, 1.4, GRANITE, 0, 0, s * D / 2), box(1.4, 2.4, D, GRANITE, s * W / 2, 0, 0));
+  f.add(tagged('prakara', ...[-1, 1].flatMap((s) => [box(W, 2.4, 1.4, GRANITE, 0, 0, s * D / 2), box(1.4, 2.4, D, GRANITE, s * W / 2, 0, 0)])));
   aroundRect(W, D, 2.8).forEach(([x, z, ry]) => nandis.push([x, 2.4, z, 0.28, 0.28, 0.28, ry]));
-  f.add(inst(nandiGeometry(false), nandis, statueMaterial(GRANITE_DARK)));
+  f.add(tag(inst(nandiGeometry(false), nandis, statueMaterial(GRANITE_DARK)), 'nandibull'));
   // Two Shiva shrines (the larger facing the sea) and the small Vishnu shrine between them
-  f.add(box(26, 1.4, 40, GRANITE_DARK, 0, 0, 0));
-  f.add(box(9, 6, 9, GRANITE, 0, 1.4, -10), at(vimana(9, 5, 2.8, GRANITE, GRANITE_DARK), 0, 7.4, -10));
-  f.add(box(6, 4.5, 6, GRANITE, 0, 1.4, 9), at(vimana(6, 4, 2.2, GRANITE, GRANITE_DARK), 0, 5.9, 9));
-  f.add(box(7, 3.6, 6, GRANITE, 0, 1.4, 0), box(7.6, 0.6, 6.6, GRANITE_DARK, 0, 5, 0));
+  f.add(tag(box(26, 1.4, 40, GRANITE_DARK, 0, 0, 0), 'jagati'));
+  f.add(tag(box(9, 6, 9, GRANITE, 0, 1.4, -10), 'garbhagriha'), at(tag(vimana(9, 5, 2.8, GRANITE, GRANITE_DARK), 'vimana', { keep: true }), 0, 7.4, -10));
+  f.add(tag(box(6, 4.5, 6, GRANITE, 0, 1.4, 9), 'garbhagriha'), at(tag(vimana(6, 4, 2.2, GRANITE, GRANITE_DARK), 'vimana', { keep: true }), 0, 5.9, 9));
+  f.add(tagged('garbhagriha', box(7, 3.6, 6, GRANITE, 0, 1.4, 0), box(7.6, 0.6, 6.6, GRANITE_DARK, 0, 5, 0)));
   // Their doorways: the larger shrine's to the sea, the smaller one's inland
   const big = onFace(at(templeDoorway(1.5, 3, { m: GRANITE }), 0, 1.4, 0), Math.PI, 4.5), small = onFace(at(templeDoorway(1.15, 2.4, { m: GRANITE, guardians: false }), 0, 1.4, 0), 0, 3);
   big.position.z -= 10;

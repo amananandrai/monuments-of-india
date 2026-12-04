@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { flat, mesh, box, at, onFace, kalash, bell, shikhara, pidaRoof, kalingaProfile } from '../helpers.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
@@ -14,16 +15,16 @@ export function buildMukteswara() {
   // P: the plinth. The deul: walls (bada) 4.6 m square, arms 5.2 wide, BH high at z = dz; its
   // tower TH high on the Kalinga taper. The jagamohana: 7 m square, its walls JH high, at z = jz.
   const P = 0.45, dz = -3.6, BH = 3.2, TH = 4.9, jz = 2.6, JW = 7, JH = 2.9;
-  f.add(box(14, P, 16.4, Sd, 0, 0, -0.2), box(14.3, 0.12, 16.7, S, 0, P - 0.12, -0.2));
+  f.add(part('jagati', box(14, P, 16.4, Sd, 0, 0, -0.2), box(14.3, 0.12, 16.7, S, 0, P - 0.12, -0.2)));
   f.add(at(steps(2.4, P, 3, Sd), 0, 0, 8.4));
   // The deul, on a pancharatha plan: a square with two stepped projections on each face.
-  f.add(box(4.6, BH, 4.6, S, 0, P, dz), box(5.2, BH, 3.2, S, 0, P, dz), box(3.2, BH, 5.2, S, 0, P, dz), box(5.6, BH, 1.6, S, 0, P, dz), box(1.6, BH, 5.6, S, 0, P, dz));
+  f.add(part('garbhagriha', box(4.6, BH, 4.6, S, 0, P, dz), box(5.2, BH, 3.2, S, 0, P, dz), box(3.2, BH, 5.2, S, 0, P, dz), box(5.6, BH, 1.6, S, 0, P, dz), box(1.6, BH, 5.6, S, 0, P, dz)));
   f.add(box(5.4, 0.25, 5.4, Sd, 0, P + BH - 0.25, dz), box(6, 0.25, 2, Sd, 0, P + BH - 0.25, dz), box(2, 0.25, 6, Sd, 0, P + BH - 0.25, dz));
   const tower = shikhara(5.4, TH, S, kalingaProfile, 18, S, 0.6);
   f.add(at(tower, 0, P + BH, dz));
   // The jagamohana: walls on a plan with a shallow projection in the middle of each face, a roof
   // of two flights of slabs with a recess between, and a bell, an amalaka and a kalasha over them.
-  f.add(box(JW, JH, JW, S, 0, P, jz), box(JW + 0.6, JH, 3, S, 0, P, jz), box(3, JH, JW + 0.6, S, 0, P, jz));
+  f.add(part('mandapa', box(JW, JH, JW, S, 0, P, jz), box(JW + 0.6, JH, 3, S, 0, P, jz), box(3, JH, JW + 0.6, S, 0, P, jz)));
   f.add(box(JW + 1, 0.25, JW + 1, Sd, 0, P + JH - 0.25, jz));
   const r1 = pidaRoof(JW + 0.6, 5.4, 4, 0.3, S, Sd);
   let y = P + JH;

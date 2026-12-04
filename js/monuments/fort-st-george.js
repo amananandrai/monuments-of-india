@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, photo, surface, mesh, box, cyl, at, onFace, FACES, inst, unitBox, planPrism, archWall } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { arcadeSkin } from '../parts/mughal.js';
@@ -167,14 +168,14 @@ export function buildFortStGeorge() {
     for (const [t0, t1] of parts) wall.push([x0 + (x1 - x0) * (t0 + t1) / 2, 0, z0 + (z1 - z0) * (t0 + t1) / 2, len * (t1 - t0), H, THICK, ry]);
   });
   f.add(inst(batteredGeo(0.62), wall, WALL));
-  for (let i = 0; i < n; i++) f.add(planPrism(bastionPlan(i), 0, H + 0.5, WALL_DARK));
+  for (let i = 0; i < n; i++) f.add(part('bastion', planPrism(bastionPlan(i), 0, H + 0.5, WALL_DARK)));
   for (const q of GATES) {
     const { x, z, rot } = gatePose(q), gh = at(archWall(16.2, H + 1.4, THICK - 1.5, 4.6, 5.0, false, WALL), x, 0, z);
     gh.rotation.y = rot;
     f.add(gh);
   }
   // The flagstaff's battery: a platform standing a little forward of the sea front.
-  f.add(box(34, H + 0.8, 16, WALL_DARK, SITE.flag[0], 0, SITE.flag[1] + 2));
+  f.add(part('bastion', box(34, H + 0.8, 16, WALL_DARK, SITE.flag[0], 0, SITE.flag[1] + 2)));
 
   /* The buildings within. */
   f.add(at(secretariat(), ...[SITE.sec[0], 0, SITE.sec[1]]), at(church(), SITE.church[0], 0, SITE.church[1]));

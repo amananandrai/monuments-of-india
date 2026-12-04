@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mat, mesh, box, cyl, at, surface, photo, lathe, ribbed } from '../helpers.js';
 import { detail } from '../detail.js';
@@ -685,3 +686,8 @@ export function kanglaSha({ m = SHA_LIME, plinth = [SHA_BRICK_DARK, SHA_LIME, SH
   g.add(at(fig, 0, KANGLA_SHA.plinth, -0.4));
   return g;
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+nandi = auto(nandi, 'nandibull');
+lionCapital = auto(lionCapital, 'capital');
+ashokanPillar = auto(ashokanPillar, 'pillar');

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, rng, surface } from '../helpers.js';
 
 // The Ananda Nilayam's gold: gilded copper sheets (js/surface.js, 'giltsheet').
@@ -35,14 +36,14 @@ export function buildTirumala() {
   g.add(townHouses(town, { seed: 47, paint: ['#f1ece0', '#e8dcc0', '#f3e3c8', '#dfe8e2', '#f1ece0', '#efd9c9'] }));
   g.add(townHouses(big, { seed: 48, paint: ['#f4efe4', '#efe4cc'] }));
   // Swami Pushkarini tank beside the temple
-  g.add(box(36, 1, 30, M.granite, -62, 0, -4), box(30, 1.1, 24, M.water, -62, 0, -4));
+  g.add(part('tank', box(36, 1, 30, M.granite, -62, 0, -4), box(30, 1.1, 24, M.water, -62, 0, -4)));
   // Walled complex with the white Mahadwara gopuram at the entrance
-  for (const s of [-1, 1]) f.add(wallWithGaps('x', 80, 8, 2.5, LIME, s > 0 ? [[0, 21]] : [], 0, s * 52), box(2.5, 8, 104, LIME, s * 40, 0, 0));
+  for (const s of [-1, 1]) f.add(part('prakara', wallWithGaps('x', 80, 8, 2.5, LIME, s > 0 ? [[0, 21]] : [], 0, s * 52), box(2.5, 8, 104, LIME, s * 40, 0, 0)));
   f.add(at(gopuram(22, 12, 30, 7, 2, WHITE), 0, 0, 52), at(gopuram(14, 9, 18, 5, 4, WHITE), 0, 0, 22));
-  for (const s of [-1, 1]) f.add(wallWithGaps('x', 52, 6, 2, LIME, s > 0 ? [[0, 13]] : [], 0, s * 22), box(2, 6, 44, LIME, s * 26, 0, 0));
+  for (const s of [-1, 1]) f.add(part('prakara', wallWithGaps('x', 52, 6, 2, LIME, s > 0 ? [[0, 13]] : [], 0, s * 22), box(2, 6, 44, LIME, s * 26, 0, 0)));
   // Ananda Nilayam: the sanctum at ground level under its gold vimana of three storeys, the
   // ledges set with gilt kutas and shalas, a round cap and a tall kalash.
-  f.add(box(12, 7, 12, GILT, 0, 0, 0), box(12.8, 0.6, 12.8, M.gildDeep, 0, 7, 0));
+  f.add(part('garbhagriha', box(12, 7, 12, GILT, 0, 0, 0), box(12.8, 0.6, 12.8, M.gildDeep, 0, 7, 0)));
   f.add(at(dravidaVimana(11, 3, 3.3, GILT, M.gildDeep, { cap: 'round', capScale: 0.3, kalashM: M.gild, kalashScale: 0.85, taper: 0.4 }), 0, 7.6, 0));
   f.add(dwajasthambha(0, 14, 19));
   addDetails(f, g);

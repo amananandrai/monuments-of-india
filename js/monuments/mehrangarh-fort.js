@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, at, rng, chhatri, inst, unitBox, unitCyl, photo } from '../helpers.js';
 import { fortGate, rampart, bastionCrowns } from '../parts/forts.js';
 import { heightField, rough, smooth } from '../parts/terrain.js';
@@ -94,7 +95,7 @@ export function buildMehrangarh() {
   // Phool Mahal and Moti Mahal range along the south front, the Sheesh Mahal and Takhat Vilas
   // behind it, and the Zenana's screened range across the north end. Kiosks on their roofs.
   for (const [x, z, w, h, d] of [[130, 16, 72, 40, 22], [146, -12, 52, 34, 24], [166, 0, 14, 36, 50]]) {
-    f.add(box(w, h, d, SAND_LIGHT, x, H, z), box(w + 0.8, 0.8, d + 0.8, SAND, x, H + h, z));
+    f.add(part('mahal', box(w, h, d, SAND_LIGHT, x, H, z), box(w + 0.8, 0.8, d + 0.8, SAND, x, H + h, z)));
   }
   for (const [x, z] of [[98, 24], [120, 24], [142, 24], [160, 24], [128, -21], [158, -21], [168, 18], [168, -18]]) f.add(at(chhatri(2.6, 7, SAND_LIGHT), x, H + 40.8, z));
   // Along the rest of the top: the courts and lesser buildings, and the Chamunda temple at the

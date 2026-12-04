@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, inst, unitBox, sheet, photo } from '../helpers.js';
 import { fortGate } from '../parts/forts.js';
 import { heightField, rough, smooth } from '../parts/terrain.js';
@@ -35,12 +36,12 @@ export function buildFortAguada() {
       wall.push([x0 + (x1 - x0) * tm, H, z0 + (z1 - z0) * tm, len * (t1 - t0), 7, 5, ry]);
     }
     if (i === 3) f.add(at(fortGate(12, 9, 7, 4, 6.5, { m: LATERITE, trim: LATERITE_DARK, pointed: false, crest: false }), (x0 + x1) / 2, H, (z0 + z1) / 2).rotateY(ry + Math.PI));
-    f.add(box(10, 8, 10, LATERITE_DARK, x0, H, z0).rotateY(Math.PI / 4));
+    f.add(part('bastion', box(10, 8, 10, LATERITE_DARK, x0, H, z0).rotateY(Math.PI / 4)));
   });
   f.add(inst(unitBox(), wall, LATERITE));
   f.add(box(40, 0.6, 30, LATERITE_DARK, -4, H, 0), box(26, 3, 18, LATERITE, -4, H, 0));
   // The four-storey lighthouse of 1864
-  f.add(cyl(3.2, 4, 14, WHITE, 18, H, 10, 20), cyl(4.6, 4.6, 0.6, LATERITE_DARK, 18, H + 14, 10, 20), cyl(2.4, 2.4, 3, mat('#9fc6d8', 0.2, 0.2), 18, H + 14.6, 10, 16), cyl(0, 2.8, 2, mat('#c3463a', 0.7), 18, H + 17.6, 10, 16));
+  f.add(part('lighthouse', cyl(3.2, 4, 14, WHITE, 18, H, 10, 20), cyl(4.6, 4.6, 0.6, LATERITE_DARK, 18, H + 14, 10, 20), cyl(2.4, 2.4, 3, mat('#9fc6d8', 0.2, 0.2), 18, H + 14.6, 10, 16), cyl(0, 2.8, 2, mat('#c3463a', 0.7), 18, H + 17.6, 10, 16)));
   addDetails(f, g);
   return { group: g, focus: f, view: [0.6, 0.35, 1.2] };
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, at, onFace, kalash, photo, inst } from '../helpers.js';
 import { steps } from '../parts/doorways.js';
 import { mergeByMaterial, carved, mouldings } from '../parts/components.js';
@@ -28,10 +29,10 @@ export function buildTeliKaMandir() {
   const P = 1.6, W = 18, D = 12, WH = 10, pb = 1.1, Y = P + WH;
   // The porch PW wide, PD deep and PH high; its portal DW × DH.
   const PW = 7.6, PD = 3.4, PH = WH + 6, DW = 3.8, DH = 10.7;
-  d.add(box(W + 6, P, D + 11, Sd, 0, 0, 2.5), box(W + 6.4, 0.25, D + 11.4, S, 0, P - 0.25, 2.5));
+  d.add(part('jagati', box(W + 6, P, D + 11, Sd, 0, 0, 2.5), box(W + 6.4, 0.25, D + 11.4, S, 0, P - 0.25, 2.5)));
   d.add(at(steps(8, P, 6, Sd), 0, 0, D / 2 + 8));
   // The walls, with a central bay on each face, and the moulded base.
-  d.add(box(W, WH, D, S, 0, P, 0), box(6.4, WH, D + 2 * pb, S, 0, P, 0), box(W + 2 * pb, WH, 4.6, S, 0, P, 0));
+  d.add(part('garbhagriha', box(W, WH, D, S, 0, P, 0), box(6.4, WH, D + 2 * pb, S, 0, P, 0), box(W + 2 * pb, WH, 4.6, S, 0, P, 0)));
   d.add(mouldings(W + 2 * pb + 0.01, D + 2 * pb + 0.01, [[P, 0.45, 0.22, Sd], [P + 0.45, 0.35, 0.12, S], [P + 0.8, 0.3, 0.18, Sd], [P + WH - 0.9, 0.35, 0.16, Sd], [P + WH - 0.55, 0.55, 0.3, S]], S));
   // Pilaster strips at the corners of the walls.
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) d.add(box(1.2, WH - 1.6, 1.2, Sd, sx * (W / 2 - 0.5), P + 1.1, sz * (D / 2 - 0.5)));
@@ -41,7 +42,7 @@ export function buildTeliKaMandir() {
   const TN = 8, TH = 1.75;
   for (let k = 0; k < TN; k++) {
     const t = k / (TN - 1), w = 17 - 6 * t, dp = 11 - 6.4 * t, y = Y + k * TH;
-    d.add(box(w - 0.3, TH, dp - 0.3, Sd, 0, y, 0), box(w, TH - 0.35, dp, MESHED, 0, y + 0.02, 0), box(w + 0.35, 0.3, dp + 0.35, S, 0, y + TH - 0.33, 0));
+    d.add(part('shikhara', box(w - 0.3, TH, dp - 0.3, Sd, 0, y, 0), box(w, TH - 0.35, dp, MESHED, 0, y + 0.02, 0), box(w + 0.35, 0.3, dp + 0.35, S, 0, y + TH - 0.33, 0)));
     d.add(box(5.6 - 1.6 * t, TH - 0.35, dp + 1.2, MESHED, 0, y + 0.02, 0), box(6 - 1.6 * t, 0.3, dp + 1.5, S, 0, y + TH - 0.33, 0));
   }
   // A ribbed corner stone (amalaka) at each corner of every tier.
@@ -74,8 +75,8 @@ export function buildTeliKaMandir() {
   // cut by the great portal, some 35 ft (10.7 m) high; over it the plain coursed slope the restorers
   // of the 1880s built where the carved front of the tower had fallen, up to the ridge of the vault.
   const zp = D / 2 + PD, zb = D / 2 + pb, PT = P + PH;
-  for (const s of [-1, 1]) d.add(box((PW - DW) / 2, PH, PD + 0.4, S, s * (PW + DW) / 4, P, zp - PD / 2 - 0.2));
-  d.add(box(DW, PH - DH, PD + 0.4, S, 0, P + DH, zp - PD / 2 - 0.2), box(DW, 1.2, 0.3, S, 0, P + WH - 0.4, zb - 0.16));
+  for (const s of [-1, 1]) d.add(part('ardhamandapa', box((PW - DW) / 2, PH, PD + 0.4, S, s * (PW + DW) / 4, P, zp - PD / 2 - 0.2)));
+  d.add(part('ardhamandapa', box(DW, PH - DH, PD + 0.4, S, 0, P + DH, zp - PD / 2 - 0.2), box(DW, 1.2, 0.3, S, 0, P + WH - 0.4, zb - 0.16)));
   d.add(box(PW + 0.5, 0.4, PD + 0.5, Sd, 0, PT - 0.4, zp - PD / 2), box(PW + 0.2, 0.5, PD + 0.3, Sd, 0, P, zp - PD / 2));
   for (let k = 0, n = 12; k < n; k++) {
     const t = k / (n - 1), zf = zp - 0.4 + (1.9 - zp) * t, h = (VY + VR - 0.2 - PT) / n;

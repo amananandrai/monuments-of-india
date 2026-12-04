@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, photo, box, cyl, at } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { porch, classicalDoor, balustrade, pediment } from '../parts/colonial.js';
@@ -77,7 +78,7 @@ export function buildFalaknumaPalace() {
   // The basement: a long arcade of round arches in banded plaster between piers, a wider arch in
   // the middle, carrying the terrace and its balustrade.
   const back = -CD - 86, n = 22, pitch = TW / (n + 2);
-  d.add(box(TW, B - 0.6, TD - 1 - back, TRIM, 0, 0, (TD - 1 + back) / 2));
+  d.add(part('terrace', box(TW, B - 0.6, TD - 1 - back, TRIM, 0, 0, (TD - 1 + back) / 2)));
   const cells = [...cellRow(n + 2, pitch, 0, 2.7, 5.2, [[-pitch, pitch]]), [0, 0, 4.6, 6.2]];
   d.add(at(arcadeSkin(TW, B - 0.6, cells, 1, TRIM, { trim: WHITE, pointed: false, fill: 'room' }), 0, 0, TD - 1));
   for (let k = 0; k <= n + 2; k++) {
@@ -89,10 +90,10 @@ export function buildFalaknumaPalace() {
   d.add(box(TW + 0.5, 0.6, TD - back + 0.5, WHITE, 0, B - 0.6, (TD + back) / 2));
   for (let k = 0; k < n + 2; k++) d.add(at(balustrade(pitch - 1.2, 1.1, WHITE, { t: detail.low ? 0.5 : 0.36 }), -TW / 2 + (k + 0.5) * pitch, B, TD - 0.45));
   // The podium the palace stands on.
-  d.add(box(CW + 2 * LW + 2 * PW + 3, S, CD + PF + 3, WHITE, 0, B, (PF + 1.5 - CD - 1.5) / 2));
+  d.add(part('plinth', box(CW + 2 * LW + 2 * PW + 3, S, CD + PF + 3, WHITE, 0, B, (PF + 1.5 - CD - 1.5) / 2)));
   // The centre block: the two galleries between solid end bays, the balustrade along the roof and
   // the pediment over the middle.
-  d.add(box(CW, 2 * T - 0.03, CD - GD, WALL, 0, Y, -GD - (CD - GD) / 2), box(CW + 0.8, 0.5, CD - GD + 0.8, WHITE, 0, top - 0.4, -GD - (CD - GD) / 2));
+  d.add(part('mahal', box(CW, 2 * T - 0.03, CD - GD, WALL, 0, Y, -GD - (CD - GD) / 2), box(CW + 0.8, 0.5, CD - GD + 0.8, WHITE, 0, top - 0.4, -GD - (CD - GD) / 2)));
   d.add(at(galleries(CW - 2 * EB, GD, H, E, 8, 0.46, true), 0, Y, -GD));
   for (const s of [-1, 1]) {
     d.add(at(endBay(EB, GD, H, E), s * (CW - EB) / 2, Y, -GD));
@@ -105,19 +106,19 @@ export function buildFalaknumaPalace() {
   for (const s of [-1, 1]) {
     // The links: lower, set back, three windows between pilasters under a balustrade.
     const lx = s * (CW + LW) / 2, lz = -6;
-    d.add(box(LW, LH - 0.03, 16, WALL, lx, Y, lz - 8), box(LW + 0.1, 0.7, 16.5, WHITE, lx, Y + LH - 0.7, lz - 8));
+    d.add(part('wing', box(LW, LH - 0.03, 16, WALL, lx, Y, lz - 8), box(LW + 0.1, 0.7, 16.5, WHITE, lx, Y + LH - 0.7, lz - 8)));
     d.add(at(pilasters(LW - 1.4, 4, 0.7, LH - 0.7, 0.16, WHITE), lx, Y, lz), at(row(LW - 1.4, 3, win(1.3, 2.4, 'flat')), lx, Y + 1.6, lz + 0.01));
     d.add(at(balustrade(LW, 1, WHITE), lx, Y + LH, lz - 0.3), at(row(LW - 1.4, 3, win(1.3, 2.4, 'flat')), lx, Y + 1.6, lz - 16).rotateY(Math.PI));
     // The end pavilions: two shorter tiers of gallery between corner bays, under one pediment.
     const px = s * (CW / 2 + LW + PW / 2), pd = 3.6, eb = (PW - PG) / 2, pt = Y + 2 * PT;
-    d.add(box(PW, 2 * PT - 0.03, 22, WALL, px, Y, PF - pd - 11), box(PW + 0.7, 0.4, 22.4, WHITE, px, pt - 0.4, PF - pd - 11.2));
+    d.add(part('pavilion', box(PW, 2 * PT - 0.03, 22, WALL, px, Y, PF - pd - 11), box(PW + 0.7, 0.4, 22.4, WHITE, px, pt - 0.4, PF - pd - 11.2)));
     d.add(at(galleries(PG, pd, PT - 0.8, 0.8, 4, 0.3, false), px, Y, PF - pd));
     for (const e of [-1, 1]) d.add(at(endBay(eb, pd, PT - 0.8, 0.8), px + e * (PW - eb) / 2, Y, PF - pd));
     d.add(at(pediment(PW + 0.9, 3.5, 2.4, WALL, WHITE), px, pt + 0.5, PF + 0.3 - 2.4), box(PW - 1, 0.9, 20, WALL, px, pt, PF - pd - 11));
     for (const k of [0, 1]) d.add(at(row(20, 4, win(1.3, 2.7)), px + s * PW / 2, Y + k * PT + 0.9, PF - pd - 11).rotateY(s * Math.PI / 2));
   }
   // The tail: the zenana's courts and the kitchens trailing behind, on the same terrace.
-  d.add(box(40, 10, 49.5, WALL, 0, B, -CD - 25.25), box(42.2, 0.7, 50.8, WHITE, 0, B + 10, -CD - 25.1), box(22, 8, 30, WALL, 0, B, -CD - 65));
+  d.add(part('wing', box(40, 10, 49.5, WALL, 0, B, -CD - 25.25), box(42.2, 0.7, 50.8, WHITE, 0, B + 10, -CD - 25.1), box(22, 8, 30, WALL, 0, B, -CD - 65)));
   const tw = classicalDoor(1.6, 3.4, { m: WALL, trim: WHITE, fill: 'glass', top: null, depth: 0.2, frame: 0.28 });
   for (const s of [-1, 1]) d.add(at(row(48, detail.low ? 6 : 10, tw), s * 20, B + 4.6, -CD - 25).rotateY(s * Math.PI / 2));
   f.add(mergeByMaterial(d));

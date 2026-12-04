@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, box, cyl, at, inst, unitBox, photo } from '../helpers.js';
 import { fortGate, rampart, bastionCrowns } from '../parts/forts.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -41,16 +42,16 @@ export function buildShaniwarWada() {
   // The nine bastions: four at the corners, two flanking the Delhi Darwaza, one in the middle of
   // each of the other three sides. [x, z, r, h].
   const bastions = [[-WX, WZ, 7, 13], [WX, WZ, 7, 13], [-WX, -WZ, 7, 13], [WX, -WZ, 7, 13], [-gate / 2 - 4.5, WZ + 1.5, 6.5, 15], [gate / 2 + 4.5, WZ + 1.5, 6.5, 15], [WX, 0, 6, 12.5], [-WX, 0, 6, 12.5], [0, -WZ, 6, 12.5]];
-  for (const [x, z, r, h] of bastions) site.add(cyl(r, r * 1.08, 5, S.basalt, x, 0, z, 20), cyl(r * 0.97, r, h - 5, S.brick, x, 5, z, 20));
+  for (const [x, z, r, h] of bastions) site.add(part('bastion', cyl(r, r * 1.08, 5, S.basalt, x, 0, z, 20), cyl(r * 0.97, r, h - 5, S.brick, x, 5, z, 20)));
   site.add(bastionCrowns(bastions.map(([x, z, r, h]) => [x, h, z, r]), S.brick, { trim: S.trim, size: 0.9, seg: 20 }));
   // The Delhi Darwaza: a gatehouse 13 m high with a pointed arch 5.4 m wide and spiked leaves.
   const GH = 13;
   f.add(at(fortGate(gate, GH, 12, 5.4, 9, { m: S.basalt, trim: S.trim, spikes: true, leafM: S.teak, crest: false }), 0, 0, WZ));
-  f.add(box(gate + 0.4, 0.5, 12.4, S.trim, 0, GH, WZ));
+  f.add(part('gateway', box(gate + 0.4, 0.5, 12.4, S.trim, 0, GH, WZ)));
   // The nagarkhana over the arch: a gallery of teak arches on each long face, a projecting balcony
   // before it, and a parapet of merlons above.
   const ny = GH + 0.5, nh = 4.2;
-  f.add(box(gate - 3.2, nh, 9, S.brick, 0, ny, WZ));
+  f.add(part('gateway', box(gate - 3.2, nh, 9, S.brick, 0, ny, WZ)));
   for (const a of [0, Math.PI]) {
     const sk = arcadeSkin(gate - 2, nh, cellRow(7, 2.3, 0.6, 1.5, 2.8), 0.6, S.teakLight, { trim: S.teak, fill: 'room' });
     sk.position.set(0, ny, WZ + (a === 0 ? 4.5 : -4.5));

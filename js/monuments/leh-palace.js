@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mat, mesh, box, photo, surface } from '../helpers.js';
 import { heightField, mountainRing, fbm, smooth, COUNTRY } from '../parts/terrain.js';
 import { detail } from '../detail.js';
@@ -66,7 +67,7 @@ export function buildLehPalace() {
   g.add(heightField(1000, 800, detail.low ? 110 : 190, ground, { cx: 60, cz: -90, rock: ['#9c8463', '#8b7355', '#a58d6b', '#806a4e'], cover: '#b29c79', steep: 0.9, band: 6 }));
   for (const [x, z, w, d, y0, y1] of BLOCKS) {
     const h = y1 - y0, wt = w - 2 * LEAN * h, dt = d - 2 * LEAN * h;
-    f.add(mesh(batterGeo(w, d, h), MUD, x, y0, z));
+    f.add(part('mahal', mesh(batterGeo(w, d, h), MUD, x, y0, z)));
     // The foot of the walls in bare rubble, the parapet's dark line, and the roof of beaten earth.
     if (y0 < PAD) f.add(mesh(batterGeo(w + 0.16, d + 0.16, PAD + 3.4 - y0), STONE, x, y0, z));
     f.add(box(wt + 0.3, 0.4, dt + 0.3, PARAPET, x, y1 - 0.02, z), box(wt - 0.5, 0.1, dt - 0.5, ROOF, x, y1 + 0.3, z));

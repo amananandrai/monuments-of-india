@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, ribbed, kalash, hipRoof, FACES, onFace, sheet, flat } from '../helpers.js';
 import { heightField, fbm, smooth } from '../parts/terrain.js';
 import { detail } from '../detail.js';
@@ -55,7 +56,7 @@ export function buildKamakhya() {
   g.add(box(3000, 0.12, 60, mat('#c2b08a', 0.95), 0, 0, -220), sheet(3000, 900, M.river, 0, 0.3, -700));
   const T = 40;
   f.add(box(70, 1, 80, M.path, 0, T - 0.5, 0));
-  f.add(box(22, 2.5, 22, STONE_DARK, 0, T, -14), at(beehive(9, STONE, true), 0, T + 2.5, -14));
+  f.add(part('garbhagriha', box(22, 2.5, 22, STONE_DARK, 0, T, -14), at(beehive(9, STONE, true), 0, T + 2.5, -14)));
   for (const a of FACES) {
     const s = onFace(at(beehive(3, STONE), 0, T + 2.5, 0), a, 11.5);
     s.position.z += -14;
@@ -64,10 +65,10 @@ export function buildKamakhya() {
   // The spout (pranala) draining the sanctum, out through the west face of its base.
   f.add(at(pranala(2, STONE_DARK, { drop: 1.3 }), -11, T + 1.3, -8).rotateY(-Math.PI / 2));
   // Calantapa (antechamber) and the Natmandir hall with curved roofs
-  f.add(box(12, 7, 10, STONE, 0, T, 2), at(dochala(14, 11, 6, STONE), 0, T + 7, 2));
-  f.add(box(16, 6, 20, STONE, 0, T, 18), at(dochala(18, 21, 7, STONE_DARK), 0, T + 6, 18));
+  f.add(part('antarala', box(12, 7, 10, STONE, 0, T, 2), at(dochala(14, 11, 6, STONE), 0, T + 7, 2)));
+  f.add(part('mandapa', box(16, 6, 20, STONE, 0, T, 18), at(dochala(18, 21, 7, STONE_DARK), 0, T + 6, 18)));
   const HALL = mat('#d9d1c2', 0.9);
-  f.add(box(14, 5, 12, HALL, 0, T, 34), at(hipRoof(15, 13, 4, mat('#a3463a', 0.8)), 0, T + 5, 34));
+  f.add(part('mandapa', box(14, 5, 12, HALL, 0, T, 34), at(hipRoof(15, 13, 4, mat('#a3463a', 0.8)), 0, T + 5, 34)));
   // The doorway at the front, and doors on either side of the Natmandir
   const doors = new THREE.Group();
   doors.add(at(templeDoorway(1.5, 2.8, { m: HALL, guardians: false }), 0, T, 40));

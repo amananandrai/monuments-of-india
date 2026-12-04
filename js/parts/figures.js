@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { auto } from '../anatomy.js';
 import { mesh } from '../helpers.js';
 import { ellipsoid as E, cone, chain, blend, carve, mirrorX, flatBase, roundBox, lathe, snap, sculpt, statueMaterial, bounded, smin, smax, torus, turn, slab } from '../sdf.js';
 import { detail } from '../detail.js';
@@ -1418,3 +1419,6 @@ export function crossLegged(key, opts, m, h = 0.012, { low = 1.6 } = {}) {
   addHands(o, 'crossleg-' + key, build, h, m);
   return { mesh: o, hands: parts.hands, dirs: parts.dirs };
 }
+
+// Anatomy (js/anatomy.js): what these parts make is tagged as a component by default.
+guardian = auto(guardian, 'sculpture');

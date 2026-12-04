@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, onFace, FACES, surface, kalash, hipRoof } from '../helpers.js';
 import { mergeByMaterial, chhajja, mouldings, frieze, windowFrame, cuspedArchGeo, railing } from '../parts/components.js';
 import { dravidaVimana, carvedPillar, dwajasthambha } from '../parts/temples.js';
@@ -36,11 +37,11 @@ export function buildIskconBangalore() {
   const g = new THREE.Group(), f = new THREE.Group(), y0 = HILL;
   g.add(f);
   // The temple's terrace on the hilltop, and the plinth of the hall.
-  f.add(box(52, 1.2, 68, GRANITE, 0, y0 - 1.2, 4), box(2 * HW + 4, 1.6, 2 * HW + 4, SHADE, 0, y0, 0));
+  f.add(part('jagati', box(52, 1.2, 68, GRANITE, 0, y0 - 1.2, 4), box(2 * HW + 4, 1.6, 2 * HW + 4, SHADE, 0, y0, 0)));
   f.add(at(steps(10, 1.6, 5, GRANITE), 0, y0, HW + 2 + 4.6));
   // The hall: walls of cream stone with tall arched windows, a cornice and chhajja.
   const hy = y0 + 1.6, hall = new THREE.Group();
-  hall.add(box(2 * HW, WALL, 2 * HW, CREAM, 0, hy));
+  hall.add(part('mandapa', box(2 * HW, WALL, 2 * HW, CREAM, 0, hy)));
   for (const a of FACES) {
     hall.add(onFace(at(chhajja(2 * HW + 2, 1.4, 0.5, 0.16, SHADE), 0, hy + WALL, 0), a, HW));
     for (const lat of [-9, -4.5, 4.5, 9]) hall.add(onFace(at(windowFrame(2.2, 5.2, CREAM, { shape: 'pointed' }), 0, hy + 2.2, 0), a, HW + 0.02, lat));
@@ -67,7 +68,7 @@ export function buildIskconBangalore() {
   // gilded kalash shikhara (a ribbed golden dome and its pot, 8.5 m).
   const v = dravidaVimana(10, 4, 3.4, CREAM, SHADE, { cap: 'round', capScale: 0.01, kalashM: GILT });
   const vy = hy + WALL + 3;
-  f.add(box(9.6, 5, 9.6, CREAM, 0, hy + WALL - 2), at(v, 0, vy, 0));
+  f.add(part('garbhagriha', box(9.6, 5, 9.6, CREAM, 0, hy + WALL - 2), at(v, 0, vy, 0)));
   const sy = vy + 4 * 3.4 + 0.2, gild = new THREE.Group();
   gild.add(cyl(3.2, 3.6, 1.2, GILT, 0, sy, 0, 16));
   const dome = mesh(new THREE.SphereGeometry(3.4, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), GILT, 0, sy + 1.2, 0);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { box, cyl, at, inst, unitBox } from '../helpers.js';
 import { dravidaVimana, dravidaDress, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -23,7 +24,7 @@ export function buildKailasanatharTemple() {
   g.add(f);
   const { VW, VH, vz, mz, mw, md, MH, cx, cz0, cz1, fz } = DIMS;
   // The sanctum and its vimana.
-  f.add(box(VW, VH, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, VH, S, { eaveM: Sd }), 0, 0, vz));
+  f.add(part('garbhagriha', box(VW, VH, VW, S, 0, 0, vz), at(dravidaDress(VW, VW, VH, S, { eaveM: Sd }), 0, 0, vz)));
   const vim = dravidaVimana(VW - 1, 4, 2.4, S, Sd, { taper: 0.55, capScale: 0.3, kalashScale: 0.5, kalashM: Sd });
   f.add(at(vim, 0, VH + 0.35, vz));
   // The nine shrines round its foot: square ones with a domed kuta roof at the corners and beside
@@ -42,7 +43,7 @@ export function buildKailasanatharTemple() {
   const hall = new THREE.Group(), e0 = vz + VW / 2;
   hall.add(box(3.4, VH - 0.8, 2.6, S, 0, 0, e0 + 1.3), box(mw - 1.2, MH - 0.5, mz - md / 2 - e0 - 2.4, Sd, 0, 0, (e0 + 2.4 + mz - md / 2) / 2), box(mw - 0.8, 0.3, mz - md / 2 - e0 - 2.2, S, 0, MH - 0.5, (e0 + 2.4 + mz - md / 2) / 2));
   hall.add(box(mw + 0.9, 0.3, md + 0.9, GRANITE, 0, 0, mz), box(VW + 0.9, 0.3, VW + 0.9, GRANITE, 0, 0, vz));
-  hall.add(box(mw, MH, md, S, 0, 0, mz), at(dravidaDress(mw, md, MH, S, { eaveM: Sd, hara: false }), 0, 0, mz), box(mw + 0.5, 0.75, md + 0.5, frieze(S), 0, MH + 0.02, mz));
+  hall.add(part('mandapa', box(mw, MH, md, S, 0, 0, mz), at(dravidaDress(mw, md, MH, S, { eaveM: Sd, hara: false }), 0, 0, mz), box(mw + 0.5, 0.75, md + 0.5, frieze(S), 0, MH + 0.02, mz)));
   const front = at(new THREE.Group(), 0, 0, mz);
   front.add(box(mw, 1.1, 2.6, Sd, 0, 0, md / 2 + 1.3), box(mw + 0.6, 0.5, 2.9, Sd, 0, MH - 0.5, md / 2 + 1.3), box(mw + 0.5, 0.75, 2.6, frieze(S), 0, MH + 0.02, md / 2 + 1.3));
   for (const x of [-3.9, -1.3, 1.3, 3.9]) {
@@ -56,8 +57,8 @@ export function buildKailasanatharTemple() {
   // small kuta; here and there a cell keeps its coat of white plaster.
   const cw = cx * 2, cd = cz1 - cz0, cc = (cz0 + cz1) / 2, CH = 3.2, cells = [], roofs = [], white = [];
   const court = new THREE.Group();
-  court.add(wallWithGaps('x', cw, CH + 0.6, 1, Sd, [[0, 11]], 0, cz1), box(cw, CH + 0.6, 1, Sd, 0, 0, cz0), box(cw + 1.3, 0.45, 1.3, GRANITE, 0, 0, cz0));
-  for (const s of [-1, 1]) court.add(box(1, CH + 0.6, cd, Sd, s * cx, 0, cc), box(1.3, 0.45, fz - cz0, GRANITE, s * cx, 0, (fz + cz0) / 2), box(1.7, 1.1, 1, Sd, s * 4.65, 2.7, cz1));
+  court.add(part('prakara', wallWithGaps('x', cw, CH + 0.6, 1, Sd, [[0, 11]], 0, cz1), box(cw, CH + 0.6, 1, Sd, 0, 0, cz0), box(cw + 1.3, 0.45, 1.3, GRANITE, 0, 0, cz0)));
+  for (const s of [-1, 1]) court.add(part('prakara', box(1, CH + 0.6, cd, Sd, s * cx, 0, cc), box(1.3, 0.45, fz - cz0, GRANITE, s * cx, 0, (fz + cz0) / 2), box(1.7, 1.1, 1, Sd, s * 4.65, 2.7, cz1)));
   f.add(mergeByMaterial(court));
   for (const [x, z, ry] of CELLS) {
     cells.push([x, 0, z, 1.9, CH, 1.9, ry]);

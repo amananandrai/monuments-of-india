@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, surface } from '../helpers.js';
 import { carved, mergeByMaterial } from '../parts/components.js';
 import { brokenSpire } from '../parts/temples.js';
@@ -68,7 +69,7 @@ export function buildMasrurTemples() {
   // The cut mass. Its core under the main spire, 25 m long, with the sanctum's porch cut into its
   // front under a heavy lintel of rock; the lower wings running out to the end spires; and the two
   // blocks either side of the hall that hold the stairs.
-  d.add(box(25, T, 12, ROCK, 0, 0, Z - 2.2), box(24.4, 0.2, 11.4, ROCK_DARK, 0, T - 0.1, Z - 2.2));
+  d.add(part('garbhagriha', box(25, T, 12, ROCK, 0, 0, Z - 2.2), box(24.4, 0.2, 11.4, ROCK_DARK, 0, T - 0.1, Z - 2.2)));
   d.add(box(8.4, T - 4.9, 2, ROCK, 0, 4.9, -5.3), box(8.8, 0.35, 2.2, ROCK_DARK, 0, 4.9, -5.2));
   for (const s of [-1, 1]) {
     d.add(box(7.4, T - 0.15, 8, ROCK, s * 7.9, 0, -2.4), box(8.8, T - 0.8, 10.4, ROCK, s * 16.8, 0, Z - 0.4), box(2.8, T - 1.7, 4.4, ROCK, s * 22, 0, Z));
@@ -85,7 +86,7 @@ export function buildMasrurTemples() {
   for (const list of Object.values(SHRINES)) for (const s of list) d.add(shrine(s));
   // The floor of the fallen hall, 8.2 m square and running back under the lintel into the porch,
   // with the low platforms of the plan either side of its entrance shrines.
-  d.add(box(8.2, 0.45, 10.2, ROCK_DARK, 0, 0, -1.3), box(3.6, 0.3, 1, ROCK, 0, 0, 4.3), box(3.6, 0.15, 1, ROCK, 0, 0, 5.1));
+  d.add(part('mandapa', box(8.2, 0.45, 10.2, ROCK_DARK, 0, 0, -1.3), box(3.6, 0.3, 1, ROCK, 0, 0, 4.3), box(3.6, 0.15, 1, ROCK, 0, 0, 5.1)));
   for (const s of [-1, 1]) d.add(box(3.6, 0.5, 5, ROCK_DARK, s * 10.6, 0, 6));
   f.add(mergeByMaterial(d));
   addDetails(f, g, { T });

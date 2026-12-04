@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, onFace } from '../helpers.js';
 import { figureFrieze } from '../parts/sculpture.js';
 import { gopuram, wallWithGaps, dravidaVimana } from '../parts/temples.js';
@@ -32,10 +33,10 @@ export function buildMallikarjuna() {
   for (const s of [-1, 1]) f.add(at(gopuram(18, 10, 26, 7, 7 + s, CREAM).rotateY(Math.PI / 2), s * W / 2, 0, 0));
   // The shrine of Mallikarjuna under its gilded vimana, and Bhramaramba's shrine behind
   for (const [z, w, sc] of [[0, 14, 1], [-30, 10, 0.75]]) {
-    f.add(box(w * 1.1, 8 * sc, w * 1.1, mat('#e9e0cc', 0.85), 0, 0, z), box(w * 1.15, 0.5, w * 1.15, M.gildDeep, 0, 8 * sc, z));
+    f.add(part('garbhagriha', box(w * 1.1, 8 * sc, w * 1.1, mat('#e9e0cc', 0.85), 0, 0, z), box(w * 1.15, 0.5, w * 1.15, M.gildDeep, 0, 8 * sc, z)));
     f.add(at(dravidaVimana(w, 4, 1.9 * (0.6 + 0.4 * sc), M.gild, M.gildDeep, { kalashM: M.gild, kalashScale: 0.7, taper: 0.5 }), 0, 8 * sc + 0.5, z));
   }
-  f.add(box(22, 6, 18, mat('#e9e0cc', 0.85), 0, 0, 20));
+  f.add(part('mandapa', box(22, 6, 18, mat('#e9e0cc', 0.85), 0, 0, 20)));
   addDetails(f, g);
   return { group: g, focus: f, view: [0.75, 0.38, 1.2] };
 }

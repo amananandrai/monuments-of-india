@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { mesh, box, cyl, at } from '../helpers.js';
 import { dravidaVimana, dravidaDress, gopuram, wallWithGaps, trabeateGate } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
@@ -64,14 +65,14 @@ export function buildLepakshi() {
   g.add(f);
   const { R, nz, sz, kx, kz, lx, lz } = DIMS;
   // The rock the temple stands on: its top levelled into the courts.
-  f.add(box(74, R, 86, Sd, 0, 0, 4));
+  f.add(part('jagati', box(74, R, 86, Sd, 0, 0, 4)));
   // The dance hall: 20 m square, its pillars 4.6 m high, with a raised middle bay.
   f.add(at(hall(20, 18, 1.2, 4.6, 2.6, { figures: true }), 0, R, nz));
   f.add(at(steps(4, 1.2, 5, Sd), 0, R, nz + 9.4));
   // The closed hall and the sanctum, with its stucco tower.
-  f.add(box(12, 6.4, 10, S, 0, R, sz + 8.5), at(dravidaDress(12, 10, 6.4, S, { eaveM: Sd }), 0, R, sz + 8.5));
+  f.add(part('mandapa', box(12, 6.4, 10, S, 0, R, sz + 8.5), at(dravidaDress(12, 10, 6.4, S, { eaveM: Sd }), 0, R, sz + 8.5)));
   f.add(at(templeDoorway(1.6, 3, { m: S, guardianH: 1.5 }), 0, R + 1.2, sz + 13.5));
-  f.add(box(9, 7, 9, S, 0, R, sz), at(dravidaDress(9, 9, 7, S, { eaveM: Sd }), 0, R, sz));
+  f.add(part('garbhagriha', box(9, 7, 9, S, 0, R, sz), at(dravidaDress(9, 9, 7, S, { eaveM: Sd }), 0, R, sz)));
   const tower = dravidaVimana(7.6, 3, 1.9, STUCCO, STUCCO, { taper: 0.45, capScale: 0.3, kalashScale: 0.5, kalashM: S });
   f.add(at(tower, 0, R + 7.3, sz));
   // The Nagalinga beside the shrine, and the unfinished wedding hall behind it.
@@ -79,8 +80,8 @@ export function buildLepakshi() {
   f.add(at(hall(15, 15, 1.4, 4.2, 2.4, { roof: false }), kx, R, kz));
   // The inner court's wall and its gate on the axis.
   const W = 56, D = 64, wz = 6;
-  f.add(at(wallWithGaps('x', W, 4.2, 1.4, Sd, [[0, 6]]), 0, R, wz + D / 2), at(box(W, 4.2, 1.4, Sd), 0, R, wz - D / 2));
-  for (const s of [-1, 1]) f.add(at(box(1.4, 4.2, D, Sd), s * W / 2, R, wz));
+  f.add(part('prakara', at(wallWithGaps('x', W, 4.2, 1.4, Sd, [[0, 6]]), 0, R, wz + D / 2), at(box(W, 4.2, 1.4, Sd), 0, R, wz - D / 2)));
+  for (const s of [-1, 1]) f.add(part('prakara', at(box(1.4, 4.2, D, Sd), s * W / 2, R, wz)));
   f.add(at(trabeateGate(9, 6.5, 4, 2.6, 4.2, { m: S, trim: Sd, guardians: true }), 0, R, wz + D / 2));
   // The outer gopuram and the flight up the rock to it.
   const gz = 47;
