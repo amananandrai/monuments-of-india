@@ -79,6 +79,7 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
       kept.push(d);
     }
     parts = kept;
+    endTour();
     sel = hover = null;
     button.hidden = !parts.length;
     const colours = [];
@@ -88,6 +89,7 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
     buildLabels();
     if (on && !parts.length) set(false);
     else apply();
+    showTour();
   }
 
   function buildPanel() {
@@ -175,7 +177,7 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
   }
   function set(to) {
     on = to;
-    if (!on) { sel = hover = null; setUrl(null); }
+    if (!on) { endTour(); sel = hover = null; setUrl(null); }
     else setAutoRotate(false);
     apply();
   }
@@ -192,9 +194,69 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
     if (fly) goView({ id: `part:${key}`, part: key, ...(d.view || {}) });
   }
 
+  /* ---------- the guided tour ---------- */
+  // The camera goes from one main component to the next, each tinted alone with its note open,
+  // waiting a few seconds at each unless the visitor has asked for less motion or steps by hand.
+  // Its stops are the components the builder named, then the larger general ones; the small
+  // repeated ones (mouldings, windows, brackets) are left to the list.
+  const MINOR = new Set(['moulding', 'arch', 'window', 'pilaster', 'medallion', 'panel', 'cornice', 'balustrade', 'steps', 'chhajja', 'opening', 'doorway', 'urn', 'lamp', 'flag', 'loophole', 'sculpture', 'frieze', 'murti', 'niche', 'column', 'finial', 'kalasha', 'parapet', 'arcade', 'jali', 'tympanum', 'capital', 'entablature', 'lotus', 'hara', 'kapota', 'adhishthana', 'griva', 'guldasta', 'jharokha', 'pinnacle', 'tracery', 'oculus']);
+  const STAY = 8000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tourStart = $('tour-start'), tourBar = $('tour-bar'), tourPlay = $('tour-play'), tourCount = $('tour-count');
+  let tour = null;
+  function tourStops() {
+    let stops = parts.filter((d) => d.note || !MINOR.has(d.kind));
+    if (stops.length < 4) stops = parts.slice(0, 8);
+    return stops.slice(0, 14).map((d) => d.key);
+  }
+  function showTour() {
+    tourStart.hidden = !!tour || parts.length < 2;
+    tourBar.hidden = !tour;
+    if (!tour) return;
+    tourCount.textContent = `${tour.i + 1} of ${tour.stops.length}`;
+    $('tour-prev').disabled = tour.i === 0;
+    $('tour-next').disabled = tour.i === tour.stops.length - 1;
+    tourPlay.setAttribute('aria-pressed', String(tour.playing));
+    tourPlay.setAttribute('aria-label', tour.playing ? 'Pause the tour' : 'Play the tour');
+  }
+  function wait() {
+    clearTimeout(tour.timer);
+    if (tour.playing) tour.timer = setTimeout(() => { if (tour.i < tour.stops.length - 1) goStop(tour.i + 1); else { tour.playing = false; showTour(); } }, STAY);
+  }
+  function goStop(i) {
+    if (!tour || i < 0 || i >= tour.stops.length) return;
+    tour.i = i;
+    if (sel !== tour.stops[i]) select(tour.stops[i]);
+    showTour();
+    wait();
+  }
+  function startTour() {
+    if (!parts.length) return;
+    if (!on) { on = true; setAutoRotate(false); }
+    tour = { stops: tourStops(), i: 0, playing: !reduce, timer: 0 };
+    sel = null;
+    goStop(0);
+  }
+  function endTour() {
+    if (!tour) return;
+    clearTimeout(tour.timer);
+    tour = null;
+    showTour();
+  }
+  function playTour(to) {
+    if (!tour) return;
+    tour.playing = to;
+    showTour();
+    wait();
+  }
+  tourStart.addEventListener('click', startTour);
+  $('tour-end').addEventListener('click', endTour);
+  $('tour-prev').addEventListener('click', () => { playTour(false); goStop(tour.i - 1); });
+  $('tour-next').addEventListener('click', () => { playTour(false); goStop(tour.i + 1); });
+  tourPlay.addEventListener('click', () => playTour(!tour.playing));
+
   button.addEventListener('click', () => set(!on));
   $('a-close').addEventListener('click', () => set(false));
-  list.addEventListener('click', (e) => { const b = e.target.closest('.a-part'); if (b) select(b.dataset.key); });
+  list.addEventListener('click', (e) => { const b = e.target.closest('.a-part'); if (b) { playTour(false); select(b.dataset.key); } });
   layer.addEventListener('click', (e) => { const b = e.target.closest('.lbl'); if (b) select(b.dataset.key); });
   // Resting the pointer on a name shows where the component is before it is chosen.
   for (const [el, q] of [[list, '.a-part'], [layer, '.lbl']]) {
@@ -295,8 +357,17 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
 
   return {
     show, frame,
+    // The tour, for the keyboard and for a drag on the model: ← and → step through it, the space
+    // bar plays and pauses, and taking hold of the model pauses it. True if the key was the tour's.
+    key(e) {
+      if (!tour) return false;
+      if (e.key === 'ArrowRight') { playTour(false); goStop(tour.i + 1); } else if (e.key === 'ArrowLeft') { playTour(false); goStop(tour.i - 1); } else if (e.key === ' ') playTour(!tour.playing); else return false;
+      return true;
+    },
+    pause() { playTour(false); },
     // Escape: out of the chosen component, then out of the Anatomy view. False if neither applied.
     back() {
+      if (tour) { endTour(); return true; }
       if (sel) { sel = null; apply(); setUrl(null); return true; }
       if (on) { set(false); return true; }
       return false;
@@ -306,7 +377,9 @@ export function createAnatomy({ stage, canvas, camera, goView, setUrl, setAutoRo
     arrive() {
       const key = wanted;
       wanted = null;
-      if (key && parts.some((d) => d.key === key) && key !== sel) select(key);
+      // #taj-mahal/tour opens on the tour.
+      if (key === 'tour') startTour();
+      else if (key && parts.some((d) => d.key === key) && key !== sel) select(key);
     },
   };
 }

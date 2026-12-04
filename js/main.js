@@ -697,7 +697,7 @@ function buildViewBar(r) {
 }
 viewBar.addEventListener('click', (e) => { const b = e.target.closest('.vchip'); if (b) goView(b.dataset.view); });
 // Dragging away from a chosen view: no view is the current one any more.
-controls.addEventListener('start', () => { tween = null; markView(''); });
+controls.addEventListener('start', () => { tween = null; markView(''); anatomy.pause(); });
 controls.addEventListener('change', () => keepClear());
 controls.addEventListener('end', () => keepClear(true));
 
@@ -1094,6 +1094,8 @@ function setAutoRotate(on) {
 rotBtn.addEventListener('click', () => setAutoRotate(!controls.autoRotate));
 addEventListener('keydown', (e) => {
   if (mode !== 'monument' || (e.target.closest && e.target.closest('input, textarea'))) return;
+  // During a guided tour the arrows and the space bar are the tour's (js/anatomy-ui.js).
+  if (anatomy.key(e)) { e.preventDefault(); return; }
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
   // Escape steps back: out of a component, then out of the Anatomy view, then to the map.

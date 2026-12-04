@@ -115,6 +115,27 @@
         </button>
       </div>
       <p class="a-hint">Pick a component here, by its label, or on the model.</p>
+      <!-- The guided tour: the camera goes from one main component to the next (js/anatomy-ui.js). -->
+      <div class="a-tour">
+        <button class="a-tour-start" id="tour-start" type="button">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+          <span>Take the tour</span>
+        </button>
+        <div class="a-tour-bar" id="tour-bar" hidden>
+          <button id="tour-prev" type="button" aria-label="Previous stop">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+          </button>
+          <button id="tour-play" type="button" aria-label="Pause the tour">
+            <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+          </button>
+          <button id="tour-next" type="button" aria-label="Next stop">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
+          <span class="a-tour-count" id="tour-count" aria-live="polite"></span>
+          <button class="a-tour-end" id="tour-end" type="button">End tour</button>
+        </div>
+      </div>
       <ul class="a-list" id="a-list"></ul>
     </section>
     <section class="plaque" id="plaque" aria-live="polite">
