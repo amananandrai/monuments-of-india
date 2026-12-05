@@ -61,5 +61,13 @@ export function buildLotusTemple() {
   }
   for (let k = 0; k < 9; k++) g.add(group(box(5, 0.3, 40, M.path, 0, 0.2, 60)).rotateY(k * 40 * deg));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.9, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.9, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the path', pos: [20, 1.8, 96], target: [0, 16, 0], fov: 46 },
+  { id: 'petals', name: 'Petals', box: [-30, 6, -30, 30, 34, 30], az: 20, el: 8, pad: 0.85 },
+  { id: 'pools', name: 'Across a pool', pos: [58, 1.2, 44], target: [0, 14, 0], fov: 42 },
+  { id: 'plan', name: 'Plan', box: [-42, 0, -41, 42, 34, 42], az: 0, el: 84 },
+];

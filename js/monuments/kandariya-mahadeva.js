@@ -70,5 +70,13 @@ export function buildKandariya() {
     f.add(u);
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [1.1, 0.32, 0.85] };
+  return { views: VIEWS, group: g, focus: f, view: [1.1, 0.32, 0.85] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [12, 1.8, 54], target: [0, 13, 0], fov: 50 },
+  { id: 'side', name: 'Rising roofs', box: [-12, 3, -26, 12, 34, 28], az: 90, el: 4 },
+  { id: 'frieze', name: 'Sculpture bands', box: [8, 4, -12, 15, 12, 8], az: 70, el: 4 },
+  { id: 'spire', name: 'Spire and spirelets', box: [-9, 11, -24, 9, 34, -6], az: 130, el: 10 },
+];

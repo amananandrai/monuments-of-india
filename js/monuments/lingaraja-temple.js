@@ -81,7 +81,7 @@ export function buildLingaraja() {
   f.add(mergeByMaterial(doors));
   addDetails(f, g, { BH, TH, dz, X, Z0, Z1 });
   // From the north-east, over the wall, as the temple is seen from the viewing platform.
-  return { parts: NAMES, group: g, focus: f, view: [1, 0.3, 0.8], zoom: 0.42 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [1, 0.3, 0.8], zoom: 0.42 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -89,4 +89,12 @@ export function buildLingaraja() {
 const NAMES = [
   { key: 'garbhagriha', kind: 'garbhagriha', name: 'Sri Mandira', note: 'The rekha deul over the sanctum, about 55 m to its kalasha, rising almost upright before it curves in.' },
   { key: 'mandapa', kind: 'mandapa', name: 'Jagamohana, Natamandira and Bhogamandapa', note: 'The assembly hall under its pyramid roof, with the dance hall and the hall of offerings added east of it.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Entrance gate', box: [-10, 0, 58, 10, 14, 78], az: 25, el: 16 },
+  { id: 'deul', name: 'Main spire', box: [-11, 0, -35, 11, 58, -13], az: 130, el: 6 },
+  { id: 'halls', name: 'Row of halls', box: [-12, 0, -35, 12, 58, 38], az: 90, el: 8 },
+  { id: 'shrines', name: 'Courtyard shrines', box: [-65, 0, -85, 63, 30, 63], az: -140, el: 34, pad: 0.8 },
 ];

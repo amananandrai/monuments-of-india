@@ -129,5 +129,13 @@ export function buildVirupaksha() {
   addDetails(f, g);
   // From Hemakuta hill, as the temple is most often photographed: the east gopuram over the
   // courts, the river behind.
-  return { group: g, focus: f, view: [-0.85, 0.25, 0.7], zoom: 0.55, target: [0, 20, -40] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.85, 0.25, 0.7], zoom: 0.55, target: [0, 20, -40] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'bazaar', name: 'From the bazaar', pos: [8, 1.8, 84], target: [0, 24, 0], fov: 50 },
+  { id: 'gopuram', name: 'East gopuram', box: [-12, 0, -9, 12, 50, 9], az: 35, el: 8 },
+  { id: 'court', name: 'Courts and halls', box: [-33, 0, -171, 37, 30, 8], az: 205, el: 30, pad: 0.6 },
+  { id: 'sanctum', name: 'Sanctum', box: [-12, 0, -150, 12, 22, -116], az: -50, el: 24 },
+];

@@ -48,5 +48,13 @@ export function buildRanakpur() {
   for (const a of FACES) f.add(onFace(at(shikhara(7.5, 11, Mb, nagaraProfile, 10), 0, 17.6, 0), a, 8.5));
   for (const x of [-24, 24]) for (const z of [-24, 24]) f.add(at(shikhara(7, 10, Mb, nagaraProfile, 10), x, 12.6, z));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.95, 0.5, 1.1] };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.5, 1.1] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [14, 1.8, 76], target: [0, 20, 0], fov: 52 },
+  { id: 'entrance', name: 'Entrance', box: [-10, 0, 28, 10, 22, 39], az: 20, el: 8 },
+  { id: 'spires', name: 'Spires and domes', pos: [44, 44, 56], target: [0, 22, 0], fov: 44 },
+  { id: 'plan', name: 'Plan', box: [-39, 0, -39, 39, 50, 39], az: 0, el: 82 },
+];

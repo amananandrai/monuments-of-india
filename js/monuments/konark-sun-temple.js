@@ -76,7 +76,7 @@ export function buildKonark() {
   f.add(mergeByMaterial(pil));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { parts: NAMES, group: g, focus: f, view: [1.1, 0.38, 0.9], zoom: 0.68 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [1.1, 0.38, 0.9], zoom: 0.68 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -87,4 +87,12 @@ const NAMES = [
   { key: 'garbhagriha', kind: 'garbhagriha', name: 'Deul (fallen)', note: 'The base of the main tower over the sanctum, which collapsed centuries ago.' },
   { key: 'natamandira', kind: 'mandapa', name: 'Nata Mandira', note: 'The hall of dance in front of the temple, on its own high platform; its roof is gone.' },
   { key: 'jagati', kind: 'jagati', name: 'Chariot plinth', note: 'The platform is carved as the chariot of Surya, the Sun god, carried on 24 wheels.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the dance hall', pos: [-30, 5, 62], target: [0, 14, 14], fov: 50 },
+  { id: 'wheels', name: 'Chariot wheels', pos: [-23, 3.2, -26], target: [-16, 3, -6], fov: 55 },
+  { id: 'roof', name: 'Pyramid roof', box: [-15, 16, 0, 15, 38, 32], az: 40, el: 10 },
+  { id: 'sanctum', name: 'Ruined sanctum', box: [-16, 0, -44, 16, 20, -12], az: 150, el: 16 },
 ];

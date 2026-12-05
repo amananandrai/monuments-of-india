@@ -44,5 +44,13 @@ export function buildMahabodhi() {
     f.add(part('stupa', cyl(1.3, 1.5, 1, S, x, 0, z, 16), at(hemi(1.3, S, 16), x, 1, z), cyl(0.1, 0.1, 1.2, S, x, 2.2, z, 6)));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.95, 0.35, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.35, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the approach', pos: [8, 1.8, 62], target: [0, 26, 0], fov: 52 },
+  { id: 'spire', name: 'Central spire', box: [-9, 13, -9, 9, 59, 9], az: 35, el: 6 },
+  { id: 'door', name: 'Entrance', part: 'ardhamandapa', az: 20, el: 6, pad: 1.8 },
+  { id: 'corner', name: 'Corner spires', box: [-15, 10, -15, 15, 30, 15], az: 45, el: 22 },
+];

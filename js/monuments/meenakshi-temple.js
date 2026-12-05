@@ -91,7 +91,7 @@ export function buildMeenakshi() {
   // Framed on the monument itself, closer than its grounds would set.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
   // The home view matches the best-known photograph: the south gopuram towering over the street.
-  return { parts: NAMES, group: g, view: [0.35, 0.15, 1], zoom: 0.3, target: [0, 25, 130], batch: true };
+  return { views: VIEWS, parts: NAMES, group: g, view: [0.35, 0.15, 1], zoom: 0.3, target: [0, 25, 130], batch: true };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -101,4 +101,12 @@ const NAMES = [
   { key: 'vimana', kind: 'vimana', name: 'Gilded vimanas', note: 'Small gold towers over the shrines of Meenakshi and Sundareswarar.' },
   { key: 'thousand-pillar-hall', kind: 'mandapa', name: 'Thousand Pillar Hall', note: 'A hall of 985 carved granite pillars.' },
   { key: 'tank', kind: 'tank', name: 'Golden Lotus Tank', note: 'Potramarai Kulam, the temple tank inside its cloister.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'south', name: 'South gopuram', box: [-18, 0, 122, 18, 52, 140], az: 15, el: 8 },
+  { id: 'towers', name: 'Over the gopurams', pos: [150, 60, 210], target: [0, 20, 20], fov: 46 },
+  { id: 'tank', name: 'Golden Lotus Tank', part: 'tank', az: -60, el: 26 },
+  { id: 'vimana', name: 'Golden vimanas', box: [-30, 0, -40, 30, 24, 0], az: 30, el: 34 },
 ];

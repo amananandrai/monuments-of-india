@@ -90,5 +90,13 @@ export function buildModhera() {
   f.add(mergeByMaterial(t));
   addDetails(f, g, { sz, B, WH, hz, gz });
   // The best-known view: across the tank to the two halls.
-  return { group: g, focus: f, view: [0.25, 0.27, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.25, 0.27, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'kund', name: 'Across the kund', box: [-27, 0, -41, 27, 19, 54], az: 12, el: 14, pad: 0.75 },
+  { id: 'steps', name: 'Stepped tank', part: 'tank', az: 35, el: 34 },
+  { id: 'hall', name: 'Assembly hall', box: [-10, 8, -14, 10, 19, 7], az: 40, el: 8 },
+  { id: 'shrine', name: 'Shrine walls', box: [-10, 8, -42, 10, 19, -14], az: 165, el: 12 },
+];
