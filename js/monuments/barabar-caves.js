@@ -137,5 +137,13 @@ export function buildBarabarCaves() {
   g.add(inst(new THREE.SphereGeometry(0.5, 10, 6).translate(0, 0.5, 0), strewn, GRANITE));
   addDetails(f, g, { R, rock, by, cuts, pc });
   // From the south-west, along the rock: Sudama's door nearest, Lomas Rishi beyond it.
-  return { group: g, focus: f, view: [-0.55, 0.13, 1], zoom: 0.44 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.55, 0.13, 1], zoom: 0.44 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'door', name: 'Lomas Rishi doorway', box: [-12, 0, -12, 12, 10, 0], az: -10, el: 4 },
+  { id: 'rock', name: 'The whaleback rock', box: [-58, -1, -39, 58, 13, 0], az: -30, el: 10, pad: 0.8 },
+  { id: 'eye', name: 'From the path', pos: [-20, 2, 40], target: [0, 5, -10], fov: 50 },
+  { id: 'above', name: 'From above', box: [-58, -1, -39, 58, 13, 0], az: -30, el: 34, pad: 0.8 },
+];

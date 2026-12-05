@@ -168,5 +168,13 @@ export function buildChristChurchShimla() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the Ridge, south-west of the tower.
-  return { group: g, focus: f, view: [-0.7, 0.16, 1], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.7, 0.16, 1], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'ridge', name: 'From the Ridge', pos: [-18, 3, 50], target: [0, 12, 10], fov: 52 },
+  { id: 'tower', name: 'Tower', box: [-4, 0, 7, 4, 27, 20], az: -25, el: 6 },
+  { id: 'side', name: 'Nave', box: [-8, 0, -38, 8, 27, 20], az: -90, el: 8 },
+  { id: 'corner', name: 'Corner view', box: [-8, 0, -38, 8, 27, 20], az: -140, el: 12 },
+];

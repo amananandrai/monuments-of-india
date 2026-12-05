@@ -71,5 +71,13 @@ export function buildBhoramdeo() {
   f.add(figureRow(figs, Sd, { poses: ['standing', 'dancer', 'mirror', 'musician', 'standing', 'chauri', 'thorn'], outward: false }));
   addDetails(f, g, { P, B, WH, sz, mz, TW, TH });
   // From the south-east, with the hills behind.
-  return { group: g, focus: f, view: [-0.85, 0.24, 1], zoom: 0.8 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.85, 0.24, 1], zoom: 0.8 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the tank side', pos: [6.3, 2.5, 45], target: [0.0, 9.2, 0.0], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-5, 6, -13, 5, 22, -3], az: -140, el: 8 },
+  { id: 'side', name: 'Side elevation', box: [-10, 0, -16, 10, 22, 16], az: -90, el: 6 },
+  { id: 'hall', name: 'Hall and steps', box: [-7, 0, -4, 7, 11, 18], az: -35, el: 10 },
+];

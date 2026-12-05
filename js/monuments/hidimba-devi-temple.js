@@ -36,5 +36,13 @@ export function buildHidimba() {
   });
   f.add(cyl(0.2, 3.2, 4.6, BRASS, 0, y + 0.6, 0, 20), at(finial(2.6, BRASS), 0, y + 5.2, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view };
+  return { views: VIEWS, group: g, focus: f, view };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Among the deodars', pos: [7.2, 3.5, 42], target: [0.0, 11, 0.0], fov: 52 },
+  { id: 'roofs', name: 'Tiered roofs', box: [-9, 7, -9, 9, 24, 9], az: 35, el: 8 },
+  { id: 'door', name: 'Carved doorway', box: [-5, 0, 5, 5, 8, 10], az: 10, el: 4, pad: 1.4 },
+  { id: 'corner', name: 'Corner view', box: [-9, 1, -9, 9, 24, 9], az: 45, el: 10 },
+];

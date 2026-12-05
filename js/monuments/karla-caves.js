@@ -109,5 +109,13 @@ export function buildKarlaCaves() {
   g.add(box(80, 0.4, 26, ROCK_LIGHT, 0, -0.4, 12));
   addDetails(f, g, { vw, vh, vd, sz, T });
   // From below and to the right of the court, the lion pillar against the porch.
-  return { group: g, focus: f, view: [0.38, 0.12, 1], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [0.38, 0.12, 1], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'front', name: 'Chaitya front', box: [-12, 0, -10, 12, 26, 6], az: 15, el: 4 },
+  { id: 'eye', name: 'From the court', pos: [6, 2, 36], target: [0, 10, -6], fov: 54 },
+  { id: 'pillar', name: 'Lion pillar and shrine', box: [4, 0, 0, 22, 18, 14], az: 35, el: 8 },
+  { id: 'hill', name: 'Rock face', box: [-22, 0, -54, 22, 32, 15], az: 25, el: 14 },
+];

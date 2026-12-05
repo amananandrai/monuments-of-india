@@ -112,5 +112,13 @@ export function buildTakhtSriPatnaSahib() {
   mergeByMaterial(f);
   addDetails(f, g, { P, S });
   // From the south-east: the front with its board and jharokhas, the corner domes round the main one.
-  return { group: g, focus: f, view: [0.6, 0.2, 1], zoom: 0.85, batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.2, 1], zoom: 0.85, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', box: [-16, 0, -16, 16, 40, 18], az: 15, el: 6, pad: 1.3 },
+  { id: 'dome', name: 'Dome', box: [-9, 18, -9, 9, 40, 9], az: 30, el: 10 },
+  { id: 'front', name: 'Balcony and entrance', box: [-8, 0, 8, 8, 20, 18], az: 15, el: 6 },
+  { id: 'above', name: 'Shrine in its court', box: [-16, 0, -16, 16, 40, 18], az: 30, el: 34, pad: 1.6 },
+];

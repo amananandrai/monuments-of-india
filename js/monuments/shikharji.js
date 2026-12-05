@@ -90,5 +90,13 @@ export function buildShikharji() {
   g.add(inst(unitBox(), steps, SHADE), inst(unitBox(), kerbs, WHITE));
   addDetails(f, g);
   // The home view: the summit and its stair from the south-west, the crest and its tonks behind.
-  return { group: g, focus: f, view: [-0.5, 0.3, 1.2], zoom: 0.8, fog: 12 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.5, 0.3, 1.2], zoom: 0.8, fog: 12 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'summit', name: 'Parasnath tonk', box: [140, 240, -2, 160, 275, 18], az: 30, el: 6 },
+  { id: 'lower', name: 'Lower temple', box: [-50, 88, 72, -30, 108, 96], az: -25, el: 8 },
+  { id: 'hill', name: 'Parasnath Hill', box: [-207, 83, -21, 158, 275, 95], az: -30, el: 8, pad: 0.8 },
+  { id: 'above', name: 'Ridge of tonks', box: [-207, 83, -21, 158, 275, 95], az: -20, el: 30, pad: 0.8 },
+];

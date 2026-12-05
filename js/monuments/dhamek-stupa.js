@@ -34,5 +34,13 @@ export function buildDhamek() {
   top.geometry.computeVertexNormals();
   f.add(top);
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.8, 0.3, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.8, 0.3, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [-12, 3.2, 82], target: [0.5, 19, 0.5], fov: 52 },
+  { id: 'band', name: 'Carved band', box: [-16, 6, -16, 16, 18, 16], az: 20, el: 2 },
+  { id: 'top', name: 'Brick cylinder', box: [-12, 16, -12, 12, 45, 12], az: 30, el: 8 },
+  { id: 'above', name: 'Stupa and ruins', box: [-22, 0, -22, 23, 45, 23], az: 35, el: 36, pad: 0.8 },
+];

@@ -66,5 +66,13 @@ export function buildAshokanPillarVaishali() {
   g.add(at(tg, -8, LIFT, tz));
   addDetails(f, g, { sz, tz, tx: -8, tw, tl, n, R });
   // From the south-west, the lion in profile against the sky, the stupa behind it to the left.
-  return { group: g, focus: f, view: [1, 0.2, -0.5], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [1, 0.2, -0.5], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Pillar and stupa', pos: [40, 6, 30], target: [4, 8, 10], fov: 50 },
+  { id: 'lion', name: 'Lion capital', box: [8, 9, -6, 16, 17, 2], az: 60, el: 2, pad: 1.4 },
+  { id: 'stupa', name: 'Brick stupa', box: [-12, 4, 6, 12, 10, 30], az: 40, el: 22 },
+  { id: 'above', name: 'Site and tank', box: [-16, 4, -11, 19, 13, 28], az: 60, el: 36, pad: 0.8 },
+];

@@ -48,5 +48,13 @@ export function buildBomJesus() {
   for (let z = -38; z <= 2; z += 5) for (const y of [1.5, 6.5]) ph.add(at(pw.clone(), 26, y, z).rotateY(Math.PI / 2));
   f.add(mergeByMaterial(ph));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.75, 0.32, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.32, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [-3.3, 2.5, 80], target: [5.5, 14, -2.0], fov: 52 },
+  { id: 'facade', name: 'West front', box: [-12, 0, 8, 12, 34, 16], az: 15, el: 6 },
+  { id: 'side', name: 'Nave and buttresses', box: [-16, 0, -44, 12, 24, 14], az: -70, el: 10 },
+  { id: 'house', name: 'Professed House', box: [8, 0, -44, 28, 16, 10], az: 60, el: 16 },
+];

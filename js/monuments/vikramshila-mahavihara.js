@@ -27,5 +27,13 @@ export function buildVikramshila() {
   for (const s of [-1, 1]) f.add(box(0.8, T + 0.4, 4, BRICK_DARK, s * 3.4, 0, L1[0] / 2 + 2));
   addDetails(f, g, { T, L1, L2, C, y0 });
   // From the north-east, up the stair, with the monastery's broken walls behind.
-  return { group: g, focus: f, view: [0.7, 0.3, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.3, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the gate', pos: [5.3, 2.5, 55], target: [0.0, 5.0, 2.0], fov: 52 },
+  { id: 'stupa', name: 'Cruciform stupa', box: [-14, 0, -14, 14, 12, 14], az: 35, el: 24 },
+  { id: 'above', name: 'Stupa and cells', box: [-27, 0, -27, 27, 12, 31], az: 35, el: 40, pad: 0.8 },
+  { id: 'plan', name: 'Plan', box: [-27, 0, -27, 27, 12, 31], az: 0, el: 84 },
+];

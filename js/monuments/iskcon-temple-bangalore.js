@@ -88,5 +88,13 @@ export function buildIskconBangalore() {
   f.add(dwajasthambha(0, pz + 13, 17).translateY(y0));
   addDetails(f, g, { y0, HW });
   // From the south-east, up the hill.
-  return { group: g, focus: f, view: [0.75, 0.32, 1], zoom: detail.low ? 0.85 : 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.32, 1], zoom: detail.low ? 0.85 : 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Up the steps', pos: [10, 8, 78], target: [0, 30, 0], fov: 52 },
+  { id: 'gopuram', name: 'Towers and glass roof', box: [-22, 22, -22, 22, 46, 22], az: 30, el: 10 },
+  { id: 'hall', name: 'Temple hall', box: [-20, 12, -20, 20, 34, 30], az: 20, el: 6 },
+  { id: 'side', name: 'On the hill', box: [-20, 12, -20, 20, 46, 30], az: 70, el: 8 },
+];

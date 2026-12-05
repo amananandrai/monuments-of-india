@@ -193,5 +193,13 @@ export function buildAjanta() {
   }
   f.add(inst(unitBox(), caves, DARK), inst(unitCyl(8), porch, ROCK_LIGHT));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.15, 0.28, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.15, 0.28, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'chaitya', name: 'Chaitya facade', box: [-54, 10, -52, -30, 24, -32], az: 10, el: 4 },
+  { id: 'gorge', name: 'Round the gorge', box: [-122, 0, -96, 82, 40, 27], az: 15, el: 14, pad: 0.7 },
+  { id: 'caves', name: 'Row of caves', box: [-90, 8, -80, 40, 30, -20], az: 30, el: 10 },
+  { id: 'above', name: 'The horseshoe from above', box: [-122, 0, -96, 82, 40, 27], az: 10, el: 50, pad: 0.75 },
+];

@@ -43,5 +43,13 @@ export function buildWadiajiAtashBehram() {
   f.add(mergeByMaterial(d));
   addDetails(f, g, { FW, FD, FH, P, MW, CH });
   // From across the street, a little to the south-west.
-  return { group: g, focus: f, view: [-0.3, 0.13, 1], zoom: 0.55, target: [0, 8, -4] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.3, 0.13, 1], zoom: 0.55, target: [0, 8, -4] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-4.9, 2.5, 32], target: [0.0, 7.1, -6.5], fov: 52 },
+  { id: 'porch', name: 'Winged porch', box: [-8, 0, -5, 8, 17, 4], az: -10, el: 6 },
+  { id: 'above', name: 'From above', box: [-15, 0, -23, 15, 17, 10], az: -40, el: 14 },
+  { id: 'above', name: 'From above', box: [-15, 0, -23, 15, 17, 10], az: -40, el: 14 },
+];

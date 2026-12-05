@@ -92,5 +92,13 @@ export function buildTakhtSriHazurSahib() {
   mergeByMaterial(f);
   addDetails(f, g, { P, W1, Ha, Hb, bx, ex });
   // From the south-east across the court, the gateway to the right.
-  return { group: g, focus: f, view: [0.55, 0.25, 1], zoom: 0.85, batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.25, 1], zoom: 0.85, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the parikrama', box: [-14, 0, -14, 14, 30, 14], az: 15, el: 6, pad: 1.3 },
+  { id: 'dome', name: 'Dome and kiosks', box: [-12, 12, -12, 12, 30, 12], az: 30, el: 10 },
+  { id: 'nishan', name: 'Nishan Sahibs', box: [-16, 0, 12, -9, 36, 24], az: -35, el: 6 },
+  { id: 'above', name: 'Shrine in its court', box: [-14, 0, -14, 14, 30, 14], az: 30, el: 34, pad: 1.6 },
+];

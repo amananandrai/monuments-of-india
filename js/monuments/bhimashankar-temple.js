@@ -31,5 +31,13 @@ export function buildBhimashankar() {
   f.add(box(6.4, 0.7, 1.0, SHADE, -10, 7.3, 8), box(5.6, 0.5, 0.8, BASALT, -10, 8.0, 8), box(3.4, 0.4, 0.6, SHADE, -10, 8.5, 8));
   f.add(cyl(0.08, 0.08, 1.0, M.steel, -10, 6.3, 8, 8), at(lathe([[1.3, 0], [1.22, 0.14], [0.98, 0.32], [0.8, 0.7], [0.74, 1.15], [0.6, 1.5], [0, 1.6]], doubleSided(M.bronze), 32), -10, 4.75, 8));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.36, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.36, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [-8.0, 2.5, 57], target: [0.0, 12, 0.5], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-5, 6, -13, 5, 26, -3], az: 140, el: 8 },
+  { id: 'nandi', name: 'Nandi and porch', box: [-6, 0, 6, 6, 12, 23], az: 35, el: 10 },
+  { id: 'side', name: 'Side elevation', box: [-18, 0, -20, 18, 28, 21], az: -90, el: 10 },
+];

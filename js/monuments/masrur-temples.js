@@ -91,5 +91,13 @@ export function buildMasrurTemples() {
   f.add(mergeByMaterial(d));
   addDetails(f, g, { T });
   // From across the pool: the porch under the main spire, the stair towers either side.
-  return { group: g, focus: f, view: [-0.12, 0.2, 1], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.12, 0.2, 1], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Across the tank', pos: [-5.3, 2.5, 41], target: [1.0, 9.2, -3.5], fov: 52 },
+  { id: 'spires', name: 'Rock-cut spires', box: [-14, 1, -19, 14, 22, -4], az: -15, el: 8 },
+  { id: 'side', name: 'Along the ridge', box: [-26, 0, -19, 28, 22, 12], az: -70, el: 10 },
+  { id: 'above', name: 'Rock and tank', box: [-26, 0, -19, 28, 22, 12], az: -20, el: 36, pad: 0.8 },
+];

@@ -98,5 +98,13 @@ export function buildTakhtSriKeshgarhSahib() {
   mergeByMaterial(f);
   addDetails(f, g, {});
   // From the south-east, across the court: the veranda between the two domed towers.
-  return { group: g, focus: f, view: [0.4, 0.16, 1], zoom: 0.8, batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.16, 1], zoom: 0.8, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Up the steps', pos: [14, 18, 56], target: [0, 30, 0], fov: 54 },
+  { id: 'dome', name: 'Dome', box: [-7, 28, -10, 7, 45, 5], az: 30, el: 8 },
+  { id: 'front', name: 'White front', box: [-26, 16, -4, 26, 36, 16], az: 15, el: 6 },
+  { id: 'above', name: 'Shrine on its hill', box: [-26, 16, -24, 26, 45, 15], az: 30, el: 30, pad: 1.3 },
+];

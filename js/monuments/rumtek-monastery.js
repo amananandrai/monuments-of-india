@@ -51,5 +51,13 @@ export function buildRumtek() {
   // The pillared portico before the hall's door, under its gilded roof
   f.add(mergeByMaterial(at(tibetanPortico(12, 6, 6, [1.8, 3.4]), 0, 0, -1)), at(hipRoof(14, 8, 2.4, GILT), 0, 6.85, 2));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.4, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.4, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'In the courtyard', pos: [8, 3, 30], target: [0, 10, -10], fov: 56 },
+  { id: 'temple', name: 'Main temple', box: [-15, 0, -24, 15, 32, 6], az: 15, el: 8 },
+  { id: 'roof', name: 'Roofs and finial', box: [-15, 16, -24, 15, 32, 0], az: 30, el: 16 },
+  { id: 'above', name: 'Court and quarters', box: [-35, 0, -35, 35, 32, 36], az: 35, el: 40, pad: 0.8 },
+];

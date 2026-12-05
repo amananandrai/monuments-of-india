@@ -86,5 +86,13 @@ export function buildTeliKaMandir() {
   f.add(carving({ P, W, D, pb, PW, PD, DW, DH }, { S, Sd, MESHED }));
   addDetails(f, g, { P, W, D, WH, pb, Y, VY });
   // From the south-east: the tall front with its door, and the barrel roof seen end-on.
-  return { group: g, focus: f, view: [0.62, 0.22, 1], zoom: 0.78 };
+  return { views: VIEWS, group: g, focus: f, view: [0.62, 0.22, 1], zoom: 0.78 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the path', pos: [8.3, 2.5, 55], target: [0.0, 12, 4.0], fov: 52 },
+  { id: 'roof', name: 'Wagon-vault roof', box: [-10, 10, -8, 10, 29, 8], az: 35, el: 10 },
+  { id: 'door', name: 'Tall doorway', box: [-5, 0, 4, 5, 20, 12], az: 10, el: 4 },
+  { id: 'side', name: 'End elevation', box: [-12, 0, -9, 12, 29, 17], az: 90, el: 6 },
+];

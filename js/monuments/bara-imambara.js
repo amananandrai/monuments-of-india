@@ -75,5 +75,13 @@ export function buildBaraImambara() {
   m.position.set(-78, 0, 24);
   f.add(m);
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.35, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.35, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the second court', box: [-46, 0, -28, 46, 33, 30], az: 0, el: 6 },
+  { id: 'hall', name: 'The great hall', box: [-46, 0, -28, 46, 33, 8], az: 15, el: 10 },
+  { id: 'mosque', name: 'Asafi mosque', box: [-90, 0, 2, -64, 37, 48], az: 60, el: 12 },
+  { id: 'above', name: 'Courts and gateways', box: [-89, 0, -25, 43, 33, 69], az: 35, el: 34, pad: 0.8 },
+];

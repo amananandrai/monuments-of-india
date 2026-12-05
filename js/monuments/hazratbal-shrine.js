@@ -36,5 +36,13 @@ export function buildHazratbal() {
   f.add(at(minaret(34, 2, Mb, { balconies: 3, cap: 'onion' }), 24, b, 12));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.6, 0.3, 1.25], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'lake', name: 'From Dal Lake', pos: [40, 3, 90], target: [0, 18, 0], fov: 50 },
+  { id: 'dome', name: 'Marble dome', box: [-13, 16, -13, 13, 40, 13], az: 30, el: 8 },
+  { id: 'minaret', name: 'Minaret', box: [18, 0, 6, 30, 38, 18], az: 40, el: 6 },
+  { id: 'above', name: 'Shrine on the shore', box: [-98, 0, -57, 102, 40, 17], az: 30, el: 30, pad: 0.8 },
+];

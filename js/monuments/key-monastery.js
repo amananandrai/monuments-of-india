@@ -73,5 +73,13 @@ export function buildKeyMonastery() {
   f.add(at(hall(10, 6.7, 10, { floors: 1, cap: 0.7, y0: 2.4, door: 0, doorW: 1.4 }), 0, H - 4, 0), at(hipRoof(11, 11, 3, M.gild), 0, H + 2.7, 0));
   f.add(at(ganjira(2.4), 0, H + 5.55, 0), at(roofCorners(11, 11), 0, H + 2.7, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.32, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.32, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the valley road', pos: [60, 6, 160], target: [0, 36, 0], fov: 48 },
+  { id: 'gompa', name: 'Stacked houses', box: [-36, 18, -42, 36, 66, 42], az: 25, el: 6 },
+  { id: 'top', name: 'Assembly hall at the top', box: [-10, 50, -10, 10, 66, 10], az: 30, el: 12, pad: 2 },
+  { id: 'above', name: 'Hill and river', box: [-75, 0, -75, 75, 66, 75], az: 40, el: 28, pad: 0.8 },
+];

@@ -75,5 +75,13 @@ export function buildAdhaiDinKaJhonpra() {
   addDetails(f, g, { P, EW, Z0, Z1, SD });
   // From above the street, a little to the south-east: the gate and its stair, the court, and the
   // screen full on with the hill behind.
-  return { group: g, focus: f, view: [0.4, 0.26, 1], zoom: 0.4, target: [0, 11, 22] };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.26, 1], zoom: 0.4, target: [0, 11, 22] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'In the court', pos: [0, 10, 50], target: [0, 14, 0], fov: 54 },
+  { id: 'screen', name: 'Arched screen', box: [-30, 6, -2, 30, 27, 6], az: 15, el: 6 },
+  { id: 'hall', name: 'Pillared hall', box: [-40, 6, -16, 40, 18, 2], az: 160, el: 26 },
+  { id: 'above', name: 'Court and screen', box: [-50, 0, -16, 42, 27, 82], az: 30, el: 34, pad: 0.8 },
+];

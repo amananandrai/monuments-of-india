@@ -202,5 +202,13 @@ export function buildVadakkunnathanTemple() {
   f.add(at(k, P.theatre[0], 0, P.theatre[1]));
   addDetails(f, g);
   // From the west, over the main gateway: the theatre on the left, the cloister and its shrines behind.
-  return { group: g, focus: f, view: [0.4, 0.3, 1], zoom: 0.42 };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.3, 1], zoom: 0.42 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gopuram', name: 'East gopuram', box: [86, 0, -12, 105, 19, 12], az: 90, el: 10 },
+  { id: 'shrines', name: 'Round shrine and halls', box: [-36, 0, -28, 36, 17, 28], az: 30, el: 30 },
+  { id: 'hall', name: 'Koothambalam', box: [-55, 0, 50, -24, 15, 71], az: -30, el: 22 },
+  { id: 'above', name: 'Walled grove', box: [-101, 0, -101, 101, 17, 101], az: 35, el: 44, pad: 0.8 },
+];

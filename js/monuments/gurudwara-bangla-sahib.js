@@ -132,5 +132,13 @@ export function buildGurudwaraBanglaSahib() {
   mergeByMaterial(f);
   addDetails(f, g, { P, w, d, bz, TH, fz });
   // From the south-east: the entrance front, the dome over it, the sarovar beyond the hall.
-  return { group: g, focus: f, view: [0.6, 0.26, 1], zoom: 0.78, batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.26, 1], zoom: 0.78, batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the parikrama', pos: [8.8, 2.8, 71], target: [-1.5, 17, 0.5], fov: 52 },
+  { id: 'dome', name: 'Golden dome', box: [-15, 17, -4, 15, 40, 16], az: 30, el: 10 },
+  { id: 'sarovar', name: 'Across the sarovar', box: [-140, 0, -50, 30, 40, 24], az: -60, el: 12, pad: 0.8 },
+  { id: 'above', name: 'Shrine and sarovar', box: [-33, 0, -23, 30, 40, 24], az: -40, el: 34, pad: 0.8 },
+];

@@ -96,5 +96,13 @@ export function buildDurgaTempleAihole() {
   f.add(tower);
   addDetails(f, g);
   // From the north-east: the stairs and porch, the gallery and the rounded back with its tower.
-  return { group: g, focus: f, view: [0.95, 0.36, 0.85], zoom: 0.8 };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.36, 0.85], zoom: 0.8 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [4.2, 4.5, 31], target: [0.0, 5.4, 0.5], fov: 52 },
+  { id: 'apse', name: 'Apsidal end', box: [-5, 2, -11, 5, 13, 0], az: 150, el: 8 },
+  { id: 'porch', name: 'Porch and steps', box: [-5, 2, 2, 5, 10, 13], az: 30, el: 8 },
+  { id: 'side', name: 'Gallery of pillars', box: [-5, 2, -11, 5, 10, 12], az: 90, el: 6 },
+];

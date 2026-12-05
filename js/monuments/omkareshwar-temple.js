@@ -84,5 +84,13 @@ export function buildOmkareshwar() {
   }
   g.add(townHouses(bank, { seed: 43, paint: OPAINT }), townHouses(bankTiled, { seed: 44, paint: OPAINT, roof: 'pitched', roofs: ['#9a4a32', '#a85a3a', '#8a4030'] }));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'river', name: 'From the Narmada', pos: [30, 3, 70], target: [0, 26, -10], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-7, 16, -25, 7, 49, -11], az: 140, el: 6 },
+  { id: 'front', name: 'Porch and steps', box: [-8, 6, -2, 8, 24, 12], az: 25, el: 8 },
+  { id: 'side', name: 'On the island', box: [-45, 0, -37, 45, 49, 18], az: 60, el: 10 },
+];

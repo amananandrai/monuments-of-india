@@ -62,5 +62,13 @@ export function buildParadesiSynagogue() {
   f.add(mergeByMaterial(ws));
   addDetails(f, g);
   // From up the lane, the clock tower at its end.
-  return { group: g, focus: f, view: [0.22, 0.2, 1], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.22, 0.2, 1], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From Synagogue Lane', pos: [5.6, 2.5, 41], target: [0.5, 6.3, 0.0], fov: 52 },
+  { id: 'tower', name: 'Clock tower', box: [1, 0, 9, 12, 15, 19], az: 35, el: 6 },
+  { id: 'hall', name: 'Prayer hall roof', box: [-8, 0, -12, 8, 12, 12], az: -40, el: 24 },
+  { id: 'corner', name: 'Corner view', box: [-15, 0, -18, 16, 15, 18], az: -45, el: 12 },
+];

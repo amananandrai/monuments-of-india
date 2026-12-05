@@ -106,5 +106,13 @@ export function buildCheramanJumaMasjid() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the north-east, across the paved court: the porch, the gable above it and the wing.
-  return { group: g, focus: f, view: [0.45, 0.24, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.24, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [2.5, 2.5, 33], target: [-1.5, 5.9, 1.0], fov: 52 },
+  { id: 'roof', name: 'Tiled roofs', box: [-19, 6, -13, 16, 14, 15], az: 30, el: 22 },
+  { id: 'front', name: 'Entrance gable', box: [-6, 0, 0, 6, 14, 10], az: 10, el: 6 },
+  { id: 'corner', name: 'Corner view', box: [-19, 0, -13, 16, 14, 15], az: 45, el: 10 },
+];

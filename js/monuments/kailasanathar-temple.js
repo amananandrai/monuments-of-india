@@ -80,5 +80,13 @@ export function buildKailasanatharTemple() {
   f.add(mergeByMaterial(row));
   addDetails(f, g);
   // From the north-east, over the row of shrines and the east wall into the court.
-  return { group: g, focus: f, view: [0.75, 0.36, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.36, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the entrance', pos: [3.4, 2.5, 58], target: [0.0, 6.3, 10], fov: 52 },
+  { id: 'vimana', name: 'Vimana', box: [-7, 0, -13, 7, 21, 1], az: 40, el: 14 },
+  { id: 'cells', name: 'Wall of shrines', box: [-18, 0, -22, 18, 8, 29], az: 60, el: 24 },
+  { id: 'above', name: 'Walled court', box: [-18, 0, -22, 18, 15, 42], az: 35, el: 42, pad: 0.8 },
+];

@@ -77,5 +77,13 @@ export function buildElephantaCaves() {
   f.add(pp);
   addDetails(f, g, pillar);
   // From the north, up the steps into the hall towards the Trimurti.
-  return { group: g, focus: f, view: [-0.45, 0.2, 1], zoom: 0.32, target: [0, 3.5, -6] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.45, 0.2, 1], zoom: 0.32, target: [0, 3.5, -6] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'door', name: 'Cave entrance', box: [-12, 0, -4, 12, 8, 4], az: -10, el: 4 },
+  { id: 'eye', name: 'From the court', pos: [-10, 2, 28], target: [0, 3, 0], fov: 50 },
+  { id: 'hill', name: 'Rock face', box: [-42, 0, -38, 42, 12, 3], az: -30, el: 12 },
+  { id: 'above', name: 'Hill above the cave', box: [-42, 0, -38, 42, 7, 3], az: -25, el: 36, pad: 0.8 },
+];

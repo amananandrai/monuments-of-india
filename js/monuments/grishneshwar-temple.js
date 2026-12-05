@@ -38,5 +38,13 @@ export function buildGrishneshwar() {
   aroundRect(16.3, 16.3, 1.4).forEach(([x, z, ry]) => figs.push([x, 4, z - 12 + 6.3 + 8, 0.7, 2.6, 0.3, ry]));
   f.add(figureRow(figs, SHADE, { poses: ['standing', 'dancer'] }));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.36, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.36, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Through the gate', pos: [8, 2.5, 62], target: [0, 14, 0], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-7, 8, -19, 7, 37, -5], az: 140, el: 8 },
+  { id: 'lamps', name: 'Lamp towers and porch', box: [-12, 0, 8, 12, 16, 28], az: 35, el: 10 },
+  { id: 'side', name: 'Side elevation', box: [-36, 0, -41, 36, 37, 43], az: 90, el: 6 },
+];
