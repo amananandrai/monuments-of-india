@@ -165,5 +165,13 @@ export function buildSecretariatNewDelhi() {
 
   addDetails(f, g);
   // The home view: from over Vijay Chowk, looking up the ramp between the two blocks.
-  return { group: g, focus: f, view: [0.2, 0.17, 1.2], zoom: 0.46 };
+  return { views: VIEWS, group: g, focus: f, view: [0.2, 0.17, 1.2], zoom: 0.46 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'north', name: 'North Block', box: [40, 0, -70, 184, 72, 70], az: -30, el: 12 },
+  { id: 'dome', name: 'Dome and chhatris', box: [50, 36, -20, 88, 74, 20], az: -35, el: 10 },
+  { id: 'axis', name: 'Up Raisina Hill', pos: [0, 6, 330], target: [0, 30, 0], fov: 46 },
+  { id: 'site', name: 'The two blocks', box: [-184, 0, -162, 184, 72, 266], az: 20, el: 34, pad: 0.8 },
+];

@@ -109,5 +109,13 @@ export function buildAsiaticSocietyTownHall() {
   addDetails(f, g);
   // The home view: the west front and its steps from the edge of Horniman Circle, a little to one
   // side.
-  return { group: g, focus: f, view: [0.5, 0.13, 1.2], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.13, 1.2], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From Horniman Circle', pos: [8.6, 6, 71], target: [0.0, 13, 8.0], fov: 52 },
+  { id: 'portico', name: 'Steps and portico', box: [-14, 0, 14, 14, 24, 33], az: 25, el: 8 },
+  { id: 'along', name: 'Along the front', pos: [-43, 6.0, 53], target: [-3.5, 12, 27], fov: 38 },
+  { id: 'pediment', name: 'Pediment', box: [-13, 15, 8, 13, 23, 23], az: 15, el: 6 },
+];

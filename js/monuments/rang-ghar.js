@@ -101,5 +101,13 @@ export function buildRangGhar() {
   f.add(k);
   f.add(box(L + 0.2, 0.02, W + 0.2, M.recess, 0, P + 0.001, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.7, 0.16, 1], zoom: 0.8 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.16, 1], zoom: 0.8 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the field', pos: [4.8, 2.5, 28], target: [0.0, 3.8, 0.0], fov: 52 },
+  { id: 'roof', name: 'Boat-shaped roof', box: [-18, 3, -6, 18, 9, 6], az: 30, el: 16 },
+  { id: 'arches', name: 'Arched front', box: [-14, 0, 2, 14, 6, 7], az: 10, el: 4 },
+  { id: 'end', name: 'End view', box: [-18, 0, -6, 18, 9, 6], az: 90, el: 8 },
+];

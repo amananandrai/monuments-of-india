@@ -105,5 +105,13 @@ export function buildCapitolComplex() {
   g.add(at(openHand().rotateY(0.5), -150, 0, 150));
   addDetails(f, g);
   // The home view: the Assembly's portico across its pool, the Secretariat behind.
-  return { group: g, focus: f, view: [0.5, 0.11, 1.1], zoom: 0.3, target: [-4, 15, 14] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.11, 1.1], zoom: 0.3, target: [-4, 15, 14] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'assembly', name: 'Assembly', box: [-70, 0, -60, 34, 48, 44], az: 30, el: 10 },
+  { id: 'court', name: 'Secretariat', box: [-233, 0, -136, -140, 30, -40], az: -150, el: 12 },
+  { id: 'plaza', name: 'Across the plaza', box: [-233, 0, -136, 34, 48, 44], az: 30, el: 24, pad: 0.8 },
+  { id: 'portico', name: 'Assembly portico', box: [-70, 0, -20, 34, 48, 44], az: 60, el: 6 },
+];

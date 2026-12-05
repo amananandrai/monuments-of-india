@@ -142,5 +142,13 @@ export function buildIiscBangalore() {
   f.add(mergeByMaterial(b), at(tower(), 0, 0, TZ));
   addDetails(f, g);
   // The south front and its tower from the garden, a little to one side.
-  return { group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.52 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.52 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the avenue', pos: [12, 3.2, 117], target: [0.0, 19, 12], fov: 52 },
+  { id: 'tower', name: 'Central tower', box: [-8, 10, 0, 8, 46, 16], az: 20, el: 6 },
+  { id: 'along', name: 'Along the front', box: [-56, 0, -40, 56, 46, 63], az: -62, el: 16, pad: 0.8 },
+  { id: 'wing', name: 'Arcaded wing', box: [-56, 0, -32, -38, 18, 16], az: -60, el: 12 },
+];

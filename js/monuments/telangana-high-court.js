@@ -96,5 +96,13 @@ export function buildTelanganaHighCourt() {
 
   addDetails(f, g);
   // The home view: the river front from the far bank of the Musi, a little to one side.
-  return { group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Musi', pos: [11, 2.8, 81], target: [0.0, 17, 1.0], fov: 52 },
+  { id: 'iwan', name: 'Entrance arch', box: [-15, 0, 20, 15, 36, 31], az: 20, el: 6 },
+  { id: 'domes', name: 'Domes', box: [-20, 20, -4, 20, 40, 24], az: 30, el: 14 },
+  { id: 'along', name: 'Along the front', box: [-57, 0, -28, 57, 40, 30], az: -62, el: 16, pad: 0.8 },
+];

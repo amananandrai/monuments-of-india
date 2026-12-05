@@ -197,5 +197,13 @@ export function buildJantarMantar() {
   addDetails(f, g);
   // From the south-west, across the yard: the stair of the great gnomon climbing to its kiosk
   // between the two quadrants.
-  return { group: g, focus: f, view: [-0.7, 0.2, 0.72], zoom: 0.4, target: [14, 9, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.7, 0.2, 0.72], zoom: 0.4, target: [14, 9, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'samrat', name: 'Samrat Yantra', box: [-20, 0, -20, 20, 28, 20], az: -60, el: 12 },
+  { id: 'eye', name: 'Among the instruments', box: [-66, 0, -44, 57, 28, 55], az: -70, el: 10, pad: 0.6 },
+  { id: 'site', name: 'The observatory', box: [-66, 0, -44, 57, 28, 55], az: -40, el: 36 },
+  { id: 'plan', name: 'Plan', box: [-66, 0, -44, 57, 28, 55], az: 0, el: 82 },
+];

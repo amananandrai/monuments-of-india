@@ -144,5 +144,13 @@ export function buildStStephensCollege() {
 
   addDetails(f, g);
   // The home view: across the front lawn, a little to one side of the drive.
-  return { group: g, focus: f, view: [0.24, 0.13, 1.2], zoom: 0.4, target: [0, 9, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.24, 0.13, 1.2], zoom: 0.4, target: [0, 9, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [32, 2.5, 107], target: [18, 12, -14], fov: 52 },
+  { id: 'tower', name: 'Central tower', box: [-12, 0, 10, 12, 28, 40], az: 20, el: 8 },
+  { id: 'court', name: 'Courts', box: [-67, 0, -68, 102, 28, 39], az: 25, el: 40, pad: 0.8 },
+  { id: 'along', name: 'Along the front', box: [-67, 0, -68, 102, 28, 39], az: -62, el: 16, pad: 0.8 },
+];

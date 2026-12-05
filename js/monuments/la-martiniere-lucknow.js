@@ -140,5 +140,13 @@ export function buildLaMartiniereLucknow() {
 
   addDetails(f, g);
   // From the lawn before the lake, to one side of the Lat: the whole front and both wings.
-  return { group: g, focus: f, view: [0.62, 0.1, 1.0], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.62, 0.1, 1.0], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lake side', pos: [13, 3.9, 184], target: [0.0, 23, 51], fov: 52 },
+  { id: 'centre', name: 'Central tower', box: [-20, 0, -18, 20, 55, 22], az: 20, el: 6 },
+  { id: 'steps', name: 'Terrace and steps', box: [-28, 0, 14, 28, 20, 44], az: 25, el: 10 },
+  { id: 'site', name: 'Constantia and its wings', box: [-75, 0, -22, 75, 55, 124], az: 30, el: 30, pad: 0.8 },
+];

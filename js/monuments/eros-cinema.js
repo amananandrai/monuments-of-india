@@ -128,5 +128,13 @@ export function buildErosCinema() {
   f.add(mergeByMaterial(d), inst(unitBox(), cream, CREAM), inst(unitBox(), glass, GLASS), inst(unitBox(), sills, RED), inst(unitBox(), shut, M.steel));
   addDetails(f, g);
   // From across the junction, looking at the corner.
-  return { group: g, focus: f, view: [0.32, 0.2, 1], zoom: 0.8 };
+  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.2, 1], zoom: 0.8 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From Churchgate', pos: [11, 3.5, 68], target: [0.0, 21, -18], fov: 52 },
+  { id: 'tower', name: 'Stepped tower', box: [-12, 14, -6, 12, 50, 16], az: 15, el: 6 },
+  { id: 'corner', name: 'Corner entrance', box: [-10, 0, 0, 10, 22, 16], az: 0, el: 5 },
+  { id: 'wings', name: 'Two street wings', box: [-46, 0, -53, 46, 50, 16], az: 0, el: 34 },
+];

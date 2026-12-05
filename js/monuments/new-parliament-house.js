@@ -63,5 +63,13 @@ export function buildNewParliament() {
     f.add(onFace(at(w, 0, 32.55, 0), a + Math.PI / 4, 2.72));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.4, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.4, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From Kartavya Path', pos: [-60, 4, 120], target: [0, 16, 0], fov: 52 },
+  { id: 'gate', name: 'Ceremonial gate', box: [44, 0, -44, 65, 24, -18], az: 110, el: 8 },
+  { id: 'roof', name: 'Triangular roof', box: [-65, 0, -44, 65, 36, 69], az: 30, el: 56 },
+  { id: 'emblem', name: 'National emblem', box: [-22, 22, -19, 27, 36, 28], az: 40, el: 14 },
+];

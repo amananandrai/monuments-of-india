@@ -153,5 +153,13 @@ export function buildBombayHighCourt() {
   f.add(mergeByMaterial(b), at(frontispiece(), 0, 0, CZ), at(tower(), 0, 0, TZ));
   addDetails(f, g);
   // The home view: the west front from the Oval Maidan, a little to one side of the central tower.
-  return { group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.64 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.64 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Oval', pos: [19, 3.8, 105], target: [0.0, 23, -1.0], fov: 52 },
+  { id: 'centre', name: 'Central tower', box: [-20, 0, -20, 20, 54, 18], az: 20, el: 8 },
+  { id: 'along', name: 'Along the front', box: [-87, 0, -20, 87, 54, 18], az: -62, el: 16, pad: 0.8 },
+  { id: 'arcade', name: 'Arcaded wing', box: [-66, 0, -10, -18, 30, 10], az: -30, el: 22 },
+];

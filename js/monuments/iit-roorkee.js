@@ -117,5 +117,13 @@ export function buildIitRoorkee() {
 
   addDetails(f, g);
   // The home view: the front across the main lawn, a little to one side.
-  return { group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [18, 2.7, 104], target: [0.5, 16, -0.5], fov: 52 },
+  { id: 'portico', name: 'Portico and dome', box: [-14, 0, -12, 14, 38, 26], az: 20, el: 8 },
+  { id: 'along', name: 'Along the front', box: [-78, 0, -26, 79, 38, 25], az: -62, el: 16, pad: 0.8 },
+  { id: 'wing', name: 'Arcaded wing', box: [-60, 0, 0, -15, 14, 8], az: -30, el: 10 },
+];

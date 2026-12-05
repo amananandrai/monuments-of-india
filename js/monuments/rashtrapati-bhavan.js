@@ -30,5 +30,13 @@ export function buildRashtrapatiBhavan() {
   const col = group(box(7, 6, 7, Rd), cyl(1.3, 1.7, 30, Cr, 0, 6, 0, 16), at(mesh(new THREE.SphereGeometry(1.6, 16, 12), M.bronze), 0, 37.2, 0), at(finial(4), 0, 38.6, 0));
   g.add(at(col, 0, 0, 120));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.5, 0.26, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.26, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [20, 3.9, 149], target: [0.0, 24, 14], fov: 52 },
+  { id: 'dome', name: 'Dome', box: [-18, 22, -18, 18, 56, 18], az: 25, el: 10 },
+  { id: 'portico', name: 'Portico and steps', box: [-37, 0, 28, 37, 24, 60], az: 25, el: 8 },
+  { id: 'along', name: 'Along the front', pos: [-123, 11, 119], target: [-9.9, 22, 51], fov: 38 },
+];

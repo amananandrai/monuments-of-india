@@ -126,5 +126,13 @@ export function buildAdalajStepwell() {
   f.add(mergeByMaterial(d));
   addDetails(f, g, { D, F, CW, OZ, OA, WZ });
   // From above the entrance, looking down the length of the well to the octagon.
-  return { group: g, focus: f, view: [0.3, 0.7, 0.75], zoom: 0.48, target: [0, 8, 4], minElevation: 0.35 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.7, 0.75], zoom: 0.48, target: [0, 8, 4], minElevation: 0.35 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'down', name: 'Down the stepped corridor', pos: [0, 3, 52], target: [0, -2, -10], fov: 56 },
+  { id: 'well', name: 'Octagonal well', box: [-8, 0, -32, 9, 10, -15], az: 20, el: 62 },
+  { id: 'pavilions', name: 'Entrance pavilions', box: [-11, 0, 20, 25, 19, 46], az: 35, el: 26 },
+  { id: 'length', name: 'Length of the well', box: [-11, 0, -41, 25, 19, 46], az: 60, el: 40, pad: 0.8 },
+];

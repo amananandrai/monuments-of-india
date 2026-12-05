@@ -167,5 +167,13 @@ export function buildVidhanaSoudha() {
 
   addDetails(f, g);
   // The home view: the east front and its steps from across the road, a little to one side.
-  return { group: g, focus: f, view: [0.26, 0.07, 1.2], zoom: 0.56 };
+  return { views: VIEWS, group: g, focus: f, view: [0.26, 0.07, 1.2], zoom: 0.56 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the road', pos: [19, 8, 161], target: [0.0, 19, 9.0], fov: 52 },
+  { id: 'porch', name: 'Steps and porch', box: [-34, 0, 40, 34, 45, 78], az: 20, el: 8 },
+  { id: 'dome', name: 'Central dome', box: [-20, 22, -10, 20, 45, 40], az: 30, el: 12 },
+  { id: 'along', name: 'Along the front', box: [-109, 0, -56, 109, 45, 74], az: -62, el: 16, pad: 0.8 },
+];

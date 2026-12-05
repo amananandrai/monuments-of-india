@@ -147,5 +147,13 @@ export function buildRajabaiClockTower() {
   f.add(onFace(at(gothicWindow(3.2, 9, { m: STONE, trim: TRIM, depth: 0.25, frame: 0.4 }), 0, 8, 0), Math.PI, D / 2 + 4.9));
   addDetails(f, g);
   // The home view: the tower and the library's west front from the Oval Maidan, a little to one side.
-  return { group: g, focus: f, view: [0.5, 0.06, 1], zoom: 0.92 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.06, 1], zoom: 0.92 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Oval', pos: [24, 6.0, 126], target: [0.0, 36, 2.0], fov: 52 },
+  { id: 'clock', name: 'Clock stage', box: [-6, 44, -6, 6, 66, 6], az: 25, el: 2 },
+  { id: 'crown', name: 'Crown', box: [-6, 60, -6, 6, 85, 6], az: 30, el: 4 },
+  { id: 'library', name: 'Library wings', box: [-24, 0, -12, 24, 30, 16], az: 20, el: 10 },
+];

@@ -140,5 +140,13 @@ export function buildSriharikota() {
   for (const z of [-7, 7]) g.add(at(track(L + 46, { ballast: false }), -19 - L / 2, DECK + 0.2, z));
   g.add(part('hall', box(VAB.w + 30, DECK, VAB.d + 40, CONCRETE, VAB.x - VAB.w / 2, 0.2, 0), box(VAB.w, VAB.h, VAB.d, WHITE, VAB.x - VAB.w / 2, DECK + 0.2, 0)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.32, 0.1, 1], zoom: 0.5, target: [0, 44, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.1, 1], zoom: 0.5, target: [0, 44, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the pad', pos: [40, 3, 150], target: [0, 50, 0], fov: 54 },
+  { id: 'rocket', name: 'Rocket on the pad', box: [-20, 0, -20, 20, 120, 20], az: 25, el: 4 },
+  { id: 'tower', name: 'Umbilical tower', box: [-63, 0, -63, 63, 120, 63], az: -60, el: 6 },
+  { id: 'site', name: 'Launch complex', box: [-63, 0, -63, 63, 120, 100], az: 35, el: 30 },
+];

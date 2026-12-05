@@ -96,5 +96,13 @@ export function buildAgrasenKiBaoli() {
   f.add(mergeByMaterial(d));
   addDetails(f, g, { D, HW: A0, WT, Z0, ZE, WZ, WR });
   // From the head of the steps, looking down the flight to the tower at its foot.
-  return { group: g, focus: f, view: [-0.3, 0.5, 1], zoom: 0.5, target: [-3, 6, -2], minElevation: 0.3 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.3, 0.5, 1], zoom: 0.5, target: [-3, 6, -2], minElevation: 0.3 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'down', name: 'Down the steps', pos: [-6, 6, 40], target: [-6, 2, -20], fov: 58 },
+  { id: 'arches', name: 'Arched niches', box: [-21, 0, -35, 8, 19, 0], az: -40, el: 30 },
+  { id: 'length', name: 'Length of the baoli', box: [-21, 0, -35, 8, 19, 28], az: -60, el: 44, pad: 0.8 },
+  { id: 'end', name: 'Covered well end', box: [-21, 0, -35, 8, 19, -18], az: 20, el: 40 },
+];

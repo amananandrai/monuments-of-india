@@ -155,5 +155,13 @@ export function buildBmcBuilding() {
   f.add(mergeByMaterial(b), at(tower(), 0, 0, TZ));
   addDetails(f, g);
   // The home view: the gabled front and the domed tower from the square before the terminus.
-  return { group: g, focus: f, view: [0.42, 0.1, 1], zoom: 0.66 };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.1, 1], zoom: 0.66 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [14, 5.5, 70], target: [2.5, 33, -28], fov: 52 },
+  { id: 'tower', name: 'Central tower', box: [-10, 20, -10, 10, 78, 10], az: 25, el: 6 },
+  { id: 'entrance', name: 'Entrance bay', box: [-8, 0, -2, 8, 30, 6], az: 15, el: 6 },
+  { id: 'wing', name: 'Along the wing', box: [0, 0, -74, 47, 30, 5], az: 60, el: 12 },
+];

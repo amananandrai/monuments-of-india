@@ -95,5 +95,13 @@ export function buildMumbaiGpo() {
 
   addDetails(f, g);
   // The home view: the west front from across the road, a little to one side.
-  return { group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [13, 10, 90], target: [0.0, 17, 4.5], fov: 52 },
+  { id: 'dome', name: 'Central dome', box: [-14, 18, -4, 14, 40, 24], az: 20, el: 8 },
+  { id: 'along', name: 'Along the front', pos: [-102, 8.0, 82], target: [-8.2, 16, 27], fov: 38 },
+  { id: 'corner', name: 'Corner dome', box: [55, 0, 5, 82, 34, 33], az: 45, el: 8 },
+];

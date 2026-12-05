@@ -86,5 +86,13 @@ export function buildLivingRootBridgeNongriat() {
   f.add(deck(DECKS[0], detail.low ? 14 : 28, 3), deck(DECKS[1], detail.low ? 10 : 22, 7));
   addDetails(f, w);
   // From downstream, below the lower deck, looking up at both.
-  return { group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the stream', pos: [7.9, 3.5, 39], target: [0.0, 11, -2.0], fov: 52 },
+  { id: 'upper', name: 'Upper deck', box: [-18, 12, -7, 18, 24, 3], az: 25, el: 6 },
+  { id: 'roots', name: 'Root pillars', box: [-18, 1, -7, -4, 24, 3], az: -50, el: 6 },
+  { id: 'along', name: 'Both decks', box: [-18, 1, -7, 18, 24, 3], az: -30, el: 14 },
+];
