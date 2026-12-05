@@ -3,6 +3,7 @@ import { mat, mesh, inst, unitBox, surface, rng } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/living-root-bridge-nongriat.js';
+import { part } from '../anatomy.js';
 
 // The double-decker living root bridge at Nongriat, from photographs (Wikimedia Commons: "Umshiang
 // Double-Decker Root Bridge 01", "Double decker living root bridge 02", "Double Decker Living Root
@@ -83,7 +84,7 @@ export function buildLivingRootBridgeNongriat() {
   g.add(w);
   w.add(f);
   w.position.y = LIFT;
-  f.add(deck(DECKS[0], detail.low ? 14 : 28, 3), deck(DECKS[1], detail.low ? 10 : 22, 7));
+  f.add(part('deck', deck(DECKS[0], detail.low ? 14 : 28, 3)), part('deck', deck(DECKS[1], detail.low ? 10 : 22, 7)));
   addDetails(f, w);
   // From downstream, below the lower deck, looking up at both.
   return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1], zoom: 0.6 };

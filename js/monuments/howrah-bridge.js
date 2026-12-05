@@ -2,6 +2,11 @@ import * as THREE from 'three';
 import { M, V, mat, box, at, rng, strut, sheet } from '../helpers.js';
 import { townHouses } from '../parts/realism.js';
 import { addDetails } from '../details/howrah-bridge.js';
+import { part } from '../anatomy.js';
+
+// Which part of the cantilever a member at x belongs to: a main tower, the suspended span hung
+// between the two cantilever arms, or the trusswork of the anchor and cantilever arms.
+const partAt = (x) => (Math.abs(Math.abs(x) - 228.5) < 0.5 ? 'tower' : Math.abs(x) < 80 ? 'span' : 'truss');
 
 export function buildHowrah() {
   const g = new THREE.Group(), t = new THREE.Group();
@@ -20,29 +25,30 @@ export function buildHowrah() {
     xs.forEach((x, i) => {
       const T = V(x, topY(x), z), Bt = V(x, deck, z);
       const tower = Math.abs(Math.abs(x) - 228.5) < 0.5;
-      t.add(tower ? strut(V(x, 0, z), V(x, 86, z), 3.4, S) : strut(Bt, T, 1.1, S));
+      t.add(part(partAt(x), tower ? strut(V(x, 0, z), V(x, 86, z), 3.4, S) : strut(Bt, T, 1.1, S)));
       if (i < xs.length - 1) {
         const x2 = xs[i + 1], T2 = V(x2, topY(x2), z), B2 = V(x2, deck, z);
-        t.add(strut(T, T2, 1.9, S), strut(Bt, B2, 1.9, S));
-        t.add(i % 2 ? strut(T, B2, 0.9, S) : strut(Bt, T2, 0.9, S));
+        const k = partAt((x + x2) / 2);
+        t.add(part(k, strut(T, T2, 1.9, S), strut(Bt, B2, 1.9, S), i % 2 ? strut(T, B2, 0.9, S) : strut(Bt, T2, 0.9, S)));
       }
     });
   }
   xs.forEach((x, i) => {
     const y = topY(x);
     if (y - deck < 14) return;
-    t.add(strut(V(x, y, -W), V(x, y, W), 0.9, S));
+    t.add(part(partAt(x), strut(V(x, y, -W), V(x, y, W), 0.9, S)));
     if (i < xs.length - 1) {
       const x2 = xs[i + 1], y2 = topY(x2);
-      if (y2 - deck >= 14) t.add(strut(V(x, y, -W), V(x2, y2, W), 0.55, S), strut(V(x, y, W), V(x2, y2, -W), 0.55, S));
+      if (y2 - deck >= 14) t.add(part(partAt((x + x2) / 2), strut(V(x, y, -W), V(x2, y2, W), 0.55, S), strut(V(x, y, W), V(x2, y2, -W), 0.55, S)));
     }
   });
   for (const x of [-228.5, 228.5]) {
-    for (const y of [deck + 22, 60, 75, 86]) t.add(strut(V(x, y, -W), V(x, y, W), 1.8, S));
-    t.add(strut(V(x, deck + 22, -W), V(x, 60, W), 1, S), strut(V(x, deck + 22, W), V(x, 60, -W), 1, S));
-    g.add(box(18, deck - 1.4, 36, M.concrete, x, -0.3, 0));
+    for (const y of [deck + 22, 60, 75, 86]) t.add(part('tower', strut(V(x, y, -W), V(x, y, W), 1.8, S)));
+    t.add(part('tower', strut(V(x, deck + 22, -W), V(x, 60, W), 1, S), strut(V(x, deck + 22, W), V(x, 60, -W), 1, S)));
+    t.add(part('pier', box(18, deck - 1.4, 36, M.concrete, x, -0.3, 0)));
   }
   g.add(box(1100, 1.4, 2 * W + 4, M.asphalt, 0, deck - 1.4, 0));
+  t.add(part('deck', box(660, 0.3, 2 * W + 4, M.asphalt, 0, deck - 0.2, 0)));
   for (const s of [-1, 1]) g.add(box(900, deck - 1.4, 3000, M.bank, s * 785, 0, 0));
   // The two cities on their banks: Howrah on the west, with its great red-brick railway station of
   // 1905 and its towers, and Kolkata on the east; the old houses close along both banks, and ghat

@@ -4,6 +4,7 @@ import { mergeByMaterial } from '../parts/components.js';
 import { heightField, fbm, ridged, smooth } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/chenab-rail-bridge.js';
+import { part } from '../anatomy.js';
 
 // The bridge runs along x: the Bakkal (Katra) end at -x, the Kauri (Srinagar) end at +x, the
 // Chenab flowing along z far below. Heights are above the river (y = 0).
@@ -135,20 +136,21 @@ export function buildChenabBridge() {
   g.add(f);
   // The gorge: bare rock where it is steep, scrub and grass on the gentler ground.
   g.add(heightField(3200, 2800, detail.low ? 130 : 210, ground, { rock: ['#8d8474', '#7d776b', '#978b78', '#857c6c'], cover: '#6f7a4e', steep: 0.74, band: 24 }));
-  b.add(arch());
+  b.add(part('arch', arch()));
   // The deck: one straight length over the Bakkal viaduct and the arch, then the curve in chords.
   const straight = XC - X0, nc = Math.ceil(ARC / 21), cl = ARC / nc;
-  b.add(at(deckLength(straight), X0 + straight / 2, DECK, 0));
-  for (let k = 0; k < nc; k++) b.add(onPath(deckLength(cl + 0.5), straight + (k + 0.5) * cl, DECK));
+  b.add(part('deck', at(deckLength(straight), X0 + straight / 2, DECK, 0)));
+  for (let k = 0; k < nc; k++) b.add(part('deck', onPath(deckLength(cl + 0.5), straight + (k + 0.5) * cl, DECK)));
   // Spandrel columns: a leg over each rib leaning in to the girders, braced across.
   for (const x of COLUMNS) {
     const y0 = archTop(x) + 0.4, y1 = DECK - GIRDER - 0.3, zb = ribZ(x), zt = 3.6, n = Math.max(1, Math.round((y1 - y0) / 14));
-    const c = (k, s) => V(x, y0 + ((y1 - y0) * k) / n, s * (zb + ((zt - zb) * k) / n));
+    const c = (k, s) => V(x, y0 + ((y1 - y0) * k) / n, s * (zb + ((zt - zb) * k) / n)), col = new THREE.Group();
     for (let k = 0; k < n; k++) {
-      for (const s of [-1, 1]) b.add(strut(c(k, s), c(k + 1, s), 1.5, STEEL));
-      b.add(strut(c(k + 1, -1), c(k + 1, 1), 0.6, STEEL), strut(c(k, -1), c(k + 1, 1), 0.45, STEEL), strut(c(k, 1), c(k + 1, -1), 0.45, STEEL));
+      for (const s of [-1, 1]) col.add(strut(c(k, s), c(k + 1, s), 1.5, STEEL));
+      col.add(strut(c(k + 1, -1), c(k + 1, 1), 0.6, STEEL), strut(c(k, -1), c(k + 1, 1), 0.45, STEEL), strut(c(k, 1), c(k + 1, -1), 0.45, STEEL));
     }
-    b.add(box(2.2, 1.2, 2 * zb + 5, STEEL, x, y0 - 1.0, 0));
+    col.add(box(2.2, 1.2, 2 * zb + 5, STEEL, x, y0 - 1.0, 0));
+    b.add(part('trestle', col));
   }
   // Piers, each standing into the ground under it.
   const top = DECK - GIRDER - 0.3;
@@ -164,14 +166,14 @@ export function buildChenabBridge() {
     }
     p.position.set(x, 0, z);
     p.rotation.y = -a;
-    b.add(p);
+    b.add(part(kind === 'c' ? 'pier' : 'trestle', p));
   }
   // The arch's foundations, cut into the gorge walls, and the two abutments.
   for (const s of [-1, 1]) {
     const blk = box(34, 30, 44, CONCRETE, 0, 0, 0);
     blk.position.set(s * (SPAN / 2 + 9), archTop(SPAN / 2) - 9, 0);
     blk.rotation.z = s * 0.75;
-    b.add(blk);
+    b.add(part('abutment', blk));
   }
   b.add(box(16, 22, 15, CONCRETE, X0 - 8, DECK - 22.4, 0), onPath(box(16, 22, 15, CONCRETE, 0, 0, 0), LENGTH + 8, DECK - 11.4));
   f.add(mergeByMaterial(b));

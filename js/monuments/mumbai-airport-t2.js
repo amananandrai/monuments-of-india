@@ -3,6 +3,7 @@ import { mat, mesh, box, cyl, at, inst, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/mumbai-airport-t2.js';
+import { part } from '../anatomy.js';
 
 // Terminal 2 at Mumbai (SOM, 2014). The departures front faces +z. The four-storey headhouse, 400 m
 // wide, stands under one flat white roof 46 m up, carried on thirty columns (six across, five deep,
@@ -82,23 +83,23 @@ export function buildMumbaiT2() {
   g.add(f);
   // The headhouse: the arrivals floor as a podium, and above the departures level the hall behind
   // its glass, back from the roof's edge on every side.
-  f.add(box(404, DECK_Y, 164, PANEL, 0, 0, -16), box(404.6, 3.6, 164.6, GLASS_DARK, 0, 3.4, -16), box(400, ROOF_Y - DECK_Y - 0.4, 160, GLASS, 0, DECK_Y, -16));
+  f.add(part('hall', box(404, DECK_Y, 164, PANEL, 0, 0, -16), box(404.6, 3.6, 164.6, GLASS_DARK, 0, 3.4, -16), box(400, ROOF_Y - DECK_Y - 0.4, 160, GLASS, 0, DECK_Y, -16)));
   // The roof: a thin-edged white slab, and a low plant deck set back on top of it.
   const sh = new THREE.Shape(roofPlan(7).map(([x, z]) => new THREE.Vector2(x, -z)));
   const slab = new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: true, bevelThickness: 1.45, bevelSize: 7, bevelSegments: 3, curveSegments: 1 }).rotateX(-Math.PI / 2);
-  f.add(mesh(slab, WHITE, 0, ROOF_Y + 1.45, 0));
+  f.add(part('canopy', mesh(slab, WHITE, 0, ROOF_Y + 1.45, 0)));
   // The thirty columns, on the departures level.
   const { shell, ribs } = columnGeos(ROOF_Y - DECK_Y), list = [];
   for (const x of COLS_X) for (const z of COLS_Z) list.push([x, DECK_Y, z, 1, 1, 1]);
-  f.add(inst(shell, list, WHITE), inst(ribs, list, RIB));
+  f.add(part('treecolumn', inst(shell, list, WHITE), inst(ribs, list, RIB)));
   // The four piers of the X, and the links from the hall into them.
   for (const [x, z, a, len] of PIERS) {
     const p = concourse(len);
     p.position.set(x, 0, z);
     p.rotation.y = a;
-    f.add(p);
+    f.add(part('concourse', p));
   }
-  f.add(at(controlTower(), -520, 0, 300));
+  f.add(part('controltower', at(controlTower(), -520, 0, 300)));
   addDetails(f, g);
   // The home view: the departures front from the forecourt, the columns opening into the roof.
   return { views: VIEWS, group: g, focus: f, view: [0.5, 0.03, 1], zoom: 0.145, target: [0, 25, 70], batch: true };

@@ -51,8 +51,8 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
   on all 225 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
   Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake, the City Palace from Lake Pichola,
   Konark's chariot wheels, the face of the Statue of Unity.
-- **Anatomy.** The components of a monument tinted, labelled on the model and explained, on 216
-  of the 225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
+- **Anatomy.** The components of a monument tinted, labelled on the model and explained, on all
+  225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
   palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,
   chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 23
   more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.

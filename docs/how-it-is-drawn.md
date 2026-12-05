@@ -198,7 +198,7 @@ the address names it (`#taj-mahal/dome`). The shared parts tag what they make (a
 dome, a gopuram a gopuram), builders tag their main masses (a temple's sanctum and halls, a fort's
 ramparts and palaces, a church's nave and tower), and the Taj Mahal and the Qutub Minar carry a
 hand-written list with notes. Carved detail is merged by material, so a component's number is
-written into its vertices before the merge and read by the surface shader. 216 of the 225
+written into its vertices before the merge and read by the surface shader. All 225
 monuments have an Anatomy view. [Views and Anatomy](anatomy.md) has the tagging functions, the
 glossary and the coverage check.
 

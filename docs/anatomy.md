@@ -49,7 +49,9 @@ model with a leader line and lists it in a panel. Choosing one (in the panel, by
 clicking it on the model) tints it alone, greys the rest, flies the camera to it and opens its
 note. The address then names it, so `#taj-mahal/dome` links straight to the dome.
 
-216 of the 225 monuments have an Anatomy view, with eleven kinds of component each on average.
+All 225 monuments have an Anatomy view, with eleven kinds of component each on average. The
+bridges, air terminals and modern works have terms of their own (deck, truss, stay cable, tree
+column, brise-soleil).
 Components come from three places:
 
 1. **The shared parts tag themselves.** An onion dome is a dome, a gopuram a gopuram, a chhatri a
@@ -92,7 +94,7 @@ From `js/anatomy.js`:
 | `auto(fn, key)` | Wrap a shared part's maker so that what it returns is tagged by default |
 
 `key` is an entry of `js/glossary.js`: the term, the word used for it in India, a definition and a
-colour (142 kinds, from adhishthana to window). A builder's own `parts` list can give a component
+colour (161 kinds, from adhishthana to window). A builder's own `parts` list can give a component
 another kind, name, note, colour, label anchor and close-up.
 
 Carved detail is merged by material into a few meshes, so a component is rarely an object of its

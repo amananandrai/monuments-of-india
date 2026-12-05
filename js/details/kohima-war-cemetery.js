@@ -4,6 +4,7 @@ import { heightField, fbm, smooth } from '../parts/terrain.js';
 import { trees, shrubs, scatter, along, townHouses, traffic } from '../parts/realism.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { detail } from '../detail.js';
+import { part } from '../anatomy.js';
 import { STONE, STONE_LIGHT, BRONZE, TERRACES, RISE, DEPTH, HALF } from '../monuments/kohima-war-cemetery.js';
 
 const ROSE = '#c8323c', ROAD = mat('#4f4f52', 0.92), MONO = surface(mat('#a3927a', 0.95, 0, { flatShading: true }), 'none');
@@ -33,7 +34,7 @@ function graves(f) {
       roses.push(...along(Math.floor((w - 16) / 6), [-w / 2 + 3, z0 + dz + 1.1], [w / 2 - 3, z0 + dz + 1.1]).filter(([x]) => Math.abs(x) > 8).map(([x, z]) => [x, z, 0.75, y]));
     }
   }
-  f.add(inst(block, ped, STONE_LIGHT), inst(plaque, plq, BRONZE));
+  f.add(part('grave', inst(block, ped, STONE_LIGHT), inst(plaque, plq, BRONZE)));
   f.add(shrubs(roses, { seed: 4, size: 0.75, flowers: ROSE }));
 }
 
@@ -122,7 +123,7 @@ export function addDetails(f, g, { top, cz, sz, C }) {
   d.add(box(1, 1.5, 0.05, CREAM, 0, top + 5, sz + 3.09));
   f.add(mergeByMaterial(d));
   const hz = sz - 16, hy = top + 8.2;
-  f.add(secondDivision(DEPTH / 2 + 12), cremationMemorial(hz, hy), regimental(top, cz));
+  f.add(part('memorial', secondDivision(DEPTH / 2 + 12)), part('memorial', cremationMemorial(hz, hy)), regimental(top, cz));
   // The ground: the hill, cut to take the cemetery, and the hills of Kohima round it.
   g.add(heightField(1500, 1300, detail.low ? 120 : 190, (x, z) => {
     // Behind the shelter the ground levels off at the memorial's terrace, on Garrison Hill's top.

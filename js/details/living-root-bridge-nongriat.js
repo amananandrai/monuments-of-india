@@ -4,6 +4,7 @@ import { mat, mesh, box, sheet, inst, unitBox, surface, rng, M } from '../helper
 import { heightField, fbm, smooth, rough } from '../parts/terrain.js';
 import { trees, shrubs, scatter } from '../parts/realism.js';
 import { detail } from '../detail.js';
+import { part } from '../anatomy.js';
 import { ROOT, ROOT_PALE, ROOT_MOSS, STONE, DECKS, deckY } from '../monuments/living-root-bridge-nongriat.js';
 
 const ROCK = surface(mat('#8b887d', 0.9, 0, { flatShading: true }), 'none'), MOSS = surface(mat('#55703f', 0.95, 0, { flatShading: true }), 'none');
@@ -58,7 +59,7 @@ function figs(f) {
       if (gy2 < y0 - 0.5) (k % 4 ? thin : roots).push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(x, y0, z), new THREE.Vector3(x + (R() - 0.5) * 0.5, (y0 + gy2) / 2, z * 1.15), new THREE.Vector3(x + (R() - 0.5) * 0.9, gy2 - 0.2, z + (R() - 0.5) * 0.5)]), 8, k % 4 ? 0.02 + R() * 0.02 : 0.05 + R() * 0.05, 5, false));
     }
   }
-  f.add(mesh(mergeGeometries(trunks), ROOT), mesh(mergeGeometries(roots), ROOT), mesh(mergeGeometries(thin), ROOT_PALE));
+  f.add(part('root', mesh(mergeGeometries(trunks), ROOT), mesh(mergeGeometries(roots), ROOT), mesh(mergeGeometries(thin), ROOT_PALE)));
 }
 
 // How a bridge is grown, shown on the young third strand above the upper deck: halved trunks of
@@ -103,7 +104,7 @@ export function addDetails(f, g) {
     steps.push([x, Math.min(groundY(x, 1.8), y) - 1, 1.8, 0.5, y - Math.min(groundY(x, 1.8), y) + 1, 1.3, 0]);
   }
   for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const y = DECKS[1].Y; steps.push([s * (DECKS[1].X + 0.2 + 0.3 * k), y - 0.4, 1.8 - k * 0.5, 0.6, 0.4, 0.6, 0]); }
-  g.add(inst(unitBox(), steps, STONE));
+  g.add(part('steps', inst(unitBox(), steps, STONE)));
   // The banks and the forest slopes above them.
   g.add(heightField(1200, 1200, detail.low ? 140 : 220, groundY, { rock: ['#7d7a6f', '#8b887d', '#6e6b61'], cover: '#4c6a37', steep: 0.68, band: 9 }));
   // The stream: water along the bed, three quarters of a metre higher above the sill, the white
@@ -112,7 +113,7 @@ export function addDetails(f, g) {
   const pool = new THREE.Mesh(new THREE.CircleGeometry(9, 32).rotateX(-Math.PI / 2), POOL);
   pool.position.set(cx(8), -0.15, 8);
   pool.scale.set(1, 1, 1.6);
-  g.add(pool);
+  g.add(part('pool', pool));
   const fall = new THREE.Group(), F = rng(23), sill = [];
   for (let k = 0; k < 9; k++) {
     const x = cx(SILL) - 6.6 + k * 1.65 + F() * 0.5, s = 0.7 + F() * 0.7;
