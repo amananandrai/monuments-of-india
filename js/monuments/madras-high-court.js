@@ -207,5 +207,5 @@ const VIEWS = [
   { id: 'eye', name: 'From the street', pos: [26, 3.6, 109], target: [11, 22, -11], fov: 52 },
   { id: 'lighthouse', name: 'Lighthouse tower', box: [-14, 0, -6, 10, 52, 24], az: 20, el: 6 },
   { id: 'domes', name: 'Domes', box: [-77, 14, -30, 60, 40, 20], az: 30, el: 16 },
-  { id: 'along', name: 'Along the front', box: [-77, 0, -61, 99, 52, 39], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-98, 10, 92], target: [2.2, 21, 29], fov: 38 },
 ];

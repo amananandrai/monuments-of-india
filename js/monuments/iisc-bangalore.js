@@ -149,6 +149,6 @@ export function buildIiscBangalore() {
 const VIEWS = [
   { id: 'eye', name: 'From the avenue', pos: [12, 3.2, 117], target: [0.0, 19, 12], fov: 52 },
   { id: 'tower', name: 'Central tower', box: [-8, 10, 0, 8, 46, 16], az: 20, el: 6 },
-  { id: 'along', name: 'Along the front', box: [-56, 0, -40, 56, 46, 63], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-69, 9.2, 97], target: [-5.6, 18, 53], fov: 38 },
   { id: 'wing', name: 'Arcaded wing', box: [-56, 0, -32, -38, 18, 16], az: -60, el: 12 },
 ];

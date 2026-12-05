@@ -83,7 +83,7 @@ export function buildAayiMandapam() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the park', box: [-5, 0, -5, 5, 13, 5], az: -15, el: 3, pad: 1.3 },
+  { id: 'eye', name: 'From the park', pos: [6, 1.8, 26], target: [0, 6, 0], fov: 48 },
   { id: 'arch', name: 'Arched front', box: [-5, 0, 2, 5, 9, 5], az: 0, el: 4 },
   { id: 'crown', name: 'Dome and urns', box: [-5, 7, -5, 5, 13, 5], az: 35, el: 14 },
   { id: 'corner', name: 'Corner view', box: [-5, 0, -5, 5, 13, 5], az: 45, el: 10 },

@@ -180,6 +180,6 @@ export function buildForestResearchInstitute() {
 const VIEWS = [
   { id: 'eye', name: 'From the lawns', pos: [18, 2.6, 185], target: [0.0, 16, 29], fov: 52 },
   { id: 'portico', name: 'Portico and domes', box: [-26, 0, 38, 26, 37, 62], az: 20, el: 8 },
-  { id: 'along', name: 'Along the front', box: [-151, 0, -44, 151, 37, 102], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-187, 7.4, 193], target: [-15, 15, 87], fov: 38 },
   { id: 'court', name: 'Courtyards', box: [-151, 0, -44, 151, 37, 102], az: 30, el: 38, pad: 0.75 },
 ];

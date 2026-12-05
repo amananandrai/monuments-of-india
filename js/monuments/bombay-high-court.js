@@ -160,6 +160,6 @@ export function buildBombayHighCourt() {
 const VIEWS = [
   { id: 'eye', name: 'From the Oval', pos: [19, 3.8, 105], target: [0.0, 23, -1.0], fov: 52 },
   { id: 'centre', name: 'Central tower', box: [-20, 0, -20, 20, 54, 18], az: 20, el: 8 },
-  { id: 'along', name: 'Along the front', box: [-87, 0, -20, 87, 54, 18], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-108, 11, 70], target: [-8.7, 22, 14], fov: 38 },
   { id: 'arcade', name: 'Arcaded wing', box: [-66, 0, -10, -18, 30, 10], az: -30, el: 22 },
 ];

@@ -22,6 +22,11 @@ Every monument adds four or so views of its own (`VIEWS` at the foot of the buil
 and checked in a render: approaches at eye level, a dome, spire, gate or statue up close, a court
 or a whole site from above. The Taj Mahal and the Qutub Minar have the fullest sets.
 
+A view given by `pos` (a place to stand) clears its own sight line: the trees, lamps and traffic
+close round the camera or in a wedge between it and the subject step aside while the view is
+shown, and come back with the next view (`clearSight` in js/main.js). Walls, fences and houses
+do not move, so a street-level view still has to be placed where they leave it clear.
+
 A builder adds views of its own, or renames a standard one, by returning `views`:
 
 ```js

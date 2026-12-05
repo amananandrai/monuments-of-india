@@ -127,6 +127,6 @@ export function buildPatnaHighCourt() {
 const VIEWS = [
   { id: 'eye', name: 'From the forecourt', pos: [16, 2.7, 85], target: [0.0, 16, -28], fov: 52 },
   { id: 'portico', name: 'Portico and dome', box: [-14, 0, -16, 14, 38, 16], az: 20, el: 8 },
-  { id: 'along', name: 'Along the front', box: [-71, 0, -71, 71, 38, 14], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-88, 7.6, 57], target: [-7.1, 15, 5.5], fov: 38 },
   { id: 'wings', name: 'Rear wings', box: [-71, 0, -71, 71, 24, 14], az: 150, el: 34 },
 ];

@@ -175,5 +175,5 @@ const VIEWS = [
   { id: 'eye', name: 'From the road', pos: [19, 8, 161], target: [0.0, 19, 9.0], fov: 52 },
   { id: 'porch', name: 'Steps and porch', box: [-34, 0, 40, 34, 45, 78], az: 20, el: 8 },
   { id: 'dome', name: 'Central dome', box: [-20, 22, -10, 20, 45, 40], az: 30, el: 12 },
-  { id: 'along', name: 'Along the front', box: [-109, 0, -56, 109, 45, 74], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-135, 9.0, 139], target: [-11, 18, 61], fov: 38 },
 ];

@@ -201,7 +201,7 @@ export function buildRiponBuilding() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the street', pos: [-13, 7, 80], target: [0.0, 20, 1.0], fov: 52 },
+  { id: 'eye', name: 'From the street', pos: [-13, 4.2, 80], target: [0.0, 20, 1.0], fov: 52 },
   { id: 'tower', name: 'Clock tower', box: [-8, 16, -6, 8, 47, 16], az: 20, el: 6 },
   { id: 'centre', name: 'Central bay', box: [-14, 0, 4, 14, 24, 21], az: 15, el: 6 },
   { id: 'along', name: 'Along the front', pos: [-55, 10, 46], target: [-4.4, 19, 16], fov: 38 },
