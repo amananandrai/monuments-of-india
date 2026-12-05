@@ -85,5 +85,13 @@ export function buildBaraGumbad() {
   addDetails(f, g, { P, S, WALL, FW, FH, CW, CD, ML, MD, MH, GD, GH, DR, DH, z0, z1 });
   // From the north, a little to the east, as from the Sheesh Gumbad: the stair, the gumbad across
   // the court, the mosque's front on the right and the guest house on the left.
-  return { group: g, focus: f, view: [-0.36, 0.15, 1], zoom: 0.55 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.36, 0.15, 1], zoom: 0.55 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [-14, 1.8, 62], target: [0, 13, 10], fov: 52 },
+  { id: 'dome', name: 'Bara Gumbad', box: [-10, 4, -10, 10, 29, 12], az: -30, el: 10 },
+  { id: 'mosque', name: 'Mosque', box: [13, 4, 8, 25, 14, 37], az: -60, el: 10 },
+  { id: 'court', name: 'Raised court', box: [-24, 0, -17, 24, 29, 43], az: -35, el: 34 },
+];

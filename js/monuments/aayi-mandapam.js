@@ -78,5 +78,13 @@ export function buildAayiMandapam() {
   f.add(top);
   addDetails(f, g, { P, C, PW, PJ, CH, G, E, K, A, T, D, U });
   // From the south-east, down the avenue of the park.
-  return { group: g, focus: f, view: [0.55, 0.16, 1], zoom: 0.85 };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.16, 1], zoom: 0.85 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the park', box: [-5, 0, -5, 5, 13, 5], az: -15, el: 3, pad: 1.3 },
+  { id: 'arch', name: 'Arched front', box: [-5, 0, 2, 5, 9, 5], az: 0, el: 4 },
+  { id: 'crown', name: 'Dome and urns', box: [-5, 7, -5, 5, 13, 5], az: 35, el: 14 },
+  { id: 'corner', name: 'Corner view', box: [-5, 0, -5, 5, 13, 5], az: 45, el: 10 },
+];

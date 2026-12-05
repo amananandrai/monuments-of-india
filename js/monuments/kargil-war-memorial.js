@@ -78,5 +78,13 @@ export function buildKargilMemorial() {
   g.add(box(7, 0.12, PATH[1] - PATH[0], M.asphalt, 0, 0.2, (PATH[0] + PATH[1]) / 2));
   for (const s of [-1, 1]) g.add(mown(box(26, 0.1, PATH[1] - PATH[0] - 8, M.grass, s * 17.5, 0.2, (PATH[0] + PATH[1]) / 2 - 2)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.22, 0.2, 1.25], zoom: 0.58, target: [0, 7.5, -4], fog: 30 };
+  return { views: VIEWS, group: g, focus: f, view: [0.22, 0.2, 1.25], zoom: 0.58, target: [0, 7.5, -4], fog: 30 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Vijaypath', pos: [6, 1.8, 44], target: [0, 8, -8], fov: 50 },
+  { id: 'wall', name: 'Wall of names', box: [-20, 0, -16, 20, 8, -10], az: 15, el: 6 },
+  { id: 'flag', name: 'Flag and flame', box: [-4, 0, -19, 12, 31, -2], az: 25, el: 6 },
+  { id: 'terrace', name: 'Terrace', box: [-23, 0, -19, 23, 12, 17], az: 35, el: 32 },
+];

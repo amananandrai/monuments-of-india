@@ -43,5 +43,13 @@ export function buildFortAguada() {
   // The four-storey lighthouse of 1864
   f.add(part('lighthouse', cyl(3.2, 4, 14, WHITE, 18, H, 10, 20), cyl(4.6, 4.6, 0.6, LATERITE_DARK, 18, H + 14, 10, 20), cyl(2.4, 2.4, 3, mat('#9fc6d8', 0.2, 0.2), 18, H + 14.6, 10, 16), cyl(0, 2.8, 2, mat('#c3463a', 0.7), 18, H + 17.6, 10, 16)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.35, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.35, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'lighthouse', name: 'Lighthouse', box: [11, 24, 3, 25, 44, 17], az: 30, el: 8 },
+  { id: 'gate', name: 'Gate', box: [-1, 24, 31, 15, 34, 43], az: 20, el: 10 },
+  { id: 'bastion', name: 'Corner bastion', box: [-59, 24, -43, -41, 33, -25], az: -135, el: 14 },
+  { id: 'sea', name: 'From the sea', box: [-68, 0, -47, 68, 42, 47], az: 180, el: 8 },
+];

@@ -15,5 +15,13 @@ export function buildShaheedMinar() {
   for (const y of [39, 43]) f.add(cyl(3.6, 2.6, 0.8, SHADE, 0, y, 0, 24), ring(3.6, 0.9, STONE, y + 0.8, 24));
   f.add(cyl(2.2, 2.4, 3, STONE, 0, 44.6, 0, 16), at(hemi(2.4, STONE, 20), 0, 47.6, 0), cyl(0.1, 0.25, 2, SHADE, 0, 49.8, 0, 8));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.18, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.18, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Maidan', pos: [12, 1.8, 50], target: [0, 22, 0], fov: 56 },
+  { id: 'top', name: 'Dome and balconies', box: [-6, 30, -6, 6, 48, 6], az: 30, el: 6 },
+  { id: 'base', name: 'Base', box: [-10, 0, -10, 10, 16, 10], az: 30, el: 8 },
+  { id: 'shaft', name: 'Fluted shaft', box: [-6, 12, -6, 6, 36, 6], az: 0, el: 2 },
+];

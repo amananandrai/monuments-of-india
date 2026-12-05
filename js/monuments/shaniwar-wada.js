@@ -62,11 +62,19 @@ export function buildShaniwarWada() {
   f.add(at(rampart([[0, ny + nh + 0.4, WZ, gate, 0, 10, 0]], S.brick, { trim: S.trim, size: 0.7, slits: false, kerb: false, course: false, centre: [0, 0] }), 0, 0, 0));
   addDetails(f, g, { WX, WZ, WH, T, gate, GH, bastions });
   // From the north-east, the Delhi Darwaza and its bastions in front, the walls running back.
-  return { parts: NAMES, group: g, focus: f, view: [0.45, 0.22, 1], zoom: 0.42 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.45, 0.22, 1], zoom: 0.42 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'gateway', kind: 'gateway', name: 'Delhi Darwaza', note: 'The main gate, facing north towards Delhi, its doors studded with spikes against elephants.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'In front of Dilli Darwaza', pos: [14, 2, 118], target: [0, 9, 78], fov: 52 },
+  { id: 'gate', name: 'Dilli Darwaza', box: [-12, 0, 67, 12, 19, 83], az: 20, el: 8 },
+  { id: 'garden', name: 'Gardens and fountain', box: [-87, 0, -77, 87, 12, 68], az: 160, el: 36 },
+  { id: 'walls', name: 'Bastioned wall', box: [-93, 0, 60, 93, 18, 84], az: 55, el: 10 },
 ];

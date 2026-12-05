@@ -65,5 +65,13 @@ export function buildItmadUdDaulah() {
   f.add(at(canopyRoof(5.3, 2.2, 3.4, Mb), 0, B + 13.45, 0));
   for (const x of [-2.2, 2.2]) f.add(at(finial(1.8), x, B + 13.45 + 3.4, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.42, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.42, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [10, 5.5, 40], target: [0, 12, 0], fov: 48 },
+  { id: 'pavilion', name: 'Roof pavilion', box: [-6, 11, -6, 6, 23, 6], az: 35, el: 10 },
+  { id: 'tower', name: 'Corner tower', box: [7, 4, 7, 14, 23, 14], az: 45, el: 6 },
+  { id: 'front', name: 'Inlaid front', pos: [0, 6, 30], target: [0, 9, 12], fov: 40 },
+];

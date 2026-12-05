@@ -65,5 +65,13 @@ export function buildDaulatabad() {
   g.add(at(fortGate(14, 9, 8, 4.5, 7, { m: STONE, trim: mat('#a49784', 0.9), box: true, towers: { r: 3.8, h: 11, cap: 'merlons', seg: 16 } }), Math.cos(ga) * 130, 0, Math.sin(ga) * 130).rotateY(Math.PI / 2 - ga));
   f.add(at(chandMinar(), 40, 0, 96));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.5, 0.3, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.3, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Outer gates', box: [30, 0, 108, 64, 14, 134], az: 25, el: 14 },
+  { id: 'eye', name: 'From the town', pos: [60, 4, 180], target: [0, 50, 0], fov: 52 },
+  { id: 'summit', name: 'Summit pavilion', box: [-6, 84, -14, 16, 100, 4], az: 30, el: 10 },
+  { id: 'moat', name: 'Moat round the rock', box: [-74, 0, -74, 74, 40, 74], az: 35, el: 34 },
+];

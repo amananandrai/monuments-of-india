@@ -34,5 +34,13 @@ export function buildBekal() {
   f.add(part('barbican', box(16, 7, 3, LATERITE_DARK, -4, H, 106)));
   f.add(part('tower', cyl(7, 8, 18, LATERITE, 0, H, 0, 20), cyl(8, 8, 1, LATERITE_DARK, 0, H + 18, 0, 20), box(10, 1.2, 1.2, LATERITE_DARK, 0, H + 6, 9)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.5, 0.5, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.5, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Entrance', box: [-18, 8, 102, 18, 22, 130], az: 25, el: 14 },
+  { id: 'tower', name: 'Observation tower', box: [-10, 8, -10, 10, 27, 12], az: 35, el: 12 },
+  { id: 'sea', name: 'Sea bastions', box: [-75, 8, -73, 75, 24, 9], az: 180, el: 14 },
+  { id: 'walls', name: 'Along the ramparts', box: [-75, 8, -73, 75, 27, 60], az: 60, el: 10 },
+];

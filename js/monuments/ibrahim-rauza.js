@@ -193,5 +193,13 @@ export function buildIbrahimRauza() {
   f.add(mergeByMaterial(wall));
   addDetails(f, g, { PH, TX, MX, L, WH, WT, GW, GH });
   // From the north-east, inside the garden: the tomb, and beyond the tank the mosque.
-  return { group: g, focus: f, view: [-0.8, 0.2, 1], zoom: 0.3, target: [-4, 7, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.8, 0.2, 1], zoom: 0.3, target: [-4, 7, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Inside the gate', pos: [0, 5, 56], target: [0, 12, 0], fov: 56 },
+  { id: 'tomb', name: 'Tomb', box: [-48, 0, -18, -10, 32, 20], az: -35, el: 10 },
+  { id: 'mosque', name: 'Mosque', box: [10, 0, -18, 48, 32, 20], az: 35, el: 10 },
+  { id: 'pair', name: 'Tomb and mosque', box: [-55, 0, -25, 55, 32, 30], az: 0, el: 8 },
+];

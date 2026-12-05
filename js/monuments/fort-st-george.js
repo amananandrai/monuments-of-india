@@ -188,5 +188,13 @@ export function buildFortStGeorge() {
   f.add(at(block(30, 14, 2, { roof: 'hip' }), -196, 0, 60).rotateY(Math.PI / 2), at(block(34, 14, 2, {}), 196, 0, 76).rotateY(-Math.PI / 2), at(block(36, 14, 1, { roof: 'hip', arcade: false }), -206, 0, -14).rotateY(Math.PI / 2), at(block(30, 16, 2, { roof: 'hip' }), 200, 0, -8).rotateY(-Math.PI / 2));
   addDetails(f, g);
   // From over the sea to the east: the sea front and its flagstaff, the Secretariat behind.
-  return { group: g, focus: f, view: [0.36, 0.17, 1], zoom: 0.23, target: [0, 14, 40] };
+  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.17, 1], zoom: 0.23, target: [0, 14, 40] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'front', name: 'Secretariat front', box: [-40, 0, 30, 40, 30, 56], az: 15, el: 8 },
+  { id: 'flag', name: 'Flagstaff', box: [10, 0, 105, 45, 54, 135], az: 25, el: 6 },
+  { id: 'bastion', name: 'Star bastion', box: [-280, 0, 95, -225, 10, 150], az: -40, el: 26 },
+  { id: 'plan', name: 'Star-fort plan', box: [-297, 0, -251, 297, 54, 146], az: 0, el: 62, pad: 0.85 },
+];

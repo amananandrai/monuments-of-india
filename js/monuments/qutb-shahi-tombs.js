@@ -40,5 +40,13 @@ export function buildQutbShahiTombs() {
   for (const x of [-20, 20]) f.add(at(minaret(28, 1.6, PLASTER, { cap: 'onion' }), x, 0, -63));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.6, 0.38, 1.2], zoom: 0.65 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.38, 1.2], zoom: 0.65 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [20, 2.5, 70], target: [0, 18, 0], fov: 52 },
+  { id: 'dome', name: 'Great dome', box: [-14, 14, -14, 14, 44, 14], az: 35, el: 8 },
+  { id: 'mosque', name: 'Mosque', box: [-22, 0, -78, 22, 29, -60], az: 20, el: 14 },
+  { id: 'group', name: 'Tomb group', box: [-99, 0, -77, 100, 44, 66], az: -35, el: 26, pad: 0.8 },
+];

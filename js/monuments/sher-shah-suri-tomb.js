@@ -39,5 +39,13 @@ export function buildSherShahSuri() {
   f.add(part('chamber', at(octStorey(22, 13, STONE, 2.6), 0, 8, 0), at(octStorey(17, 7, STONE, 2), 0, 21, 0), cyl(14, 14, 3, STONE, 0, 28, 0, 32)));
   f.add(part('chamber', at(hemi(14, STONE, 40), 0, 31, 0), cyl(1.6, 2.4, 2.4, STONE, 0, 44.6, 0, 12), at(finial(2), 0, 46.8, 0)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.55, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Across the tank', pos: [40, 2, 110], target: [0, 22, 0], fov: 46 },
+  { id: 'dome', name: 'Dome', box: [-16, 28, -16, 16, 46, 16], az: 35, el: 10 },
+  { id: 'chhatri', name: 'Corner chhatri', box: [-35, 8, -35, -25, 23, -25], az: -135, el: 8 },
+  { id: 'tiers', name: 'Octagonal tiers', box: [-32, 6, -32, 32, 46, 32], az: 0, el: 6 },
+];

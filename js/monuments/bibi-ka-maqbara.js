@@ -22,5 +22,13 @@ export function buildBibiKaMaqbara() {
   for (const x of [-s + 2.5, s - 2.5]) for (const z of [-s + 2.5, s - 2.5]) f.add(at(chhatri(2.4, 7, PLASTER, Mb), x, P + H, z));
   f.add(part('chamber', cyl(8.4, 8.4, 4.4, Mb, 0, P + H, 0, 40), at(onionDome(8.8, Mb), 0, P + H + 4.4, 0), at(finial(5), 0, P + H + 4.4 + 15.6, 0)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.32, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.32, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Along the water channel', pos: [0, 2.5, 92], target: [0, 20, 0], fov: 50 },
+  { id: 'iwan', name: 'Entrance arch', box: [-8, 5, 14, 8, 27, 19], az: 15, el: 6 },
+  { id: 'dome', name: 'Dome and chhatris', box: [-18, 22, -18, 18, 47, 18], az: 35, el: 10 },
+  { id: 'minaret', name: 'Corner minaret', box: [-37, 5, -37, -29, 38, -29], az: -135, el: 8 },
+];

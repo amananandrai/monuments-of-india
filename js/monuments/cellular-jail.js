@@ -50,5 +50,13 @@ export function buildCellularJail() {
   f.add(box(4, 1, 4, LIME, 0, TH + 10.2, 0), cyl(0.15, 0.15, 8, LIME, 0, TH + 11.2, 0, 6));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.6, 0.55, 1.15], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.55, 1.15], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the yard', pos: [40, 2.5, 60], target: [10, 14, -10], fov: 56 },
+  { id: 'tower', name: 'Central watchtower', box: [-10, 0, -10, 10, 42, 10], az: 40, el: 10 },
+  { id: 'wing', name: 'Cell wing', box: [9, 0, -62, 91, 13, -2], az: 60, el: 18 },
+  { id: 'spokes', name: 'Radiating wings', box: [-23, 0, -67, 106, 42, 102], az: 35, el: 48, pad: 0.6 },
+];

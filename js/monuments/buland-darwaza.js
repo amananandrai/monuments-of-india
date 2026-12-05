@@ -43,7 +43,7 @@ export function buildBulandDarwaza() {
   f.add(jamaMasjid(P));
   addDetails(f, g);
   // The home view matches the best-known photograph: the gate up its great stair, from the town below.
-  return { group: g, focus: f, view: [0.15, 0.08, 1], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.15, 0.08, 1], zoom: 0.7 };
 }
 
 // The court is about 120 m square inside its cloisters (z from -18 to -138, x from -60 to 60);
@@ -103,3 +103,11 @@ function jamaMasjid(P) {
   g.add(at(ik, 22, P, -112));
   return g;
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Up the steps', pos: [-8, 2, 70], target: [0, 32, 0], fov: 56 },
+  { id: 'gate', name: 'The great gate', box: [-22, 13, -12, 22, 58, 10], az: 20, el: 6 },
+  { id: 'crown', name: 'Chhatris on the crown', box: [-22, 44, -12, 22, 60, 10], az: 25, el: 10 },
+  { id: 'court', name: 'Mosque court behind', box: [-89, 0, -149, 77, 40, 10], az: 160, el: 30 },
+];

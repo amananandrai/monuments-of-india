@@ -48,5 +48,13 @@ export function buildSheikhChilli() {
   }
   addDetails(f, g, { T, R, B, H, W, Dy });
   // From the south-east, over the court below the terrace.
-  return { group: g, focus: f, view: [0.8, 0.38, 1.15], zoom: 0.95 };
+  return { views: VIEWS, group: g, focus: f, view: [0.8, 0.38, 1.15], zoom: 0.95 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the madrasa court', pos: [10, 2, 52], target: [0, 13, 0], fov: 52 },
+  { id: 'dome', name: 'Pear-shaped dome', box: [-7, 14, -7, 7, 27, 7], az: 35, el: 10 },
+  { id: 'terrace', name: 'Terrace and chhatris', box: [-19, 4, -19, 19, 27, 19], az: 40, el: 20 },
+  { id: 'steps', name: 'Steps', box: [-6, 0, 14, 6, 8, 23], az: 20, el: 10 },
+];

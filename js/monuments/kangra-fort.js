@@ -80,5 +80,13 @@ export function buildKangraFort() {
   addDetails(f, g);
   // From the south-east, above the Banganga: the walls along the cliff, the gates climbing the
   // ridge, and the palace and temples at its top.
-  return { group: g, focus: f, view: [0.35, 0.28, 1], zoom: 0.45, target: [30, 50, 10] };
+  return { views: VIEWS, group: g, focus: f, view: [0.35, 0.28, 1], zoom: 0.45, target: [30, 50, 10] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Fort on its ridge', box: [-240, 20, -244, 305, 88, 244], az: 20, el: 20, pad: 0.7 },
+  { id: 'gate', name: 'Upper gate', box: [86, 66, -40, 104, 84, 48], az: 60, el: 10 },
+  { id: 'temples', name: 'Temple court', box: [40, 66, -22, 70, 86, -2], az: 30, el: 16 },
+  { id: 'walls', name: 'Ramparts on the ridge', box: [-230, 26, -50, 305, 84, 57], az: -25, el: 12, pad: 0.6 },
+];

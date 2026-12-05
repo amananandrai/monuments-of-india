@@ -22,5 +22,13 @@ export function buildKanglaFort() {
   for (const x of [-8.5, 8.5]) f.add(at(standingSha(LIME), x, 0.2, 0), box(3.4, 0.2, 6.4, mat('#b9b2a4', 0.9), x, 0, -0.1));
   addDetails(f, g);
   // From the south-west, the pair in three-quarter view before the Uttra's terrace.
-  return { group: g, focus: f, view: [0.75, 0.3, 1], zoom: 1 };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.3, 1], zoom: 1 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Western gate', box: [-8, 1, 300, 9, 12, 314], az: 20, el: 10 },
+  { id: 'kangla', name: 'Kangla Sha', box: [-9, 1, -3, 9, 7, 3], az: 30, el: 10 },
+  { id: 'temple', name: 'Govindajee temple', box: [52, 0, -50, 88, 12, -36], az: 30, el: 14 },
+  { id: 'eye', name: 'In front of the dragons', pos: [6, 2.4, 22], target: [0, 4, 0], fov: 48 },
+];
