@@ -6,6 +6,7 @@ import { mergeByMaterial } from '../parts/components.js';
 import { figureRow } from '../parts/sculpture.js';
 import { addDetails } from '../details/kandariya-mahadeva.js';
 import { khajurahoPillar } from '../parts/pillars.js';
+import { sukanasa } from '../parts/temples.js';
 
 export function buildKandariya() {
   const S = M.khaj, Sd = M.khajShade, g = new THREE.Group(), f = new THREE.Group();
@@ -52,6 +53,8 @@ export function buildKandariya() {
   const tz = -15, ty = 11.5, prof = (t) => 1 - 0.7 * Math.pow(t, 1.3);
   // The main spire rises 31 m from the ground to its kalash, carved in stone like the amalaka.
   f.add(at(shikhara(15, 17.5, S, prof, 20, S, 0.5), 0, ty, tz));
+  // The sukanasa: the gabled front of the spire over the vestibule, looking out above the hall roofs.
+  f.add(at(sukanasa(6.5, 7.5, S, Sd), 0, ty + 4.5, tz + 11.6));
   // On each face the half-spires (urushringas) climb towards the main spire in tiers, each higher
   // and set further in than the one below it.
   for (const a of FACES) for (const [w, h, d, y] of [[9, 13.5, 6.5, 0], [6.5, 11, 5.4, 5]]) {

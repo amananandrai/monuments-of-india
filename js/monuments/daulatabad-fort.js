@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, hemi, finial, ellipseWall, inst, unitBox, photo } from '../helpers.js';
-import { fortGate } from '../parts/forts.js';
+import { fortGate, barbican } from '../parts/forts.js';
 import { heightField, rough, smooth } from '../parts/terrain.js';
 import { addDetails } from '../details/daulatabad-fort.js';
 
@@ -63,6 +63,8 @@ export function buildDaulatabad() {
   const ga = 1.2;
   g.add(ellipseWall(130, 130, ga + 0.05, ga - 0.05 + Math.PI * 2, 2.6, 0, 7, STONE));
   g.add(at(fortGate(14, 9, 8, 4.5, 7, { m: STONE, trim: mat('#a49784', 0.9), box: true, towers: { r: 3.8, h: 11, cap: 'merlons', seg: 16 } }), Math.cos(ga) * 130, 0, Math.sin(ga) * 130).rotateY(Math.PI / 2 - ga));
+  // The hornwork before the gate: the way in turns through a walled court under its towers.
+  g.add(at(barbican(24, 16, 7, STONE), Math.cos(ga) * 136, 0, Math.sin(ga) * 136).rotateY(Math.PI / 2 - ga));
   f.add(at(chandMinar(), 40, 0, 96));
   addDetails(f, g);
   return { views: VIEWS, group: g, focus: f, view: [0.5, 0.3, 1.2] };

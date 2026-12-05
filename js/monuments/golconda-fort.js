@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, rng, onFace, archPanel, archWall, hemi, finial, ellipseWall, curvedBand, inst, unitBox, photo } from '../helpers.js';
-import { fortGate } from '../parts/forts.js';
+import { fortGate, barbican } from '../parts/forts.js';
 import { heightField, fbm, smooth, boulders } from '../parts/terrain.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/golconda-fort.js';
@@ -66,6 +66,8 @@ export function buildGolconda() {
   // Fateh Darwaza at the outer wall, and the Bala Hissar pavilion on the summit
   // in a stretch of the outer town wall on the plain, below the hill, between two bastions
   const GR = 120;
+  // The curtain wall thrown forward of the gate, so that no elephant could take a run at its doors.
+  f.add(at(barbican(30, 18, 8, GRANITE), 0, 0, GR + 6));
   for (const [a0, a1] of [[Math.PI / 2 + 0.07, Math.PI / 2 + 0.55], [Math.PI / 2 - 0.55, Math.PI / 2 - 0.07]]) f.add(ellipseWall(GR, GR, a0, a1, 2.6, 0, 9, GRANITE));
   for (const a of [Math.PI / 2 + 0.55, Math.PI / 2 - 0.55]) f.add(part('bastion', cyl(4.4, 5, 12, GRANITE, Math.cos(a) * GR, 0, Math.sin(a) * GR, 14)));
   f.add(at(fortGate(18, 14, 8, 5.5, 10, { m: GRANITE, trim: mat('#b5ac98', 0.9), box: true, towers: { r: 3.4, h: 16, cap: 'merlons', seg: 14 } }), 0, 0, GR));
