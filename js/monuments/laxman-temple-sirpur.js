@@ -47,5 +47,13 @@ export function buildLaxmanSirpur() {
   f.add(mergeByMaterial(hall));
   addDetails(f, g, { P, PW, PL, sz, B, BW, WH, TW, TH, yb });
   // From the south-east, the platform's stairs and the tower's east face in view.
-  return { group: g, focus: f, view: [-0.9, 0.28, 1], zoom: 1.1 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.9, 0.28, 1], zoom: 1.1 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the platform', pos: [4.6, 5.5, 20], target: [0.0, 7.6, -6.0], fov: 52 },
+  { id: 'spire', name: 'Brick spire', box: [-4, 5, -11, 4, 14, -1], az: -140, el: 8 },
+  { id: 'door', name: 'Doorway', box: [-3, 3, -3, 3, 9, 0], az: -10, el: 4, pad: 1.6 },
+  { id: 'corner', name: 'Corner view', box: [-4, 3, -11, 4, 14, -1], az: -45, el: 12 },
+];

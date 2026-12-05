@@ -121,5 +121,13 @@ export function buildBateshwarTemples() {
   f.add(at(mergeByMaterial(b), BHUTESHWAR[0], 0, BHUTESHWAR[1]));
   addDetails(f, site, { R, P, BW, BH, land: g });
   // From across the tank: the two large temples at its head, the terraces of shrines behind.
-  return { group: g, focus: f, view: [0.3, 0.3, 1], zoom: 0.52 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.3, 1], zoom: 0.52 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Among the shrines', pos: [7.0, 5.5, 72], target: [0.0, 11, -10], fov: 52 },
+  { id: 'main', name: 'Largest shrine', box: [-11, 3, -1, 3, 19, 12], az: 35, el: 10 },
+  { id: 'rows', name: 'Rows of shrines', box: [-64, 3, -60, 64, 21, 40], az: 30, el: 26, pad: 0.7 },
+  { id: 'plan', name: 'Plan', box: [-64, 3, -60, 64, 21, 40], az: 0, el: 80 },
+];

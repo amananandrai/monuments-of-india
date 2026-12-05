@@ -82,5 +82,13 @@ export function buildTawang() {
   }
   addDetails(f, g);
   // The home view matches the best-known photograph: the monastery on its spur.
-  return { group: g, focus: f, view: [0.6, 0.25, 1], zoom: 0.45, fog: 10 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.25, 1], zoom: 0.45, fog: 10 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the road', box: [-81, -2, -59, 170, 52, 36], az: 40, el: 8, pad: 0.7 },
+  { id: 'dukhang', name: 'Assembly hall', box: [-18, 22, -30, 18, 52, 0], az: 25, el: 10 },
+  { id: 'houses', name: 'Monks\' quarters', box: [-77, 1, -59, 147, 36, 36], az: -30, el: 16, pad: 0.7 },
+  { id: 'above', name: 'Monastery town', box: [-81, -2, -59, 170, 52, 36], az: 35, el: 34, pad: 0.8 },
+];

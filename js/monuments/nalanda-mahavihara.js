@@ -72,5 +72,13 @@ export function buildNalanda() {
   for (let i = 0; i < 10; i++) f.add(at(votive(1.5 + R() * 3, i % 3 !== 2), 20 + (R() - 0.5) * 70, 0, -30 + R() * 16));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.85, 0.5, 1.15], zoom: 0.65 };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.5, 1.15], zoom: 0.65 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'stupa', name: 'Sariputta stupa', box: [-2, 0, -12, 43, 28, 33], az: 40, el: 14 },
+  { id: 'cells', name: 'Monastery cells', box: [-96, 0, -85, -10, 12, 84], az: -50, el: 30 },
+  { id: 'eye', name: 'Among the ruins', box: [-96, 0, -85, 47, 28, 84], az: 60, el: 14, pad: 0.7 },
+  { id: 'above', name: 'Monasteries and temples', box: [-96, 0, -85, 47, 28, 84], az: 40, el: 44, pad: 0.8 },
+];

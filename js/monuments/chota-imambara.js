@@ -36,5 +36,13 @@ export function buildChotaImambara() {
   for (const x of [-32, 32]) f.add(at(tajReplica(WHITE), x, 0, 18));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.6, 0.32, 1.25], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.32, 1.25], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Along the pool', pos: [0, 3, 60], target: [0, 14, -18], fov: 54 },
+  { id: 'hall', name: 'Imambara and dome', box: [-26, 0, -32, 26, 36, -4], az: 15, el: 8 },
+  { id: 'dome', name: 'Gilded dome', box: [-10, 14, -28, 10, 36, -8], az: 30, el: 12 },
+  { id: 'above', name: 'Garden and tombs', box: [-54, 0, -29, 37, 35, 78], az: 30, el: 34, pad: 0.8 },
+];

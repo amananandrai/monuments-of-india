@@ -18,11 +18,9 @@ Every monument has these seven, worked out from the box its home view frames (`j
 Where a gate, a wing or a hill stands in the line of sight, the camera rises until it sees over
 it. The camera swings round the monument on its way to a view; it does not cut through it.
 
-162 monuments add views of their own (`VIEWS` at the foot of the builder): the Taj Mahal and the
-Qutub Minar, India Gate, the Gateway of India, the Charminar, eight forts, the four bridges,
-Humayun's Tomb, the Gol Gumbaz, the Victoria Memorial, the Golden Temple, the four railway
-stations, the two airport terminals, fifteen palaces, forty temples and five statues (Konark, Brihadeeswara, Meenakshi,
-Kandariya Mahadeva, Kailasa and others).
+Every monument adds four or so views of its own (`VIEWS` at the foot of the builder), placed by hand
+and checked in a render: approaches at eye level, a dome, spire, gate or statue up close, a court
+or a whole site from above. The Taj Mahal and the Qutub Minar have the fullest sets.
 
 A builder adds views of its own, or renames a standard one, by returning `views`:
 

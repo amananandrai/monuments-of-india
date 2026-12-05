@@ -100,5 +100,13 @@ export function buildMeccaMasjidHyderabad() {
   for (const s of [-1, 1]) for (const z of [-HD + 1, -HD * 0.66, -HD * 0.33]) f.add(at(guldasta(z < -HD + 2 ? 5 : 3.2, 0.42, TRIM), s * (HW / 2 - 0.9), P + WALL, z));
   addDetails(f, g, { P, HW, HD, HH, D, EAVE, WALL, FRONT, SIDE });
   // From the court, a little to the north-east, the five arches full on.
-  return { group: g, focus: f, view: [0.45, 0.15, 1], zoom: 0.44, target: [-4, 12, -10] };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.15, 1], zoom: 0.44, target: [-4, 12, -10] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [16, 3, 50], target: [0, 14, -30], fov: 54 },
+  { id: 'hall', name: 'Prayer hall', box: [-36, 0, -56, 36, 35, 0], az: 15, el: 10 },
+  { id: 'gate', name: 'Entrance arcade, from the court', box: [-12, 0, 74, 12, 14, 86], az: 160, el: 20 },
+  { id: 'above', name: 'Court and hall', box: [-56, 0, -54, 56, 35, 84], az: 30, el: 34, pad: 0.8 },
+];

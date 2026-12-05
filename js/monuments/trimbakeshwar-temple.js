@@ -91,5 +91,13 @@ export function buildTrimbakeshwar() {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.add(box(4, 3, 4, BASALT, sx * 17.5, P + 4.6, sz * 17.5), at(shikhara(3.6, 4, BASALT, prof, 6), sx * 17.5, P + 7.6, sz * 17.5));
   g.add(k);
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.36, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.36, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Through the gate', pos: [8, 2.5, 70], target: [0, 18, -10], fov: 52 },
+  { id: 'spire', name: 'Black stone spire', box: [-8, 10, -32, 8, 54, -16], az: 140, el: 6 },
+  { id: 'nandi', name: 'Nandi and lamp towers', box: [-12, 0, 14, 12, 14, 30], az: 35, el: 12 },
+  { id: 'side', name: 'Side elevation', box: [-41, 0, -46, 41, 54, 50], az: 90, el: 6 },
+];

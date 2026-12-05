@@ -47,8 +47,8 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone.
-- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and on
-  162 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
+- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and
+  on all 225 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
   Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake, the City Palace from Lake Pichola,
   Konark's chariot wheels, the face of the Statue of Unity.
 - **Anatomy.** The components of a monument tinted, labelled on the model and explained, on 216

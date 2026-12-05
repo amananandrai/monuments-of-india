@@ -98,5 +98,13 @@ export function buildSidiSaiyyedMosque() {
   });
   addDetails(f, g, { L, D, H, P, WT, WIN, SIDE });
   // From the street to the west, the jali windows full on.
-  return { group: g, focus: f, view: [0.3, 0.16, 1], zoom: 0.62, target: [0, 4.4, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.16, 1], zoom: 0.62, target: [0, 4.4, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [4.2, 2.5, 25], target: [0.0, 3.4, -1.0], fov: 52 },
+  { id: 'jali', name: 'Tree of Life screens', box: [-14, 0, -9, 14, 8, -5], az: 170, el: 4 },
+  { id: 'arches', name: 'Arcaded front', box: [-12, 0, 3, 12, 8, 7], az: 10, el: 4 },
+  { id: 'corner', name: 'Rear corner', box: [-14, 0, -8, 14, 8, 6], az: 150, el: 14 },
+];

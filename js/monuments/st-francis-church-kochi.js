@@ -105,5 +105,13 @@ export function buildStFrancisChurchKochi() {
   f.add(mergeByMaterial(fw));
   addDetails(f, g);
   // From the street, a little to one side: the gabled front over the cenotaph and the railings.
-  return { group: g, focus: f, view: [0.32, 0.18, 1], zoom: 0.95 };
+  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.18, 1], zoom: 0.95 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the green', pos: [5.7, 2.5, 47], target: [0.0, 8.4, -4.0], fov: 52 },
+  { id: 'front', name: 'Gabled front', box: [-9, 0, 17, 9, 20, 22], az: 10, el: 5 },
+  { id: 'side', name: 'Nave', box: [-9, 0, -29, 9, 20, 21], az: 90, el: 6 },
+  { id: 'corner', name: 'Corner view', box: [-9, 0, -29, 9, 20, 21], az: 45, el: 10 },
+];

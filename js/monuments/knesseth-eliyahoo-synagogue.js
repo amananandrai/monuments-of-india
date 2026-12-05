@@ -88,5 +88,13 @@ export function buildKnessethEliyahooSynagogue() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From across the street, the pedimented front and the side along the lane.
-  return { group: g, focus: f, view: [0.55, 0.3, 1], zoom: 0.95 };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.3, 1], zoom: 0.95 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', box: [-12, 0, -33, 13, 20, 2], az: 20, el: 10, pad: 1.2 },
+  { id: 'front', name: 'Pedimented front', box: [-12, 0, -6, 12, 20, 2], az: 15, el: 6 },
+  { id: 'side', name: 'Long side', box: [-12, 0, -33, 13, 20, 2], az: -80, el: 22 },
+  { id: 'corner', name: 'Corner view', box: [-12, 0, -33, 13, 20, 2], az: 45, el: 10 },
+];

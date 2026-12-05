@@ -38,5 +38,13 @@ export function buildThiksey() {
   f.add(at(ganjira(2.4), -4, H + 5.85, 0), at(roofCorners(20, 16), -4, H + 3, 0));
   f.add(at(hall(12, 7, 10, { floors: 2, cap: 0.98, y0: 0.8, door: 2, doorW: 1.4 }), 10, H - 8, 6), at(tibetanDoor(1.4, 2.6), 12, H - 8, 11));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.25, 0.3, 1.25], fog: 10 };
+  return { views: VIEWS, group: g, focus: f, view: [0.25, 0.3, 1.25], fog: 10 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the fields', pos: [30, 5, 170], target: [0, 30, 10], fov: 48 },
+  { id: 'gompa', name: 'Tiers of houses', box: [-48, 0, -2, 52, 56, 57], az: 15, el: 6 },
+  { id: 'top', name: 'Temples at the top', box: [-16, 38, -10, 8, 56, 10], az: 30, el: 12, pad: 2 },
+  { id: 'above', name: 'On its hill', box: [-75, 0, -75, 75, 56, 75], az: 30, el: 28, pad: 0.8 },
+];

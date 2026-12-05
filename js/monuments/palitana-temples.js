@@ -147,5 +147,13 @@ export function buildPalitana() {
   // The kund: green water in a stone-kerbed tank on its shelf.
   g.add(box(KUND[2] * 2 + 1.6, 1.4, KUND[3] * 2 + 1.6, WALL, KUND[0], KUND[4] - 1, KUND[1]), box(KUND[2] * 2, 0.3, KUND[3] * 2, M.river, KUND[0], KUND[4] + 0.2, KUND[1]));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.55, 0.45, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.45, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'adinath', name: 'Adinath temple', box: [-48, 44, -12, -32, 76, 28], az: 30, el: 10 },
+  { id: 'ridge', name: 'Along the ridge', box: [-80, 31, -26, 81, 78, 27], az: 60, el: 10, pad: 0.8 },
+  { id: 'spires', name: 'Field of spires', box: [-80, 44, -26, 81, 78, 27], az: 20, el: 24, pad: 0.7 },
+  { id: 'above', name: 'Summit of Shatrunjaya', box: [-80, 31, -26, 81, 78, 27], az: 30, el: 40, pad: 0.8 },
+];

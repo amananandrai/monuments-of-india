@@ -94,5 +94,13 @@ export function buildHemkundSahib() {
   mergeByMaterial(f);
   addDetails(f, g, { PY, LY, RP, RL, A2, P3, TURN });
   // From across the corner of the lake, the door front and one flank, the peaks behind.
-  return { group: g, focus: f, view: [0.45, 0.14, 1], zoom: 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.14, 1], zoom: 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lake shore', pos: [4.9, 2.5, 42], target: [0.0, 7.1, 0.0], fov: 52 },
+  { id: 'roof', name: 'Star-shaped roof', box: [-20, 4, -20, 20, 17, 20], az: 30, el: 26 },
+  { id: 'nishan', name: 'Nishan Sahib', box: [-27, 0, 10, -21, 22, 19], az: -40, el: 6 },
+  { id: 'above', name: 'Lake and peaks', box: [-20, 0, -20, 20, 17, 20], az: 30, el: 24, pad: 1.4 },
+];

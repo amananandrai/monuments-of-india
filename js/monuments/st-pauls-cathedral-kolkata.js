@@ -150,5 +150,13 @@ export function buildStPaulsCathedralKolkata() {
   addDetails(f, g);
   // From the north-west, across the lawns: the long north side, the transept under the tower and
   // the west end.
-  return { group: g, focus: f, view: [-1, 0.22, 0.6], zoom: 0.85 };
+  return { views: VIEWS, group: g, focus: f, view: [-1, 0.22, 0.6], zoom: 0.85 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [24, 3, 80], target: [0, 18, 10], fov: 52 },
+  { id: 'tower', name: 'Central tower', box: [-8, 0, 6, 8, 42, 22], az: -40, el: 6 },
+  { id: 'side', name: 'Nave', box: [-15, 0, -39, 15, 42, 39], az: -90, el: 8 },
+  { id: 'west', name: 'West porch', box: [-8, 0, 28, 8, 20, 40], az: 20, el: 14 },
+];

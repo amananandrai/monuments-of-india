@@ -84,5 +84,13 @@ export function buildJamaMasjid() {
   for (const x of [-51, 51]) f.add(at(chhatri(3, 8, Rd, Mb), x, P + 7.5, 51));
   addDetails(f, g);
   // The home view matches the best-known photograph: from above the east gate's steps, over the court to the domes.
-  return { group: g, focus: f, view: [0.2, 0.28, 1], zoom: 0.75, target: [0, 14, -10] };
+  return { views: VIEWS, group: g, focus: f, view: [0.2, 0.28, 1], zoom: 0.75, target: [0, 14, -10] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'East gate', pos: [20, 3, 110], target: [0, 18, 40], fov: 52 },
+  { id: 'hall', name: 'Prayer hall', box: [-45, 6, -55, 45, 44, -22], az: 15, el: 14 },
+  { id: 'dome', name: 'Domes and minarets', box: [-45, 20, -55, 45, 44, -24], az: 25, el: 20 },
+  { id: 'above', name: 'Courtyard', box: [-70, 0, -55, 70, 44, 70], az: 25, el: 38, pad: 0.8 },
+];

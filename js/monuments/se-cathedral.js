@@ -72,5 +72,13 @@ export function buildSeCathedral() {
   f.add(mergeByMaterial(front));
   addDetails(f, g);
   // From the south-east of the square, the bell tower nearest.
-  return { group: g, focus: f, view: [0.7, 0.24, 1], zoom: 0.85 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.24, 1], zoom: 0.85 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [9.8, 2.7, 84], target: [0.0, 16, -18], fov: 52 },
+  { id: 'front', name: 'Tuscan front', box: [-18, 0, 4, 26, 38, 14], az: 15, el: 6 },
+  { id: 'tower', name: 'Bell tower', box: [13, 0, -1, 27, 35, 14], az: 40, el: 8 },
+  { id: 'side', name: 'Length of the nave', box: [-34, 0, -76, 34, 38, 40], az: 75, el: 12 },
+];

@@ -138,5 +138,13 @@ export function buildImmaculateConceptionPanaji() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the square below, a little to the north, looking up the stairs.
-  return { group: g, focus: f, view: [0.3, 0.13, 1], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.13, 1], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Up the zigzag stairs', pos: [8, 2, 60], target: [0, 20, 0], fov: 54 },
+  { id: 'front', name: 'White front', box: [-13, 8, -6, 13, 40, 3], az: 10, el: 4 },
+  { id: 'stairs', name: 'Stairs', box: [-19, 0, -2, 19, 12, 21], az: 25, el: 14 },
+  { id: 'side', name: 'On the hillside', box: [-19, 0, -52, 19, 40, 21], az: 70, el: 10 },
+];

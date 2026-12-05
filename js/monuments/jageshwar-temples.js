@@ -47,5 +47,13 @@ export function buildJageshwar() {
   f.add(mergeByMaterial(doors));
   addDetails(f, g, { mx, mz, jx, jz });
   // From the south-west, over the crowd of small shrines, the two great spires side by side.
-  return { group: g, focus: f, view: [-0.5, 0.34, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.5, 0.34, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Among the deodars', pos: [-4.2, 2.5, 40], target: [0.5, 5.9, -4.0], fov: 52 },
+  { id: 'main', name: 'Tall spires', box: [-15, 0, -12, -3, 20, 0], az: -35, el: 8 },
+  { id: 'group', name: 'Cluster of shrines', box: [-30, 0, -27, 31, 20, 19], az: -40, el: 26 },
+  { id: 'side', name: 'Side elevation', box: [-30, 0, -27, 31, 14, 19], az: -90, el: 8 },
+];

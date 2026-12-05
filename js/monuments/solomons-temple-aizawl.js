@@ -118,5 +118,13 @@ export function buildSolomonsTempleAizawl() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the north-east, below the ridge: the main porch under its pillar, between two spires.
-  return { group: g, focus: f, view: [0.45, 0.16, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.16, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [9.5, 2.6, 78], target: [0.0, 16, 0.0], fov: 52 },
+  { id: 'porch', name: 'Entrance porch', box: [-9, 0, 22, 9, 14, 35], az: 20, el: 8 },
+  { id: 'towers', name: 'Corner towers', box: [-30, 0, -30, 30, 37, 30], az: 45, el: 12 },
+  { id: 'above', name: 'Temple and colonnade', box: [-35, 0, -35, 35, 37, 35], az: 35, el: 40, pad: 0.8 },
+];

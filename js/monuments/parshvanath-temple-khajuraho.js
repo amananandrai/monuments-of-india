@@ -30,5 +30,13 @@ export function buildParshvanath() {
   }
   f.add(figureRow(figs, Sd, { poses: ['mirror', 'standing', 'thorn', 'dancer', 'chauri', 'mirror', 'seated', 'dancer', 'thorn'] }));
   addDetails(f, g);
-  return { group: g, focus: f, view: [1.0, 0.35, 0.9] };
+  return { views: VIEWS, group: g, focus: f, view: [1.0, 0.35, 0.9] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [10, 2.5, 56], target: [0, 16, 0], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-7, 10, -15, 7, 37, -1], az: 130, el: 8 },
+  { id: 'side', name: 'Rising roofs', box: [-13, 0, -21, 13, 37, 31], az: 90, el: 6 },
+  { id: 'walls', name: 'Sculpture bands', box: [4, 3, -12, 9, 13, 6], az: 80, el: 4 },
+];

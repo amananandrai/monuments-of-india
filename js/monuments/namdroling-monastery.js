@@ -147,5 +147,13 @@ export function buildNamdrolingMonastery() {
   f.add(mergeByMaterial(at(gate(), 0, 0, 74)));
   addDetails(f, g, { HW, HD, HH });
   // From the court, a little to the east: the portico, the gilded roofs and Zangdog Palri.
-  return { group: g, focus: f, view: [0.42, 0.2, 1], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.2, 1], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [10, 3, 60], target: [0, 14, 0], fov: 54 },
+  { id: 'temple', name: 'Golden Temple', box: [-24, 0, -19, 24, 35, 19], az: 20, el: 8 },
+  { id: 'roof', name: 'Roof and dharma wheel', box: [-24, 18, -19, 24, 35, 19], az: 25, el: 16 },
+  { id: 'above', name: 'Monastery courts', box: [-80, 0, -18, 67, 35, 80], az: 30, el: 34, pad: 0.8 },
+];

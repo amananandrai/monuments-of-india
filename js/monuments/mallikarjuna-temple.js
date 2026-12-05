@@ -38,5 +38,13 @@ export function buildMallikarjuna() {
   }
   f.add(part('mandapa', box(22, 6, 18, mat('#e9e0cc', 0.85), 0, 0, 20)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.75, 0.38, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.38, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gopuram', name: 'East gopuram', box: [-12, 0, 52, 12, 36, 68], az: 20, el: 8 },
+  { id: 'vimana', name: 'Golden vimana', box: [-10, 0, -10, 10, 26, 10], az: 40, el: 20 },
+  { id: 'axis', name: 'Nandi, flagstaff and hall', box: [-12, 0, 8, 12, 16, 50], az: 60, el: 22 },
+  { id: 'above', name: 'Fortified court', box: [-56, 0, -66, 56, 34, 67], az: 35, el: 40, pad: 0.8 },
+];

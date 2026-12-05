@@ -93,5 +93,13 @@ export function buildPanchaRathas() {
   f.add(at(nandi(S, 0.75), ...L.nandi));
   addDetails(f, g);
   // From the south-west, the row of four going away to the north and the apsidal shrine before it.
-  return { group: g, focus: f, view: [0.75, 0.3, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.3, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the sand', pos: [4.2, 2.5, 40], target: [0.0, 3.8, 7.0], fov: 52 },
+  { id: 'dharmaraja', name: 'Dharmaraja ratha', box: [12, 0, -5, 22, 12, 4], az: 50, el: 8 },
+  { id: 'bhima', name: 'Bhima ratha', box: [-4, 0, -4, 10, 10, 4], az: 20, el: 8 },
+  { id: 'row', name: 'The five in a row', box: [-21, 0, -7, 21, 12, 21], az: 70, el: 14 },
+];

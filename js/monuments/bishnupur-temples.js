@@ -168,5 +168,13 @@ export function buildBishnupur() {
   f.add(at(rasmancha(), SITES.ras[0], 0, SITES.ras[1]), at(shyamRai(), SITES.shyam[0], 0, SITES.shyam[1]), at(jorBangla(), SITES.jor[0], 0, SITES.jor[1]));
   addDetails(f, g);
   // From the south-east: Jor Bangla in front, Shyam Rai beyond the walk, the Rasmancha behind.
-  return { group: g, focus: f, view: [0.5, 0.17, 1], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.17, 1], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [5.3, 3.5, 48], target: [0.0, 5.6, -3.5], fov: 52 },
+  { id: 'arches', name: 'Terracotta arches', box: [-12, 1, -12, 12, 8, -6], az: 20, el: 6 },
+  { id: 'roof', name: 'Curved Bengal roofs', box: [-30, 4, -31, 30, 12, 24], az: 35, el: 22 },
+  { id: 'above', name: 'The temple group', box: [-30, 1, -31, 30, 12, 24], az: 30, el: 36, pad: 0.8 },
+];

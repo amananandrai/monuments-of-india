@@ -75,5 +75,13 @@ export function buildMartand() {
   for (const s of [-1, 1]) f.add(box(5.6, 1.2, 6, SHADE, s * 10, 0, sz + 1), box(4.4, 3.6 - s * 0.6, 4.6, STONE, s * 10, 1.2, sz + 1));
   addDetails(f, g, { X, Z, WH, P, sz });
   // From the north-west, over the court, the shrine's front portal before the mountains.
-  return { group: g, focus: f, view: [0.55, 0.24, 1], zoom: 1.05 };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.24, 1], zoom: 1.05 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Through the gateway', pos: [6, 3, 56], target: [0, 7, -4], fov: 50 },
+  { id: 'shrine', name: 'Central shrine', box: [-12, 1, -13, 12, 12, 6], az: 25, el: 8 },
+  { id: 'court', name: 'Colonnaded court', box: [-22, 0, -34, 22, 12, 40], az: 35, el: 34 },
+  { id: 'side', name: 'Side elevation', box: [-12, 1, -13, 12, 12, 6], az: 90, el: 8 },
+];

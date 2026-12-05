@@ -192,7 +192,7 @@ export function buildTajUlMasajid() {
   f.add(at(lathe(fan.reverse(), flat(PINK_LIGHT), 48), 0, 0, z1 + 7));
   addDetails(f, g, { W, z0, z1, HZ, HH, HW, CH, CD });
   // From above the gateway, across the court to the hall, its domes and the two minarets.
-  return { group: g, focus: f, view: [0.35, 0.36, 1], zoom: 0.72, target: [0, 20, -10] };
+  return { views: VIEWS, group: g, focus: f, view: [0.35, 0.36, 1], zoom: 0.72, target: [0, 20, -10] };
 }
 
 // Three marble steps w wide up to the frontispiece, running out towards +z.
@@ -201,3 +201,11 @@ function steps3(w) {
   for (let k = 0; k < 3; k++) g.add(box(w + k * 1.2, 0.45 - k * 0.15, 0.5, MARBLE, 0, 0.1, 0.25 + k * 0.5));
   return g;
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'From the east gate', pos: [16, 7, 100], target: [0, 24, -30], fov: 54 },
+  { id: 'hall', name: 'Prayer hall and domes', box: [-45, 5, -66, 45, 48, -30], az: 15, el: 12 },
+  { id: 'minaret', name: 'Minaret', box: [-59, 0, -68, -40, 72, -48], az: -35, el: 6 },
+  { id: 'above', name: 'Courtyard', box: [-59, 0, -68, 59, 72, 77], az: 25, el: 36, pad: 0.8 },
+];

@@ -70,5 +70,13 @@ export function buildSonijiKiNasiyan() {
   f.add(instances(elephantGeo(), Array.from({ length: 8 }, (_, k) => [8 + k * 2.2, 8.2, 6.5, 0.6, 0.9, 1.2, Math.PI / 2]), GILT));
   for (const x of [0, 40]) for (const z of [-12, 12]) f.add(at(guldasta(5, 0.5, RED), x, 15.6, z));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.45, 0.26, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.26, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-8.7, 6, 61], target: [-0.5, 13, 5.5], fov: 52 },
+  { id: 'pillar', name: 'Manastambha', box: [-12, 0, 10, 6, 16, 30], az: 20, el: 14 },
+  { id: 'spire', name: 'Spire', box: [-30, 14, -7, -18, 30, 5], az: -40, el: 10 },
+  { id: 'along', name: 'Red sandstone front', box: [-42, 0, -13, 41, 30, 24], az: 62, el: 12, pad: 0.8 },
+];

@@ -97,5 +97,13 @@ export function buildMatrimandir() {
   for (let k = 0; k < PETALS; k++) f.add(mesh(pg, RED, 0, 0.2, 0).rotateY((k + 0.5) * 30 * deg));
   f.add(cyl(P1 + 2.5, P1 + 2.5, 0.08, RED_DARK, 0, 0.2, 0, 72));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.3, 0.2, 1], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.2, 1], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the gardens', pos: [7.7, 2.5, 79], target: [0.0, 13, 0.0], fov: 52 },
+  { id: 'sphere', name: 'Golden sphere', box: [-20, 0, -20, 20, 30, 20], az: 20, el: 4 },
+  { id: 'petals', name: 'Petals', box: [-44, 0, -44, 44, 14, 44], az: 30, el: 30 },
+  { id: 'plan', name: 'Plan', box: [-44, 0, -44, 44, 30, 44], az: 0, el: 84 },
+];
