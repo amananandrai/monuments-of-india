@@ -72,5 +72,13 @@ export function buildPattadakal() {
   f.add(at(nagara(5.8, 4.6, 7, 9), ...T.papanatha));
   addDetails(f, g);
   // From the north-east, across the Mallikarjuna to the Virupaksha's court.
-  return { group: g, focus: f, view: [-0.55, 0.4, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.55, 0.4, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'virupaksha', name: 'Virupaksha temple', box: [-10, 0, -8, 10, 21, 24], az: -50, el: 10 },
+  { id: 'nandi', name: 'Nandi pavilion', part: 'nandi', az: 35, el: 8, pad: 1.6 },
+  { id: 'north', name: 'Northern-style spires', box: [36, 0, -14, 49, 17, 2], az: 40, el: 10 },
+  { id: 'row', name: 'Row of temples', box: [-100, 0, -28, 49, 21, 45], az: 20, el: 22, pad: 0.8 },
+];

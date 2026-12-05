@@ -80,5 +80,13 @@ export function buildKamakhya() {
     f.add(at(beehive(2.6, STONE), x, T, z));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.45, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.45, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [20, 42, 50], target: [0, 54, -8], fov: 50 },
+  { id: 'dome', name: 'Beehive dome', box: [-11, 48, -25, 11, 70, -3], az: 140, el: 8 },
+  { id: 'side', name: 'Row of halls', box: [-11, 40, -25, 11, 70, 41], az: 90, el: 8 },
+  { id: 'hall', name: 'Long hall', box: [-9, 40, 8, 9, 53, 41], az: 40, el: 14 },
+];

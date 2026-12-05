@@ -121,5 +121,13 @@ export function buildPremMandir() {
   if (!detail.low) f.add(at(petalRing(6.4, 24, 1.3, 0.9, 0.9, S), 0, y4, 0));
   addDetails(f, g, { y1, y2, y3, y4, S, C });
   // From the south-east, a little above the gardens.
-  return { group: g, focus: f, view: [0.7, 0.3, 1], zoom: 0.85 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.3, 1], zoom: 0.85 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [14, 1.8, 62], target: [0, 16, 0], fov: 50 },
+  { id: 'spire', name: 'Spires', box: [-18, 14, -18, 18, 39, 18], az: 35, el: 10 },
+  { id: 'front', name: 'Entrance front', box: [-18, 0, 10, 18, 22, 25], az: 0, el: 5 },
+  { id: 'corner', name: 'Corner view', box: [-22, 3, -22, 22, 39, 23], az: 45, el: 4 },
+];

@@ -223,5 +223,13 @@ export function buildGommateshwara() {
   f.add(at(bahubali(), 0, H + 0.5, -4));
   addDetails(f, g);
   // The home view matches the best-known photograph: Bahubali face on, over the court.
-  return { group: g, focus: f, view: [0.15, 0.12, 1], zoom: 0.45, target: [0, 50, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.15, 0.12, 1], zoom: 0.45, target: [0, 50, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [2, 42.6, 9], target: [0, 50.5, -4], fov: 72 },
+  { id: 'face', name: 'Head and shoulders', box: [-4, 52, -6, 4, 58, -2], az: 10, el: 0, pad: 1.4 },
+  { id: 'feet', name: 'Feet and anthills', box: [-5, 41, -6, 5, 44, -1], az: 20, el: 16, pad: 1.2 },
+  { id: 'hill', name: 'On Vindhyagiri', pos: [60, 60, 110], target: [0, 44, 0], fov: 40 },
+];

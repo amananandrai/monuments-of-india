@@ -44,5 +44,13 @@ export function buildBaidyanath() {
     f.add(at(t, x, 0, z));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.42, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.42, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Gate, from the court', box: [-10, 0, 40, 10, 14, 58], az: 160, el: 22 },
+  { id: 'main', name: 'Main shrine', box: [-9, 0, -24, 9, 46, 12], az: 35, el: 8 },
+  { id: 'court', name: 'Court of shrines', box: [-51, 0, -51, 51, 30, 53], az: -35, el: 34, pad: 0.7 },
+  { id: 'porch', name: 'Porch', part: 'portico', az: -35, el: 16, pad: 1.8 },
+];

@@ -19,5 +19,13 @@ export function buildNageshwar() {
   // Neem trees behind the temple and along the lawn's far side, and coconut palms along the outer path.
   g.add(trees([...along(9, [-60, -70], [40, -70]), ...along(7, [-56, 30], [-56, 86])], { kind: 'neem', seed: 11 }));
   g.add(trees([...along(12, [-80, -80], [-80, 80]), ...along(12, [80, -80], [80, 30])], { kind: 'palm', seed: 12 }));
-  return { group: g, focus: f, view: [0.6, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'shiva', name: 'Seated Shiva', box: [15, 0, 0, 37, 27, 21], az: 15, el: 4 },
+  { id: 'face', name: 'Face of Shiva', box: [21, 17, 5, 31, 27, 15], az: 20, el: 0, pad: 1.3 },
+  { id: 'feet', name: 'From below the statue', pos: [30, 1.7, 34], target: [26, 15, 10], fov: 52 },
+  { id: 'temple', name: 'Temple spire', box: [-33, 0, -37, -19, 37, 12], az: 40, el: 8 },
+];

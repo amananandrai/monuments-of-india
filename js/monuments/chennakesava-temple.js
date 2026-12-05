@@ -35,5 +35,13 @@ export function buildChennakesava() {
   // The spout (pranala) draining the main shrine, out through its back onto the platform.
   f.add(at(pranala(2.2, m, { drop: 0.5 }), 0, B + 0.5, -15.4).rotateY(Math.PI));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.55, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.55, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Entrance gopuram', box: [-10, 0, 28, 10, 20, 48], az: 20, el: 10 },
+  { id: 'hall', name: 'Star-shaped hall', box: [-21, 0, -20, 21, 21, 18], az: 30, el: 14 },
+  { id: 'towers', name: 'Three towers', box: [-21, 6, -20, 21, 21, 10], az: 150, el: 16 },
+  { id: 'court', name: 'Cloistered court', box: [-35, 0, -40, 35, 20, 41], az: -30, el: 40, pad: 0.6 },
+];

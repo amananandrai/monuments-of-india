@@ -170,5 +170,13 @@ export function buildStatueOfEquality() {
   f.add(at(st, 0, 0.2, TIERS[2] - 0.5));
   f.add(at(lotus(), 0, 0.2 + VEDI, 0), at(ramanuja(), 0, 0.2 + VEDI + LOTUS, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.3, 0.06, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.06, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'stair', name: 'Up the stair', pos: [16, 2, 98], target: [-4, 38, 2], fov: 55 },
+  { id: 'face', name: 'Head and shoulders', box: [-11, 50, -1, 2, 66, 7], az: 10, el: 0, pad: 1.3 },
+  { id: 'figure', name: 'Seated figure', box: [-20, 18, -20, 20, 66, 20], az: 25, el: 4 },
+  { id: 'profile', name: 'Profile', box: [-20, 18, -20, 20, 66, 20], az: 90, el: 4 },
+];

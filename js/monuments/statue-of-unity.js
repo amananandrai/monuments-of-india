@@ -86,5 +86,13 @@ export function buildStatue() {
   dam.add(box(600, 3, 60, M.concrete, 0, 0, dz + 100));
   g.add(dam);
   addDetails(f, g);
-  return { group: g, focus: f, fog: 11 };
+  return { views: VIEWS, group: g, focus: f, fog: 11 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'feet', name: 'From the feet', pos: [24, 58, 130], target: [0, 150, 0], fov: 62 },
+  { id: 'face', name: 'Head and shoulders', box: [-24, 195, -14, 24, 238, 14], az: 15, el: 0 },
+  { id: 'profile', name: 'Profile', box: [-33, 58, -21, 33, 238, 19], az: 90, el: 4 },
+  { id: 'base', name: 'Base and gallery', box: [-42, 0, -42, 42, 70, 42], az: 30, el: 10 },
+];

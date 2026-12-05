@@ -91,5 +91,13 @@ export function buildLepakshi() {
   g.add(box(10, 0.8, 12, Sd, 0, 0, 120), at(nandi(S, 1.4), 0, 0.8, 120).rotateY(Math.PI));
   addDetails(f, g);
   // From the north-east, over the gopuram into the courts, the Nagalinga beside the shrine.
-  return { group: g, focus: f, view: [0.8, 0.42, 1], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.8, 0.42, 1], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Entrance gopuram', box: [-8, 2, 40, 8, 22, 54], az: -25, el: 12 },
+  { id: 'shrine', name: 'Shrine', box: [-8, 2, -13, 8, 21, 10], az: 40, el: 12 },
+  { id: 'court', name: 'Walled court', box: [-29, 0, -27, 29, 19, 52], az: -35, el: 36 },
+  { id: 'frieze', name: 'Kalyana mandapa', pos: [26, 5, 34], target: [10, 3, 16], fov: 46 },
+];

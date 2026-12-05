@@ -88,5 +88,13 @@ export function buildKashiVishwanath() {
   f.add(box(34, 12, 8, CHUNAR, 0, 0, 84), onFace(at(archPanel(10, 10, true, M.recess, 0.3), 0, 0.4, 0), 0, 88));
   for (const x of [-15, 15]) f.add(at(guldasta(16, 2, CHUNAR), x, 0, 84));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.5, 0.4, 1.2], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.4, 1.2], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'ghat', name: 'Ganga gateway', box: [-20, 0, 60, 20, 26, 89], az: 25, el: 14 },
+  { id: 'spires', name: 'Golden spires', box: [-7, 16, -43, 7, 43, -16], az: 60, el: 8 },
+  { id: 'shrine', name: 'Shrine and porch', box: [-10, 8, -44, 10, 43, -8], az: 25, el: 8 },
+  { id: 'court', name: 'Corridor court', box: [-38, 0, -60, 38, 43, 0], az: -35, el: 32 },
+];

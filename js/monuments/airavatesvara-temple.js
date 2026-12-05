@@ -64,7 +64,7 @@ export function buildAiravatesvara() {
   f.add(ah);
   addDetails(f, g);
   // From the north-east, the chariot hall in front and the vimana behind it.
-  return { group: g, focus: f, view: [-0.62, 0.3, 1], zoom: 0.85 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.62, 0.3, 1], zoom: 0.85 };
 }
 
 // The enclosure: the inner gopuram on the east, the Nandi pavilion and the altar, and the wall with
@@ -78,3 +78,11 @@ export function enclosure(g) {
   g.add(at(nandiMandapa(5.6, 3.2, S, Sd), 0, 0, ez - 9));
   g.add(box(3.4, 1, 3.4, Sd, 0, 0, ez - 16), box(2.2, 1.2, 2.2, S, 0, 1, ez - 16));
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [-16, 1.8, 34], target: [0, 9, -4], fov: 50 },
+  { id: 'vimana', name: 'Vimana', box: [-8, 0, -26, 8, 25, -10], az: -140, el: 8 },
+  { id: 'porch', name: 'Chariot porch', box: [-9, 0, 4, 11, 9, 21], az: 55, el: 8 },
+  { id: 'side', name: 'Side elevation', box: [-8, 0, -25, 8, 25, 21], az: -90, el: 6 },
+];

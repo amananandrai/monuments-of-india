@@ -88,7 +88,7 @@ export function buildHoysaleswaraTemple() {
   for (const a of [0, Math.PI / 2, -Math.PI / 2]) { const o = onFace(at(chhajja((a ? SU.d : SU.w) + 1.1, 0.8, 0.35, 0.1, Sd), 0, J + WH - 0.3, 0), a, (a ? SU.w : SU.d) / 2 + 0.5); o.position.x += SU.x; o.position.z += SU.z; f.add(o); }
   addDetails(f, g);
   // From the north-east, as visitors come to it: the screened front, the Nandi halls before it.
-  return { group: g, focus: f, view: [0.7, 0.22, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.22, 1], zoom: 0.5 };
 }
 
 // A miniature shrine h high, as stand in pairs beside every flight of steps: a moulded foot, a cell
@@ -128,3 +128,11 @@ function nandiHall({ w, d, big }) {
   o.add(inst(turnedPillarGeo(), pillars, S), at(nandi(Sd, big ? 1.05 : 0.9), 0, P, 0).rotateY(Math.PI));
   return o;
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [20, 1.8, 46], target: [-2, 5, 4], fov: 50 },
+  { id: 'nandi', name: 'Nandi pavilions', box: [-17, 2, 18, 17, 9, 30], az: 30, el: 14 },
+  { id: 'walls', name: 'Sculpture walls', pos: [-36, 4, -26], target: [-14, 5, -10], fov: 46 },
+  { id: 'plan', name: 'Twin shrines from above', box: [-29, 0, -18, 29, 9, 38], az: 0, el: 70 },
+];

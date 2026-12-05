@@ -50,7 +50,7 @@ export function buildMukteswara() {
   // The torana, before the hall's door.
   f.add(at(toranaArch(S, Sd), 0, 0, 11.6));
   addDetails(f, g, { P, dz, BH, TH, jz, JW, JH, towerTop: P + BH + tower.userData.top });
-  return { group: g, focus: f, view: [0.9, 0.26, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.9, 0.26, 1], zoom: 0.62 };
 }
 
 // The torana: two round pillars on square bases, with spreading capitals, carrying a lintel from
@@ -88,3 +88,11 @@ function toranaArch(S, Sd) {
   }
   return mergeByMaterial(t);
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'torana', name: 'Through the torana', pos: [3, 1.6, 22], target: [0, 5, 0], fov: 46 },
+  { id: 'arch', name: 'Torana arch', box: [-4, 0, 8, 4, 8, 13], az: 20, el: 4, pad: 1.4 },
+  { id: 'side', name: 'Side elevation', box: [-7, 0, -9, 7, 12, 12], az: 90, el: 6 },
+  { id: 'spire', name: 'Spire', box: [-5, 3, -9, 5, 12, 0], az: 140, el: 8 },
+];

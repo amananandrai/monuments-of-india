@@ -86,5 +86,13 @@ export function buildVivekanandaRock() {
   // The Thiruvalluvar statue on the neighbouring rock
   f.add(at(thiruvalluvar(), -75, 4.6, 18));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.7, 0.3, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.3, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'sea', name: 'From the sea', pos: [40, 3, 130], target: [-30, 20, 0], fov: 46 },
+  { id: 'mandapam', name: 'Mandapam', box: [-18, 9, -22, 18, 34, 22], az: 40, el: 8 },
+  { id: 'statue', name: 'Thiruvalluvar statue', box: [-82, 0, 12, -68, 46, 25], az: 20, el: 4 },
+  { id: 'face', name: 'Thiruvalluvar, close', box: [-80, 34, 14, -70, 46, 23], az: 20, el: 0, pad: 1.3 },
+];

@@ -56,5 +56,13 @@ export function buildRamappa() {
   // Nandi pavilion facing the shrine
   f.add(part('nandi', box(8, 1.2, 8, DOLERITE, 0, 0, 30), at(nandi(mat('#2f2d2b', 0.55), 0.95), 0, 1.2, 30).rotateY(Math.PI)));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.95, 0.45, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.45, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [14, 3, 36], target: [0, 9, 0], fov: 52 },
+  { id: 'hall', name: 'Pillared hall', box: [-13, 2, -6, 13, 11, 19], az: 40, el: 8 },
+  { id: 'tower', name: 'Brick tower', box: [-8, 3, -18, 8, 23, -2], az: 140, el: 10 },
+  { id: 'plinth', name: 'Star plinth', box: [-22, 0, -24, 22, 12, 20], az: 20, el: 55 },
+];

@@ -72,5 +72,13 @@ export function buildMahakaleshwar() {
   g.add(townHouses(hs, { seed: 5 }));
   g.add(ujjain());
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.42, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.42, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [20, 1.8, 46], target: [10, 20, -12], fov: 54 },
+  { id: 'spire', name: 'Spire', box: [2, 14, -28, 18, 55, -12], az: 140, el: 6 },
+  { id: 'side', name: 'Side elevation', box: [0, 0, -29, 20, 55, 20], az: 90, el: 6 },
+  { id: 'court', name: 'Tank and court', box: [-46, 0, -51, 46, 55, 51], az: -40, el: 30 },
+];
