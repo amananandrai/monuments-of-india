@@ -166,5 +166,13 @@ export function buildAllahabadHighCourt() {
 
   addDetails(f, g);
   // The home view: the south front over the lawn, a little to one side.
-  return { group: g, focus: f, view: [0.32, 0.09, 1.2], zoom: 0.6 };
+  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.09, 1.2], zoom: 0.6 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [12, 2.5, 91], target: [0.0, 15, -5.5], fov: 52 },
+  { id: 'centre', name: 'Pediment and dome', box: [-12, 0, -6, 12, 35, 22], az: 20, el: 8 },
+  { id: 'along', name: 'Along the front', box: [-76, 0, -49, 76, 35, 38], az: -62, el: 16, pad: 0.8 },
+  { id: 'wing', name: 'Arcaded wing', box: [-76, 0, -34, -40, 20, 20], az: -45, el: 14 },
+];

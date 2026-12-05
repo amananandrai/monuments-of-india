@@ -114,5 +114,13 @@ export function buildKolkataGpo() {
 
   addDetails(f, g);
   // The home view: the corner and its dome from across the crossing, both wings running away.
-  return { group: g, focus: f, view: [1, 0.1, 0.9], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [1, 0.1, 0.9], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the corner', pos: [70, 3, 70], target: [-10, 26, -10], fov: 54 },
+  { id: 'dome', name: 'Dome and drum', box: [-14, 22, -14, 14, 67, 14], az: 45, el: 8 },
+  { id: 'colonnade', name: 'Colonnade', pos: [-30, 8, 60], target: [-36, 12, 6], fov: 46 },
+  { id: 'site', name: 'Two street fronts', box: [-69, 0, -69, 22, 67, 22], az: 45, el: 34, pad: 0.8 },
+];

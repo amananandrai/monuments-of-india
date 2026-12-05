@@ -160,5 +160,13 @@ export function buildSupremeCourtOfIndia() {
 
   addDetails(f, g);
   // The home view: from the lawn before the steps, raised enough to show the plan of the scales.
-  return { group: g, focus: f, view: [0.3, 0.2, 1.2], zoom: 0.46 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.2, 1.2], zoom: 0.46 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [12, 7, 115], target: [0.0, 13, 19], fov: 52 },
+  { id: 'dome', name: 'Dome', box: [-9, 16, -13, 9, 31, 5], az: 25, el: 12 },
+  { id: 'portico', name: 'Portico', box: [-18, 0, 10, 18, 14, 26], az: 20, el: 8 },
+  { id: 'scales', name: 'Wings like scales', box: [-106, 0, -24, 106, 31, 62], az: 0, el: 50 },
+];

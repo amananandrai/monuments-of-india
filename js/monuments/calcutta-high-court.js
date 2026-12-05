@@ -114,5 +114,13 @@ export function buildCalcuttaHighCourt() {
 
   addDetails(f, g);
   // The home view: the south front and its tower from across Esplanade Row, a little to the east.
-  return { group: g, focus: f, view: [0.42, 0.09, 1], zoom: 0.58 };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.09, 1], zoom: 0.58 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-17, 4.1, 132], target: [0.0, 24, 2.0], fov: 52 },
+  { id: 'tower', name: 'Central tower', box: [-12, 0, 36, 12, 58, 57], az: 20, el: 6 },
+  { id: 'along', name: 'Along the front', pos: [-84, 12, 98], target: [-6.8, 23, 46], fov: 38 },
+  { id: 'court', name: 'Court and cloister', box: [-68, 0, -53, 68, 30, 57], az: -35, el: 38 },
+];

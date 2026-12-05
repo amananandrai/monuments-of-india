@@ -103,5 +103,13 @@ export function buildWritersBuilding() {
 
   addDetails(f, g);
   // The home view: the south front from over Lal Dighi, a little to the west of its axis.
-  return { group: g, focus: f, view: [-0.34, 0.09, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.34, 0.09, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Across Lal Dighi', pos: [15, 2.5, 84], target: [0.0, 12, -26], fov: 52 },
+  { id: 'portico', name: 'Central portico', box: [-15, 0, 6, 15, 29, 17], az: 15, el: 6 },
+  { id: 'along', name: 'Along the front', box: [-76, 0, -68, 76, 29, 16], az: -62, el: 16, pad: 0.8 },
+  { id: 'blocks', name: 'Rear blocks', box: [-76, 0, -68, 76, 29, 16], az: -150, el: 40 },
+];

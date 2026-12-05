@@ -152,5 +152,13 @@ export function buildMahmudGawanMadrasa() {
   addDetails(f, g, { W, D, H });
   // From the south-east, as the ruin is always photographed: the open court where the front fell,
   // the piece of the front that stands, and the minaret beside it.
-  return { group: g, focus: f, view: [-0.6, 0.26, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.6, 0.26, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-20, 3, 62], target: [0, 14, 0], fov: 52 },
+  { id: 'minaret', name: 'Tiled minaret', box: [-34, 1, 20, -20, 33, 36], az: -40, el: 6 },
+  { id: 'court', name: 'Courtyard', box: [-28, 1, -31, 28, 17, 15], az: -30, el: 50 },
+  { id: 'iwan', name: 'Iwans', box: [-28, 1, -31, 28, 17, 15], az: 160, el: 34 },
+];

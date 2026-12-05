@@ -183,5 +183,13 @@ export function buildDholavira() {
   addDetails(f, site, g, { ...CASTLE, top, gap, pf, cx0, cx1, cz0, cz1, bx, R });
   // From the north-east, over the ceremonial ground to the castle and its gates, the east
   // reservoir before it.
-  return { group: g, focus: f, view: [1, 0.45, 0.8], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [1, 0.45, 0.8], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'citadel', name: 'Citadel', box: [-54, 10, -41, 55, 25, 42], az: 40, el: 26 },
+  { id: 'gate', name: 'North gate', box: [40, 10, -2, 75, 25, 18], az: 60, el: 18 },
+  { id: 'reservoir', name: 'Stepped reservoir', box: [-10, 5, 40, 15, 22, 65], az: 30, el: 34 },
+  { id: 'site', name: 'The walled city', box: [-157, 0, -92, 127, 25, 63], az: 60, el: 38, pad: 0.75 },
+];

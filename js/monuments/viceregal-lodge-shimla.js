@@ -190,5 +190,13 @@ export function buildViceregalLodgeShimla() {
   f.add(mergeByMaterial(d), inst(unitBox(), out.glass, M.recess), inst(unitBox(), out.frame, DRESSED));
   addDetails(f, g);
   // From the lawn, a little west of the axis: the cupola, the verandahs and the tower.
-  return { group: g, focus: f, view: [-0.4, 0.13, 1], zoom: 0.55 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.4, 0.13, 1], zoom: 0.55 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [-30, 3, 90], target: [0, 16, 0], fov: 52 },
+  { id: 'tower', name: 'Tower', box: [7, 0, -7, 23, 40, 9], az: -30, el: 8 },
+  { id: 'front', name: 'Garden front', box: [-38, 0, -12, 38, 24, 14], az: -10, el: 6 },
+  { id: 'site', name: 'On Observatory Hill', box: [-52, 0, -45, 52, 40, 51], az: -40, el: 26, pad: 0.8 },
+];

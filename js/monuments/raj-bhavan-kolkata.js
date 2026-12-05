@@ -127,5 +127,13 @@ export function buildRajBhavanKolkata() {
   f.add(mergeByMaterial(s), ...kit.meshes());
   addDetails(f, g);
   // From the north-east, over the lawn: the steps and the portico, the wings to either side.
-  return { group: g, focus: f, view: [0.3, 0.17, 1.1], zoom: 0.64 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.17, 1.1], zoom: 0.64 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the north gate', pos: [12, 2.5, 98], target: [0.0, 13, 0.0], fov: 52 },
+  { id: 'portico', name: 'Staircase and portico', box: [-14, 0, 20, 14, 26, 44], az: 25, el: 10 },
+  { id: 'dome', name: 'Dome', box: [-14, 16, -14, 14, 30, 14], az: 30, el: 18 },
+  { id: 'wings', name: 'Curved wings', box: [-54, 0, -44, 54, 30, 44], az: 30, el: 44 },
+];

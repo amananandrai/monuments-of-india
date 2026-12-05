@@ -156,5 +156,13 @@ export function buildLothal() {
   f.add(inst(unitBox(), tw, MUD));
   addDetails(f, site, g, { R });
   // From the north-east, along the dock to the warehouse and the acropolis behind it.
-  return { group: g, focus: f, view: [0.4, 0.5, 1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.5, 1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'dock', name: 'Dockyard', box: [20, 1, -191, 168, 9, 66], az: 60, el: 34 },
+  { id: 'citadel', name: 'Acropolis', box: [-68, 3, -95, -2, 10, 33], az: -40, el: 30 },
+  { id: 'site', name: 'Town and dock', box: [-137, 1, -191, 168, 9, 66], az: 40, el: 44, pad: 0.75 },
+  { id: 'plan', name: 'Plan', box: [-137, 1, -191, 168, 9, 66], az: 0, el: 84 },
+];

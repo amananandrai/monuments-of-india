@@ -120,5 +120,13 @@ export function buildPatnaHighCourt() {
 
   addDetails(f, g);
   // From the lawn across Bailey Road, a little to the east of the axis.
-  return { group: g, focus: f, view: [0.36, 0.15, 1.1], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.15, 1.1], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [16, 2.7, 85], target: [0.0, 16, -28], fov: 52 },
+  { id: 'portico', name: 'Portico and dome', box: [-14, 0, -16, 14, 38, 16], az: 20, el: 8 },
+  { id: 'along', name: 'Along the front', box: [-71, 0, -71, 71, 38, 14], az: -62, el: 16, pad: 0.8 },
+  { id: 'wings', name: 'Rear wings', box: [-71, 0, -71, 71, 24, 14], az: 150, el: 34 },
+];

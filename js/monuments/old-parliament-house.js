@@ -35,5 +35,13 @@ export function buildOldParliament() {
   addOldParliamentDetails(f, g);
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.8, 0.42, 1.2], zoom: 0.68 };
+  return { views: VIEWS, group: g, focus: f, view: [0.8, 0.42, 1.2], zoom: 0.68 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [40, 3, 150], target: [0, 18, 0], fov: 52 },
+  { id: 'colonnade', name: 'Colonnade', box: [20, 8, 60, 89, 24, 99], az: 35, el: 6 },
+  { id: 'dome', name: 'Central dome', box: [-20, 24, -20, 20, 39, 20], az: 30, el: 24 },
+  { id: 'plan', name: 'Circular plan', box: [-89, 0, -99, 89, 39, 99], az: 0, el: 82 },
+];

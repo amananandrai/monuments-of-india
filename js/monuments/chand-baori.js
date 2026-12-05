@@ -71,5 +71,13 @@ export function buildChandBaori() {
   f.add(part('pool', box(pw + 2 * RUN, 0.3, pz1 - pz0 + 2 * RUN, ALGAE, 0, 0.9, (pz0 + pz1) / 2)));
   addDetails(f, g);
   // From the south-east corner of the rim, down into the well and across to the pavilions.
-  return { group: g, focus: f, view: [0.42, 0.8, 0.7], zoom: 0.38, target: [0, 10, -3], minElevation: 0.4 };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.8, 0.7], zoom: 0.38, target: [0, 10, -3], minElevation: 0.4 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'steps', name: 'Across the steps', box: [-26, 0, -26, 26, 28, 10], az: 0, el: 50 },
+  { id: 'pavilion', name: 'Palace pavilion', box: [-18, 0, -18, 19, 26, -7], az: 20, el: 34 },
+  { id: 'flights', name: 'Flights of steps', box: [-26, 0, -8, 26, 28, 26], az: 160, el: 40 },
+  { id: 'plan', name: 'Plan', box: [-26, 0, -26, 26, 28, 26], az: 0, el: 84 },
+];

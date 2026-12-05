@@ -45,5 +45,13 @@ export function buildRaniKiVav() {
   f.add(box(W, 0.6, 12, SAND_DARK, 0, 0, z1 + 6), shaft, cyl(5.4, 5.4, 0.8, M.water, 0, 0.2, z1 + 6, 32));
   addDetails(f, g);
   // Looking down the trench from the top of the steps, towards the well.
-  return { group: g, focus: f, view: [0.12, 0.53, 0.84], zoom: 0.62, minElevation: 0.32 };
+  return { views: VIEWS, group: g, focus: f, view: [0.12, 0.53, 0.84], zoom: 0.62, minElevation: 0.32 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'down', name: 'Down the steps', box: [-10, 0, -32, 10, 28, 32], az: 0, el: 30, pad: 0.7 },
+  { id: 'pavilions', name: 'Tiered pavilions', box: [-10, 0, -10, 10, 28, 22], az: 25, el: 40 },
+  { id: 'well', name: 'Well shaft', box: [-10, 0, -32, 10, 28, -14], az: 160, el: 58 },
+  { id: 'length', name: 'Length of the vav', box: [-10, 0, -32, 10, 28, 32], az: 70, el: 46, pad: 0.8 },
+];

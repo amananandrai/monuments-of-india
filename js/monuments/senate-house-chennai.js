@@ -163,5 +163,13 @@ export function buildSenateHouseChennai() {
   f.add(mergeByMaterial(b));
   addDetails(f, g);
   // The home view: the long east front and its porch from the Marina side, the south end in view.
-  return { group: g, focus: f, view: [0.52, 0.1, 1], zoom: 0.72, target: [0, 14, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.52, 0.1, 1], zoom: 0.72, target: [0, 14, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the Marina', pos: [10, 3.5, 65], target: [0.0, 16, 0.0], fov: 52 },
+  { id: 'towers', name: 'Corner towers', box: [-31, 10, -18, 31, 37, 18], az: 30, el: 12 },
+  { id: 'porch', name: 'Arcaded porch', box: [-20, 0, -22, 20, 14, -12], az: 170, el: 8 },
+  { id: 'side', name: 'Long side', box: [-31, 1, -18, 31, 37, 18], az: 90, el: 6 },
+];
