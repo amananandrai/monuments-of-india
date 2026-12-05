@@ -126,6 +126,6 @@ export function buildKarnatakaHighCourt() {
 const VIEWS = [
   { id: 'eye', name: 'From Cubbon Park', pos: [14, 8, 88], target: [0.0, 10, 0.0], fov: 52 },
   { id: 'centre', name: 'Central portico', box: [-18, 0, -10, 18, 24, 26], az: 20, el: 8 },
-  { id: 'along', name: 'Along the front', box: [-103, 0, -26, 103, 24, 26], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-128, 4.8, 88], target: [-10, 9.6, 21], fov: 38 },
   { id: 'wing', name: 'Arcaded wing', box: [-76, 0, -12, -20, 18, 14], az: -30, el: 10 },
 ];

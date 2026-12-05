@@ -100,7 +100,7 @@ export function buildMumbaiGpo() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the street', pos: [13, 10, 90], target: [0.0, 17, 4.5], fov: 52 },
+  { id: 'eye', name: 'From the street', pos: [13, 2.8, 90], target: [0.0, 17, 4.5], fov: 52 },
   { id: 'dome', name: 'Central dome', box: [-14, 18, -4, 14, 40, 24], az: 20, el: 8 },
   { id: 'along', name: 'Along the front', pos: [-102, 8.0, 82], target: [-8.2, 16, 27], fov: 38 },
   { id: 'corner', name: 'Corner dome', box: [55, 0, 5, 82, 34, 33], az: 45, el: 8 },

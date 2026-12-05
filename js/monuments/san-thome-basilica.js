@@ -169,7 +169,7 @@ export function buildSanThomeBasilica() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the street', box: [-15, 0, -35, 30, 47, 53], az: 20, el: 8, pad: 1.1 },
+  { id: 'eye', name: 'From the street', pos: [20, 3.3, 108], target: [7.5, 20, 9.0], fov: 52 },
   { id: 'spire', name: 'Spire', box: [6, 0, 20, 30, 47, 36], az: 35, el: 6 },
   { id: 'front', name: 'West front', box: [-10, 0, 26, 18, 24, 34], az: 15, el: 6 },
   { id: 'side', name: 'Nave and transept', box: [-15, 0, -35, 30, 47, 53], az: -80, el: 10 },

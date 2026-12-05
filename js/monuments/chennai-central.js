@@ -116,7 +116,7 @@ export function buildChennaiCentral() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the road', pos: [10, 10, 74], target: [0, 21, 0], fov: 52 },
+  { id: 'eye', name: 'From the road', pos: [22, 3.6, 86], target: [0, 20, 0], fov: 48 },
   { id: 'clock', name: 'Clock tower', box: [-8, 18, 2, 8, 48, 14], az: 25, el: 6 },
   { id: 'entrance', name: 'Entrance', part: 'tower', az: 0, el: 5, pad: 1.4 },
   { id: 'along', name: 'Along the front', pos: [-74, 8, 34], target: [-10, 16, 8], fov: 34 },

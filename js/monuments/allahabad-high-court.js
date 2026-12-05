@@ -173,6 +173,6 @@ export function buildAllahabadHighCourt() {
 const VIEWS = [
   { id: 'eye', name: 'From the forecourt', pos: [12, 2.5, 91], target: [0.0, 15, -5.5], fov: 52 },
   { id: 'centre', name: 'Pediment and dome', box: [-12, 0, -6, 12, 35, 22], az: 20, el: 8 },
-  { id: 'along', name: 'Along the front', box: [-76, 0, -49, 76, 35, 38], az: -62, el: 16, pad: 0.8 },
+  { id: 'along', name: 'Along the front', pos: [-94, 7.0, 84], target: [-7.6, 14, 29], fov: 38 },
   { id: 'wing', name: 'Arcaded wing', box: [-76, 0, -34, -40, 20, 20], az: -45, el: 14 },
 ];

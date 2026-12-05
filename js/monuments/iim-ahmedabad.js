@@ -125,7 +125,7 @@ export function buildIimAhmedabad() {
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the Louis Kahn Plaza', pos: [-8.3, 2.5, 109], target: [0.0, 7.6, 23], fov: 52 },
+  { id: 'eye', name: 'From the Louis Kahn Plaza', pos: [8.3, 2.5, 109], target: [0.0, 7.6, 23], fov: 52 },
   { id: 'arches', name: 'Brick arches', box: [-42, 0, -25, 42, 18, 30], az: 20, el: 14 },
   { id: 'plaza', name: 'Plaza', box: [-42, 0, -25, 42, 18, 71], az: 25, el: 36 },
   { id: 'tower', name: 'Circular openings', box: [10, 0, 0, 42, 18, 30], az: 50, el: 10 },

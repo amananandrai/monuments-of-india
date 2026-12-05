@@ -661,10 +661,37 @@ function towardsCamera() {
   const d = camera.position.clone().sub(controls.target).setY(0);
   return d.lengthSq() < 1e-6 ? V(0, 0, 1) : d.normalize();
 }
+// Trees, lamps and traffic standing between the camera and the subject of a hand-placed view
+// (one given by `pos`) step aside while it is shown: the copies of the dressing (InstancedMesh,
+// js/parts/realism.js) close round the camera or within a wedge along the sight line are shrunk to nothing, and put
+// back when another view is chosen.
+const stoodAside = [], sightM = new THREE.Matrix4(), sightP = new THREE.Vector3(), NOTHING = new THREE.Matrix4().makeScale(0, 0, 0);
+function restoreDressing() {
+  for (const [im, i, m] of stoodAside) { im.setMatrixAt(i, m); im.instanceMatrix.needsUpdate = true; }
+  stoodAside.length = 0;
+}
+function clearSight(r, pos, target) {
+  const ax = target.x - pos.x, az = target.z - pos.z, len = Math.hypot(ax, az) || 1, ux = ax / len, uz = az / len;
+  r.group.traverse((o) => {
+    if (!o.isInstancedMesh || !o.userData.dressing || !o.visible) return;
+    o.updateWorldMatrix(true, false);
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, sightM);
+      sightP.setFromMatrixPosition(sightM).applyMatrix4(o.matrixWorld);
+      const dx = sightP.x - pos.x, dz = sightP.z - pos.z, along = dx * ux + dz * uz, off = Math.abs(dx * uz - dz * ux);
+      if (dx * dx + dz * dz < 144 || (along > 0 && along < len * 0.65 && off < 4 + 0.2 * along)) {
+        stoodAside.push([o, i, sightM.clone()]);
+        o.setMatrixAt(i, NOTHING);
+        o.instanceMatrix.needsUpdate = true;
+      }
+    }
+  });
+}
 // Go to a view: one of the monument's (by id) or one made on the spot (a close-up of a component).
 function goView(v, instant = false) {
   const r = built.get(current);
   if (typeof v === 'string') v = views.find((x) => x.id === v);
+  restoreDressing();
   if (!r || !home || !v) return;
   // Framed in the part of the canvas that no panel covers.
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -677,6 +704,7 @@ function goView(v, instant = false) {
   view.max = v.id === 'home' ? 0 : d * 1.2;
   view.floor = to.pos.y < to.target.y ? Math.min(to.pos.y, 1.2) : null;
   controls.maxPolarAngle = view.floor === null ? Math.PI / 2 - home.minEl : Math.PI * 0.85;
+  if (v.pos) clearSight(r, to.pos, to.target);
   applyLens();
   flyTo(to, instant);
   markView(v.id || '');
@@ -1044,6 +1072,7 @@ function setUrl(hash, push) {
   try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch (e) { /* ignore */ }
 }
 function showMonument(i, { push = false, instant = false, part = null } = {}) {
+  restoreDressing();
   mode = 'monument';
   stage.classList.remove('is-map');
   resize();
