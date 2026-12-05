@@ -58,8 +58,17 @@ export function buildKohimaWarCemetery() {
   f.add(part('cross', box(0.55, 7.2, 0.45, STONE_LIGHT, 0, C + 1.7, sz), box(2.6, 0.5, 0.45, STONE_LIGHT, 0, C + 6.1, sz), box(0.16, 3.4, 0.06, BRONZE, 0, C + 4.3, sz + 0.25), box(0.9, 0.16, 0.06, BRONZE, 0, C + 6.95, sz + 0.25)));
   addDetails(f, g, { top, cz, sz, C });
   // From below the 2nd Division memorial, looking up the terraces.
-  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.55 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.55 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'cross', kind: 'cross', name: 'Cross of Sacrifice', note: 'At the top of the hill, above the tennis court.' },
+  { key: 'court', kind: 'court', name: 'Tennis court', note: 'The Deputy Commissioner\'s court, across which the two armies faced each other in April 1944; its lines are marked in white.' },
+  { key: 'grave', kind: 'grave', name: 'Graves', note: 'More than 1,400 Commonwealth soldiers, each under a bronze plate on a stone.' },
+  { key: 'memorial', kind: 'memorial', name: 'Memorials', note: 'The 2nd Division stone at the foot, with its epitaph, and the memorial to the Hindu and Sikh soldiers who were cremated.' },
+  { key: 'pavilion', kind: 'pavilion', name: 'Shelter', note: 'The stone shelter the cross stands on.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

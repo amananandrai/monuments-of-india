@@ -75,8 +75,14 @@ export function buildBaraImambara() {
   m.position.set(-78, 0, 24);
   f.add(m);
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.35, 1.25] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.6, 0.35, 1.25] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'hall', kind: 'hall', name: 'Central hall', note: 'About 50 m long under one vault with no beam or pillar; the Bhulbhulaiya labyrinth runs in its walls above.' },
+  { key: 'mosque', kind: 'mosque', name: 'Asafi Mosque', note: 'On the west of the court, up a wide flight of steps.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

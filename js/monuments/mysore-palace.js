@@ -208,8 +208,15 @@ export function buildMysorePalace() {
   f.add(bulbPoints(bulbs));
   addDetails(f, g);
   // The home view: the front from down the drive, as the best-known photographs take it.
-  return { views: VIEWS, group: g, focus: f, view: [0.28, 0.16, 1.2], zoom: 0.62 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.28, 0.16, 1.2], zoom: 0.62 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'mahal', kind: 'mahal', name: 'Main block', note: 'Three storeys of grey granite; the Durbar Hall opens through the arches of its front.' },
+  { key: 'tower', kind: 'tower', name: 'Towers', note: 'Five storeys each, under domes of pink marble.' },
+  { key: 'arcade', kind: 'arcade', name: 'Arcades', note: 'The arches of the front, through which the Durbar Hall looks out on the parade ground.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

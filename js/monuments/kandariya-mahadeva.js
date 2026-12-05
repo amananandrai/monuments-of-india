@@ -73,8 +73,15 @@ export function buildKandariya() {
     f.add(u);
   }
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [1.1, 0.32, 0.85] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [1.1, 0.32, 0.85] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'shikhara', kind: 'shikhara', name: 'Main spire', note: 'About 31 m high, with 84 smaller spires clustered up it like the peaks round Mount Kailasa.' },
+  { key: 'ardhamandapa', kind: 'ardhamandapa', name: 'Entrance porch', note: 'The first and lowest of the halls, reached by the steps on the east.' },
+  { key: 'jagati', kind: 'jagati', name: 'Platform', note: 'The high terrace the temple shares with the Devi Jagadambi temple.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

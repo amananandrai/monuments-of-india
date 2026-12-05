@@ -107,8 +107,14 @@ export function buildCsmt() {
   }
   addDetails(f, g);
   // The home view matches the best-known photograph: its front and dome from the street.
-  return { views: VIEWS, group: g, focus: f, view: [0.35, 0.18, 1], zoom: 0.5 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.35, 0.18, 1], zoom: 0.5 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'portal', kind: 'portal', name: 'Main entrance', note: 'Under the central dome, between gate piers that carry a lion and a tiger.' },
+  { key: 'clock', kind: 'clock', name: 'Clock', note: 'On the central gable, below the dome.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

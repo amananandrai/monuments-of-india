@@ -73,8 +73,16 @@ export function buildHowrah() {
   // Framed on the monument itself, closer than its grounds would set.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
   // The home view matches the best-known photograph: the span from low over the Hooghly.
-  return { views: VIEWS, group: g, focus: t, view: [0.6, 0.12, 1], zoom: 0.45, batch: true };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: t, view: [0.6, 0.12, 1], zoom: 0.45, batch: true };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'tower', kind: 'tower', name: 'Main towers', note: 'About 85 m high, one on each bank; the whole bridge hangs from them.' },
+  { key: 'truss', kind: 'truss', name: 'Cantilever and anchor arms', note: 'The arms that reach out from each tower: towards the river, and back to the anchorage on land.' },
+  { key: 'span', kind: 'span', name: 'Suspended span', note: '172 m long, hung between the tips of the two cantilever arms.' },
+  { key: 'deck', kind: 'deck', name: 'Roadway', note: 'Hung below the trusses; the main span is 457 m from tower to tower.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

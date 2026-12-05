@@ -32,8 +32,15 @@ export function buildHumayun() {
   f.add(cyl(12.5, 12.5, 5, Mb, 0, P + H, 0, 48), cyl(13, 13, 0.6, Rd, 0, P + H + 4.4, 0, 48));
   f.add(at(persianDome(12, Mb), 0, P + H + 5, 0), at(finial(5), 0, P + H + 5 + 15, 0));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.9, 0.36, 1.25] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.9, 0.36, 1.25] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Double dome', note: 'A marble outer shell over a lower inner one: the first great double dome in India, about 42 m to its finial.' },
+  { key: 'plinth', kind: 'plinth', name: 'Terrace', note: 'The platform the tomb stands on, some 7 m high, its sides a row of arched cells.' },
+  { key: 'chhatri', kind: 'chhatri', name: 'Roof chhatris', note: 'The kiosks round the dome, once roofed in blue glazed tile.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

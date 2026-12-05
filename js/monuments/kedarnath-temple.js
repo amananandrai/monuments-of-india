@@ -129,8 +129,15 @@ export function buildKedarnath() {
   g.add(at(bh, 34, 0, -30).rotateY(-0.9));
   addDetails(f, g);
   // Clear mountain air: the peaks stay sharp behind the temple.
-  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], fog: 14 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], fog: 14 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'garbhagriha', kind: 'garbhagriha', name: 'Sanctum', note: 'It holds a rough rock, worshipped as the lingam.' },
+  { key: 'mandapa', kind: 'mandapa', name: 'Assembly hall', note: 'Of great grey stone slabs, in front of the sanctum.' },
+  { key: 'portico', kind: 'portico', name: 'Entrance porch', note: 'Facing south, with Nandi before it.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

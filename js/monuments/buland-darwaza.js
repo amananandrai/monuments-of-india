@@ -43,7 +43,7 @@ export function buildBulandDarwaza() {
   f.add(jamaMasjid(P));
   addDetails(f, g);
   // The home view matches the best-known photograph: the gate up its great stair, from the town below.
-  return { views: VIEWS, group: g, focus: f, view: [0.15, 0.08, 1], zoom: 0.7 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.15, 0.08, 1], zoom: 0.7 };
 }
 
 // The court is about 120 m square inside its cloisters (z from -18 to -138, x from -60 to 60);
@@ -103,6 +103,13 @@ function jamaMasjid(P) {
   g.add(at(ik, 22, P, -112));
   return g;
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'Buland Darwaza', note: 'The Gate of Victory: about 40 m high, 54 m from the ground at the foot of its steps.' },
+  { key: 'plinth', kind: 'steps', name: 'The steps', note: '42 steps up from the road to the gate.' },
+  { key: 'arcade', kind: 'arcade', name: 'Mosque cloisters', note: 'The arcades round the court of the Jama Masjid, into which the gate opens.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

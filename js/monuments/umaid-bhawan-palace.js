@@ -175,8 +175,16 @@ export function buildUmaidBhawanPalace() {
   f.add(inst(unitBox(), drumWin, M.recess), inst(unitBox(), drumPil, Sd));
   addDetails(f, g);
   // From the east, a little to the south, across the front lawns.
-  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.8 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.8 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'drum', kind: 'dome', name: 'Central dome', note: 'A double dome, about 32 m high outside, over the rotunda.' },
+  { key: 'durbar', kind: 'durbar', name: 'Central block', note: 'It holds the rotunda and the state rooms.' },
+  { key: 'turret', kind: 'turret', name: 'Towers', note: 'Four, round the dome.' },
+  { key: 'portico', kind: 'portico', name: 'Entrance porch', note: 'On the garden front, at the head of the steps.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

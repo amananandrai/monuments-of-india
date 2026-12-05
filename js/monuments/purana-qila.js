@@ -90,8 +90,15 @@ export function buildPuranaQila() {
   addDetails(f, g);
   // From the south-west, outside: the Bara Darwaza between its bastions, the walls running away
   // to either side, the mosque's dome over them.
-  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.2, 1], zoom: 0.2, target: [10, 13, 145] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.55, 0.2, 1], zoom: 0.2, target: [10, 13, 145] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'The three gates', note: 'Bada Darwaza on the west, still the way in; Humayun Darwaza on the south; Talaqi Darwaza on the north.' },
+  { key: 'iwan', kind: 'iwan', name: 'Mosque arches', note: 'The five pointed arches of the Qila-i-Kuhna mosque, Sher Shah\'s of 1541, in red and yellow sandstone and marble.' },
+  { key: 'rampart', kind: 'rampart', name: 'Walls', note: 'About 18 m high and nearly 2 km round.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

@@ -22,8 +22,15 @@ export function buildBibiKaMaqbara() {
   for (const x of [-s + 2.5, s - 2.5]) for (const z of [-s + 2.5, s - 2.5]) f.add(at(chhatri(2.4, 7, PLASTER, Mb), x, P + H, z));
   f.add(part('chamber', cyl(8.4, 8.4, 4.4, Mb, 0, P + H, 0, 40), at(onionDome(8.8, Mb), 0, P + H + 4.4, 0), at(finial(5), 0, P + H + 4.4 + 15.6, 0)));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.32, 1.25] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.6, 0.32, 1.25] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'chamber', kind: 'chamber', name: 'Tomb', note: 'Marble below and fine plaster above, on the model of the Taj Mahal.' },
+  { key: 'dome', kind: 'dome', name: 'Dome', note: 'Of marble, over the tomb chamber.' },
+  { key: 'minaret', kind: 'minaret', name: 'Minarets', note: 'Four, at the corners of the terrace.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

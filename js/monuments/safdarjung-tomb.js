@@ -24,8 +24,13 @@ export function buildSafdarjung() {
   for (const x of [-14, 14]) for (const z of [-14, 14]) f.add(cyl(2.4, 2.4, 18, Rd, x, P, z, 8), cyl(2.8, 2.8, 0.5, Bf, x, P + 14, z, 8), at(chhatri(2.2, 6, Bf, Mb), x, P + 18, z));
   f.add(cyl(9, 9, 4, Mb, 0, P + 14.8, 0, 40), at(bulbousDome(9.4, Mb), 0, P + 18.8, 0), at(finial(5), 0, P + 18.8 + 16.7, 0));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.25] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.25] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'plinth', kind: 'plinth', name: 'Terrace', note: 'The platform the tomb stands on, its sides arcaded.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
