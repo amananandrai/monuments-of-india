@@ -47,8 +47,9 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone.
-- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, with
-  close-ups and eye-level views where a monument has them.
+- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and on
+  22 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
+  Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake.
 - **Anatomy.** The components of a monument tinted, labelled on the model and explained, on 216
   of the 225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
   palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,

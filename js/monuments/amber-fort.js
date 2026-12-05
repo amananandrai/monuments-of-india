@@ -91,7 +91,7 @@ export function buildAmberFort() {
   aroundRect(24, 14, 3).forEach(([x, z]) => cols.push([x + 22, 23, z - 26, 1, 6, 1]));
   f.add(part('durbar', inst(unitBox(), cols, mat('#c98a7a', 0.85)), box(26, 1, 16, M.marble, 22, 29, -26)));
   addDetails(f, g);
-  return { parts: NAMES, group: g, focus: f, view: [0.6, 0.35, 1.25] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.6, 0.35, 1.25] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -100,4 +100,12 @@ const NAMES = [
   { key: 'gateway', kind: 'gateway', name: 'Ganesh Pol', note: 'The painted gate into the private palaces, named for the Ganesha over its arch.' },
   { key: 'courtyard', kind: 'courtyard', name: 'Jaleb Chowk', note: 'The first great court, where the army paraded.' },
   { key: 'durbar', kind: 'durbar', name: 'Diwan-i-Aam', note: 'The open pillared hall of public audience.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'lake', name: 'From Maota Lake', pos: [20, 3, 118], target: [0, 28, -20], fov: 45 },
+  { id: 'ganesh', name: 'Ganesh Pol', part: 'gateway', az: 0, el: 8, pad: 2 },
+  { id: 'chowk', name: 'Jaleb Chowk', part: 'courtyard', az: 20, el: 35 },
+  { id: 'ramparts', name: 'Ramparts', box: [-85, 8, 28, 85, 34, 42], az: 25, el: 10 },
 ];

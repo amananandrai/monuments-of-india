@@ -208,5 +208,13 @@ export function buildMysorePalace() {
   f.add(bulbPoints(bulbs));
   addDetails(f, g);
   // The home view: the front from down the drive, as the best-known photographs take it.
-  return { group: g, focus: f, view: [0.28, 0.16, 1.2], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.28, 0.16, 1.2], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [0, 1.9, 115], target: [0, 20, 0], fov: 50 },
+  { id: 'tower', name: 'Central tower', box: [-12, 17, -12, 12, 45, 14], az: 0, el: 10 },
+  { id: 'bay', name: 'Central bay', box: [-12, 1, 18, 12, 24, 27], az: 0, el: 4 },
+  { id: 'corner', name: 'Corner tower', part: 'tower', el: 6, pad: 1.5 },
+];

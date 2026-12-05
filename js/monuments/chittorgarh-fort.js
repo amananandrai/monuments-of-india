@@ -94,7 +94,7 @@ export function buildChittorgarh() {
   f.add(part('mahal', box(40, 0.6, 30, M.water, PP[0], H, PP[1]), box(10, 6, 8, mat('#efe7d6', 0.85), PP[0], H + 0.6, PP[1]), at(hemi(3, mat('#efe7d6', 0.85), 16), PP[0], H + 6.6, PP[1])));
   addDetails(f, g);
   // The home view matches the best-known photograph: the Vijay Stambh on the plateau.
-  return { parts: NAMES, group: g, focus: f, view: [0.35, 0.14, 1], zoom: 0.1, target: [-40, 108, 0] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.35, 0.14, 1], zoom: 0.1, target: [-40, 108, 0] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -102,4 +102,13 @@ export function buildChittorgarh() {
 const NAMES = [
   { key: 'mahal', kind: 'mahal', name: 'Padmini’s Palace', note: 'The small white palace standing in its pool.' },
   { key: 'gateway', kind: 'gateway', name: 'The seven pols', note: 'Seven gates on the road up the hill, from Padan Pol at the foot to Ram Pol at the top.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'stambh', name: 'Vijay Stambh', box: [-48, 90, -8, -32, 138, 8], az: 20, el: 6 },
+  { id: 'padmini', name: 'Padmini’s Palace', part: 'mahal', az: 30, el: 18, pad: 2 },
+  { id: 'pol', name: 'Ram Pol', box: [-245, 90, 54, -219, 107, 63], az: 10, el: 8, pad: 1.8 },
+  { id: 'temple', name: 'Temple', box: [-85, 90, 21, -71, 126, 50], az: 60, el: 10, pad: 1.5 },
+  { id: 'plateau', name: 'Whole plateau', az: 10, el: 35 },
 ];

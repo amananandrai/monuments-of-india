@@ -154,5 +154,12 @@ export function buildPambanBridge() {
   f.add(at(train(detail.low ? 9 : 12, { livery: 'blue', locoColour: '#b8402f' }), -28, RAIL_Y + 0.1, TRACK_Z));
   addDetails(f, g);
   // The home view: low over the water from the seaward side, the towers and the train on the span.
-  return { group: g, focus: f, view: [0.5, 0.07, 1], zoom: 0.33, target: [0, 20, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.07, 1], zoom: 0.33, target: [0, 20, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'lift', name: 'Lift span', box: [-50, 0, -12, 50, 48, 12], az: 20, el: 6 },
+  { id: 'along', name: 'Along the track', pos: [-230, 15, 0], target: [0, 20, 0], fov: 50 },
+  { id: 'sea', name: 'From the sea', pos: [60, 2, 150], target: [0, 20, 0], fov: 50 },
+];

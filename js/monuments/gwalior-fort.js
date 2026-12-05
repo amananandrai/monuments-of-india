@@ -77,11 +77,18 @@ export function buildGwaliorFort() {
   hp.rotation.y = Math.atan2(Math.cos(ga) / 250, Math.sin(ga) / 66);
   f.add(hp);
   addDetails(p, g);
-  return { parts: NAMES, group: g, focus: p, view: [0.45, 0.2, 1.25] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: p, view: [0.45, 0.2, 1.25] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'mahal', kind: 'mahal', name: 'Man Mandir Palace', note: 'Built by Raja Man Singh Tomar about 1500, its front banded with coloured tiles.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'towers', name: 'Tiled towers', box: [-65, 34, 52, -15, 64, 67], az: 20, el: 4 },
+  { id: 'gate', name: 'Hathi Pol', part: 'gateway', az: 30, el: 6 },
+  { id: 'along', name: 'Along the palace front', az: 70, el: 6 },
 ];

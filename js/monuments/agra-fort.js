@@ -56,7 +56,7 @@ export function buildAgraFort() {
   f.add(placeAll(cuspedArchGeo(2.8, 1.7, 0.4), arches, M.lime));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { parts: NAMES, group: g, focus: f, view: [0.4, 0.42, 1.2], zoom: 0.6 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.4, 0.42, 1.2], zoom: 0.6 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -66,4 +66,13 @@ const NAMES = [
   { key: 'mahal', kind: 'mahal', name: 'Khas Mahal and its pavilions', note: 'The white marble private palace on the river front, between two pavilions with curved roofs.' },
   { key: 'tower', kind: 'tower', name: 'Musamman Burj', note: 'The octagonal marble tower on the river front, looking towards the Taj Mahal.' },
   { key: 'durbar', kind: 'durbar', name: 'Diwan-i-Am', note: 'The hall of public audience, where the emperor heard petitions.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Amar Singh Gate', part: 'gateway', el: 10 },
+  { id: 'river', name: 'Riverfront palaces', box: [-55, 10, -4, 52, 36, 20], az: 180, el: 6 },
+  { id: 'burj', name: 'Musamman Burj', part: 'tower', az: 150, el: 8 },
+  { id: 'diwan', name: 'Diwan-i-Am', part: 'durbar', az: 0, el: 22 },
+  { id: 'whole', name: 'Whole fort', az: 20, el: 40 },
 ];

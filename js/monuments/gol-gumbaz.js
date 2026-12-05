@@ -32,5 +32,12 @@ export function buildGolGumbaz() {
   f.add(part('drum', at(hemi(22, Dl, 64), 0, b + H + 2.6, 0)));
   f.add(at(finial(4), 0, b + H + 2.6 + 21.9, 0));
   addDetails(f, g);
-  return { group: g, focus: f };
+  return { views: VIEWS, group: g, focus: f };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Eye level', pos: [0, 3.7, 110], target: [0, 26, 0] },
+  { id: 'dome', name: 'Dome', box: [-24, 29, -24, 24, 57, 24], az: 0, el: 10 },
+  { id: 'tower', name: 'Corner tower', box: [19, 2, 19, 28, 40, 28], az: 45, el: 6 },
+];

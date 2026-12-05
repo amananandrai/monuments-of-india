@@ -33,5 +33,13 @@ export function buildGateway() {
   g.add(box(70, 0.25, 30, M.path, 0, 0, -12));
   g.add(sheet(600, 300, M.sea, 0, 0.1, 160));
   addDetails(f, g);
-  return { group: g, focus: f, view: [-0.9, 0.32, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.9, 0.32, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the waterfront', pos: [0, 1.7, 70], target: [0, 13, 0] },
+  { id: 'arch', name: 'Central arch', box: [-9, 0, -9, 9, 22, 9], az: 0, el: 3 },
+  { id: 'roof', name: 'Dome and turrets', box: [-12, 19, -10, 12, 30, 10], az: -30, el: 14 },
+  { id: 'side', name: 'Side hall', box: [-19, 0, -9, -9, 20, 9], az: -50, el: 8 },
+];

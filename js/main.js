@@ -850,7 +850,7 @@ function buildChips(kind, groups, field) {
     const n = MONUMENTS.filter((m) => gr.test.test(m[field])).length;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'vchip';
+    b.className = 'chip';
     b.dataset.val = gr.id;
     b.textContent = gr.label;
     b.title = `${n} monument${n === 1 ? '' : 's'}`;

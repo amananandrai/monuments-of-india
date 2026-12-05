@@ -74,7 +74,7 @@ export function buildGolconda() {
   for (const x of [-7, 7]) f.add(at(hemi(2.4, mat('#d9d1c0', 0.85), 16), x, H + 6, 0), at(finial(2), x, H + 8.4, 0));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { parts: NAMES, group: g, focus: f, view: [0.45, 0.35, 1.2], zoom: 0.68 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.45, 0.35, 1.2], zoom: 0.68 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -82,4 +82,11 @@ export function buildGolconda() {
 const NAMES = [
   { key: 'pavilion', kind: 'pavilion', name: 'Bala Hissar pavilion', note: 'The hall on the summit of the citadel.' },
   { key: 'gateway', kind: 'gateway', name: 'Fateh Darwaza', note: 'The Victory Gate, in the outer wall on the plain.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Fateh Darwaza', part: 'gateway', az: 0, el: 8, pad: 2.2 },
+  { id: 'summit', name: 'Bala Hissar', part: 'pavilion', az: 30, el: 14, pad: 2.5 },
+  { id: 'rings', name: 'Rings of walls', az: 0, el: 55 },
 ];
