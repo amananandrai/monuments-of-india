@@ -84,5 +84,13 @@ export function buildBadrinath() {
 
   addDetails(f, g);
   // From the bridge over the Alaknanda: the painted front up its steps, Neelkanth behind.
-  return { group: g, focus: f, view: [0.22, 0.03, 1], zoom: 0.48, target: [0, 13, 4], fog: 14 };
+  return { views: VIEWS, group: g, focus: f, view: [0.22, 0.03, 1], zoom: 0.48, target: [0, 13, 4], fog: 14 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [6, 3, 52], target: [0, 12, 6], fov: 48 },
+  { id: 'front', name: 'Painted front', box: [-9, 2, 4, 9, 17, 16], az: 15, el: 4 },
+  { id: 'side', name: 'Hall and shrine', box: [-10, 2, -17, 11, 17, 14], az: 70, el: 12 },
+  { id: 'river', name: 'Across the Alaknanda', box: [-30, 1, -18, 17, 17, 54], az: -25, el: 10 },
+];

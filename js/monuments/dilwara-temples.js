@@ -51,7 +51,7 @@ export function buildDilwara() {
   // outside as the first.
   f.add(otherTemples());
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.55, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.55, 1.15] };
 }
 
 // A walled temple court: plain outer walls with a gateway on the south (+z), shrine cells round the
@@ -116,3 +116,11 @@ function otherTemples() {
   o.add(at(mv, -44, 0, 26));
   return o;
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Entrance', box: [-8, 0, 28, 8, 12, 38], az: 20, el: 10 },
+  { id: 'vimal', name: 'Vimal Vasahi', box: [-24, 0, -35, 24, 20, 37], az: 30, el: 36 },
+  { id: 'shrine', name: 'Shrine and hall', box: [-9, 1, -22, 9, 20, 18], az: 60, el: 26 },
+  { id: 'all', name: 'The five temples', box: [-59, 1, -33, 107, 33, 37], az: 10, el: 38, pad: 0.8 },
+];

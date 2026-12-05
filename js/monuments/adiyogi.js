@@ -171,5 +171,13 @@ export function buildAdiyogi() {
   f.add(at(adiyogi(), 0, BASE, 0));
   addDetails(f, g, { BASE });
   // From the forecourt, a little to his right, looking up at the face.
-  return { group: g, focus: f, view: [-0.28, 0.04, 1], zoom: 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.28, 0.04, 1], zoom: 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the ground', pos: [6, 1.7, 52], target: [0, 20, 0], fov: 52 },
+  { id: 'face', name: 'Face', box: [-9, 10, 0, 9, 30, 11], az: 10, el: 0 },
+  { id: 'profile', name: 'Profile', box: [-22, 2, -16, 22, 37, 11], az: 80, el: 4 },
+  { id: 'trishul', name: 'Trident', part: 'trishul', az: -20, el: 4 },
+];

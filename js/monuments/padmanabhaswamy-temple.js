@@ -33,11 +33,19 @@ export function buildPadmanabhaswamy() {
   mast.position.y = 1.2;
   f.add(mast);
   addDetails(f, g);
-  return { parts: NAMES, group: g, focus: f, view: [0.6, 0.4, 1.25] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.6, 0.4, 1.25] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'tank', kind: 'tank', name: 'Padma Theertham', note: 'The tank before the east gate.', view: { el: 48, pad: 1.3 } },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'tank', name: 'Across Padma Theertham', pos: [20, 2, 128], target: [0, 16, 64], fov: 50 },
+  { id: 'gopuram', name: 'East gopuram', part: 'gopuram', az: 25, el: 8 },
+  { id: 'roofs', name: 'Kerala roofs', box: [-20, 0, -36, 20, 24, 28], az: -35, el: 30 },
+  { id: 'court', name: 'Cloistered court', box: [-51, 0, -65, 51, 32, 72], az: 150, el: 40 },
 ];

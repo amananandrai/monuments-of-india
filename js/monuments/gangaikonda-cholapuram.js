@@ -89,7 +89,7 @@ export function buildGangaikondaCholapuram() {
   f.add(at(mergeByMaterial(east), 0, 2, mz + ml / 2 + 0.02));
   addDetails(f, g);
   // From the south-east, the hall in front and the curving vimana over it.
-  return { group: g, focus: f, view: [-0.85, 0.22, 1], zoom: 0.65 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.85, 0.22, 1], zoom: 0.65 };
 }
 
 // The court: the wall round it and the stone base of the fallen east gopuram. Part of the setting.
@@ -100,3 +100,11 @@ export function enclosure(g) {
   for (const s of [-1, 1]) g.add(box(1.6, 4.2, ED, Sd, s * ex, 0, ec));
   g.add(at(trabeateGate(22, 7.5, 12, 4.4, 6.2, { m: S, trim: Sd, guardians: true }), 0, 0, ez1));
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [-30, 1.8, 56], target: [0, 20, -10], fov: 52 },
+  { id: 'vimana', name: 'Curved vimana', box: [-16, 0, -31, 16, 55, 1], az: -140, el: 8 },
+  { id: 'side', name: 'Side elevation', box: [-18, 0, -31, 18, 55, 76], az: -90, el: 6 },
+  { id: 'door', name: 'Hall entrance', box: [-14, 0, 60, 14, 12, 82], az: -25, el: 10 },
+];

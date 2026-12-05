@@ -47,7 +47,7 @@ export function buildTirumala() {
   f.add(at(dravidaVimana(11, 3, 3.3, GILT, M.gildDeep, { cap: 'round', capScale: 0.3, kalashM: M.gild, kalashScale: 0.85, taper: 0.4 }), 0, 7.6, 0));
   f.add(dwajasthambha(0, 14, 19));
   addDetails(f, g);
-  return { parts: NAMES, group: g, focus: f, view: [0.7, 0.42, 1.2] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.7, 0.42, 1.2] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -55,4 +55,12 @@ export function buildTirumala() {
 const NAMES = [
   { key: 'garbhagriha', kind: 'garbhagriha', name: 'Ananda Nilayam', note: 'The sanctum, under its gilded vimana.' },
   { key: 'tank', kind: 'tank', name: 'Swami Pushkarini', note: 'The temple tank beside the shrine.', view: { el: 48, pad: 1.3 } },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Outer gopuram', box: [-12, 0, 44, 12, 32, 60], az: 20, el: 8 },
+  { id: 'vimana', name: 'Ananda Nilayam', box: [-7, 0, -7, 7, 26, 7], az: 40, el: 22 },
+  { id: 'axis', name: 'Flagstaff and gates', box: [-14, 0, -8, 14, 32, 60], az: 60, el: 26 },
+  { id: 'tank', name: 'Swami Pushkarini', box: [-80, 0, -19, -44, 6, 11], az: 100, el: 42 },
 ];

@@ -82,5 +82,13 @@ export function buildBhojeshwar() {
   f.add(mergeByMaterial(roof));
   addDetails(f, g, { cz, half, y0 });
   // From the north-west, so the doorway and the north balcony both show, the ramp behind.
-  return { group: g, focus: f, view: [0.85, 0.35, 1], zoom: detail.low ? 0.85 : 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.35, 1], zoom: detail.low ? 0.85 : 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the ramp', pos: [10, 1.8, 46], target: [0, 10, 0], fov: 48 },
+  { id: 'door', name: 'Great doorway', part: 'doorway', az: 15, el: 4, pad: 1.6 },
+  { id: 'balcony', name: 'Side balconies', box: [9, 4, -10, 14, 17, 4], az: 70, el: 6 },
+  { id: 'roof', name: 'Unfinished roof', box: [-13, 4, -17, 13, 17, 12], az: 35, el: 40 },
+];

@@ -134,5 +134,13 @@ export function buildDwarkadhish() {
   addDetails(f, g);
   // The view from across the Gomti: the hall on the left, the tower and its flag on the right, over
   // the steps of the Swarga Dwar.
-  return { group: g, focus: f, view: [1, 0.04, 0.5], zoom: 0.42, target: [0, 32, -2] };
+  return { views: VIEWS, group: g, focus: f, view: [1, 0.04, 0.5], zoom: 0.42, target: [0, 32, -2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'spire', name: 'Spire and flag', box: [-12, 30, -22, 12, 86, 12], az: 60, el: 4 },
+  { id: 'halls', name: 'Five-storey hall', box: [-14, 5, -22, 14, 60, 16], az: 60, el: 6 },
+  { id: 'sea', name: 'From the Gomti', box: [-49, 0, -60, 73, 86, 60], az: 90, el: 6 },
+  { id: 'court', name: 'Court of shrines', box: [-40, 0, -46, 40, 40, 50], az: 130, el: 30 },
+];
