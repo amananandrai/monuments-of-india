@@ -66,5 +66,13 @@ export function buildShoreTemple() {
   small.position.z += 9;
   f.add(big, small);
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.95, 0.35, 1.0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.35, 1.0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'beach', name: 'From the beach', pos: [-12, 6, -44], target: [0, 11, -8], fov: 50 },
+  { id: 'towers', name: 'Two towers', box: [-8, 1, -17, 8, 26, 12], az: 90, el: 6 },
+  { id: 'main', name: 'Seaward shrine', box: [-6, 1, -17, 6, 26, -4], az: 205, el: 8 },
+  { id: 'nandis', name: 'Wall of Nandis', pos: [-32, 5, 36], target: [0, 6, 0], fov: 44 },
+];

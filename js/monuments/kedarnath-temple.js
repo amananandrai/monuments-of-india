@@ -129,5 +129,13 @@ export function buildKedarnath() {
   g.add(at(bh, 34, 0, -30).rotateY(-0.9));
   addDetails(f, g);
   // Clear mountain air: the peaks stay sharp behind the temple.
-  return { group: g, focus: f, view: [0.6, 0.3, 1.25], fog: 14 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], fog: 14 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the path', pos: [5, 1.8, 40], target: [0, 12, 0], fov: 50 },
+  { id: 'porch', name: 'Entrance porch', part: 'portico', az: 20, el: 6, pad: 1.6 },
+  { id: 'spire', name: 'Spire', box: [-7, 10, -16, 7, 32, -2], az: 140, el: 8 },
+  { id: 'side', name: 'Side elevation', box: [-8, 0, -17, 8, 34, 16], az: 90, el: 6 },
+];

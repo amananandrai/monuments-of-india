@@ -43,5 +43,13 @@ export function buildRamanathaswamy() {
   }
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { group: g, focus: f, view: [0.7, 0.42, 1.2], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.42, 1.2], zoom: 0.62 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gopuram', name: 'East gopuram', box: [-16, 0, 85, 16, 41, 104], az: 20, el: 8 },
+  { id: 'eye', name: 'From the street', pos: [12, 1.8, 150], target: [0, 20, 95], fov: 50 },
+  { id: 'court', name: 'Corridors and courts', box: [-76, 0, -103, 76, 39, 104], az: 35, el: 46, pad: 0.6 },
+  { id: 'vimana', name: 'Sanctum towers', box: [-22, 0, -26, 2, 24, 20], az: -40, el: 28 },
+];

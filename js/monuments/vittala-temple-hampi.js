@@ -86,11 +86,19 @@ export function buildVittala() {
   f.add(at(ch, 0, 0, 30));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { parts: NAMES, group: g, focus: f, view: [0.95, 0.45, 1.1], zoom: 0.6 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.95, 0.45, 1.1], zoom: 0.6 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'ratha', kind: 'ratha', name: 'Stone chariot', note: 'A shrine to Garuda built in the form of a chariot.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'chariot', name: 'Stone chariot', part: 'ratha', az: 40, el: 8, pad: 1.8 },
+  { id: 'hall', name: 'Great hall', box: [-19, 0, -20, 19, 12, 12], az: 30, el: 12 },
+  { id: 'axis', name: 'Along the axis', pos: [0, 4, 64], target: [0, 6, -10], fov: 44 },
+  { id: 'gopuram', name: 'East gopuram', part: 'gateway', az: 160, el: 12 },
 ];

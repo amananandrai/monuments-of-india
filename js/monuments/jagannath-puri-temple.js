@@ -85,7 +85,7 @@ export function buildJagannath() {
     }
   });
   addDetails(f, g, { B, TH, gateZ: GZ });
-  return { parts: NAMES, group: g, focus: f, view: [1.05, 0.4, 1.05] };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [1.05, 0.4, 1.05] };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -95,4 +95,12 @@ const NAMES = [
   { key: 'mandapa', kind: 'mandapa', name: 'Jagamohana, Nata Mandapa and Bhoga Mandapa', note: 'Three halls in a line before the tower: for assembly, for dance and for offerings.' },
   { key: 'jagati', kind: 'jagati', name: 'Kurma Bedha', note: 'The inner enclosure, a stone-faced terrace reached by the Baisi Pahacha, a flight of twenty-two steps.' },
   { key: 'gateway', kind: 'gateway', name: 'Singhadwara and the other gates', note: 'A gate on each side: the Lion Gate on the east, and the Tiger, Elephant and Horse Gates.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Lion Gate', pos: [22, 2.4, 134], target: [0, 16, 60], fov: 52 },
+  { id: 'deul', name: 'Main spire', box: [-13, 5, -44, 13, 71, -16], az: 140, el: 6 },
+  { id: 'halls', name: 'The four halls', box: [-14, 5, -44, 14, 64, 43], az: 90, el: 8 },
+  { id: 'crown', name: 'Amalaka and wheel', box: [-10, 50, -40, 10, 71, -20], az: 40, el: 6 },
 ];

@@ -25,5 +25,13 @@ export function buildSomnath() {
     halls: [[26, 10, 8, 'pida', 2], [17, 8, 5, 'pida', 2]], base: { tiers: 3, cut: 1 }, spireBands: 7, stair: { width: 12 },
   }), 0, 0, -24));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.85, 0.32, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.32, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the gate', pos: [10, 1.8, 58], target: [0, 22, -10], fov: 55 },
+  { id: 'spire', name: 'Spire and flag', box: [-9, 13, -33, 9, 61, -14], az: 40, el: 6 },
+  { id: 'side', name: 'Side elevation', box: [-22, 0, -36, 22, 61, 36], az: 90, el: 6 },
+  { id: 'sea', name: 'From the sea', box: [-55, 0, -40, 55, 61, 40], az: 180, el: 8 },
+];

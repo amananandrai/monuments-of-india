@@ -25,5 +25,13 @@ export function buildRamMandir() {
   g.add(parkota(m, sh));
   addDetails(t, g);
   // Framed on the temple; the enclosure lies round it.
-  return { group: g, focus: t, view: [0.95, 0.38, 1.15], batch: true };
+  return { views: VIEWS, group: g, focus: t, view: [0.95, 0.38, 1.15], batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the steps', pos: [16, 3, 68], target: [0, 24, 0], fov: 60 },
+  { id: 'spire', name: 'Main spire', box: [-13, 12, -40, 13, 55, -12], az: 140, el: 6 },
+  { id: 'side', name: 'Side elevation', box: [-14, 0, -42, 14, 55, 44], az: 90, el: 6 },
+  { id: 'halls', name: 'Hall roofs', box: [-14, 20, -16, 14, 38, 42], az: 40, el: 20 },
+];

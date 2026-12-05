@@ -73,7 +73,7 @@ export function buildBrihadeeswara() {
   g.add(at(gopuram(24, 13, 26, 3, 3, STONE), 0, 0, 120), at(gopuram(30, 16, 36, 5, 4, STONE), 0, 0, 168));
   addDetails(g, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { parts: NAMES, group: g, view: [1.0, 0.42, 1.0], zoom: 0.65 };
+  return { views: VIEWS, parts: NAMES, group: g, view: [1.0, 0.42, 1.0], zoom: 0.65 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
@@ -83,4 +83,12 @@ const NAMES = [
   { key: 'sikhara', kind: 'sikhara', name: 'Crowning dome', note: 'The eight-sided dome at the top, on a granite block estimated at 80 tonnes.' },
   { key: 'nandi', kind: 'nandi', name: 'Nandi Mandapa', note: 'The pavilion sheltering the great monolithic Nandi, which faces the shrine.' },
   { key: 'gopuram', kind: 'gopuram', name: 'Keralantakan and Rajarajan gopurams', note: 'Two gateways on the east: the outer of five storeys, the inner of three.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [40, 1.8, 42], target: [0, 30, -4], fov: 56 },
+  { id: 'vimana', name: 'Vimana tiers', box: [-16, 16, -16, 16, 67, 16], az: 35, el: 8 },
+  { id: 'nandi', name: 'Nandi pavilion', part: 'nandi', az: 100, el: 10 },
+  { id: 'gopuram', name: 'Entrance gopurams', box: [-16, 0, 118, 16, 40, 178], az: 30, el: 10 },
 ];

@@ -156,5 +156,13 @@ export function buildDakshineswar() {
   addDetails(f, g);
   // From the east side of the courtyard: the nine spires, the Natmandir to the left, the Shiva
   // temples and the river beyond.
-  return { group: g, focus: f, view: [1, 0.12, 0.62], zoom: 0.36, target: [0, B + 14, 8] };
+  return { views: VIEWS, group: g, focus: f, view: [1, 0.12, 0.62], zoom: 0.36, target: [0, B + 14, 8] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Main temple', box: [-14, 0, -10, 14, 32, 18], az: 60, el: 6 },
+  { id: 'spires', name: 'Nine spires', box: [-10, 10, -6, 10, 32, 14], az: -40, el: 12 },
+  { id: 'river', name: 'From the Hooghly', box: [-61, 0, -61, 37, 32, 61], az: -90, el: 8 },
+  { id: 'shivas', name: 'Row of Shiva temples', pos: [-66, 10, -70], target: [-48, 6, 0], fov: 44 },
+];

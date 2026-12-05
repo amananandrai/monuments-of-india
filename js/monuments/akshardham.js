@@ -57,5 +57,13 @@ export function buildAkshardham() {
   const minis = aroundRect(68, 82, 3.4).filter(([x, z]) => Math.abs(Math.abs(x) - 31) + Math.abs(Math.abs(z) - 38) > 6.5 && !(Math.abs(x) > 30 && Math.abs(z) > 35)).map(([x, z, ry]) => [x, 27.5, z, 2, 2.4, 2, ry]);
   f.add(instances(miniSpireGeo(), minis, P));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.75, 0.38, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.38, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [0, 7, 104], target: [0, 22, 0], fov: 50 },
+  { id: 'domes', name: 'Domes and spires', box: [-36, 22, -42, 36, 47, 42], az: 35, el: 16 },
+  { id: 'plinth', name: 'Elephant plinth', pos: [-62, 6, 76], target: [-10, 8, 54], fov: 40 },
+  { id: 'cloister', name: 'Within the cloister', box: [-111, 0, -125, 111, 47, 125], az: 30, el: 38, pad: 0.6 },
+];
