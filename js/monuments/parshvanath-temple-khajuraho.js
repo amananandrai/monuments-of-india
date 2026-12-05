@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { M, mat, box, cyl, at, aroundRect, shikhara, clothGeometry } from '../helpers.js';
-import { nagaraTemple } from '../parts/temples.js';
+import { nagaraTemple, sukanasa } from '../parts/temples.js';
 import { figureRow, figure } from '../parts/sculpture.js';
 import { addDetails } from '../details/parshvanath-temple-khajuraho.js';
 
@@ -17,6 +17,8 @@ export function buildParshvanath() {
   crown.add(cyl(0.05, 0.07, 5, M.wood, 0, 0, 0, 6));
   jain.forEach((c, k) => { const cl = new THREE.Mesh(clothGeometry(3.6, 2.5, { y0: k * 0.5, y1: (k + 1) * 0.5 }), mat(c, 0.8, 0, { side: THREE.DoubleSide })); cl.position.set(0, 4.9, 0); crown.add(cl); });
   f.add(at(nagaraTemple({ w: 11, h: 15, m: S, shade: Sd, plinth: 1, urus: 4, uruScale: 0.55, crown, halls: [[12, 6, 4], [9, 5, 3]], prof: (t) => 1 - 0.66 * Math.pow(t, 1.3), nicheFigure: (h, m) => figure(h * 0.62, m, 'seated'), finialM: S }), 0, 3, -8));
+  // The sukanasa on the spire's front, over the vestibule.
+  f.add(at(sukanasa(4.6, 5.5, S, Sd), 0, 14.5, -0.4));
   // The shrine built on behind the sanctum, as Parshvanath alone of the Khajuraho temples has, with
   // its own small spire.
   f.add(box(7, 7, 6, S, 0, 4, -8 - 6.3 - 3), box(7.6, 0.5, 6.6, Sd, 0, 11, -8 - 6.3 - 3), at(shikhara(6, 6.5, S, (t) => 1 - 0.66 * Math.pow(t, 1.3), 8, S), 0, 11.5, -8 - 6.3 - 3));

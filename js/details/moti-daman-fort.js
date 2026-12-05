@@ -5,6 +5,7 @@ import { pediment, column, oculus } from '../parts/colonial.js';
 import { trees, boats, asiBoard, scatter, townHouses, lampPosts } from '../parts/realism.js';
 import { detail } from '../detail.js';
 import { STONE, STONE_DARK, LIME, H, PTS, GATES, bastionPlan, gatePose, LIGHT } from '../monuments/moti-daman-fort.js';
+import { part } from '../anatomy.js';
 
 const ROAD = mat('#6a645a', 0.95), DOOR = mat('#4a3424', 0.8), DOOR_PALE = photo(mat('#b3a678', 0.85), 'timber');
 const ASHLAR = photo(mat('#8d887c', 0.9), 'blocks'), PLASTER = surface(mat('#9c978a', 0.95), 'carved'), TABLET = surface(mat('#b9b3a4', 0.9), 'carved'), INK = mat('#4f4a42', 0.9), BRONZE = mat('#5a4a32', 0.5, 0.6), FAN = mat('#6b2f25', 0.8);
@@ -132,7 +133,7 @@ export function addDetails(f, g, dims) {
   ring.holes.push(new THREE.Path(out.map(([x, z]) => new THREE.Vector2(x, -z))));
   const moat = new THREE.Mesh(new THREE.ShapeGeometry(ring).rotateX(-Math.PI / 2), M.water);
   moat.position.y = -0.05;
-  g.add(moat);
+  g.add(part('moat', moat));
   // The town's ground inside the walls, raised a little, and its streets.
   g.add(planPrism(out, -0.2, 0.2, mat('#8b8a5f', 0.95)));
   const st = new THREE.Group();

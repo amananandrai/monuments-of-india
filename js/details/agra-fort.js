@@ -3,6 +3,7 @@ import { M, mat, box, cyl, at, onFace, curvedBand, chhatri, onionDome, finial } 
 import { archRing, archSlab, panel, frieze, jali, merlons, chhajja, rosette, windowFrame, mughalChhatri, mergeByMaterial } from '../parts/components.js';
 import { towerDetail, rampart } from '../parts/forts.js';
 import { trees, shrubs, lampPosts, asiBoard, fountains, along } from '../parts/realism.js';
+import { part } from '../anatomy.js';
 
 // Agra Fort, finer detail. From photographs of the fort:
 // - the red sandstone walls have a string course and a row of loopholes under the merlons, and the
@@ -140,7 +141,7 @@ export function addDetails(f, g) {
   architecture(f);
   const R = 125, arc = [];
   for (let k = 0; k <= 60; k++) { const t = (k / 60) * Math.PI; arc.push([Math.cos(t) * R, Math.sin(t) * R, Math.cos(t), Math.sin(t)]); }
-  g.add(curvedBand(arc, 12, 26, 0.02, 0.33, MOAT), curvedBand(arc, 17, 21, 0.04, 0.37, M.river));
+  g.add(part('moat', curvedBand(arc, 12, 26, 0.02, 0.33, MOAT), curvedBand(arc, 17, 21, 0.04, 0.37, M.river)));
   // The causeway across the moat to the gate, and the road beyond
   const ta = Math.PI * 0.72, c = Math.cos(ta), s = Math.sin(ta), ry = Math.PI / 2 - ta;
   g.add(at(box(9, 0.6, 30, M.path), c * 148, 0, s * 148).rotateY(ry));

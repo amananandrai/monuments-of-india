@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { box, at, onFace, shikhara, nagaraProfile } from '../helpers.js';
-import { dravidaVimana, dravidaDress, nandiMandapa, trabeateGate, wallWithGaps, carvedPillar } from '../parts/temples.js';
+import { dravidaVimana, dravidaDress, nandiMandapa, trabeateGate, wallWithGaps, carvedPillar, sukanasa } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { haraRow, shala } from '../parts/sculpture.js';
 import { addDetails, STONE as S, SHADE as Sd, TEMPLES } from '../details/pattadakal-temples.js';
@@ -14,7 +14,7 @@ function dravida(w, h, tiers, W, D) {
   g.add(box(w, h, w, S), at(dravidaDress(w, w, h, S, { eaveM: Sd }), 0, 0, 0));
   g.add(at(dravidaVimana(w - 1, tiers, w * 0.24, S, Sd, { taper: 0.45, capScale: 0.33, kalashScale: 0.5, kalashM: S }), 0, h + 0.3, 0));
   // The vestibule, with the gable of its tower (sukanasa) against the vimana's front.
-  g.add(box(w * 0.5, h - 0.4, 4.2, S, 0, 0, w / 2 + 1.9), at(shala(w * 0.5, w * 0.3, S), 0, h + 0.3, w / 2 + 0.6).rotateY(Math.PI / 2));
+  g.add(box(w * 0.5, h - 0.4, 4.2, S, 0, 0, w / 2 + 1.9), at(sukanasa(w * 0.55, w * 0.55, S, Sd), 0, h + 0.3, w / 2 - 0.3));
   if (!W) { g.add(at(templeDoorway(1.3, 2.6, { m: S, guardianH: 1.3 }), 0, 0.9, w / 2 + 4)); return g; }
   g.add(box(W, h - 0.6, D, S, 0, 0, hz), at(dravidaDress(W, D, h - 0.6, S, { eaveM: Sd }), 0, 0, hz));
   // Porches on the front and the two sides: four pillars, a slab and an eave, steps up.
