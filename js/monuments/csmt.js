@@ -107,5 +107,13 @@ export function buildCsmt() {
   }
   addDetails(f, g);
   // The home view matches the best-known photograph: its front and dome from the street.
-  return { group: g, focus: f, view: [0.35, 0.18, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.35, 0.18, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-22, 1.8, 84], target: [0, 22, 8], fov: 52 },
+  { id: 'dome', name: 'Central dome', box: [-12, 26, -4, 12, 53, 20], az: 20, el: 8 },
+  { id: 'portal', name: 'Entrance portal', part: 'portal', az: 0, el: 6, pad: 1.6 },
+  { id: 'wing', name: 'Along a wing', box: [-61, 0, 10, -14, 34, 38], az: -40, el: 10 },
+];

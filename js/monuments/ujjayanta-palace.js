@@ -110,5 +110,13 @@ export function buildUjjayanta() {
   f.add(bulbPoints(bulbs));
   addDetails(f, g);
   // The home view: the south front from down the approach between the two lakes.
-  return { group: g, focus: f, view: [0.03, 0.075, 1], zoom: 0.78 };
+  return { views: VIEWS, group: g, focus: f, view: [0.03, 0.075, 1], zoom: 0.78 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Across the pool', pos: [0, 1.8, 96], target: [0, 12, 0], fov: 48 },
+  { id: 'dome', name: 'Central dome', box: [-10, 11, -3, 10, 29, 13], az: 20, el: 8 },
+  { id: 'front', name: 'Entrance front', box: [-22, 0, -2, 22, 29, 14], az: 0, el: 5 },
+  { id: 'wing', name: 'Along the front', pos: [-74, 5, 34], target: [-5, 10, 5], fov: 36 },
+];

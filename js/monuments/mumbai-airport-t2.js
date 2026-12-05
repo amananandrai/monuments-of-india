@@ -101,5 +101,13 @@ export function buildMumbaiT2() {
   f.add(at(controlTower(), -520, 0, 300));
   addDetails(f, g);
   // The home view: the departures front from the forecourt, the columns opening into the roof.
-  return { group: g, focus: f, view: [0.5, 0.03, 1], zoom: 0.145, target: [0, 25, 70], batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.03, 1], zoom: 0.145, target: [0, 25, 70], batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'kerb', name: 'Departures kerb', pos: [120, 14, 300], target: [0, 28, 60], fov: 50 },
+  { id: 'roof', name: 'Head house roof', box: [-200, 0, -40, 200, 60, 180], az: 25, el: 34 },
+  { id: 'piers', name: 'Piers from airside', box: [-400, 0, -349, 400, 60, 60], az: 200, el: 30, pad: 0.8 },
+  { id: 'plan', name: 'Plan', box: [-543, 0, -349, 454, 60, 312], az: 0, el: 80 },
+];

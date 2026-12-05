@@ -322,5 +322,13 @@ export function buildLaxmiVilas() {
 
   addDetails(f, g);
   // The home view matches the best-known photograph: the front straight on from the lawn.
-  return { group: g, focus: f, view: [-0.08, 0.06, 1], zoom: 0.4, target: [-4, 20, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.08, 0.06, 1], zoom: 0.4, target: [-4, 20, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [30, 1.8, 110], target: [-4, 20, 0], fov: 50 },
+  { id: 'tower', name: 'Great tower', pos: [-10, 22, 52], target: [-27, 34, 1], fov: 46 },
+  { id: 'porch', name: 'Entrance porch', part: 'portico', az: 25, el: 6, pad: 1.8 },
+  { id: 'along', name: 'Along the front', pos: [-104, 9, 46], target: [-10, 18, 6], fov: 38 },
+];

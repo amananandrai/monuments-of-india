@@ -75,5 +75,13 @@ export function buildLehPalace() {
   addDetails(f, g);
   // From the old town below, to the south-west: the south front rising nine storeys from its
   // rock, the Tsemo on the peak behind.
-  return { group: g, focus: f, view: [-0.42, 0.09, 1], zoom: 0.95, target: [8, 43, 0], fog: 16 };
+  return { views: VIEWS, group: g, focus: f, view: [-0.42, 0.09, 1], zoom: 0.95, target: [8, 43, 0], fog: 16 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'town', name: 'From the old town', pos: [-60, 6, 150], target: [0, 48, 0], fov: 45 },
+  { id: 'front', name: 'South front', pos: [14, 52, 96], target: [0, 50, 0], fov: 40 },
+  { id: 'rabsel', name: 'Balconies', part: 'rabsel', az: 20, el: 4, pad: 3 },
+  { id: 'ridge', name: 'Ridge and Tsemo', box: [-45, 30, -140, 185, 136, 20], az: -35, el: 10 },
+];

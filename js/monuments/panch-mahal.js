@@ -26,5 +26,13 @@ export function buildPanchMahal() {
   }
   f.add(at(chhatri(2.6, 7, Rd), top[2], y, top[3]));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.95, 0.4, 1.1] };
+  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.4, 1.1] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the court', pos: [-20, 1.7, 54], target: [0, 15, 0], fov: 52 },
+  { id: 'tiers', name: 'Five tiers', box: [-22, 1, -13, 22, 35, 13], az: 0, el: 6 },
+  { id: 'kiosk', name: 'Top kiosk', pos: [26, 30, 24], target: [10, 27, 0], fov: 40 },
+  { id: 'columns', name: 'Ground-floor columns', pos: [-30, 3, 20], target: [4, 4, 0], fov: 46 },
+];

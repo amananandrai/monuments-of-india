@@ -124,5 +124,13 @@ export function buildFalaknumaPalace() {
   f.add(mergeByMaterial(d));
   addDetails(f, g);
   // From the lawn below the terrace, a little to the east: the whole north front.
-  return { group: g, focus: f, view: [0.2, 0.13, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.2, 0.13, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [16, 9, 70], target: [0, 17, -10], fov: 52 },
+  { id: 'front', name: 'Portico and pediment', box: [-24, 8, -8, 24, 31, 2], az: 15, el: 4 },
+  { id: 'terrace', name: 'Terrace and stair', pos: [62, 22, 74], target: [0, 12, 0], fov: 46 },
+  { id: 'tail', name: 'Scorpion tail', pos: [58, 50, -150], target: [0, 10, -50], fov: 46 },
+];

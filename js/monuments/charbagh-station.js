@@ -115,5 +115,13 @@ export function buildCharbagh() {
   }
   addDetails(f, g);
   // The home view: the front across the garden, a little to one side.
-  return { group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.7 };
+  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.7 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [20, 1.8, 96], target: [0, 14, 10], fov: 50 },
+  { id: 'domes', name: 'Domes and chhatris', box: [-30, 14, -2, 30, 34, 20], az: 20, el: 12 },
+  { id: 'porch', name: 'Entrance porch', box: [-14, 0, 14, 14, 16, 30], az: 30, el: 8 },
+  { id: 'arcade', name: 'Along the arcade', pos: [-70, 5, 40], target: [-10, 9, 9], fov: 38 },
+];

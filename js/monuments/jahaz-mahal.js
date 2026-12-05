@@ -59,5 +59,13 @@ export function buildJahazMahal() {
   }
   addDetails(f, g, { L, D, H1, P, Y });
   // From the south-east across Kapur Talao, the palace long on the water.
-  return { group: g, focus: f, view: [0.75, 0.24, 1.3], zoom: 0.72 };
+  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.24, 1.3], zoom: 0.72 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'water', name: 'Across the tank', pos: [40, 1.5, 96], target: [0, 9, 0], fov: 46 },
+  { id: 'porch', name: 'Entrance arch', part: 'portico', az: 25, el: 6, pad: 1.6 },
+  { id: 'roof', name: 'Roof pavilions', pos: [-34, 26, 46], target: [0, 12, 0], fov: 46 },
+  { id: 'along', name: 'Along the terrace', pos: [-78, 13, 10], target: [0, 12, 0], fov: 36 },
+];
