@@ -162,5 +162,13 @@ export function buildHawaMahal() {
   addDetails(f, g);
   // A flat facade: framed closer than its bounding sphere would allow.
   // The home view matches the best-known photograph: its street front, straight on from across the road.
-  return { group: g, focus: f, view: [0.12, 0.06, 1], zoom: 0.36, target: [0, 9, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.12, 0.06, 1], zoom: 0.36, target: [0, 9, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [6, 1.7, 30], target: [0, 9.5, 0], fov: 55 },
+  { id: 'crown', name: 'Crown of the facade', box: [-14, 9, -3, 14, 17, 1], az: 0, el: 4 },
+  { id: 'bays', name: 'Jharokha bays', box: [-10, 2, -2, 2, 10, 1], az: 30, el: 2 },
+  { id: 'court', name: 'Courtyard behind', box: [-24, 0, -40, 24, 16, 0], az: 200, el: 32, pad: 0.85 },
+];

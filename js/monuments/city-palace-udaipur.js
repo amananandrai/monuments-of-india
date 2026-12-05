@@ -54,5 +54,13 @@ export function buildCityPalaceUdaipur() {
   // The whole palace stands on the ridge.
   f.position.y = RIDGE;
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.25, 0.2, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.25, 0.2, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'lake', name: 'From Lake Pichola', pos: [70, 3, 250], target: [0, 44, 0], fov: 40 },
+  { id: 'mahals', name: 'Palace fronts', pos: [40, 40, 110], target: [0, 50, 0], fov: 46 },
+  { id: 'tower', name: 'Corner tower', pos: [-50, 44, 50], target: [-72, 50, 8], fov: 46 },
+  { id: 'along', name: 'Along the front', pos: [-150, 40, 46], target: [-20, 48, 4], fov: 36 },
+];

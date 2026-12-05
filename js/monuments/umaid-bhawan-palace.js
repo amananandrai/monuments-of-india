@@ -175,5 +175,13 @@ export function buildUmaidBhawanPalace() {
   f.add(inst(unitBox(), drumWin, M.recess), inst(unitBox(), drumPil, Sd));
   addDetails(f, g);
   // From the east, a little to the south, across the front lawns.
-  return { group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.8 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.8 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [0, 1.8, 150], target: [0, 24, 0], fov: 50 },
+  { id: 'dome', name: 'Dome and towers', box: [-26, 16, -26, 26, 56, 26], az: 20, el: 8 },
+  { id: 'porch', name: 'Entrance porch', pos: [-10, 6, 70], target: [0, 10, 26], fov: 42 },
+  { id: 'wing', name: 'Wing and corner pavilion', box: [-99, 0, -14, -23, 36, 15], az: -30, el: 10 },
+];

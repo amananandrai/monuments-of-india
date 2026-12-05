@@ -125,5 +125,13 @@ export function buildHowrahStation() {
   f.add(mergeByMaterial(b));
   addDetails(f, g, s);
   // The home view: the brick front and its towers from across the forecourt, on the river side.
-  return { group: g, focus: f, view: [0.42, 0.11, 1], zoom: 0.6, target: [0, BANK + 11, 0] };
+  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.11, 1], zoom: 0.6, target: [0, BANK + 11, 0] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [24, 7, 72], target: [0, 20, 0], fov: 55 },
+  { id: 'towers', name: 'Central towers', box: [-22, 8, 4, 22, 44, 22], az: 15, el: 8 },
+  { id: 'along', name: 'Along the front', pos: [-128, 12, 44], target: [-20, 18, 8], fov: 34 },
+  { id: 'sheds', name: 'Over the train sheds', box: [-103, 4, -15, 103, 44, 28], az: 160, el: 30 },
+];

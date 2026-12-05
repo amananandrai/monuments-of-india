@@ -69,5 +69,13 @@ export function buildHazarduari() {
   f.add(cyl(0.9, 1.1, 1.4, WHITE, 0, H + 12.5, dz, 12), cyl(0, 0.5, 1.8, WHITE, 0, H + 13.9, dz, 8));
   addDetails(f, g);
   // From the north-east, over the lawn, the great stair in front.
-  return { group: g, focus: f, view: [0.65, 0.26, 1.15], zoom: 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [0.65, 0.26, 1.15], zoom: 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [0, 1.8, 120], target: [0, 15, 20], fov: 50 },
+  { id: 'stair', name: 'Grand staircase', box: [-20, 0, 24, 20, 31, 52], az: 25, el: 10 },
+  { id: 'portico', name: 'Portico and pediment', box: [-20, 6, 24, 20, 31, 39], az: -20, el: 4 },
+  { id: 'along', name: 'Along the front', pos: [-104, 8, 62], target: [-10, 12, 26], fov: 36 },
+];

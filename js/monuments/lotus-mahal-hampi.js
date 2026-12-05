@@ -83,5 +83,13 @@ export function buildLotusMahal() {
   f.add(roofs);
   addDetails(f, g);
   // From the south-east, inside the walls of the enclosure.
-  return { group: g, focus: f, view: [0.85, 0.3, 1], zoom: 1.15 };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.3, 1], zoom: 1.15 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [22, 1.6, 32], target: [0, 9, 0], fov: 48 },
+  { id: 'arches', name: 'Cusped arches', box: [-10, 1, 4, 10, 8, 11], az: 15, el: 2 },
+  { id: 'towers', name: 'Tiered towers', pos: [20, 23, 24], target: [0, 14, 0], fov: 44 },
+  { id: 'corner', name: 'Recessed corner', box: [3, 1, 3, 11, 12, 11], az: 45, el: 8 },
+];

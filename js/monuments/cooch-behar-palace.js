@@ -75,5 +75,13 @@ export function buildCoochBehar() {
   f.add(at(ribbed(lathe([[9, 0], [8.8, 4], [7.6, 9], [5, 13], [2, 15.4], [0, 16]], METAL, 32), 16, 0.04), 0, H + 10, 0));
   f.add(cyl(1.4, 1.8, 3, WHITE, 0, H + 25.6, 0, 12), cyl(0, 0.8, 2.4, METAL, 0, H + 28.6, 0, 8));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.55, 0.28, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.28, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the drive', pos: [0, 1.8, 104], target: [0, 20, 0], fov: 50 },
+  { id: 'dome', name: 'Dome and drum', box: [-13, 18, -13, 13, 47, 13], az: 25, el: 8 },
+  { id: 'porch', name: 'Entrance porch', part: 'portico', az: 30, el: 6 },
+  { id: 'arcade', name: 'Along the arcades', pos: [-96, 6, 46], target: [-15, 10, 14], fov: 34 },
+];

@@ -57,5 +57,13 @@ export function buildBengaluruT2() {
   for (const x of [-95, 95]) f.add(box(13, 5.5, 97, GLASS, x, DECK_Y, -117), box(15, 0.5, 99, BAMBOO_DARK, x, DECK_Y + 5.5, -117), box(15.5, 0.5, 99.5, ROOF, x, DECK_Y + 6, -117), box(13.4, 0.8, 97, BAMBOO_DARK, x, DECK_Y - 0.8, -117));
   addDetails(f, g);
   // The home view: from the gardens before the kerb, the bamboo ceiling and its hanging green.
-  return { group: g, focus: f, view: [0.5, 0.05, 1], zoom: 0.085, target: [15, 13, 80], batch: true };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.05, 1], zoom: 0.085, target: [15, 13, 80], batch: true };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'kerb', name: 'Departures kerb', pos: [130, 9, 190], target: [10, 14, 70], fov: 50 },
+  { id: 'front', name: 'Terminal front', box: [-180, 0, 20, 200, 30, 99], az: 20, el: 16 },
+  { id: 'piers', name: 'Piers from airside', box: [-300, 0, -276, 300, 30, -60], az: 195, el: 28, pad: 0.8 },
+  { id: 'plan', name: 'Plan', box: [-439, 0, -276, 439, 30, 99], az: 0, el: 80 },
+];

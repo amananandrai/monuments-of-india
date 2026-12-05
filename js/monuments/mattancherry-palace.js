@@ -69,11 +69,19 @@ export function buildMattancherry() {
   f.add(mergeByMaterial(porch));
   addDetails(f, g);
   // From the north-east, over the gatehouse, as the palace is seen from the street.
-  return { parts: NAMES, group: g, focus: f, view: [0.8, 0.3, 1], zoom: 0.9 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.8, 0.3, 1], zoom: 0.9 };
 }
 
 // This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
 // first, under the name and with the note given here, then the rest under their general terms.
 const NAMES = [
   { key: 'garbhagriha', kind: 'garbhagriha', name: 'Bhagavathi shrine', note: 'The shrine of Pazhayannur Bhagavathi in the courtyard.' },
+];
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the forecourt', pos: [14, 1.7, 56], target: [0, 6, 10], fov: 48 },
+  { id: 'porch', name: 'Entrance porch', part: 'portico', az: 30, el: 8, pad: 1.8 },
+  { id: 'court', name: 'Courtyard', box: [-27, 0, -22, 27, 15, 22], az: 30, el: 58 },
+  { id: 'gables', name: 'Roofs and gables', box: [-27, 6, -22, 27, 15, 22], az: -40, el: 20 },
 ];

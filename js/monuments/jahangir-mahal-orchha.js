@@ -59,5 +59,13 @@ export function buildJahangirMahal() {
   for (const s of [-1, 1]) f.add(at(chhatri(1.5, 4.4, S.light), s * 6.2, P + H + 3.5, W / 2 + 3));
   addDetails(f, g, { W, C, H, P, top, dr, cd });
   // From the north-east, the gateway and two faces of the palace in view.
-  return { group: g, focus: f, view: [0.85, 0.36, 1.2], zoom: 0.95 };
+  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.36, 1.2], zoom: 0.95 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the approach', pos: [18, 1.8, 104], target: [0, 18, 20], fov: 48 },
+  { id: 'gate', name: 'Gateway', part: 'gateway', az: 20, el: 6 },
+  { id: 'roof', name: 'Domes and chhatris', box: [-37, 20, -37, 37, 40, 37], az: 35, el: 18 },
+  { id: 'court', name: 'Courtyard', box: [-31, 0, -31, 31, 28, 31], az: 30, el: 60 },
+];
