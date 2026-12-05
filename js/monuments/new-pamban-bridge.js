@@ -4,6 +4,7 @@ import { mergeByMaterial } from '../parts/components.js';
 import { track, train } from '../parts/transport.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/new-pamban-bridge.js';
+import { part } from '../anatomy.js';
 
 // The New Pamban Bridge: 2.07 km of railway across the Palk Strait, from Mandapam on the mainland
 // (+x) to Pamban island (-x). The model looks at it from the open sea (+z), so the bridge of 1914
@@ -110,13 +111,13 @@ export function buildPambanBridge() {
   sea.castShadow = false;
   g.add(sea);
   // The lift span between its towers, down on its bearings.
-  f.add(at(liftSpan(), 0, RAIL_Y - 1.2, 0));
-  for (const dir of [-1, 1]) f.add(at(tower(dir), dir * TOWER_X, 0, 0));
+  f.add(part('span', at(liftSpan(), 0, RAIL_Y - 1.2, 0)));
+  for (const dir of [-1, 1]) f.add(part('tower', at(tower(dir), dir * TOWER_X, 0, 0)));
   // The operator's control room beside the Pamban tower, on its own pier: two glazed floors.
   const room = new THREE.Group();
   room.add(box(7, PIER_TOP + 1.2, 7, CONCRETE, 0, 0, 0), box(8, 7.4, 8, CABIN, 0, PIER_TOP + 1.2, 0), box(8.4, 1.5, 6.6, GLAZE, 0, PIER_TOP + 2.6, 0), box(6.6, 1.5, 8.4, GLAZE, 0, PIER_TOP + 2.6, 0));
   room.add(box(8.4, 1.5, 6.6, GLAZE, 0, PIER_TOP + 6.0, 0), box(6.6, 1.5, 8.4, GLAZE, 0, PIER_TOP + 6.0, 0), box(9, 0.3, 9, STEEL_DARK, 0, PIER_TOP + 8.6, 0));
-  f.add(at(mergeByMaterial(room), -TOWER_X - 2, 0, -15.5));
+  f.add(part('cabin', at(mergeByMaterial(room), -TOWER_X - 2, 0, -15.5)));
   // The plate-girder spans: every pier a rounded wall on a pile cap with a cap beam, wide enough
   // for two lines, the one line that is laid kept on the centre line here. Two girders a span, with flanges, stiffeners and cross frames, an
   // inspection walkway and handrail each side. The 200 m either side of the towers belong to the

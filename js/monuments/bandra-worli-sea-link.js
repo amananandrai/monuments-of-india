@@ -3,6 +3,7 @@ import { M, mat, box, at, rng, V, strut, inst, unitBox, unitCyl, sheet, surface,
 import { detail } from '../detail.js';
 import { addDetails } from '../details/bandra-worli-sea-link.js';
 import { heightField, rough, smooth } from '../parts/terrain.js';
+import { part } from '../anatomy.js';
 
 const CONCRETE = photo(mat('#c9c6bf', 0.85), 'concrete');
 const CABLE = mat('#e8e6e1', 0.5, 0.3);
@@ -21,7 +22,7 @@ export function buildBandraWorli() {
   g.add(sheet(4000, 2400, M.sea, 0, 0.2, 0));
   const deckY = 20, W = 24, H = 128, span = 250;
   // Deck on piers out to the approach viaducts
-  f.add(box(520, 2.4, W, CONCRETE, 0, deckY - 2.4, 0), box(520, 0.3, W - 2, M.asphalt, 0, deckY, 0));
+  f.add(part('deck', box(520, 2.4, W, CONCRETE, 0, deckY - 2.4, 0), box(520, 0.3, W - 2, M.asphalt, 0, deckY, 0)));
   for (const s of [-1, 1]) g.add(box(540, 2.4, W, CONCRETE, s * 530, deckY - 2.4, 0), box(540, 0.3, W - 2, M.asphalt, s * 530, deckY, 0));
   // Mahim Bay: the city's shore runs behind the bridge (Worli to the south, Bandra to the north)
   // and each end of the bridge comes ashore on a headland, the bay between. The land is one piece
@@ -49,12 +50,11 @@ export function buildBandraWorli() {
   // side, and over the Worli channel a second, smaller inverted-Y pylon with 150 m to either side.
   // Each pylon carries a fan of stays to both sides in the central plane, anchored on the median.
   for (const [cx, h, sp, n] of [[0, H, span, 14], [600, 76, 150, 10]]) {
-    const t = at(pylon(h, deckY, W), cx, 0, 0);
-    f.add(t);
+    f.add(part('pylon', at(pylon(h, deckY, W), cx, 0, 0)));
     const drop = (h - deckY) * 0.33 / n;
     for (const side of [-1, 1]) for (let k = 1; k <= n; k++) {
       const x = cx + side * (k / n) * sp, top = h - 4 - k * drop;
-      for (const z of [-0.8, 0.8]) f.add(strut(V(cx, top, z), V(x, deckY + 0.3, z * 2), 0.35, CABLE));
+      f.add(part('cable', ...[-0.8, 0.8].map((z) => strut(V(cx, top, z), V(x, deckY + 0.3, z * 2), 0.35, CABLE))));
     }
   }
   // The Mumbai skyline across the bay

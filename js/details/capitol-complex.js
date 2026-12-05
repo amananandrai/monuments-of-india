@@ -3,6 +3,7 @@ import { mat, at, M, box, cyl, surface, photo, rng } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { HC, COURT, TOWER } from '../monuments/capitol-complex.js';
 import { trees, along } from '../parts/realism.js';
+import { part } from '../anatomy.js';
 
 // The Capitol Complex, finer detail. From photographs of Le Corbusier's buildings: the great pivoting
 // door of the Palace of Assembly, enamelled in Le Corbusier's own design in squares of bright colour;
@@ -96,7 +97,7 @@ function architecture(f, g) {
     tos.add(side);
   }
   tos.add(box(15.6, 0.5, 15.6, CONCRETE, 0, 14.6, 0), box(9, 0.4, 9, CONCRETE_DARK, 0, 9.2, 0), box(17, 0.3, 17, CONCRETE_DARK, 0, -0.1, 0));
-  g.add(mergeByMaterial(tos));
+  g.add(part('pavilion', mergeByMaterial(tos)));
   // The Geometric Hill beside it: a grassed mound with a concrete face.
   g.add(cyl(16, 30, 6, M.grass, -30, 0.28, 215, 40), box(20, 5.6, 0.6, CONCRETE, -30, 0.28, 198).rotateX(-0.5));
 
