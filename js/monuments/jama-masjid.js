@@ -84,8 +84,15 @@ export function buildJamaMasjid() {
   for (const x of [-51, 51]) f.add(at(chhatri(3, 8, Rd, Mb), x, P + 7.5, 51));
   addDetails(f, g);
   // The home view matches the best-known photograph: from above the east gate's steps, over the court to the domes.
-  return { views: VIEWS, group: g, focus: f, view: [0.2, 0.28, 1], zoom: 0.75, target: [0, 14, -10] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.2, 0.28, 1], zoom: 0.75, target: [0, 14, -10] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'prayerhall', kind: 'prayerhall', name: 'Prayer hall', note: 'On the west side, facing Mecca: eleven arches under three marble domes striped with black.' },
+  { key: 'minaret', kind: 'minaret', name: 'Minarets', note: 'Of red sandstone striped with white marble, about 40 m high, one at each end of the prayer hall.' },
+  { key: 'enclosure', kind: 'gateway', name: 'The three gates', note: 'East, north and south, each at the head of a broad flight of steps; the east gate was the emperor\'s.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

@@ -65,8 +65,14 @@ export function buildItmadUdDaulah() {
   f.add(at(canopyRoof(5.3, 2.2, 3.4, Mb), 0, B + 13.45, 0));
   for (const x of [-2.2, 2.2]) f.add(at(finial(1.8), x, B + 13.45 + 3.4, 0));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.42, 1.2] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.85, 0.42, 1.2] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'chamber', kind: 'chamber', name: 'Tomb', note: 'A square of white marble inlaid all over with coloured stones: the first Mughal building so covered.' },
+  { key: 'pavilion', kind: 'pavilion', name: 'Roof pavilion', note: 'In place of a dome, a square pavilion under a curved roof, over the cenotaphs.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

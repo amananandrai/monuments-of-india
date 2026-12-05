@@ -93,8 +93,15 @@ export function buildKumbhalgarh() {
   addDetails(f, g, { gy });
   // From the south-east, the wall climbing the hills either side of the Ram Pol and the Badal
   // Mahal on the peak behind.
-  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.4, target: [0, 72, 60] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.4, target: [0, 72, 60] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'rampart', kind: 'rampart', name: 'The great wall', note: 'Some 36 km round the hilltop, wide enough on top for horsemen to ride abreast.' },
+  { key: 'gateway', kind: 'gateway', name: 'Ram Pol', note: 'The main gate into the fort, at the end of the climb.' },
+  { key: 'citadel', kind: 'citadel', name: 'Badal Mahal', note: 'The Palace of Clouds, at the summit.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

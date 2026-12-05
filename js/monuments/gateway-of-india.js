@@ -33,8 +33,14 @@ export function buildGateway() {
   g.add(box(70, 0.25, 30, M.path, 0, 0, -12));
   g.add(sheet(600, 300, M.sea, 0, 0.1, 160));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [-0.9, 0.32, 1.25] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [-0.9, 0.32, 1.25] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Domes', note: 'The central dome, about 15 m across, with four turrets round it.' },
+  { key: 'hall', kind: 'hall', name: 'Halls', note: 'One either side of the arch, each made to hold some 600 people.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

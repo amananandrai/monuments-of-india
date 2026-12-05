@@ -32,8 +32,15 @@ export function buildAkbarsTomb() {
   for (const x of [-18, 18]) for (const z of [-6.5, 6.5]) gw.add(at(minaret(20, 1.3, Mb, { balconies: 2 }), x, 23, z));
   g.add(at(gw, 0, 0, 140));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.2] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.2] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'South gateway', note: 'Red sandstone inlaid with white marble in large patterns, with a marble minaret at each corner.' },
+  { key: 'minaret', kind: 'minaret', name: 'Gateway minarets', note: 'Four, of white marble, three storeys each.' },
+  { key: 'terrace', kind: 'terrace', name: 'Marble top storey', note: 'Open to the sky: a court of marble screens round the cenotaph.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

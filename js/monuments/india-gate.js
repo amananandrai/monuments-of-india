@@ -58,8 +58,14 @@ export function buildIndiaGate() {
   for (const x of [-34, 34]) g.add(mown(box(48, 0.15, 260, M.grass, x, 0, 60)));
   addDetails(f, g);
   // Framed a little wider than the default, so the attic and the bowl on top stay in view.
-  return { views: VIEWS, group: g, focus: f, zoom: 1.18 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, zoom: 1.18 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'inscription', kind: 'inscription', name: 'Inscriptions', note: 'INDIA, between the dates MCMXIV and MCMXIX, above the dedication.' },
+  { key: 'dome', kind: 'chhatri', name: 'Canopy', note: 'East of the arch: built in 1936 for a statue of George V; since 2022 it holds Subhas Chandra Bose.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

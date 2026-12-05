@@ -30,8 +30,15 @@ export function buildRashtrapatiBhavan() {
   const col = group(box(7, 6, 7, Rd), cyl(1.3, 1.7, 30, Cr, 0, 6, 0, 16), at(mesh(new THREE.SphereGeometry(1.6, 16, 12), M.bronze), 0, 37.2, 0), at(finial(4), 0, 38.6, 0));
   g.add(at(col, 0, 0, 120));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.26, 1.2] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.5, 0.26, 1.2] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Domes', note: 'Lutyens took the form of the great dome, and its railing, from the Great Stupa at Sanchi.' },
+  { key: 'portico', kind: 'portico', name: 'Forecourt portico', note: 'Twelve columns at the head of the steps from the forecourt.' },
+  { key: 'chhatri', kind: 'chhatri', name: 'Chhatris', note: 'The Indian kiosks Lutyens set along the roofline.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

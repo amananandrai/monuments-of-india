@@ -106,8 +106,21 @@ export function buildCapitolComplex() {
   g.add(at(openHand().rotateY(0.5), -150, 0, 150));
   addDetails(f, g);
   // The home view: the Assembly's portico across its pool, the Secretariat behind.
-  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.11, 1.1], zoom: 0.3, target: [-4, 15, 14] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.5, 0.11, 1.1], zoom: 0.3, target: [-4, 15, 14] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'hall', kind: 'hall', name: 'Palace of Assembly', note: 'The square block that holds the two legislative chambers.' },
+  { key: 'portico', kind: 'portico', name: 'Assembly portico', note: 'Eight thin piers under an upturned roof like a trough.' },
+  { key: 'tower', kind: 'tower', name: 'Assembly chamber tower', note: 'A hyperboloid shell like a cooling tower, over the round chamber, cut off at a slant.' },
+  { key: 'skylight', kind: 'skylight', name: 'Council chamber pyramid', note: 'It lights the smaller chamber below.' },
+  { key: 'brisesoleil', kind: 'brisesoleil', name: 'Secretariat', note: 'A slab 254 m long, its fronts screened from the sun by concrete fins and shelves.' },
+  { key: 'canopy', kind: 'canopy', name: 'High Court roof', note: 'A double roof like a parasol, lifted clear of the courtrooms to shade them.' },
+  { key: 'pylon', kind: 'pylon', name: 'High Court pylons', note: 'Three, the full height of the entrance, painted green, yellow and red.' },
+  { key: 'sculpture', kind: 'sculpture', name: 'Open Hand', note: 'A metal hand 26 m up on a mast that turns with the wind: Le Corbusier\'s emblem for the city.' },
+  { key: 'pavilion', kind: 'pavilion', name: 'Tower of Shadows', note: 'An open pavilion of concrete blades, a study in keeping out the sun.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

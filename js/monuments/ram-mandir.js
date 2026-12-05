@@ -25,8 +25,15 @@ export function buildRamMandir() {
   g.add(parkota(m, sh));
   addDetails(t, g);
   // Framed on the temple; the enclosure lies round it.
-  return { views: VIEWS, group: g, focus: t, view: [0.95, 0.38, 1.15], batch: true };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: t, view: [0.95, 0.38, 1.15], batch: true };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'shikhara', kind: 'shikhara', name: 'Spires', note: 'The main spire rises about 49 m over the sanctum.' },
+  { key: 'pidaroof', kind: 'pidaroof', name: 'Mandapa roofs', note: 'The stepped roofs of the five halls before the sanctum.' },
+  { key: 'steps', kind: 'steps', name: 'Singh Dwar steps', note: '32 steps up to the east entrance.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

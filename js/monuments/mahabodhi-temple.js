@@ -44,8 +44,15 @@ export function buildMahabodhi() {
     f.add(part('stupa', cyl(1.3, 1.5, 1, S, x, 0, z, 16), at(hemi(1.3, S, 16), x, 1, z), cyl(0.1, 0.1, 1.2, S, x, 2.2, z, 6)));
   }
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.35, 1.15] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.95, 0.35, 1.15] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'shikhara', kind: 'shikhara', name: 'Towers', note: 'The central brick tower over the sanctum, about 55 m high, and the four smaller ones at the corners of the terrace.' },
+  { key: 'tank', kind: 'tank', name: 'Lotus pond', note: 'The Muchalinda pond to the south, where the serpent king is said to have sheltered the Buddha from a storm.' },
+  { key: 'stupa', kind: 'stupa', name: 'Votive stupas', note: 'Small stupas left by pilgrims over the centuries, round the temple court.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

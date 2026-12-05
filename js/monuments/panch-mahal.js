@@ -26,8 +26,14 @@ export function buildPanchMahal() {
   }
   f.add(at(chhatri(2.6, 7, Rd), top[2], y, top[3]));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.95, 0.4, 1.1] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.95, 0.4, 1.1] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'pavilion', kind: 'pavilion', name: 'The five storeys', note: 'Open halls on columns, 84 of them on the ground floor, each storey smaller than the one below.' },
+  { key: 'chhatri', kind: 'chhatri', name: 'Top kiosk', note: 'The single domed kiosk that makes the fifth storey.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

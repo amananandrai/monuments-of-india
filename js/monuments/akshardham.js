@@ -57,8 +57,15 @@ export function buildAkshardham() {
   const minis = aroundRect(68, 82, 3.4).filter(([x, z]) => Math.abs(Math.abs(x) - 31) + Math.abs(Math.abs(z) - 38) > 6.5 && !(Math.abs(x) > 30 && Math.abs(z) > 35)).map(([x, z, ry]) => [x, 27.5, z, 2, 2.4, 2, ry]);
   f.add(instances(miniSpireGeo(), minis, P));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.75, 0.38, 1.2] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.75, 0.38, 1.2] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'mandapa', kind: 'mandapa', name: 'Mandir', note: 'The temple itself, of pink sandstone and white marble, built without steel.' },
+  { key: 'jagati', kind: 'jagati', name: 'Gajendra Peeth', note: 'The plinth, carved round with 148 elephants.' },
+  { key: 'cloister', kind: 'cloister', name: 'Colonnade', note: 'The two-storey red sandstone walk that rings the temple on three sides.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

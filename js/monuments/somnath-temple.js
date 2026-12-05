@@ -25,8 +25,15 @@ export function buildSomnath() {
     halls: [[26, 10, 8, 'pida', 2], [17, 8, 5, 'pida', 2]], base: { tiers: 3, cut: 1 }, spireBands: 7, stair: { width: 12 },
   }), 0, 0, -24));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.32, 1.15] };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.85, 0.32, 1.15] };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'shikhara', kind: 'shikhara', name: 'Spire', note: 'Over the sanctum, a flag at its top that is changed several times a day.' },
+  { key: 'pidaroof', kind: 'pidaroof', name: 'Hall roofs', note: 'The stepped roofs of the assembly and dance halls.' },
+  { key: 'gateway', kind: 'gateway', name: 'Digvijay Dwar', note: 'The entrance gate, facing the statue of Sardar Patel.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

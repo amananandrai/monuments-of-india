@@ -32,8 +32,14 @@ export function buildGolGumbaz() {
   f.add(part('drum', at(hemi(22, Dl, 64), 0, b + H + 2.6, 0)));
   f.add(at(finial(4), 0, b + H + 2.6 + 21.9, 0));
   addDetails(f, g);
-  return { views: VIEWS, group: g, focus: f };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Domes', note: 'The great dome, about 44 m across on the outside, stands on eight intersecting arches with no pillar beneath it; a small dome caps each corner tower.' },
+  { key: 'tower', kind: 'tower', name: 'Corner towers', note: 'Octagonal, seven storeys each, with a stair up to the Whispering Gallery round the foot of the dome.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

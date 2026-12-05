@@ -94,8 +94,14 @@ export function buildGoldenTemple() {
   addDetails(f, g);
   // Seen across the pool from the south-east, the Harmandir Sahib in front and the Akal Takht behind.
   // Hundreds of separate parts: merged into a few draw calls once built (js/batch.js).
-  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.34, 1.0], zoom: 0.8, batch: true };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.85, 0.34, 1.0], zoom: 0.8, batch: true };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'gateway', kind: 'gateway', name: 'Darshani Deori', note: 'The gateway at the head of the causeway that crosses the pool to the sanctum.' },
+  { key: 'arcade', kind: 'arcade', name: 'Parikrama', note: 'The marble walk round the four sides of the pool, the Amrit Sarovar.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

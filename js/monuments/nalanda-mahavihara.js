@@ -72,8 +72,13 @@ export function buildNalanda() {
   for (let i = 0; i < 10; i++) f.add(at(votive(1.5 + R() * 3, i % 3 !== 2), 20 + (R() - 0.5) * 70, 0, -30 + R() * 16));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { views: VIEWS, group: g, focus: f, view: [0.85, 0.5, 1.15], zoom: 0.65 };
+  return { parts: PART_NAMES, views: VIEWS, group: g, focus: f, view: [0.85, 0.5, 1.15], zoom: 0.65 };
 }
+
+// The names these components go by here, with a note on each (js/anatomy-ui.js).
+const PART_NAMES = [
+  { key: 'stupa', kind: 'stupa', name: 'Temple 3', note: 'The great stupa, also called the Sariputta stupa: built over seven times, each casing round the last.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
