@@ -57,5 +57,13 @@ export function buildKohimaWarCemetery() {
   f.add(box(0.55, 7.2, 0.45, STONE_LIGHT, 0, C + 1.7, sz), box(2.6, 0.5, 0.45, STONE_LIGHT, 0, C + 6.1, sz), box(0.16, 3.4, 0.06, BRONZE, 0, C + 4.3, sz + 0.25), box(0.9, 0.16, 0.06, BRONZE, 0, C + 6.95, sz + 0.25));
   addDetails(f, g, { top, cz, sz, C });
   // From below the 2nd Division memorial, looking up the terraces.
-  return { group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.55 };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.55 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lower terrace', pos: [12, 2, 44], target: [0, 16, -60], fov: 52 },
+  { id: 'terraces', name: 'Terraced graves', box: [-58, 0, -156, 58, 41, 20], az: 25, el: 28, pad: 0.8 },
+  { id: 'cross', name: 'Cross of Sacrifice', box: [-10, 25, -150, 10, 41, -130], az: 20, el: 8 },
+  { id: 'side', name: 'Up the ridge', box: [-58, 0, -156, 58, 41, 20], az: 70, el: 14, pad: 0.8 },
+];

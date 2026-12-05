@@ -51,5 +51,13 @@ export function buildTalatalGhar() {
   f.add(at(banglaRoof(w3 + 1.6, d3 + 1.6, 2.6, BRICK_DARK, { droop: 0.4 }), 0, ry, -(d3 + 1.6) / 2));
   addDetails(f, g);
   // From the south-east, over the lawn before the ruin.
-  return { group: g, focus: f, view: [0.7, 0.24, 1], zoom: 0.9 };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.24, 1], zoom: 0.9 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [20, 2, 62], target: [0, 9, 0], fov: 52 },
+  { id: 'gate', name: 'Entrance', box: [-8, 0, 18, 8, 10, 25], az: 15, el: 8 },
+  { id: 'roof', name: 'Roof pavilion', box: [-12, 12, -9, 12, 21, 9], az: 35, el: 14 },
+  { id: 'arcade', name: 'Arcaded terrace', box: [-48, 0, 10, 48, 8, 23], az: 50, el: 10 },
+];

@@ -35,5 +35,13 @@ export function buildNationalWarMemorial() {
   f.add(mesh(new THREE.CylinderGeometry(0.4, 1.8, 15.5, 4).rotateY(Math.PI / 4).translate(0, 2.1 + 7.75, 0), GRANITE));
   f.add(cyl(1.4, 1.8, 1.4, mat('#ff8c2e', 0.4, 0, { emissive: '#ff6a00', emissiveIntensity: 2.4 }), 0, 2.1, 0, 16));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.5, 0.55, 1.15] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.55, 1.15] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Inside the circles', pos: [8, 3, 36], target: [0, 7, 0], fov: 52 },
+  { id: 'obelisk', name: 'Obelisk and eternal flame', box: [-10, 0, -10, 10, 18, 10], az: 25, el: 10 },
+  { id: 'rings', name: 'The four circles', box: [-42, 0, -42, 42, 18, 42], az: 0, el: 62 },
+  { id: 'walls', name: 'Walls of names', box: [-30, 0, -30, 30, 6, 30], az: 40, el: 26 },
+];

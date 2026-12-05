@@ -93,5 +93,13 @@ export function buildKumbhalgarh() {
   addDetails(f, g, { gy });
   // From the south-east, the wall climbing the hills either side of the Ram Pol and the Badal
   // Mahal on the peak behind.
-  return { group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.4, target: [0, 72, 60] };
+  return { views: VIEWS, group: g, focus: f, view: [0.45, 0.3, 1], zoom: 0.4, target: [0, 72, 60] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'Ram Pol', box: [-20, 15, 214, 20, 36, 236], az: 25, el: 12 },
+  { id: 'palace', name: 'Badal Mahal', box: [-36, 120, -36, 36, 162, 36], az: 30, el: 10 },
+  { id: 'temple', name: 'Temple below the walls', box: [96, 26, 66, 114, 56, 94], az: 35, el: 10 },
+  { id: 'wall', name: 'The great wall', box: [-248, 15, -252, 276, 125, 232], az: -40, el: 18, pad: 0.6 },
+];

@@ -32,5 +32,13 @@ export function buildAkbarsTomb() {
   for (const x of [-18, 18]) for (const z of [-6.5, 6.5]) gw.add(at(minaret(20, 1.3, Mb, { balconies: 2 }), x, 23, z));
   g.add(at(gw, 0, 0, 140));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.7, 0.34, 1.2] };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.2] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'gate', name: 'South gateway', pos: [24, 2.5, 196], target: [0, 18, 140], fov: 52 },
+  { id: 'gateway', name: 'Gateway and minarets', box: [-21, 0, 131, 21, 45, 152], az: 25, el: 10 },
+  { id: 'eye', name: 'From the garden', pos: [0, 3, 96], target: [0, 14, 0], fov: 50 },
+  { id: 'tiers', name: 'Tiers of chhatris', box: [-53, 8, -53, 53, 34, 53], az: 35, el: 18 },
+];

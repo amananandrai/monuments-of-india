@@ -59,5 +59,13 @@ export function buildJallianwala() {
   f.add(box(16, 4, 1.2, BRICK, 40, 0, 26));
   addDetails(f, g);
   // The home view matches the best-known photograph: the garden and its memorial within the houses.
-  return { group: g, focus: f, view: [0.5, 0.3, 1], zoom: 0.55 };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.3, 1], zoom: 0.55 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the lawn', pos: [20, 2, 60], target: [0, 5, 0], fov: 52 },
+  { id: 'flame', name: 'Flame of Liberty', box: [-12, 0, -12, 12, 11, 12], az: 25, el: 8 },
+  { id: 'well', name: 'Martyrs\' well', box: [-42, 0, 14, -30, 10, 26], az: -35, el: 14 },
+  { id: 'garden', name: 'Whole garden', box: [-101, 0, -69, 101, 11, 69], az: 30, el: 36, pad: 0.8 },
+];

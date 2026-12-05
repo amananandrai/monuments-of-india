@@ -24,5 +24,13 @@ export function buildSafdarjung() {
   for (const x of [-14, 14]) for (const z of [-14, 14]) f.add(cyl(2.4, 2.4, 18, Rd, x, P, z, 8), cyl(2.8, 2.8, 0.5, Bf, x, P + 14, z, 8), at(chhatri(2.2, 6, Bf, Mb), x, P + 18, z));
   f.add(cyl(9, 9, 4, Mb, 0, P + 14.8, 0, 40), at(bulbousDome(9.4, Mb), 0, P + 18.8, 0), at(finial(5), 0, P + 18.8 + 16.7, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.7, 0.34, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.7, 0.34, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Along the channel', pos: [0, 2.2, 84], target: [0, 20, 0], fov: 50 },
+  { id: 'iwan', name: 'Entrance arch', box: [-8, 8, 13, 8, 25, 17], az: 15, el: 6 },
+  { id: 'dome', name: 'Dome', box: [-14, 22, -14, 14, 47, 14], az: 35, el: 10 },
+  { id: 'tower', name: 'Corner tower', box: [20, 0, 20, 31, 30, 31], az: 45, el: 6 },
+];

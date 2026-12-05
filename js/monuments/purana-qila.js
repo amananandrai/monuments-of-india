@@ -90,5 +90,13 @@ export function buildPuranaQila() {
   addDetails(f, g);
   // From the south-west, outside: the Bara Darwaza between its bastions, the walls running away
   // to either side, the mosque's dome over them.
-  return { group: g, focus: f, view: [0.55, 0.2, 1], zoom: 0.2, target: [10, 13, 145] };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.2, 1], zoom: 0.2, target: [10, 13, 145] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Bada Darwaza from the lake', pos: [30, 3, 215], target: [0, 14, 150], fov: 50 },
+  { id: 'gate', name: 'Bada Darwaza', box: [-18, 0, 138, 18, 24, 162], az: 20, el: 10 },
+  { id: 'mosque', name: 'Qila-i-Kuhna mosque', box: [43, 0, 27, 97, 28, 49], az: 15, el: 14 },
+  { id: 'mandal', name: 'Sher Mandal', box: [-47, 0, 23, -33, 30, 37], az: -30, el: 12 },
+];

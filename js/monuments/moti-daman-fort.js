@@ -106,5 +106,13 @@ export function buildMotiDamanFort() {
   }
   addDetails(f, g, { cw, cl, ch });
   // From the south-east, over the moat and the land gate.
-  return { group: g, focus: f, view: [0.6, 0.38, 1], zoom: 0.5 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.38, 1], zoom: 0.5 };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'bastion', name: 'Corner bastion', box: [115, 0, 68, 150, 13, 105], az: 45, el: 22 },
+  { id: 'chapel', name: 'Chapel', box: [-58, 0, -15, -29, 24, 35], az: -35, el: 12 },
+  { id: 'lighthouse', name: 'Lighthouse', box: [-126, 0, -93, -111, 34, -78], az: -140, el: 10 },
+  { id: 'gate', name: 'Land gate', box: [-116, 0, -50, -74, 13, -40], az: -90, el: 16 },
+];

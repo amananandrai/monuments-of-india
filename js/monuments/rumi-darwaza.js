@@ -48,5 +48,13 @@ export function buildRumiDarwaza() {
     for (const x of [s * 9, s * 34]) f.add(at(guldasta(7, 0.7, LIME), x, 7.6, 0));
   }
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.55, 0.22, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.55, 0.22, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'Along the road', pos: [8, 1.8, 44], target: [0, 9, 0], fov: 52 },
+  { id: 'arch', name: 'Great arch', box: [-10, 0, -5, 10, 18, 6], az: 0, el: 4 },
+  { id: 'crown', name: 'Crown', box: [-10, 8, -4, 10, 18, 4], az: 25, el: 10 },
+  { id: 'wing', name: 'Side arcade', box: [-35, 0, -4, -8, 9, 4], az: -40, el: 10 },
+];

@@ -59,5 +59,13 @@ export function buildKirtiMandir() {
   // Gandhi's birthplace house next door, the photograph: see haveli().
   f.add(at(haveli(), -31, 0, -1));
   addDetails(f, g);
-  return { group: g, focus: f, view: [-0.45, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [-0.45, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the street', pos: [-10, 1.8, 44], target: [-6, 9, 0], fov: 52 },
+  { id: 'spire', name: 'Spire', box: [-6, 10, -8, 6, 25, 4], az: -35, el: 10 },
+  { id: 'front', name: 'Arcaded front', box: [-20, 0, 6, 20, 12, 13], az: -15, el: 5 },
+  { id: 'house', name: 'Gandhi\'s birthplace', box: [-39, 0, -12, -20, 12, 12], az: -50, el: 14 },
+];

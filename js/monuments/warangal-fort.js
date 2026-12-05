@@ -28,5 +28,13 @@ export function buildWarangalFort() {
   f.add(part('jagati', box(16, 0.8, 16, STONE, 0, 1.1, -4), box(10, 0.6, 10, SHADE, 0, 1.9, -6)));
   addDetails(f, g);
   // From the south-east, the south gateway in front and the other three beyond the plinth.
-  return { group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.42, target: [0, 5, 10] };
+  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.2, 1], zoom: 0.42, target: [0, 5, 10] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'torana', name: 'Kakatiya torana', box: [39, 0, -6, 45, 12, 6], az: 90, el: 4, pad: 1.6 },
+  { id: 'through', name: 'Through a torana', pos: [62, 1.8, 0], target: [0, 4, 0], fov: 46 },
+  { id: 'ruins', name: 'Temple ruins', box: [-20, 0, -20, 20, 6, 20], az: 35, el: 24 },
+  { id: 'four', name: 'The four gateways', box: [-44, 0, -44, 44, 11, 44], az: 35, el: 30 },
+];

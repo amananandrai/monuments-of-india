@@ -23,5 +23,13 @@ export function buildTipuGumbaz() {
   for (const x of [-14, 14]) for (const z of [-14, 14]) f.add(at(guldasta(6, 0.7, WHITE), x, 12.8, z));
   f.add(at(onionDome(9, WHITE), 0, 12.8, 0), at(finial(4), 0, 12.8 + 16, 0));
   addDetails(f, g);
-  return { group: g, focus: f, view: [0.6, 0.3, 1.25] };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25] };
 }
+
+// Camera views of this monument's own, beside the standard ones (js/views.js).
+const VIEWS = [
+  { id: 'eye', name: 'From the garden', pos: [0, 3, 48], target: [0, 16, 0], fov: 50 },
+  { id: 'dome', name: 'Dome', box: [-11, 12, -11, 11, 32, 11], az: 35, el: 10 },
+  { id: 'arcade', name: 'Black stone colonnade', box: [-18, 0, 10, 18, 14, 19], az: -25, el: 14 },
+  { id: 'corner', name: 'Corner view', box: [-19, 0, -19, 19, 32, 19], az: 45, el: 12 },
+];
