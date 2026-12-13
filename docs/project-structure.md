@@ -31,7 +31,6 @@ js/
   glossary.js              the kinds of component: term, local word, definition, colour
   anatomy-fixes.js         corrections to default labels, by monument and by tradition
   batch.js                 merges a model of very many parts into a few draw calls
-  warmup.js                meshes the slowest statues while the map sits idle
   parts/                   the shared kit, one file per family
     components.js            mouldings, arches, niches, roundels, eaves, railings, roofs, kiosks
     temples.js               Nagara, Dravida and Kerala temples: spires, vimanas, gopurams, halls
@@ -74,7 +73,7 @@ index.html → js/main.js ─┬─ data.js ── load() ──→ monuments/<i
                          │                              └────── parts/*.js ──┘
                          │                                        │
                          ├─ map.js, filters.js                    └─ helpers.js → surface.js, textures.js, sdf.js, detail.js
-                         └─ naturalize, coplanar, landscape, framing, batch, warmup (run on a built model)
+                         └─ naturalize, coplanar, landscape, framing, batch (run on a built model)
 ```
 
 - A **monument file** imports from `helpers.js`, `parts/` and its own detail file. It never
