@@ -19,7 +19,6 @@ import { loadPhotoTextures } from './textures.js';
 import { MONUMENTS } from './data.js';
 import { STYLE_GROUPS, MATERIAL_GROUPS, styleMatches, materialMatches } from './filters.js';
 import { createMap } from './map.js';
-import { warmSculpts } from './warmup.js';
 import { detail, chooseDetail } from './detail.js';
 import { resetParts, collectParts } from './anatomy.js';
 import { HOME_FOV, viewsFor, resolveView, flight } from './views.js';
@@ -1075,6 +1074,7 @@ function showMonument(i, { push = false, instant = false, part = null } = {}) {
   restoreDressing();
   mode = 'monument';
   stage.classList.remove('is-map');
+  startLoop();
   resize();
   // A link to a component (#taj-mahal/dome) opens the Anatomy view on it once the model is shown.
   anatomy.want(part);
@@ -1222,9 +1222,18 @@ function paceQuality(now) {
 }
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-function loop(now) {
+// The frame loop runs only while a monument is on screen: the map is plain HTML and SVG, and a
+// loop left turning behind it would wake the page sixty times a second for nothing.
+let looping = false;
+function startLoop() {
+  if (looping) return;
+  looping = true;
   requestAnimationFrame(loop);
-  if (mode !== 'monument' || current === -1) return;
+}
+function loop(now) {
+  if (mode !== 'monument') { looping = false; return; }
+  requestAnimationFrame(loop);
+  if (current === -1) return;
   if (!reduceMotion) waterTime.value = skyMat.uniforms.time.value = now / 1000;
   if (tween) {
     const k = Math.min(1, (now - tween.t0) / tween.dur), c = tween.at(ease(k));
@@ -1248,6 +1257,8 @@ function loop(now) {
 
 route();
 statusEl.hidden = true;
-requestAnimationFrame(loop);
-// On larger screens, mesh the slowest sculpted figures while the map sits idle (js/warmup.js).
-if (fancy && !detail.low) warmSculpts(() => mode === 'map' && loading.size === 0);
+// Nothing is built while the map shows. The slowest sculpted figures used to be meshed here in
+// idle moments, to make their monuments' first click fast; but meshing blocks the page, for 3 to
+// 17 seconds a figure and longer on a slow machine, so the map froze a few seconds after it opened
+// and browsers offered to close the tab. A figure is now meshed when its monument is opened,
+// behind the Loading notice.

@@ -106,8 +106,8 @@ limbs grow out of bodies as in a carving. Every statue is pictured in
 Twelve monuments whose subject is sculpture may build to a million triangles on desktops
 (`STATUES` in `js/detail.js`) and spend the difference on their statues. On phones the great
 statues are meshed on coarser cells and the colonial allegories are the light kit's robed figures.
-On larger screens the slowest figures are meshed while the map sits idle (`js/warmup.js`), so
-their monuments open quickly.
+A figure is meshed when its monument is first opened, behind the Loading notice, and kept for
+the visit; nothing is meshed while the map shows, since meshing blocks the page.
 
 ## Fine detail and entrances
 
