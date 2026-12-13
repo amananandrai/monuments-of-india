@@ -82,8 +82,18 @@ export function buildDelhiVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the gabled middle between its two towers, from across the forecourt.
-  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.42 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.42 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Gabled pavilion', note: 'The middle pavilion ends in a curved gable over three storeys of round-headed windows, a porch of columns before it.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Towers', note: 'Two slender square towers standing clear above the roofs, each with an open arcaded stage and a little dome.' },
+  { key: 'wing', kind: 'wing', name: 'Arcaded verandahs', note: 'A long, low white range, a single storey for most of its 230 m.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'A pavilion closes each end of the range.', view: { pad: 1.15 } },
+  { key: 'hall', kind: 'hall', name: 'Chamber', note: 'A half-round hall at the back.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

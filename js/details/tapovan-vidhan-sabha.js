@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, at, mown } from '../helpers.js';
 import { mergeByMaterial, railing } from '../parts/components.js';
 import { pediment } from '../parts/colonial.js';
@@ -21,7 +22,7 @@ function gate() {
 export function addDetails(f, g) {
   const { W, EL, D } = TV, IRON = mat('#2b2e2c', 0.6, 0.5), z0 = EL - D / 2, rz = z0 + 44;
   g.add(mown(box(300, 0.15, 280, M.grass, 0, 0, 0)), box(W - 30, 0.2, z0 - 4, M.path, 0, 0, z0 / 2 + 6), box(9, 0.2, rz - z0 + 6, M.path, 0, 0, (rz + z0) / 2), box(300, 0.2, 10, M.asphalt, 0, 0, rz + 8));
-  g.add(at(gate(), 0, 0.2, rz));
+  g.add(part('gateway', at(gate(), 0, 0.2, rz)));
   for (const [x0, x1] of [[-120, -9.4], [9.4, 120]]) g.add(at(railing(x1 - x0, 1.6, 0.1, IRON, 2.8), (x0 + x1) / 2, 0.5, rz), box(x1 - x0, 0.5, 0.5, WHITE, (x0 + x1) / 2, 0, rz));
   g.add(at(flagMast(16, TRIM), -12, 0.2, z0 + 12));
   g.add(shrubs([-1, 1].flatMap((s) => along(detail.low ? 8 : 18, [s * 7, z0 + 6], [s * 7, rz - 6])).map(([x, z]) => [x, z, 0.9]), { flowers: '#e0962f', seed: 3 }));

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { mat, box, cyl, at, inst, unitCyl } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { domeShell } from '../parts/colonial.js';
@@ -63,12 +63,22 @@ export function buildManipurAssembly() {
   d.add(at(shell, 0, 6.2, 0), cyl(1.6, 2.2, 0.6, TRIM, 0, top - 0.1, 0, 16), cyl(1, 1.4, 0.6, TRIM, 0, top + 0.5, 0, 16), cyl(0.4, 0.8, 0.8, TRIM, 0, top + 1.1, 0, 12), cyl(0.06, 0.25, 1.6, TRIM, 0, top + 1.9, 0, 8));
   const ws = [];
   for (let k = 0; k < 20; k++) { const a = (k / 20) * Math.PI * 2; ws.push([Math.sin(a) * (DR + 0.72), 3, Math.cos(a) * (DR + 0.72), a]); }
-  f.add(at(new THREE.Group().add(mergeByMaterial(d), framedWindows(ws, 1.3, 2, TRIM, { shape: 'round', sill: false })), 0, y0, 2));
+  f.add(at(tagged('great-dome', mergeByMaterial(d), framedWindows(ws, 1.3, 2, TRIM, { shape: 'round', sill: false })), 0, y0, 2));
 
   addDetails(f, g);
   // The home view: the dome, the bow and the corner towers across the pool.
-  return { views: VIEWS, group: g, focus: f, view: [0.34, 0.12, 1.2], zoom: 0.62 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.34, 0.12, 1.2], zoom: 0.62 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'great-dome', kind: 'dome', name: 'Dome', note: 'Broad and shallow, with a tiered finial.' },
+  { key: 'portico', kind: 'portico', name: 'Galleried bow', note: 'The middle of the front swells forward in a half-round bow of three open galleries, with columns and balustrades on every floor, above a flight of steps.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Corner towers', note: 'Eight-sided, each under a small dome of the same kind as the great one.' },
+  { key: 'wing', kind: 'wing', name: 'Main block', note: 'Three storeys, cream.', view: { pad: 1.15 } },
+  { key: 'pool', kind: 'pool', name: 'Pool', note: 'A long pool with fountains before the front.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

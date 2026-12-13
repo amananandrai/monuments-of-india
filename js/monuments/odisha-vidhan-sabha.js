@@ -54,8 +54,18 @@ export function buildOdishaVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the screen of tall piers from the lawn, a little to one side.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.13, 1.2], zoom: 0.66 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.13, 1.2], zoom: 0.66 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'colonnade', kind: 'colonnade', name: 'The piers', note: 'Tall slender white piers rise the full height of the front and carry a thin roof slab. Behind them the floors are open galleries with railings.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'End blocks', note: 'A solid block faced in rough stone closes each end of the front.', view: { pad: 1.15 } },
+  { key: 'portico', kind: 'portico', name: 'Canopy', note: 'A low canopy on four posts marks the door.', view: { pad: 1.15 } },
+  { key: 'capital', kind: 'sculpture', name: 'National emblem', note: 'On a tablet over the middle of the roof, beside the flag.' },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'A broad hall behind the front.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

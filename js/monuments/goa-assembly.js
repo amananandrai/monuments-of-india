@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { M, mat, surface, box, cyl, at, hipRoof, inst, unitCyl } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -42,8 +42,8 @@ export function buildGoaAssembly() {
     cols.push([u, P, hw, 1.1, H + 1.4, 1.1], [u, P, -hw, 1.1, H + 1.4, 1.1]);
     if (k > 0 && k < 8) cols.push([hw, P, u, 1.1, H + 1.4, 1.1], [-hw, P, u, 1.1, H + 1.4, 1.1]);
   }
-  h.add(inst(unitCyl(12), cols, COL), columnTrim(cols, COL), box(HW + 1.4, 0.8, HW + 1.4, TRIM, 0, P + H + 1.4, 0));
-  h.add(at(taperBlock(HW + 7, HW + 7, 9, 9, RH, TILE), 0, P + H + 2.2, 0), box(8, 1.8, 8, GLASS, 0, P + H + 2.2 + RH, 0), at(hipRoof(10.4, 10.4, 3, TILE), 0, P + H + 4 + RH, 0));
+  h.add(part('columns', inst(unitCyl(12), cols, COL), columnTrim(cols, COL)), box(HW + 1.4, 0.8, HW + 1.4, TRIM, 0, P + H + 1.4, 0));
+  h.add(part('pyramid-roof', at(taperBlock(HW + 7, HW + 7, 9, 9, RH, TILE), 0, P + H + 2.2, 0)), tagged('ridge', box(8, 1.8, 8, GLASS, 0, P + H + 2.2 + RH, 0), at(hipRoof(10.4, 10.4, 3, TILE), 0, P + H + 4 + RH, 0)));
   h.add(part('steps', at(steps(20, P, 9, TRIM, 0.44), 0, 0, hw + 4)), box(5, 4.4, 0.2, M.recess, 0, P, hw - 2.9));
   f.add(part('hall', mergeByMaterial(h)));
 
@@ -62,13 +62,24 @@ export function buildGoaAssembly() {
 
   addDetails(f, g);
   // The home view: the tiled pyramid between its drum towers, from the garden.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.6 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.6 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'hall', kind: 'hall', name: 'Assembly block', note: 'A square hall, two storeys over a basement of laterite, at the head of a flight of steps.', view: { pad: 1.15 } },
+  { key: 'pyramid-roof', kind: 'hiproof', name: 'Pyramid roof', note: 'Of Mangalore tiles, over the square hall.', view: { pad: 1.15 } },
+  { key: 'ridge', kind: 'skylight', name: 'Glazed ridge', note: 'A band of glass under a small tiled cap, at the top of the pyramid.' },
+  { key: 'columns', kind: 'colonnade', name: 'Columns', note: 'Tall round columns the colour of laterite carry the eaves of the roof.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Drum towers', note: 'Round and cream, each ringed by stepped corbelled bands under a small tiled cap. Two flank the hall and one stands at each end.' },
+  { key: 'wing', kind: 'wing', name: 'Wings', note: 'Lower, under tiled hip roofs, between the drum towers.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the garden', pos: [12, 2.2, 78], target: [0, 12, 10], fov: 52 },
+  { id: 'eye', name: 'From the garden', pos: [-8, 2.2, 56], target: [0, 12, 8], fov: 60 },
   { id: 'roof', name: 'Tiled pyramid', box: [-24, 10, -24, 24, 34, 24], az: 25, el: 16 },
   { id: 'drum', name: 'Drum tower', box: [20, 0, 2, 35, 22, 18], az: 30, el: 8 },
-  { id: 'columns', name: 'Columns', box: [-20, 0, 12, 20, 14, 26], az: 18, el: 5 },
+  { id: 'columns', name: 'Columns', pos: [10, 4, 50], target: [0, 7, 19], fov: 45 },
 ];

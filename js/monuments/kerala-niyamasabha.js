@@ -56,13 +56,24 @@ export function buildKeralaNiyamasabha() {
 
   addDetails(f, g);
   // The home view: the west front and its steps under the tiled roofs, from the forecourt.
-  return { views: VIEWS, group: g, focus: f, view: [0.34, 0.13, 1.2], zoom: 0.6 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.34, 0.13, 1.2], zoom: 0.6 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'colonnade', kind: 'colonnade', name: 'Pillared fronts', note: 'Four like frontages, each a screen of forty tall slender pillars standing before the walls of five floors.', view: { pad: 1.15 } },
+  { key: 'steps', kind: 'steps', name: 'The 51 steps', note: 'The grand flight up to the main entrance in the west front.', view: { pad: 1.15 } },
+  { key: 'hiproof', kind: 'hiproof', name: 'Tiled roofs', note: 'In the Kerala manner: a tiled eave all round at the head of the pillars, and a second roof over the recessed top storey.', view: { pad: 1.15 } },
+  { key: 'gable', kind: 'gable', name: 'Crowning gables', note: 'The gabled roofs that crown the middle of the building, under a gilt finial.', view: { pad: 1.15 } },
+  { key: 'seal', kind: 'medallion', name: 'State seal', note: 'A gilt disc with the seal of Kerala, hung in the middle of the west front.' },
+  { key: 'plinth', kind: 'plinth', name: 'Basement', note: 'The high basement the five floors stand on.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the forecourt', pos: [16, 2.4, 128], target: [0, 20, 50], fov: 52 },
+  { id: 'eye', name: 'From the forecourt', pos: [8, 2.4, 108], target: [0, 20, 52], fov: 60 },
   { id: 'steps', name: 'The 51 steps', box: [-22, 0, 52, 22, 27, 82], az: 22, el: 12 },
   { id: 'roofs', name: 'Tiled roofs', box: [-44, 26, -44, 44, 50, 44], az: 30, el: 26 },
-  { id: 'pillars', name: 'Along the pillars', pos: [-66, 9, 60], target: [0, 15, 52], fov: 40 },
+  { id: 'pillars', name: 'Along the pillars', pos: [-74, 10, 72], target: [20, 14, 54], fov: 42 },
 ];

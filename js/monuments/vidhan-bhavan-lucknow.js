@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { mat, photo, box, cyl, at, onFace, FACES, chhatri } from '../helpers.js';
 import { mergeByMaterial, chhajja, jali, windowFrame } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
@@ -114,19 +114,29 @@ export function buildVidhanBhavanLucknow() {
      at each corner of the base, the ribbed pointed dome and its lantern. */
   const d = new THREE.Group(), by = CH + 0.3;
   const dome = domeOnDrum(10.4, BUFF, { trim: LIGHT, shell: DOME, sides: 8, drumH: 9, base: 27, baseH: 2.6, profile: 'tall', ribs: 16, lanternH: 3.4, finialH: 2.6, win: { w: 2.6, h: 6, y: 1.6, frame: 0.3, screen: jali(LIGHT) }, pilasters: { w: 0.8, d: 0.4, pair: 1.5 } });
-  d.add(dome);
+  d.add(tagged('great-dome', dome));
   for (const x of [-1, 1]) for (const z of [-1, 1]) d.add(at(chhatri(2.2, 6.2, LIGHT, DOME), x * 11.3, 2.9, z * 11.3));
   f.add(at(mergeByMaterial(d), 0, by, fz - 11));
 
   addDetails(f, g);
   // The home view: the dome and the frontispiece from across Vidhan Sabha Marg, a little off the axis.
-  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.5 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.5 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'great-dome', kind: 'dome', name: 'Central dome', note: 'Eight-sided, ribbed and pointed, on a drum with a tall window in each face, under a lantern. Its top is about 50 m up, estimated from the storeys.' },
+  { key: 'facade', kind: 'facade', name: 'Frontispiece', note: 'The middle of the crescent stands forward and higher: three tall arches between eight-sided turrets.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'The crescent', note: 'Two storeys of arcaded verandahs in buff Chunar sandstone, in four straight lengths a side that turn a few degrees at each pier. About 200 m from end to end.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'A domed pavilion closes each end of the crescent.', view: { pad: 1.15 } },
+  { key: 'flag', kind: 'flag', name: 'National flag', note: 'On the half-round lawn in the hollow of the crescent.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the road', pos: [16, 3, 118], target: [0, 20, 10], fov: 52 },
+  { id: 'eye', name: 'From the gate', pos: [14, 2.6, 104], target: [0, 20, 10], fov: 52 },
   { id: 'dome', name: 'Dome', box: [-14, 19, -14, 14, 52, 14], az: 25, el: 10 },
-  { id: 'porch', name: 'Frontispiece', box: [-22, 0, 6, 22, 30, 24], az: 18, el: 6 },
+  { id: 'porch', name: 'Frontispiece', pos: [19, 7, 88], target: [0, 16, 28], fov: 42 },
   { id: 'crescent', name: 'The crescent', box: [-112, 0, -30, 112, 52, 60], az: 0, el: 48 },
 ];

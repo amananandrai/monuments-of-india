@@ -67,7 +67,7 @@ Components come from three places:
    a note of their own: Konark's hall is the Jagamohana, Agra Fort's tower the Musamman Burj.
    The panel lists these first, with the general term beside the name, then everything else
    under its general term. The Taj Mahal and the Qutub Minar name every component this way, with
-   close-ups; 23 more monuments name their main ones (`NAMES` at the foot of the builder). To
+   close-ups; 77 more monuments name their main ones (`NAMES` at the foot of the builder). To
    name one of several like components, tag it with a key of its own
    (`part('jagamohana', ...)`) and give that key a `kind` from the glossary in the list.
 

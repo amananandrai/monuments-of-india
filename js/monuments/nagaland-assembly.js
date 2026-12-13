@@ -62,8 +62,17 @@ export function buildNagalandAssembly() {
 
   addDetails(f, g);
   // The home view: the gable between the two angled ranges, from the approach road.
-  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.13, 1.2], zoom: 0.62 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.13, 1.2], zoom: 0.62 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'gable', kind: 'gable', name: 'The gable', note: 'The front of a Naga house made large: a steep triangle rising from near the ground, bargeboards crossing at the peak, the doors low in the middle of it.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Four storeys, cream banded in red at every floor under red pitched roofs, coming forward at an angle either side of the gable.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End blocks', note: 'A higher block closes the end of each range.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Assembly hall', note: 'Behind the gable.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

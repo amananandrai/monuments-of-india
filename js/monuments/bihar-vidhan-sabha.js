@@ -69,12 +69,22 @@ export function buildBiharVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the north front across its round lawn, the centenary pillar to one side.
-  return { views: VIEWS, group: g, focus: f, view: [0.28, 0.12, 1.2], zoom: 0.7 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.28, 0.12, 1.2], zoom: 0.7 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Middle pavilion', note: 'The middle bay stands forward under a shaped gable between corner piers, a porch of columns before it.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'The two ends of the 70 m front stand forward like the middle, each under a shaped gable.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Two storeys, cream-washed: round-arched openings below and square-headed windows above.', view: { pad: 1.15 } },
+  { key: 'hall', kind: 'hall', name: 'Chamber', note: 'A semicircle at the back of the building.', view: { az: 180, el: 28, pad: 1.2 } },
+  { key: 'centenary-pillar', kind: 'pillar', name: 'Centenary pillar', note: 'The Shatabdi Smriti Stambh, set up for the building’s hundredth year: a tapering shaft carrying a bronze Bodhi tree, the emblem of the state.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the drive', pos: [9, 2.2, 60], target: [0, 8, 10], fov: 52 },
+  { id: 'eye', name: 'From the drive', pos: [-9, 2.2, 60], target: [0, 8, 10], fov: 52 },
   { id: 'porch', name: 'Porch and gable', box: [-10, 0, 8, 10, 19, 20], az: 20, el: 8 },
   { id: 'chamber', name: 'The chamber', box: [-17, 0, -28, 17, 18, -8], az: 180, el: 28 },
   { id: 'pillar', name: 'Centenary pillar', box: [14, 0, 30, 26, 14, 42], az: 20, el: 8 },

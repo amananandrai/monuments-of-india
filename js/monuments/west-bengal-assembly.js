@@ -59,8 +59,17 @@ export function buildWestBengalAssembly() {
 
   addDetails(f, g);
   // The home view: the portico and the dome across the lawns, from a little west of the axis.
-  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.13, 1.2], zoom: 0.55 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.13, 1.2], zoom: 0.55 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'portico', kind: 'portico', name: 'Portico', note: 'Giant columns between two plain pylons, at the head of a broad flight of steps: the front of the chamber block, the bar of the H.', view: { pad: 1.15 } },
+  { key: 'dome', kind: 'dome', name: 'Saucer dome', note: 'Low, and earth-red against the white, over the chamber behind the portico.' },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Two storeys, running out either side of the chamber block to the uprights of the H.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End blocks', note: 'The uprights of the H: long blocks that come forward as pavilions with columns of their own.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

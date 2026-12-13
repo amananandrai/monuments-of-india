@@ -55,13 +55,22 @@ export function buildPuducherryAssembly() {
 
   addDetails(f, g);
   // The home view: the white portico and its steps from the garden gate.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.16, 1.2], zoom: 0.74 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.16, 1.2], zoom: 0.74 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'portico', kind: 'portico', name: 'Portico', note: 'Four columns under a plain entablature at the head of a broad flight of steps, with the name of the Assembly on a board above.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Arched wings', note: 'Round-arched openings under a balustraded parapet, either side of the portico.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'A larger hall behind the front.', view: { az: 180, el: 28, pad: 1.2 } },
+  { key: 'plinth', kind: 'plinth', name: 'Basement', note: 'The single tall storey stands on a high basement.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the gate', pos: [6, 1.8, 40], target: [0, 6, 10], fov: 52 },
-  { id: 'portico', name: 'Portico', box: [-10, 0, 10, 10, 14, 22], az: 20, el: 8 },
-  { id: 'wing', name: 'Arched wing', box: [8, 2, 8, 28, 11, 13], az: 16, el: 5 },
+  { id: 'eye', name: 'From the gate', pos: [4, 1.8, 34], target: [0, 6, 10], fov: 56 },
+  { id: 'portico', name: 'Portico', pos: [7, 4, 36], target: [0, 6.5, 14], fov: 42 },
+  { id: 'wing', name: 'Arched wing', pos: [24, 4, 32], target: [18, 6.5, 11], fov: 40 },
   { id: 'above', name: 'From above', box: [-30, 0, -38, 30, 16, 24], az: 25, el: 48 },
 ];

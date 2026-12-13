@@ -61,12 +61,21 @@ export function buildTripuraAssembly() {
 
   addDetails(f, g);
   // The home view: the tiered white front across the round garden, a little off the axis.
-  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.13, 1.2], zoom: 0.55 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.32, 0.13, 1.2], zoom: 0.55 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Tiered centre', note: 'The middle stands forward and higher, a porch for cars before it, its roofs stepping up in three receding tiers to a small lantern.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Three storeys, all white, with a sloping eave along every floor.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'They stand forward under hipped roofs.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'The hall of the Assembly, behind the centre.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the garden', pos: [14, 2.4, 96], target: [0, 10, 20], fov: 52 },
+  { id: 'eye', name: 'From the garden', pos: [26, 2.4, 70], target: [0, 11, 16], fov: 56 },
   { id: 'centre', name: 'Tiered roofs', box: [-21, 8, -24, 21, 30, 24], az: 22, el: 14 },
   { id: 'porch', name: 'Porch', box: [-12, 0, 20, 12, 10, 34], az: 20, el: 8 },
   { id: 'end', name: 'End pavilion', box: [52, 0, -20, 78, 22, 20], az: 40, el: 12 },

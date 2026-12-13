@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, mown, lathe } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { detail } from '../detail.js';
@@ -24,7 +25,7 @@ function pillar() {
 export function addDetails(f, g) {
   const { D, CP, T } = BV;
   f.add(at(flagMast(7, WHITE), 0, T + 5.8, D / 2 + CP - 1.4));
-  f.add(at(pillar(), 20, 0.2, 36));
+  f.add(part('centenary-pillar', at(pillar(), 20, 0.2, 36)));
   estate(g, { w: 210, back: -75, road: 96, gates: [-45, 45], pier: CREAM, cap: WHITE, kinds: ['ashoka', 'mango', 'neem'], seed: 31, clear: [[-42, 42, -40, 30], [-34, 34, 28, 86]] });
   g.add(cyl(30, 30, 0.2, M.path, 0, 0, 56, 64), mown(cyl(22, 22, 0.26, M.grass, 0, 0, 56, 64)), box(100, 0.2, 7, M.path, 0, 0, 22), box(8, 0.2, 14, M.path, 0, 0, 90));
   g.add(shrubs(around(detail.low ? 14 : 34, 23.2, 0, 56).map(([x, z]) => [x, z, 0.9]), { flowers: '#e0962f', seed: 3 }));
