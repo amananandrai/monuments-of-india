@@ -49,7 +49,7 @@ model with a leader line and lists it in a panel. Choosing one (in the panel, by
 clicking it on the model) tints it alone, greys the rest, flies the camera to it and opens its
 note. The address then names it, so `#taj-mahal/dome` links straight to the dome.
 
-All 225 monuments have an Anatomy view, with eleven kinds of component each on average. The
+All 250 monuments have an Anatomy view, with eleven kinds of component each on average. The
 bridges, air terminals and modern works have terms of their own (deck, truss, stay cable, tree
 column, brise-soleil).
 Components come from three places:

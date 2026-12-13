@@ -11,7 +11,7 @@ one is, what you pass it, and which file it lives in. A file name in a table (`h
 - [How a monument is put together](#how-a-monument-is-put-together)
 - [Primitives](#primitives) · [Domes](#domes) · [Kiosks and turrets](#kiosks-and-turrets) · [Pillars and columns](#pillars-and-columns)
 - [Arches, doors and windows](#arches-doors-and-windows) · [Walls, eaves and parapets](#walls-eaves-and-parapets) · [Roofs](#roofs) · [Ornament](#ornament) · [Surfaces](#surfaces)
-- By tradition: [Temples](#temples) · [Mughal and Indo-Islamic](#mughal-and-indo-islamic) · [Forts](#forts) · [Churches and colonial buildings](#churches-and-colonial-buildings) · [Tibetan monasteries](#tibetan-monasteries) · [Gurdwaras](#gurdwaras) · [Early and regional styles](#early-and-regional-styles)
+- By tradition: [Temples](#temples) · [Mughal and Indo-Islamic](#mughal-and-indo-islamic) · [Forts](#forts) · [Churches and colonial buildings](#churches-and-colonial-buildings) · [Assembly houses and public offices](#assembly-houses-and-public-offices) · [Tibetan monasteries](#tibetan-monasteries) · [Gurdwaras](#gurdwaras) · [Early and regional styles](#early-and-regional-styles)
 - [Parts named by the Anatomy view](#parts-named-by-the-anatomy-view) · [Stairs](#stairs) · [Sculpture](#sculpture) · [Checking a change](#checking-a-change)
 
 ## How a monument is put together
@@ -435,6 +435,32 @@ of the wall, framed by a moulded architrave, with leaves, glazing or a screen at
 | `entablature(len, h, m)`, `corinthianCapital(r, m)` | sculpture | What a classical colonnade carries |
 | `urn(h, m)`, `pinnacle(h, m)` | sculpture | Roofline ornaments: a classical urn, a plain pinnacle |
 | `statue(h, m, pose)` | sculpture | A statue on a pedestal |
+
+## Assembly houses and public offices
+
+`js/parts/civic.js`, over the classical parts of `colonial` and the arcades of `mughal`: what the
+legislature buildings of the states repeat wing after wing. Windows are instanced, so a block of
+three hundred costs a handful of draw calls.
+
+| ![A storeyed block: plinth, belt courses, cornice, parapet and rows of framed windows](../img/storey-block.jpg) | ![The same block under a ridged hip roof with dormers](../img/roofed-block.jpg) | ![Framed windows: plain, hooded, round-headed](../img/framed-windows.jpg) |
+| :---: | :---: | :---: |
+| A storeyed block | The same under a hip roof with dormers | Framed windows: plain, hooded, round-headed |
+| ![Domes on their drums, on a square base and eight-sided](../img/dome-on-drum.jpg) | ![The national flag on its mast](../img/flag-mast.jpg) | |
+| A dome on its drum | The flag mast | |
+
+| Part | In | What it is |
+| --- | --- | --- |
+| `storeyBlock(w, d, h, m, { trim, rows, pitch, ww, shape, hood, faces, skip, margin, plinth, courses, cornice, parapet, roof, out })` | civic | A storeyed block on y = 0: the mass, a plinth, belt courses at `courses`, a cornice, a parapet round a flat roof, and a row of framed windows to each `[sill, height, { shape, ww }]` in `rows` (Lucknow, Patna, Kolkata, Imphal) |
+| `roofedBlock(w, d, h, m, { roofM, roofH, over, dormers, ... })` | civic | The same block under a ridged hip roof with overhanging eaves and gabled dormers (Shimla, Dharamshala, Itanagar, Kohima, Agartala) |
+| `framedWindows(spots, w, h, trim, { shape, hood, sill, pane, jamb })` | civic | Instanced windows on plain walls at `[x, y, z, turn]`: a dark pane between jambs, on a sill and under a lintel, round-headed in a moulded ring if `shape: 'round'`, under a small hood if asked |
+| `faceSpots(w, d, ys, { x, z, pitch, margin, skip, faces, out })` | civic | The spots for those windows round a block: evenly pitched along each chosen face at each height, leaving out the `skip` ranges; `out` stands them proud of a banded wall |
+| `domeOnDrum(r, m, { trim, shell, drumH, sides, windows, win, pilasters, columns, profile, ribs, base, baseH, lanternH, finialH })` | civic | A square base, `drum`, `domeShell` and a `lantern` or gilt finial in one call; its height is left in `userData.top` |
+| `hippedRoof(w, d, h, m)` | civic | A hipped roof with a ridge along the longer side, closed underneath so that its eaves can overhang |
+| `taperBlock(w0, d0, w1, d1, h, m)` | civic | A block with battered sides, w0 by d0 at the foot and w1 by d1 at the top (the stepped masses of Bhopal and Raipur) |
+| `dormer(w, h, d, m, roofM)` | civic | A gabled dormer with its window, to stand on a roof slope |
+| `flagMast(h, m)` | civic | The national flag on a mast with a stepped stone foot |
+| `estate(g, { w, back, road, gates, court, pier, fence, kinds, clear, seed, cars })` | civic | The grounds of a public building: a mown lawn, the road with its traffic, a railing on a dwarf wall parted at the gates, drives to the forecourt, lamps and the trees of the region, kept off the `clear` rectangles |
+| `rendered(color, roughness)` | civic | A smooth rendered wall in a colour: plaster or paint, drawn without masonry joints |
 
 ## Tibetan monasteries
 

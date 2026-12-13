@@ -38,6 +38,7 @@ js/
     mughal.js                iwans, muqarnas, doorways and arcades
     forts.js                 gates, ramparts, bastions, machicolations
     colonial.js              classical and Gothic doors, windows, porches, columns: churches, stations, palaces
+    civic.js                 assembly houses and public offices: storeyed blocks, framed windows, a dome on its drum, hip roofs, the estate
     doorways.js              temple doorways, door leaves, stairs, Tibetan doors, rock-cut doors
     tibetan.js               monastery halls, windows, roofs, prayer wheels, chortens
     sikh.js                  gurdwara domes, storeys and the Nishan Sahib
