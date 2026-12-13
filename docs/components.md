@@ -141,6 +141,14 @@ A part that serves two traditions is shown under each.
 | ![Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns](../img/colonial-domes.jpg) | ![Dome shells: round, stilted, tall, shallow](../img/dome-shells.jpg) | ![Windows round a plain block, with sills](../img/face-windows.jpg) |
 | Domes on their drums: eight-sided with paired pilasters, round with pilasters, ringed with columns | Dome shells: round, stilted, tall, shallow | Windows round a plain block, with sills |
 
+### [Assembly houses and public offices](architecture.md#assembly-houses-and-public-offices)
+
+| ![A storeyed block: plinth, belt courses, cornice, parapet and rows of framed windows](../img/storey-block.jpg) | ![The same block under a ridged hip roof with dormers](../img/roofed-block.jpg) | ![Framed windows: plain, hooded, round-headed](../img/framed-windows.jpg) |
+| :---: | :---: | :---: |
+| A storeyed block | The same under a hip roof with dormers | Framed windows: plain, hooded, round-headed |
+| ![Domes on their drums, on a square base and eight-sided](../img/dome-on-drum.jpg) | ![The national flag on its mast](../img/flag-mast.jpg) | |
+| A dome on its drum | The flag mast | |
+
 ### [Tibetan monasteries](architecture.md#tibetan-monasteries)
 
 | ![Monks' houses](../img/tibetan-houses.jpg) | ![Tibetan block](../img/tibetan-block.jpg) | ![Assembly hall](../img/tibetan-hall.jpg) |

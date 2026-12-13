@@ -227,6 +227,31 @@ import { buildStStephensCollege } from './monuments/st-stephens-college.js';
 import { buildAllahabadHighCourt } from './monuments/allahabad-high-court.js';
 import { buildIitRoorkee } from './monuments/iit-roorkee.js';
 import { buildForestResearchInstitute } from './monuments/forest-research-institute.js';
+import { buildVidhanBhavanLucknow } from './monuments/vidhan-bhavan-lucknow.js';
+import { buildBiharVidhanSabha } from './monuments/bihar-vidhan-sabha.js';
+import { buildWestBengalAssembly } from './monuments/west-bengal-assembly.js';
+import { buildTelanganaAssembly } from './monuments/telangana-assembly.js';
+import { buildVidhanBhavanBhopal } from './monuments/vidhan-bhavan-bhopal.js';
+import { buildVidhanBhavanJaipur } from './monuments/vidhan-bhavan-jaipur.js';
+import { buildGujaratVidhanSabha } from './monuments/gujarat-vidhan-sabha.js';
+import { buildKeralaNiyamasabha } from './monuments/kerala-niyamasabha.js';
+import { buildSuvarnaVidhanaSoudha } from './monuments/suvarna-vidhana-soudha.js';
+import { buildDelhiVidhanSabha } from './monuments/delhi-vidhan-sabha.js';
+import { buildVidhanBhavanMumbai } from './monuments/vidhan-bhavan-mumbai.js';
+import { buildVidhanBhavanNagpur } from './monuments/vidhan-bhavan-nagpur.js';
+import { buildHimachalVidhanSabha } from './monuments/himachal-vidhan-sabha.js';
+import { buildTapovanVidhanSabha } from './monuments/tapovan-vidhan-sabha.js';
+import { buildOdishaVidhanSabha } from './monuments/odisha-vidhan-sabha.js';
+import { buildJharkhandVidhanSabha } from './monuments/jharkhand-vidhan-sabha.js';
+import { buildChhattisgarhVidhanSabha } from './monuments/chhattisgarh-vidhan-sabha.js';
+import { buildAssamAssembly } from './monuments/assam-assembly.js';
+import { buildTripuraAssembly } from './monuments/tripura-assembly.js';
+import { buildArunachalAssembly } from './monuments/arunachal-assembly.js';
+import { buildSikkimAssembly } from './monuments/sikkim-assembly.js';
+import { buildGoaAssembly } from './monuments/goa-assembly.js';
+import { buildManipurAssembly } from './monuments/manipur-assembly.js';
+import { buildNagalandAssembly } from './monuments/nagaland-assembly.js';
+import { buildPuducherryAssembly } from './monuments/puducherry-assembly.js';
 
 // Builders by the name js/data.js gives each monument (its `fn`).
 export const BUILDERS = {
@@ -455,4 +480,29 @@ export const BUILDERS = {
   buildAllahabadHighCourt,
   buildIitRoorkee,
   buildForestResearchInstitute,
+  buildVidhanBhavanLucknow,
+  buildBiharVidhanSabha,
+  buildWestBengalAssembly,
+  buildTelanganaAssembly,
+  buildVidhanBhavanBhopal,
+  buildVidhanBhavanJaipur,
+  buildGujaratVidhanSabha,
+  buildKeralaNiyamasabha,
+  buildSuvarnaVidhanaSoudha,
+  buildDelhiVidhanSabha,
+  buildVidhanBhavanMumbai,
+  buildVidhanBhavanNagpur,
+  buildHimachalVidhanSabha,
+  buildTapovanVidhanSabha,
+  buildOdishaVidhanSabha,
+  buildJharkhandVidhanSabha,
+  buildChhattisgarhVidhanSabha,
+  buildAssamAssembly,
+  buildTripuraAssembly,
+  buildArunachalAssembly,
+  buildSikkimAssembly,
+  buildGoaAssembly,
+  buildManipurAssembly,
+  buildNagalandAssembly,
+  buildPuducherryAssembly,
 };

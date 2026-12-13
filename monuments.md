@@ -1,6 +1,6 @@
 # States and monuments
 
-225 monuments in 35 states and union territories. Each entry gives the place, the dates, the
+250 monuments in 35 states and union territories. Each entry gives the place, the dates, the
 architectural style and the main material, as shown on the monument's plaque and used by the
 filters (all from `js/data.js`), then the home view of the model.
 
@@ -14,39 +14,39 @@ studio views from `tools/shoot-views.mjs`; the site adds shadows, photo textures
 
 - [Andaman and Nicobar](#andaman-and-nicobar) (1)
 - [Andhra Pradesh](#andhra-pradesh) (4)
-- [Arunachal Pradesh](#arunachal-pradesh) (1)
-- [Assam](#assam) (3)
-- [Bihar](#bihar) (8)
+- [Arunachal Pradesh](#arunachal-pradesh) (2)
+- [Assam](#assam) (4)
+- [Bihar](#bihar) (9)
 - [Chandigarh](#chandigarh) (1)
-- [Chhattisgarh](#chhattisgarh) (2)
+- [Chhattisgarh](#chhattisgarh) (3)
 - [Dadra and Nagar Haveli and Daman and Diu](#dadra-and-nagar-haveli-and-daman-and-diu) (1)
-- [Delhi](#delhi) (20)
-- [Goa](#goa) (4)
-- [Gujarat](#gujarat) (14)
+- [Delhi](#delhi) (21)
+- [Goa](#goa) (5)
+- [Gujarat](#gujarat) (15)
 - [Haryana](#haryana) (1)
-- [Himachal Pradesh](#himachal-pradesh) (6)
+- [Himachal Pradesh](#himachal-pradesh) (8)
 - [Jammu and Kashmir](#jammu-and-kashmir) (3)
-- [Jharkhand](#jharkhand) (2)
-- [Karnataka](#karnataka) (19)
-- [Kerala](#kerala) (7)
+- [Jharkhand](#jharkhand) (3)
+- [Karnataka](#karnataka) (20)
+- [Kerala](#kerala) (8)
 - [Ladakh](#ladakh) (3)
-- [Madhya Pradesh](#madhya-pradesh) (12)
-- [Maharashtra](#maharashtra) (23)
-- [Manipur](#manipur) (1)
+- [Madhya Pradesh](#madhya-pradesh) (13)
+- [Maharashtra](#maharashtra) (25)
+- [Manipur](#manipur) (2)
 - [Meghalaya](#meghalaya) (1)
 - [Mizoram](#mizoram) (1)
-- [Nagaland](#nagaland) (1)
-- [Odisha](#odisha) (4)
-- [Puducherry](#puducherry) (1)
+- [Nagaland](#nagaland) (2)
+- [Odisha](#odisha) (5)
+- [Puducherry](#puducherry) (2)
 - [Punjab](#punjab) (3)
-- [Rajasthan](#rajasthan) (14)
-- [Sikkim](#sikkim) (1)
+- [Rajasthan](#rajasthan) (15)
+- [Sikkim](#sikkim) (2)
 - [Tamil Nadu](#tamil-nadu) (18)
-- [Telangana](#telangana) (9)
-- [Tripura](#tripura) (1)
-- [Uttar Pradesh](#uttar-pradesh) (16)
+- [Telangana](#telangana) (10)
+- [Tripura](#tripura) (2)
+- [Uttar Pradesh](#uttar-pradesh) (17)
 - [Uttarakhand](#uttarakhand) (6)
-- [West Bengal](#west-bengal) (13)
+- [West Bengal](#west-bengal) (14)
 
 ## Andaman and Nicobar
 
@@ -84,6 +84,12 @@ Tirumala, Andhra Pradesh · Expanded 9th–16th c. · Dravidian · Granite with 
 
 ## Arunachal Pradesh
 
+### Arunachal Pradesh Legislative Assembly
+
+Itanagar, Arunachal Pradesh · 2017 · Contemporary, under tiered hill roofs · Reinforced concrete under red sheet roofs · [view in 3D](https://monuments-of-india-nu.vercel.app/#arunachal-assembly)
+
+![Arunachal Pradesh Legislative Assembly](assets/views/arunachal-assembly.png)
+
 ### Tawang Monastery
 
 Tawang, Arunachal Pradesh · 1680–1681 · Tibetan Buddhist · Stone, timber and lime · [view in 3D](https://monuments-of-india-nu.vercel.app/#tawang-monastery)
@@ -91,6 +97,12 @@ Tawang, Arunachal Pradesh · 1680–1681 · Tibetan Buddhist · Stone, timber an
 ![Tawang Monastery](assets/views/tawang-monastery.png)
 
 ## Assam
+
+### Assam Legislative Assembly
+
+Dispur, Guwahati · 2009–2023 · Contemporary, with Assamese forms · Reinforced concrete, steel and glass · [view in 3D](https://monuments-of-india-nu.vercel.app/#assam-assembly)
+
+![Assam Legislative Assembly](assets/views/assam-assembly.png)
 
 ### Kamakhya Temple
 
@@ -123,6 +135,12 @@ Kolhua, Vaishali, Bihar · c. 250 BCE · Buddhist (Mauryan) · Polished sandston
 Jehanabad, Bihar · 3rd century BCE · Rock-cut (Mauryan) · Granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#barabar-caves)
 
 ![Barabar Caves](assets/views/barabar-caves.png)
+
+### Bihar Vidhan Sabha
+
+Patna, Bihar · 1920 · Colonial free Renaissance · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#bihar-vidhan-sabha)
+
+![Bihar Vidhan Sabha](assets/views/bihar-vidhan-sabha.png)
 
 ### Mahabodhi Temple
 
@@ -176,6 +194,12 @@ Kabirdham, Chhattisgarh · c. 1089 CE · Nagara · Carved stone · [view in 3D](
 
 ![Bhoramdeo Temple](assets/views/bhoramdeo-temple.png)
 
+### Chhattisgarh Vidhan Sabha
+
+Sector 19, Nava Raipur · 2020–2025 · Contemporary, with colonnades and domes · Reinforced concrete, stone-clad · [view in 3D](https://monuments-of-india-nu.vercel.app/#chhattisgarh-vidhan-sabha)
+
+![Chhattisgarh Vidhan Sabha](assets/views/chhattisgarh-vidhan-sabha.png)
+
 ### Laxman Temple, Sirpur
 
 Sirpur, Mahasamund, Chhattisgarh · 7th century · Nagara (Panduvamshi brick) · Brick on a stone platform · [view in 3D](https://monuments-of-india-nu.vercel.app/#laxman-temple-sirpur)
@@ -203,6 +227,12 @@ Hailey Road, New Delhi · 14th century · Indo-Islamic (Tughlaq) · Rubble stone
 Lodhi Gardens, New Delhi · 1490 · Indo-Islamic (Lodi) · Grey quartzite and red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#bara-gumbad)
 
 ![Bara Gumbad](assets/views/bara-gumbad.png)
+
+### Delhi Vidhan Sabha (Old Secretariat)
+
+Civil Lines, Delhi · 1912 · Colonial classical · Brick and lime plaster, painted white · [view in 3D](https://monuments-of-india-nu.vercel.app/#delhi-vidhan-sabha)
+
+![Delhi Vidhan Sabha (Old Secretariat)](assets/views/delhi-vidhan-sabha.png)
 
 ### Gurudwara Bangla Sahib
 
@@ -332,6 +362,12 @@ Candolim, Goa · 1612 · Portuguese · Laterite · [view in 3D](https://monument
 
 ![Fort Aguada](assets/views/fort-aguada.png)
 
+### Goa Legislative Assembly Complex
+
+Porvorim, Goa · 1994–2000 · Contemporary Goan · Laterite, concrete and Mangalore tile · [view in 3D](https://monuments-of-india-nu.vercel.app/#goa-assembly)
+
+![Goa Legislative Assembly Complex](assets/views/goa-assembly.png)
+
 ### Sé Cathedral
 
 Old Goa, Goa · 1562–1619 · Portuguese Manueline, Tuscan outside · Laterite and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#se-cathedral)
@@ -424,6 +460,12 @@ Modhera, Gujarat · 1026–1027 CE · Maru-Gurjara · Sandstone · [view in 3D](
 
 ![Sun Temple, Modhera](assets/views/modhera-sun-temple.png)
 
+### Vithalbhai Patel Bhavan (Gujarat Vidhan Sabha)
+
+Sector 10, Gandhinagar · 1978–1982 · Modernist · Reinforced concrete clad in pink Dholpur sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#gujarat-vidhan-sabha)
+
+![Vithalbhai Patel Bhavan (Gujarat Vidhan Sabha)](assets/views/gujarat-vidhan-sabha.png)
+
 ## Haryana
 
 ### Sheikh Chilli’s Tomb
@@ -446,6 +488,12 @@ Manali, Himachal Pradesh · 1553 · Himalayan pagoda · Stone and deodar wood ·
 
 ![Hidimba Devi Temple](assets/views/hidimba-devi-temple.png)
 
+### Himachal Pradesh Vidhan Sabha (Council Chamber)
+
+Shimla, Himachal Pradesh · 1920–1925 · Colonial neoclassical · Brick and stone masonry, timber, iron roofs · [view in 3D](https://monuments-of-india-nu.vercel.app/#himachal-vidhan-sabha)
+
+![Himachal Pradesh Vidhan Sabha (Council Chamber)](assets/views/himachal-vidhan-sabha.png)
+
 ### Kangra Fort
 
 Kangra, Himachal Pradesh · Recorded by 1009 CE · Rajput (Katoch) · Stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#kangra-fort)
@@ -463,6 +511,12 @@ Spiti Valley, Himachal Pradesh · Founded c. 11th c. · Tibetan Buddhist · Ston
 Masrur, Kangra, Himachal Pradesh · 8th century · Nagara (rock-cut monolith) · Sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#masrur-temples)
 
 ![Masrur Rock-cut Temples](assets/views/masrur-temples.png)
+
+### Tapovan Vidhan Sabha
+
+Tapovan, Dharamshala · from 2006 · Contemporary, in the hill-station manner · Reinforced concrete under green sheet-steel roofs · [view in 3D](https://monuments-of-india-nu.vercel.app/#tapovan-vidhan-sabha)
+
+![Tapovan Vidhan Sabha](assets/views/tapovan-vidhan-sabha.png)
 
 ### Viceregal Lodge
 
@@ -497,6 +551,12 @@ Mattan, Anantnag, Jammu and Kashmir · 8th century · Kashmiri (Karkota) · Grey
 Deoghar, Jharkhand · 16th c. (present form) · Nagara · Stone and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#baidyanath-temple)
 
 ![Baidyanath Temple](assets/views/baidyanath-temple.png)
+
+### Jharkhand Vidhan Sabha
+
+Kute, Ranchi · 2015–2019 · Contemporary · Reinforced concrete, red and white cladding · [view in 3D](https://monuments-of-india-nu.vercel.app/#jharkhand-vidhan-sabha)
+
+![Jharkhand Vidhan Sabha](assets/views/jharkhand-vidhan-sabha.png)
 
 ### Shikharji
 
@@ -596,6 +656,12 @@ Pattadakal, Bagalkot, Karnataka · 7th–8th centuries · Dravidian and Nagara (
 
 ![Pattadakal Temples](assets/views/pattadakal-temples.png)
 
+### Suvarna Vidhana Soudha
+
+Belagavi, Karnataka · 2009–2012 · Neo-Dravidian · Reinforced concrete, stone-finished · [view in 3D](https://monuments-of-india-nu.vercel.app/#suvarna-vidhana-soudha)
+
+![Suvarna Vidhana Soudha](assets/views/suvarna-vidhana-soudha.png)
+
 ### Tipu Sultan’s Gumbaz
 
 Srirangapatna, Karnataka · 1782–1784 · Indo-Islamic · Lime plaster and granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#tipu-sultan-gumbaz)
@@ -639,6 +705,12 @@ Methala, Kodungallur, Kerala · Traditionally 629; restored 2022 · Mixed (Keral
 Mattancherry, Kochi, Kerala · c. 1555; rebuilt 1663 · Mixed (Kerala and Portuguese) · Laterite, lime plaster and timber · [view in 3D](https://monuments-of-india-nu.vercel.app/#mattancherry-palace)
 
 ![Mattancherry Palace](assets/views/mattancherry-palace.png)
+
+### Niyamasabha Mandiram
+
+Palayam, Thiruvananthapuram · 1979–1998 · Contemporary, in the classical Kerala manner · Reinforced concrete, with teak and rosewood within · [view in 3D](https://monuments-of-india-nu.vercel.app/#kerala-niyamasabha)
+
+![Niyamasabha Mandiram](assets/views/kerala-niyamasabha.png)
 
 ### Padmanabhaswamy Temple
 
@@ -757,6 +829,12 @@ Bhopal, Madhya Pradesh · 1877–1985 · Mughal · Pink sandstone with white mar
 Gwalior Fort, Madhya Pradesh · 8th–9th centuries · Nagara (Pratihara, wagon-vault roof) · Sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#teli-ka-mandir)
 
 ![Teli ka Mandir](assets/views/teli-ka-mandir.png)
+
+### Vidhan Bhavan, Bhopal
+
+Arera Hills, Bhopal · 1983–1996 · Modernist (Charles Correa) · Concrete and brick, with red sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#vidhan-bhavan-bhopal)
+
+![Vidhan Bhavan, Bhopal](assets/views/vidhan-bhavan-bhopal.png)
 
 ## Maharashtra
 
@@ -892,6 +970,18 @@ Trimbak, Nashik · 1755–1786 · Nagara · Black basalt · [view in 3D](https:/
 
 ![Trimbakeshwar Temple](assets/views/trimbakeshwar-temple.png)
 
+### Vidhan Bhavan, Mumbai
+
+Nariman Point, Mumbai · 1974–1981 · Modernist · Reinforced concrete · [view in 3D](https://monuments-of-india-nu.vercel.app/#vidhan-bhavan-mumbai)
+
+![Vidhan Bhavan, Mumbai](assets/views/vidhan-bhavan-mumbai.png)
+
+### Vidhan Bhavan, Nagpur
+
+Civil Lines, Nagpur · from 1912 · Colonial, in banded brick and stone · Red brick banded with buff stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#vidhan-bhavan-nagpur)
+
+![Vidhan Bhavan, Nagpur](assets/views/vidhan-bhavan-nagpur.png)
+
 ### Wadiaji Atash Behram
 
 Princess Street, Dhobi Talao, Mumbai · 1830 · Persian and Assyrian Revival (Parsi) · Stone · [view in 3D](https://monuments-of-india-nu.vercel.app/#wadiaji-atash-behram)
@@ -905,6 +995,12 @@ Princess Street, Dhobi Talao, Mumbai · 1830 · Persian and Assyrian Revival (Pa
 Imphal, Manipur · Seat of the Meitei kings; Kangla Sha rebuilt 2006 · Meitei · Brick and lime · [view in 3D](https://monuments-of-india-nu.vercel.app/#kangla-fort)
 
 ![Kangla Fort](assets/views/kangla-fort.png)
+
+### Manipur Legislative Assembly
+
+Chingmeirong, Imphal · 2004–2011 · Contemporary, domed · Reinforced concrete · [view in 3D](https://monuments-of-india-nu.vercel.app/#manipur-assembly)
+
+![Manipur Legislative Assembly](assets/views/manipur-assembly.png)
 
 ## Meghalaya
 
@@ -929,6 +1025,12 @@ Kidron Valley, Aizawl, Mizoram · 1996–2017 · Contemporary · White marble an
 Garrison Hill, Kohima, Nagaland · 1944 onwards · Modern memorial · Stone with bronze plaques · [view in 3D](https://monuments-of-india-nu.vercel.app/#kohima-war-cemetery)
 
 ![Kohima War Cemetery](assets/views/kohima-war-cemetery.png)
+
+### Nagaland Legislative Assembly
+
+Kohima, Nagaland · 2007 · Contemporary, with a Naga gable · Reinforced concrete under sheet roofs · [view in 3D](https://monuments-of-india-nu.vercel.app/#nagaland-assembly)
+
+![Nagaland Legislative Assembly](assets/views/nagaland-assembly.png)
 
 ## Odisha
 
@@ -956,6 +1058,12 @@ Bhubaneswar, Odisha · c. 950 CE · Kalinga · Red sandstone · [view in 3D](htt
 
 ![Mukteswara Temple](assets/views/mukteswara-temple.png)
 
+### Odisha Vidhan Sabha
+
+Sachivalaya Marg, Bhubaneswar · 1961 · Modernist · Reinforced concrete and plastered brick · [view in 3D](https://monuments-of-india-nu.vercel.app/#odisha-vidhan-sabha)
+
+![Odisha Vidhan Sabha](assets/views/odisha-vidhan-sabha.png)
+
 ## Puducherry
 
 ### Aayi Mandapam
@@ -963,6 +1071,12 @@ Bhubaneswar, Odisha · c. 950 CE · Kalinga · Red sandstone · [view in 3D](htt
 Bharathi Park, Puducherry · c. 1854 · Colonial (French Greco-Roman) · Brick and lime plaster, painted white · [view in 3D](https://monuments-of-india-nu.vercel.app/#aayi-mandapam)
 
 ![Aayi Mandapam](assets/views/aayi-mandapam.png)
+
+### Puducherry Legislative Assembly
+
+Rue Victor Simonel, Puducherry · 19th century · French colonial · Brick and lime plaster · [view in 3D](https://monuments-of-india-nu.vercel.app/#puducherry-assembly)
+
+![Puducherry Legislative Assembly](assets/views/puducherry-assembly.png)
 
 ## Punjab
 
@@ -1052,6 +1166,12 @@ Jodhpur, Rajasthan · From 1459 · Rajput · Red sandstone · [view in 3D](https
 
 ![Mehrangarh Fort](assets/views/mehrangarh-fort.png)
 
+### Rajasthan Vidhan Sabha
+
+Jyoti Nagar, Jaipur · 1994–2001 · Contemporary Rajput revival · Pink sandstone cladding on a concrete frame · [view in 3D](https://monuments-of-india-nu.vercel.app/#vidhan-bhavan-jaipur)
+
+![Rajasthan Vidhan Sabha](assets/views/vidhan-bhavan-jaipur.png)
+
 ### Ranakpur Jain Temple
 
 Ranakpur, Rajasthan · 15th century · Jain (Maru-Gurjara) · Light marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#ranakpur-jain-temple)
@@ -1077,6 +1197,12 @@ Jodhpur, Rajasthan · 1929–1943 · Indo-Deco · Chittar sandstone · [view in 
 Near Gangtok, Sikkim · 1960s · Tibetan Buddhist · Stone, timber and gilt · [view in 3D](https://monuments-of-india-nu.vercel.app/#rumtek-monastery)
 
 ![Rumtek Monastery](assets/views/rumtek-monastery.png)
+
+### Sikkim Legislative Assembly
+
+Nam Nang, Gangtok · 1985–1993 · Contemporary Sikkimese · Reinforced concrete, with painted timber · [view in 3D](https://monuments-of-india-nu.vercel.app/#sikkim-assembly)
+
+![Sikkim Legislative Assembly](assets/views/sikkim-assembly.png)
 
 ## Tamil Nadu
 
@@ -1238,6 +1364,12 @@ Musi riverfront, Hyderabad · 1915–1919 · Indo-Saracenic · Pink granite and 
 
 ![Telangana High Court](assets/views/telangana-high-court.png)
 
+### Telangana Legislature (Old Town Hall)
+
+Public Gardens, Hyderabad · 1905–1913 · Indo-Saracenic (Rajasthani and Persian) · Lime-plastered masonry, whitewashed · [view in 3D](https://monuments-of-india-nu.vercel.app/#telangana-assembly)
+
+![Telangana Legislature (Old Town Hall)](assets/views/telangana-assembly.png)
+
 ### Warangal Fort
 
 Warangal, Telangana · 13th century · Kakatiya · Granite · [view in 3D](https://monuments-of-india-nu.vercel.app/#warangal-fort)
@@ -1245,6 +1377,12 @@ Warangal, Telangana · 13th century · Kakatiya · Granite · [view in 3D](https
 ![Warangal Fort](assets/views/warangal-fort.png)
 
 ## Tripura
+
+### Tripura Legislative Assembly
+
+Gurkhabasti, Agartala · 2011 · Contemporary, under tiered roofs · Reinforced concrete · [view in 3D](https://monuments-of-india-nu.vercel.app/#tripura-assembly)
+
+![Tripura Legislative Assembly](assets/views/tripura-assembly.png)
 
 ### Ujjayanta Palace
 
@@ -1349,6 +1487,12 @@ Lucknow, Uttar Pradesh · 1784 · Nawabi (Awadhi) · Brick and lime plaster · [
 Agra, Uttar Pradesh · 1632–1653 · Mughal · White Makrana marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#taj-mahal)
 
 ![Taj Mahal](assets/views/taj-mahal.png)
+
+### Vidhan Bhavan, Lucknow
+
+Hazratganj, Lucknow · 1922–1928 · Indo-European (Indo-Saracenic) · Mirzapur (Chunar) sandstone · [view in 3D](https://monuments-of-india-nu.vercel.app/#vidhan-bhavan-lucknow)
+
+![Vidhan Bhavan, Lucknow](assets/views/vidhan-bhavan-lucknow.png)
 
 ## Uttarakhand
 
@@ -1461,6 +1605,12 @@ Cathedral Road, Kolkata · 1839–1847 · Gothic Revival · Brick and stucco · 
 Maidan, Kolkata · 1906–1921 · Indo-Saracenic · White Makrana marble · [view in 3D](https://monuments-of-india-nu.vercel.app/#victoria-memorial)
 
 ![Victoria Memorial](assets/views/victoria-memorial.png)
+
+### West Bengal Assembly House
+
+B. B. D. Bagh, Kolkata · 1928–1931 · Neoclassical · Brick and lime plaster, painted white · [view in 3D](https://monuments-of-india-nu.vercel.app/#west-bengal-assembly)
+
+![West Bengal Assembly House](assets/views/west-bengal-assembly.png)
 
 ### Writers’ Building
 

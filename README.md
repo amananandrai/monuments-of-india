@@ -3,11 +3,11 @@
 [![Live site](https://img.shields.io/badge/live_site-vercel.app-000000?logo=vercel&logoColor=white)](https://monuments-of-india-nu.vercel.app)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![three.js](https://img.shields.io/badge/three.js-0.160-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
-![Monuments](https://img.shields.io/badge/monuments-225-b45309)
+![Monuments](https://img.shields.io/badge/monuments-250-b45309)
 
 **Live site: https://monuments-of-india-nu.vercel.app**
 
-225 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
+250 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
 [three.js](https://threejs.org/). Every model is built in code at roughly real-world proportions,
 from simple shapes, carved detail and sculpted figures: there are no model files or scans to
 download.
@@ -16,7 +16,7 @@ download.
 | :---: | :---: | :---: |
 | [Taj Mahal](https://monuments-of-india-nu.vercel.app/#taj-mahal) | [Meenakshi Temple](https://monuments-of-india-nu.vercel.app/#meenakshi-temple) | [Golden Temple](https://monuments-of-india-nu.vercel.app/#golden-temple) |
 
-All 225, state by state, with a picture of each: **[States and monuments](monuments.md)**.
+All 250, state by state, with a picture of each: **[States and monuments](monuments.md)**.
 
 ## Contents
 
@@ -36,7 +36,7 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 
 ## Features
 
-- **225 monuments in 3D**, across 35 states and union territories: temples, gurdwaras, churches,
+- **250 monuments in 3D**, across 35 states and union territories: temples, gurdwaras, churches,
   mosques, synagogues, Harappan cities, forts and palaces, tombs and memorials, bridges, railway stations, airports and civic buildings, each at roughly its real proportions.
 - **Built in code.** Every model is assembled from shared parts (domes, kiosks, pillars, arches,
   temple towers) and sculpted figures. There are no model files or scans to download.
@@ -48,11 +48,11 @@ All 225, state by state, with a picture of each: **[States and monuments](monume
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone.
 - **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and
-  on all 225 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
+  on all 250 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
   Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake, the City Palace from Lake Pichola,
   Konark's chariot wheels, the face of the Statue of Unity.
 - **Anatomy.** The components of a monument tinted, labelled on the model and explained, on all
-  225: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
+  250: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
   palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,
   chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 23
   more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.
@@ -134,7 +134,7 @@ monument's `year` from `js/data.js`.
 ```text
 index.html, css/style.css   the page and its styling
 js/main.js                  the app: scene, loading, camera, list, plaque
-js/data.js                  the 225 monuments: facts, and how to load each
+js/data.js                  the 250 monuments: facts, and how to load each
 js/helpers.js, js/parts/    the shared kit every monument is built from
 js/monuments/<id>.js        one file per monument: the masses
 js/details/<id>.js          one file per monument: finer architecture and the setting
@@ -144,7 +144,7 @@ js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a
 assets/views, textures      a picture of each monument; CC0 photo textures
 assets/thumbs               the same pictures, small, for the map's tooltip
 docs/, img/                 the guides, and a picture of every shared part
-monuments.md                all 225 monuments by state (generated)
+monuments.md                all 250 monuments by state (generated)
 tools/                      headless checks and picture tools
 video/                      the film
 ```
@@ -157,7 +157,7 @@ The guides below are also published as a searchable site on GitHub Pages:
 
 | Page | What it covers |
 | --- | --- |
-| [States and monuments](monuments.md) | All 225 monuments by state: place, dates, style, material, a link to the 3D view and a picture of each |
+| [States and monuments](monuments.md) | All 250 monuments by state: place, dates, style, material, a link to the 3D view and a picture of each |
 | [Project structure](docs/project-structure.md) | Every file and folder, how the code is layered, a monument's entry in `js/data.js`, how to add a monument, conventions and automation |
 | [Components](docs/components.md) | Every shared part and every statue in pictures, on one page |
 | [Architecture](docs/architecture.md) | The parts the buildings are made of: domes, kiosks, pillars, arches, walls, roofs, ornament and surfaces, then by tradition: temples, Mughal, forts, churches and colonial buildings, Tibetan monasteries, gurdwaras, and the early and regional styles. What each takes and where it lives |
@@ -202,7 +202,7 @@ renders of the home views and of the shared parts.
 ```bash
 cd tools
 npm install
-npm run check          # registry, filters, heights, budgets and flicker, over all 225
+npm run check          # registry, filters, heights, budgets and flicker, over all 250
 ```
 
 See [`tools/README.md`](tools/README.md).

@@ -24,7 +24,7 @@ const PARTS = `
   const Mu = await import('/js/parts/mughal.js'), Co = await import('/js/parts/colonial.js'), D = await import('/js/parts/doorways.js');
   const F = await import('/js/parts/forts.js'), Tb = await import('/js/parts/tibetan.js'), S = await import('/js/parts/sculpture.js');
   const Fi = await import('/js/parts/figures.js'), R = await import('/js/parts/realism.js'), A = await import('/js/parts/animals.js'), Tr = await import('/js/parts/transport.js');
-  const Sk = await import('/js/parts/sikh.js'), P = await import('/js/parts/pillars.js');
+  const Sk = await import('/js/parts/sikh.js'), P = await import('/js/parts/pillars.js'), Cv = await import('/js/parts/civic.js');
   const { M, mat, box, cyl, at, group, onFace } = H;
   M.cream = M.cream || M.plaster;
   // The statues: each monument's own builder for them.
@@ -162,6 +162,12 @@ const PARTS = `
     'porch': () => group(box(18, 11, 4, M.cream, 0, 0, -2), Co.porch(12, 5, 8, { m: M.cream, trim: M.lime, cols: 4, top: 'pediment', order: 'corinthian', door: Co.classicalDoor(2.2, 4.4, { m: M.cream, trim: M.lime }), stepsDown: 0 })),
     'pediment': () => group(box(12, 5, 1.2, M.cream, 0, 0, -0.6), at(S.entablature(12, 1.2, M.lime), 0, 5, 0), at(Co.pediment(12.4, 2.8, 0.8, M.cream, M.lime), 0, 6.2, 0)),
     'balustrade': () => group(box(12, 1.2, 3, M.cream, 0, 0, -1.5), at(Co.balustrade(12, 1.1, M.lime), 0, 1.2, -0.3)),
+    // The civic kit: storeyed blocks, their windows, roofs and a dome on its drum.
+    'storey-block': [() => Cv.storeyBlock(30, 12, 11, M.cream, { trim: M.lime, rows: [[1.6, 2.2], [5.2, 2.2], [8.4, 2.2, { shape: 'round' }]], courses: [4.2, 7.6], pitch: 3.4 }), { view: [0.45, 0.25, 1], fit: 0.95 }],
+    'roofed-block': [() => Cv.roofedBlock(30, 12, 8, M.cream, { trim: M.lime, rows: [[1.6, 2.2], [5.2, 2.2]], pitch: 3.4, roofM: mat('#b5483a', 0.85), dormers: 4 }), { view: [0.45, 0.32, 1], fit: 0.95 }],
+    'framed-windows': [() => group(wall(15, 5.4, M.cream), Cv.framedWindows([[-5, 1.4, 0, 0]], 1.5, 2.6, M.lime), Cv.framedWindows([[0, 1.4, 0, 0]], 1.5, 2.6, M.lime, { hood: true }), Cv.framedWindows([[5, 1.4, 0, 0]], 1.5, 2.6, M.lime, { shape: 'round' })), { view: [0.3, 0.1, 1] }],
+    'dome-on-drum': [() => group(Cv.domeOnDrum(4, M.cream, { trim: M.lime, base: 11, windows: 12, pilasters: { w: 0.4, d: 0.2 }, lanternH: 1.4, finialH: 1.4 }), at(Cv.domeOnDrum(4, M.cream, { trim: M.lime, sides: 8, profile: 'stilted', ribs: 16, finialH: 2 }), 13, 0, 0)), { view: [0.25, 0.2, 1], fit: 0.95 }],
+    'flag-mast': [() => Cv.flagMast(14), { floor: 'grass', view: [0.5, 0.15, 1] }],
     // A dome on its drum: [drum r, drum h, drum options, shell profile, shell options, lantern].
     'colonial-domes': [() => {
       const dome = (r, h, o, profile, so, lan) => { const g = group(Co.drum(r, h, o.m, o)), s = Co.domeShell(r - 0.1, so.m, { profile, ...so }); g.add(at(s, 0, h + 0.4, 0)); if (lan) g.add(at(Co.lantern(lan[0], lan[1], o.m, { trim: o.trim, ...lan[2] }), 0, h + 0.4 + s.userData.top - 0.08, 0)); return g; };
