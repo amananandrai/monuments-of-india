@@ -41,8 +41,17 @@ export function buildTapovanVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the white ranges and green roofs across the forecourt, the Dhauladhar behind.
-  return { views: VIEWS, group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.66 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.4, 0.14, 1.2], zoom: 0.66 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Middle gable', note: 'The middle of the front stands forward under a pedimented gable, with a columned porch.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Three storeys under green pitched roofs of sheet steel with gabled dormers. A wing comes forward at each end to close the forecourt.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'The hall of the Assembly, behind the middle of the front.', view: { az: 180, el: 28, pad: 1.2 } },
+  { key: 'gateway', kind: 'gateway', name: 'Entrance gate', note: 'The gate on the road repeats the pediment of the front.' },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

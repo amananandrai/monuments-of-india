@@ -60,12 +60,21 @@ export function buildArunachalAssembly() {
 
   addDetails(f, g);
   // The home view: the tiered entrance between the two towers, the red roofs against the hills.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.56 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.56 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'portico', kind: 'portico', name: 'Entrance pavilion', note: 'Low, between the stair towers, its red roofs spreading in three tiers over a porch.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Stair towers', note: 'A pair, standing forward of the middle, each under a small tiered roof.' },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Five storeys: cream walls divided by upright maroon bands, under red pitched roofs. A wing comes forward at each end.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'Behind the ranges, under a broad hipped roof.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the gate', pos: [16, 2.4, 96], target: [0, 12, 18], fov: 52 },
+  { id: 'eye', name: 'From the gate', pos: [12, 2.4, 82], target: [0, 12, 18], fov: 52 },
   { id: 'entrance', name: 'Entrance pavilion', box: [-22, 0, 12, 22, 22, 40], az: 22, el: 12 },
   { id: 'tower', name: 'Stair tower', box: [18, 0, 6, 30, 32, 18], az: 35, el: 8 },
   { id: 'roofs', name: 'Red roofs', box: [-78, 12, -50, 78, 30, 30], az: 20, el: 42 },

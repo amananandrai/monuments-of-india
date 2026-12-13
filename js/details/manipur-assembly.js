@@ -1,4 +1,5 @@
 import { M, mat, box, at, mown } from '../helpers.js';
+import { part } from '../anatomy.js';
 import { railing } from '../parts/components.js';
 import { detail } from '../detail.js';
 import { trees, shrubs, lampPosts, fountains, scatter, along } from '../parts/realism.js';
@@ -12,7 +13,7 @@ import { MN, CREAM, TRIM } from '../monuments/manipur-assembly.js';
 export function addDetails(f, g) {
   const { W, D, BR } = MN, IRON = mat('#1f2224', 0.6, 0.5), KERB = mat('#d9cdb0', 0.85), SLATE = mat('#2f3236', 0.5), z0 = D / 2 + BR + 10, rz = z0 + 78;
   g.add(mown(box(320, 0.15, 300, M.grass, 0, 0, 20)), box(W + 20, 0.2, 10, M.path, 0, 0, z0 - 2), box(320, 0.2, 14, M.asphalt, 0, 0, rz + 10));
-  g.add(box(84, 0.5, 44, KERB, 0, 0, z0 + 32), box(82.4, 0.56, 42.4, M.water, 0, 0, z0 + 32), fountains(along(detail.low ? 5 : 9, [-32, z0 + 32], [32, z0 + 32]), { y: 0.56, h: 3.6 }));
+  g.add(part('pool', box(84, 0.5, 44, KERB, 0, 0, z0 + 32), box(82.4, 0.56, 42.4, M.water, 0, 0, z0 + 32)), fountains(along(detail.low ? 5 : 9, [-32, z0 + 32], [32, z0 + 32]), { y: 0.56, h: 3.6 }));
   for (const [x0, x1] of [[-150, -62], [-50, 50], [62, 150]]) g.add(at(railing(x1 - x0, 2.2, 0.12, IRON, 3), (x0 + x1) / 2, 0.6, rz), box(x1 - x0, 0.6, 0.5, CREAM, (x0 + x1) / 2, 0, rz));
   g.add(box(44, 2.2, 1.4, SLATE, 0, 0, rz - 6), box(40, 0.7, 0.1, TRIM, 0, 0.8, rz - 5.26));
   for (const s of [-1, 1]) g.add(box(8, 0.2, rz - z0 + 6, M.path, s * 56, 0, (rz + z0) / 2), box(1.5, 3.6, 1.5, CREAM, s * 50, 0, rz), box(1.5, 3.6, 1.5, CREAM, s * 62, 0, rz));

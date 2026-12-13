@@ -37,10 +37,12 @@ export function buildGujaratVidhanSabha() {
   c.add(box(CW, H, D * 0.72 + CP, STONE, 0, 0, fz - (D * 0.72 + CP) / 2 - 1.6), box(CW - 1, 0.3, D * 0.72 + CP - 1, ROOF, 0, H + 0.1, fz - (D * 0.72 + CP) / 2 - 1.6));
   c.add(box(CW - 18, H - 1.8, 0.3, GLASS, 0, 0.6, fz - 1.5));
   for (let k = 0; k <= 12; k++) fins.push([-(CW - 18) / 2 + (k * (CW - 18)) / 12, 0.6, fz - 0.7, 0.5, H - 1.8, 1.5]);
-  c.add(inst(unitBox(), fins, LIGHT), box(CW - 18, 0.6, 2, STONE, 0, 0, fz - 0.8), box(CW - 18.4, 0.3, 1.2, LIGHT, 0, 7.6, fz - 1));
+  c.add(part('fins', inst(unitBox(), fins, LIGHT)), box(CW - 18, 0.6, 2, STONE, 0, 0, fz - 0.8), box(CW - 18.4, 0.3, 1.2, LIGHT, 0, 7.6, fz - 1));
   for (const s of [-1, 1]) {
-    c.add(box(9, H + 0.6, 4.6, STONE, s * (CW / 2 - 4.5), 0, fz - 0.7));
-    for (let k = 0; k < 7; k++) c.add(box(9.1, 0.25, 4.7, LIGHT, s * (CW / 2 - 4.5), 1.6 + k * 2.1, fz - 0.7));
+    const py = new THREE.Group();
+    py.add(box(9, H + 0.6, 4.6, STONE, s * (CW / 2 - 4.5), 0, fz - 0.7));
+    for (let k = 0; k < 7; k++) py.add(box(9.1, 0.25, 4.7, LIGHT, s * (CW / 2 - 4.5), 1.6 + k * 2.1, fz - 0.7));
+    c.add(part('pylon', py));
   }
   c.add(box(CW + 2.4, 1.2, 7, STONE, 0, H - 0.6, fz - 0.6), box(CW + 3, 0.3, 7.6, LIGHT, 0, H + 0.6, fz - 0.6));
   c.add(part('steps', at(steps(CW - 18, P, 15, LIGHT, 0.46), 0, -P, fz + 0.2)));
@@ -58,13 +60,26 @@ export function buildGujaratVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the glazed front between its pylons and the dome, across the pool.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.62 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.14, 1.2], zoom: 0.62 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Dome', note: 'Ribbed, on an eight-sided drum over the eight-sided chamber, with a tiered finial. Its top is 33.45 m up.' },
+  { key: 'facade', kind: 'facade', name: 'Glazed front', note: 'A tall glazed wall behind the fins, between the pylons, under a deep flat cornice at the head of a wide flight of steps.', view: { pad: 1.15 } },
+  { key: 'pylon', kind: 'pylon', name: 'Pylons', note: 'Two solid masses with banded faces, either side of the glazed front.' },
+  { key: 'fins', kind: 'brisesoleil', name: 'Stone fins', note: 'A screen of slender upright fins standing before the glass.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Wings', note: 'Lower blocks either side, clad like the rest in pale pink Dholpur stone.', view: { pad: 1.15 } },
+  { key: 'plinth', kind: 'plinth', name: 'Platform', note: 'The building stands on a platform in the pool.', view: { pad: 1.15 } },
+  { key: 'pool', kind: 'pool', name: 'Pool', note: 'About 200 m across, with fountains.', view: { pad: 1.15 } },
+  { key: 'causeway', kind: 'causeway', name: 'Causeways', note: 'The wide one runs up the axis to the steps, and one comes in from each side.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
   { id: 'eye', name: 'From the causeway', pos: [10, 4.6, 104], target: [0, 15, 30], fov: 52 },
-  { id: 'front', name: 'Glazed front', box: [-28, 3, 36, 28, 20, 46], az: 18, el: 6 },
+  { id: 'glazed', name: 'Glazed front', box: [-28, 3, 36, 28, 20, 46], az: 18, el: 6 },
   { id: 'dome', name: 'Dome', box: [-14, 17, -16, 14, 34, 12], az: 28, el: 16 },
   { id: 'pool', name: 'In its pool', box: [-104, 0, -100, 104, 34, 104], az: 20, el: 40 },
 ];

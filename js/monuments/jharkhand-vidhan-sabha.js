@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { mat, photo, box, cyl, at, ellipseWall, inst, unitCyl } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -36,7 +36,7 @@ export function buildJharkhandVidhanSabha() {
   f.add(part('steps', at(steps(22, 0.7, 5, TRIM, 0.5), 0, 0, R + 4.6), box(8, 5.4, 0.3, mat('#2f3a40', 0.3, 0.4), 0, 0.7, R + 0.1)));
 
   /* The dome: a drum with a ring of windows, the white shell, a finial; 37 m to the top. */
-  f.add(at(domeOnDrum(DR, WHITE, { trim: TRIM, shell: SHELL, drumH: 4.6, windows: 24, win: { w: 1.5, h: 2.6, y: 1 }, profile: 'round', ribs: 24, finialH: 1.6 }), 0, T + 0.9, 0));
+  f.add(at(tagged('great-dome', domeOnDrum(DR, WHITE, { trim: TRIM, shell: SHELL, drumH: 4.6, windows: 24, win: { w: 1.5, h: 2.6, y: 1 }, profile: 'round', ribs: 24, finialH: 1.6 })), 0, T + 0.9, 0));
 
   /* The four curved wings and the round pavilions at their ends. */
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
@@ -61,13 +61,22 @@ export function buildJharkhandVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the domed hall between its red wings, from above the approach.
-  return { views: VIEWS, group: g, focus: f, view: [0.42, 0.3, 1.2], zoom: 0.66 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.42, 0.3, 1.2], zoom: 0.66 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'great-dome', kind: 'dome', name: 'Dome', note: '37 m high. Its ceiling is painted in the Sohrai manner of the state’s villages.' },
+  { key: 'hall', kind: 'hall', name: 'Central hall', note: 'Round and white, ringed by a colonnade and entered up a broad flight of steps.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Curved wings', note: 'Four, sweeping out in pairs to the front and to the back, faced in earth-red with white bands.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'A round white pavilion under a small dome ends each wing.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
   { id: 'eye', name: 'From the approach', pos: [16, 3, 104], target: [0, 16, 0], fov: 52 },
   { id: 'dome', name: 'Dome', box: [-17, 15, -17, 17, 38, 17], az: 20, el: 14 },
-  { id: 'hall', name: 'Colonnade', box: [-31, 0, 0, 31, 17, 32], az: 18, el: 8 },
+  { id: 'hall', name: 'Colonnade', box: [-31, 0, 0, 31, 17, 32], az: 0, el: 10 },
   { id: 'wings', name: 'The four wings', box: [-76, 0, -70, 76, 38, 70], az: 0, el: 62 },
 ];

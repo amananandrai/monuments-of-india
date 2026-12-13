@@ -48,7 +48,7 @@ export function buildSikkimAssembly() {
   /* The middle face: the painted door at the head of its steps, the name board, a gable over. */
   const c = face(CW, [[-4, 4]]);
   c.add(at(tibetanDoor(2.6, 3.3), 0, 0.6, D / 2 + 0.02), at(steps(7, 0.6, 4, TRIM, 0.4), 0, 0, D / 2 + 0.3));
-  c.add(box(15, 1.3, 0.3, NAVY, 0, T + 0.5, D / 2 + 0.3), box(13.6, 0.5, 0.06, GILT, 0, T + 0.9, D / 2 + 0.47));
+  c.add(part('name-board', box(15, 1.3, 0.3, NAVY, 0, T + 0.5, D / 2 + 0.3), box(13.6, 0.5, 0.06, GILT, 0, T + 0.9, D / 2 + 0.47)));
   c.add(at(gableRoof(13, 9, 3.6, GREEN), 0, T + 1.9, D / 2 - 4.6), box(12, 1.6, 0.4, WHITE, 0, T + 0.32, D / 2 - 0.3), box(2.2, 1.4, 0.1, MAROON, 0, T + 2.6, D / 2 - 0.02));
   f.add(part('facade', c));
 
@@ -59,8 +59,18 @@ export function buildSikkimAssembly() {
 
   addDetails(f, g);
   // The home view: the white front and its maroon windows across the lawn.
-  return { views: VIEWS, group: g, focus: f, view: [0.38, 0.16, 1.2], zoom: 0.74 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.38, 0.16, 1.2], zoom: 0.74 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Middle face', note: 'The middle of the three faces of the front, under a gabled green roof.', view: { pad: 1.15 } },
+  { key: 'doorway', kind: 'doorway', name: 'Painted door', note: 'Framed in yellow, at the head of a few steps.' },
+  { key: 'name-board', kind: 'inscription', name: 'Name board', note: 'The name of the Assembly on a dark blue board over the door.' },
+  { key: 'wing', kind: 'wing', name: 'Side faces', note: 'The front is broken into three faces that turn with the slope. The windows are timber, painted maroon, in white stepped surrounds of the Sikkimese kind.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Chamber', note: 'The hall of the 32 members, behind the front.', view: { az: 180, el: 28, pad: 1.2 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

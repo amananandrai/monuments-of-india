@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { mat, photo, box, at } from '../helpers.js';
 import { mergeByMaterial, jali } from '../parts/components.js';
 import { column, classicalDoor } from '../parts/colonial.js';
@@ -55,12 +55,22 @@ export function buildChhattisgarhVidhanSabha() {
   f.add(part('portico', mergeByMaterial(c)));
 
   /* The white dome over the chamber: a square base, a drum with screened windows, the shell. */
-  f.add(at(mergeByMaterial(domeOnDrum(11, PINK, { trim: LIGHT, shell: WHITE, sides: 0, windows: 16, drumH: 5.4, base: 27, baseH: 1.6, win: { w: 1.5, h: 3, y: 1.1, screen: jali(LIGHT) }, pilasters: { w: 0.6, d: 0.3 }, finialH: 2.6 })), 0, CH + 0.3, -2));
+  f.add(at(tagged('great-dome', mergeByMaterial(domeOnDrum(11, PINK, { trim: LIGHT, shell: WHITE, sides: 0, windows: 16, drumH: 5.4, base: 27, baseH: 1.6, win: { w: 1.5, h: 3, y: 1.1, screen: jali(LIGHT) }, pilasters: { w: 0.6, d: 0.3 }, finialH: 2.6 }))), 0, CH + 0.3, -2));
 
   addDetails(f, g);
   // The home view: the portico and the dome along the basin, the wings running out either side.
-  return { views: VIEWS, group: g, focus: f, view: [0.34, 0.11, 1.2], zoom: 0.5 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.34, 0.11, 1.2], zoom: 0.5 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'great-dome', kind: 'dome', name: 'Central dome', note: 'White, on a drum, behind the portico.' },
+  { key: 'portico', kind: 'portico', name: 'Portico', note: 'Tall columns under a plain attic, at the head of a broad flight of steps.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Wings', note: 'Three storeys faced in a warm pink stone colour.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'Pavilions', note: 'They stand a little forward of the wings, each under a small white dome, with larger ones at the two ends.', view: { pad: 1.15 } },
+  { key: 'pool', kind: 'pool', name: 'Basin', note: 'A long basin with fountains, on the axis before the front.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

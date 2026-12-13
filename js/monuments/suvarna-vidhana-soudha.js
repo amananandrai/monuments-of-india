@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { mat, photo, box, cyl, at, onFace, FACES, kalash } from '../helpers.js';
 import { mergeByMaterial, chhajja, jali } from '../parts/components.js';
 import { column, classicalDoor } from '../parts/colonial.js';
@@ -61,7 +61,7 @@ export function buildSuvarnaVidhanaSoudha() {
   /* The great dome and the four lesser ones, and the national emblem at its crown. */
   const d = new THREE.Group(), dz = fz - 4 - CD / 2 + 4, dy = CH + 0.3;
   const dome = domeOnDrum(9.4, STONE, { trim: LT, shell: SHELL, sides: 8, drumH: 5.6, base: 25, baseH: 2.8, win: { w: 2.3, h: 3.5, y: 1, frame: 0.3, screen: jali(LT) }, pilasters: { w: 0.7, d: 0.3, pair: 1.3 } });
-  d.add(dome);
+  d.add(tagged('great-dome', dome));
   for (const x of [-1, 1]) for (const z of [-1, 1]) d.add(at(domeOnDrum(3.2, STONE, { trim: LT, shell: SHELL, sides: 8, drumH: 2.2, windows: 0, finialH: 1.4 }), x * (CW / 2 - 6), 0.8, z * (CD / 2 - 6)));
   const top = dome.userData.top;
   d.add(cyl(1.1, 1.5, 1.1, STONE, 0, top - 0.1, 0, 16));
@@ -71,8 +71,18 @@ export function buildSuvarnaVidhanaSoudha() {
 
   addDetails(f, g);
   // The home view: the steps, the porch and the domes, from the lawns before the front.
-  return { views: VIEWS, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.55 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.3, 0.1, 1.2], zoom: 0.55 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'great-dome', kind: 'dome', name: 'Great dome', note: 'On an eight-sided drum over the middle block, four lesser domes about it. The building is 46 m high.' },
+  { key: 'capital', kind: 'sculpture', name: 'National emblem', note: 'The lion capital of Ashoka, at the crown of the great dome.' },
+  { key: 'portico', kind: 'portico', name: 'Porch', note: 'Twelve tall columns at the head of a grand flight of steps.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Corner towers', note: 'A square tower under a dome at each corner of the block.' },
+  { key: 'wing', kind: 'wing', name: 'Main block', note: 'Four floors over a basement, after the Vidhana Soudha in Bengaluru in a plainer hand.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { part } from '../anatomy.js';
+import { part, tagged } from '../anatomy.js';
 import { M, mat, photo, box, cyl, at, hemi, ellipseWall } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
@@ -51,7 +51,7 @@ export function buildVidhanBhavanBhopal() {
   const vs = new THREE.Group();
   vs.add(cyl(DR + 1.4, DR + 1.4, 9, WALL, 0, 0, 0, 56), cyl(DR + 1.9, DR + 1.9, 0.5, RED, 0, 9, 0, 56), cyl(DR + 1.5, DR + 1.6, 3.2, RED, 0, 0, 0, 56));
   vs.add(at(hemi(DR, WHITE, 56), 0, 9.5, 0), box(4.4, 1.5, 4.4, WHITE, 0, 9.5 + DR - 0.3, 0), box(5, 0.3, 5, WHITE, 0, 9.5 + DR + 1.2, 0), cyl(0.18, 0.18, 3, WHITE, 0, 9.5 + DR + 1.5, 0, 8), cyl(1.3, 1.3, 0.14, WHITE, 0, 9.5 + DR + 3.2, 0, 16), cyl(0.9, 0.9, 0.14, WHITE, 0, 9.5 + DR + 3.9, 0, 16));
-  f.add(part('dome', at(mergeByMaterial(vs), -Q, 0, Q - 2)));
+  f.add(tagged('vidhan-sabha', at(mergeByMaterial(vs), -Q, 0, Q - 2)));
 
   /* The Vidhan Parishad: a smaller round hall under a low pointed roof, banded in colour. */
   const vp = new THREE.Group();
@@ -61,16 +61,17 @@ export function buildVidhanBhavanBhopal() {
   /* The combined hall, a drum under a shallow white dome; and the library, a stepped block. */
   const ch = new THREE.Group();
   ch.add(cyl(13, 13, 9.5, WALL, 0, 0, 0, 48), cyl(13.1, 13.2, 3.2, RED, 0, 0, 0, 48), cyl(13.5, 13.5, 0.5, RED, 0, 9.5, 0, 48), lowDome(12));
-  f.add(part('hall', at(mergeByMaterial(ch), -Q, 0, -Q + 2)));
+  f.add(tagged('combined-hall', at(mergeByMaterial(ch), -Q, 0, -Q + 2)));
   const lib = new THREE.Group();
   lib.add(box(26, 3.2, 26, RED), box(25.4, 5, 25.4, WALL, 0, 3.2, 0), box(18, 4, 18, WALL, 0, 8.2, 0), box(10, 3.4, 10, WHITE, 0, 12.2, 0), box(26, 0.15, 26, ROOF, 0, 8.2, 0), box(18.6, 0.3, 18.6, RED, 0, 12.2, 0), box(10.6, 0.3, 10.6, RED, 0, 15.6, 0));
-  f.add(part('hall', at(mergeByMaterial(lib), Q, 0, -Q + 2)));
+  f.add(part('library', at(mergeByMaterial(lib), Q, 0, -Q + 2)));
 
   /* The kund and the public gateway: a court of steps inside the ring on the axis, entered
      between two tall slabs of red sandstone with a beam across them. */
-  const k = new THREE.Group(), kz = C + 7 + (L - C - 7) / 2;
-  for (let i = 0; i < 5; i++) k.add(box(26 - i * 4.4, 0.5, L - C - 9 - i * 4, i % 2 ? WALL : RED, 0, i * 0.5, kz));
-  k.add(box(4, 0.5, 4, M.water, 0, 2.5, kz));
+  const k = new THREE.Group(), kund = new THREE.Group(), kz = C + 7 + (L - C - 7) / 2;
+  for (let i = 0; i < 5; i++) kund.add(box(26 - i * 4.4, 0.5, L - C - 9 - i * 4, i % 2 ? WALL : RED, 0, i * 0.5, kz));
+  kund.add(box(4, 0.5, 4, M.water, 0, 2.5, kz));
+  f.add(part('kund', mergeByMaterial(kund)));
   for (const s of [-1, 1]) k.add(box(3.4, 17, 7, RED, s * 6.2, 0, R - 5));
   k.add(box(15.8, 2.6, 7, RED, 0, 14.4, R - 5), box(9, 0.6, 0.3, WHITE, 0, 15.4, R - 1.46), at(steps(9, 1.2, 6, WALL, 0.45), 0, 0, R - 1.4));
   f.add(part('gateway', mergeByMaterial(k)));
@@ -79,8 +80,21 @@ export function buildVidhanBhavanBhopal() {
 
   addDetails(f, g);
   // The home view: from above the public gateway, the ring and the domes inside it.
-  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.62, 1.2], zoom: 0.7 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.5, 0.62, 1.2], zoom: 0.7 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'vidhan-sabha', kind: 'dome', name: 'Vidhan Sabha', note: 'The lower house: a round hall 31 m across under a hemispherical dome, with a small railed crown like the harmika of the Great Stupa at Sanchi.' },
+  { key: 'chamber', kind: 'hall', name: 'Vidhan Parishad', note: 'A smaller round hall under a low pointed roof, banded in colour.', view: { pad: 1.15 } },
+  { key: 'kund', kind: 'courtyard', name: 'The kund', note: 'The public court: a court of steps down to water, of the kind dedicated to Surya, on the axis inside the gateway.', view: { pad: 1.15 } },
+  { key: 'gateway', kind: 'gateway', name: 'Public gateway', note: 'Two tall slabs of red sandstone with a beam across them, in a break of the ring.' },
+  { key: 'courtyard', kind: 'courtyard', name: 'Central court', note: 'The middle square of the nine, open to the sky, with a pool.', view: { pad: 1.15 } },
+  { key: 'combined-hall', kind: 'hall', name: 'Combined hall', note: 'A drum under a shallow white dome, in the third corner square.', view: { pad: 1.15 } },
+  { key: 'library', kind: 'hall', name: 'Library', note: 'A stepped block in the fourth corner square.', view: { pad: 1.15 } },
+  { key: 'enclosure', kind: 'wing', name: 'Ring of offices', note: 'A circle 140 m across, broken on the two axes by the entrances.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

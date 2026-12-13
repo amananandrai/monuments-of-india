@@ -67,8 +67,17 @@ export function buildVidhanBhavanNagpur() {
 
   addDetails(f, g);
   // The home view: the banded front and its green roofs from the lawn, off the axis.
-  return { views: VIEWS, group: g, focus: f, view: [0.34, 0.14, 1.2], zoom: 0.62 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.34, 0.14, 1.2], zoom: 0.62 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'facade', kind: 'facade', name: 'Middle pavilion', note: 'Faced in buff stone with bands of red, a little higher than the ranges, under a green pyramid roof.', view: { az: 25, el: 10, pad: 1.2 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'End pavilions', note: 'Like the middle one, they stand forward of the ranges.', view: { pad: 1.15 } },
+  { key: 'wing', kind: 'wing', name: 'Ranges', note: 'Red brick banded with buff stone: square-headed openings below and a verandah of wide round arches above, behind iron railings.', view: { pad: 1.15 } },
+  { key: 'hiproof', kind: 'hiproof', name: 'Green roofs', note: 'Hipped, with deep eaves, over the ranges and the pavilions.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

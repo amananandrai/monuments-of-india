@@ -54,7 +54,7 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
 - **Anatomy.** The components of a monument tinted, labelled on the model and explained, on all
   250: the garbhagriha, mandapas and shikhara of a temple, the ramparts, bastions and
   palaces of a fort, the nave and tower of a church, the prayer hall of a mosque, down to niches,
-  chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 23
+  chhatris and kalashas. The Taj Mahal and the Qutub Minar have notes on each of their own, and 77
   more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the

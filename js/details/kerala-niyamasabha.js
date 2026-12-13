@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { part } from '../anatomy.js';
 import { M, mat, box, cyl, at, mown } from '../helpers.js';
 import { mergeByMaterial, gableRoof } from '../parts/components.js';
 import { statue } from '../parts/sculpture.js';
@@ -23,7 +24,7 @@ function gate() {
 
 export function addDetails(f, g) {
   const { P, W, H } = KL, hw = W / 2, BRONZE = mat('#3d3228', 0.45, 0.6), GRANITE = mat('#6b6660', 0.6), z1 = hw + 28;
-  f.add(cyl(3, 3, 0.24, M.gild, 0, 0, 0, 40).rotateX(Math.PI / 2).translateY(hw - 3.86).translateZ(-(P + H - 5.5)));
+  f.add(part('seal', cyl(3, 3, 0.24, M.gild, 0, 0, 0, 40).rotateX(Math.PI / 2).translateY(hw - 3.86).translateZ(-(P + H - 5.5))));
   estate(g, { w: 300, back: -110, road: 176, gates: [0], court: [150, 18, z1 + 10], pier: WHITE, kinds: ['banyan', 'palm', 'banyan'], seed: 83, clear: [[-hw - 16, hw + 16, -hw - 16, z1 + 22], [-16, 16, z1, 176]] });
   g.add(at(gate(), 0, 0.2, 172.6));
   g.add(mown(cyl(7, 7, 0.26, M.grass, 0, 0, z1 + 38, 32)), at(statue(6, BRONZE, 'leader', GRANITE), 0, 0.26, z1 + 38));

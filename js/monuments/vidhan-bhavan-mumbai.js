@@ -39,7 +39,7 @@ export function buildVidhanBhavanMumbai() {
     // The head flares out over the top three floors.
     for (let k = 0; k < 3; k++) t.add(box(TW + 0.6 + k * 0.9, fh, 1 + k * 0.5, CONC, 0, TH - PH - 4 + (k - 2) * fh + fh * 0.0, s * (TD / 2 + k * 0.25)));
   }
-  t.add(inst(unitBox(), detail.low ? grid.filter((q, i) => i % 2 === 0 || q[3] > 1) : grid, CONC), box(TW + 2.4, 4, TD + 2.2, CONC, 0, TH - PH - 4, 0), box(TW - 6, 0.3, TD - 4, ROOF, 0, TH - PH, 0));
+  t.add(part('honeycomb', inst(unitBox(), detail.low ? grid.filter((q, i) => i % 2 === 0 || q[3] > 1) : grid, CONC)), box(TW + 2.4, 4, TD + 2.2, CONC, 0, TH - PH - 4, 0), box(TW - 6, 0.3, TD - 4, ROOF, 0, TH - PH, 0));
   f.add(part('tower', at(t, 0, PH, TZ)));
 
   /* The chamber block: the pleated drum, its eave, and the roof stepping up in two fluted tiers. */
@@ -53,12 +53,21 @@ export function buildVidhanBhavanMumbai() {
 
   addDetails(f, g);
   // The home view: the pleated chamber before the honeycomb tower, from the corner of the road.
-  return { views: VIEWS, group: g, focus: f, view: [0.5, 0.16, 1.2], zoom: 0.72 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.5, 0.16, 1.2], zoom: 0.72 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'chamber', kind: 'hall', name: 'Chamber block', note: 'A drum of pleated concrete fins that spread like a skirt at the foot, under a roof that steps up in two fluted tiers to a small crown.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Office tower', note: '21 floors and 71.3 m high: a thin slab whose broad faces are a honeycomb of deep concrete window boxes, with plain end walls.' },
+  { key: 'honeycomb', kind: 'brisesoleil', name: 'Honeycomb fronts', note: 'A grid of deep concrete fins and floor slabs on each broad face of the tower, the glass set back behind it in shade.', view: { pad: 1.15 } },
+  { key: 'plinth', kind: 'plinth', name: 'Podium', note: 'The low podium that both parts stand on.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the road', pos: [38, 2.4, 96], target: [0, 30, 0], fov: 55 },
+  { id: 'eye', name: 'From the gate', pos: [20, 2.4, 90], target: [0, 30, 0], fov: 60 },
   { id: 'chamber', name: 'Chamber block', box: [-24, 6, -6, 24, 32, 40], az: 25, el: 14 },
   { id: 'honeycomb', name: 'Honeycomb front', box: [-26, 30, -34, 26, 72, -14], az: 18, el: 4 },
   { id: 'above', name: 'From above', box: [-46, 0, -54, 46, 72, 42], az: 30, el: 52 },

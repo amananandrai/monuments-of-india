@@ -101,13 +101,23 @@ export function buildTelanganaAssembly() {
 
   addDetails(f, g);
   // The home view: the porch, the tower and its dome from the Public Gardens, off the axis.
-  return { views: VIEWS, group: g, focus: f, view: [0.32, 0.1, 1.2], zoom: 0.6 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.32, 0.1, 1.2], zoom: 0.6 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Great dome', note: 'Ribbed, on a lotus, over the tower. Its finial is about 38 m up, estimated from the storeys.' },
+  { key: 'tower', kind: 'tower', name: 'Tower', note: 'A square stage, then an eight-sided one with a window in each face, ringed by small kiosks under the dome.' },
+  { key: 'portico', kind: 'portico', name: 'Porch', note: 'Three tall arches standing forward between eight-sided turrets.', view: { pad: 1.15 } },
+  { key: 'arcade', kind: 'arcade', name: 'Arcades', note: 'Two storeys of pointed arches under deep eaves, about 100 m between the corner pavilions.', view: { pad: 1.15 } },
+  { key: 'pavilion', kind: 'pavilion', name: 'Corner pavilions', note: 'Each is crowned by a domed kiosk among slender turrets.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
   { id: 'eye', name: 'From the gardens', pos: [13, 2.2, 78], target: [0, 15, 12], fov: 52 },
   { id: 'dome', name: 'Tower and dome', box: [-10, 13, -8, 10, 41, 12], az: 28, el: 10 },
   { id: 'porch', name: 'Porch', box: [-16, 0, 14, 16, 22, 28], az: 20, el: 6 },
-  { id: 'corner', name: 'Corner pavilion', box: [36, 0, 4, 52, 28, 20], az: 40, el: 10 },
+  { id: 'pavilion', name: 'Corner pavilion', box: [36, 0, 4, 52, 28, 20], az: 40, el: 10 },
 ];

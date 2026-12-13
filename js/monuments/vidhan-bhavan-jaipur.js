@@ -97,8 +97,17 @@ export function buildVidhanBhavanJaipur() {
 
   addDetails(f, g);
   // The home view: the frontispiece and the dome from Janpath, a little to one side.
-  return { views: VIEWS, group: g, focus: f, view: [0.34, 0.14, 1.2], zoom: 0.62 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.34, 0.14, 1.2], zoom: 0.62 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'dome', kind: 'dome', name: 'Main dome', note: '31.7 m (104 ft) across, low, on an eight-sided drum among kiosks. Its top is 44 m above the ground.' },
+  { key: 'pishtaq', kind: 'pishtaq', name: 'Frontispiece', note: 'A tall arched frame standing forward between eight-sided turrets, in the middle of the front on Janpath.', view: { pad: 1.15 } },
+  { key: 'tower', kind: 'tower', name: 'Corner towers', note: 'One at each corner of the block.' },
+  { key: 'facade', kind: 'facade', name: 'Fronts', note: 'Eight storeys on a concrete frame, clad in pink sandstone and dressed with jharokhas, chhatris and brackets.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [

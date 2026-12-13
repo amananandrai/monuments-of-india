@@ -44,12 +44,20 @@ export function buildHimachalVidhanSabha() {
 
   addDetails(f, g);
   // The home view: the white portico and the green roofs, from the forecourt.
-  return { views: VIEWS, group: g, focus: f, view: [0.36, 0.16, 1.2], zoom: 0.72 };
+  return { views: VIEWS, parts: NAMES, group: g, focus: f, view: [0.36, 0.16, 1.2], zoom: 0.72 };
 }
+
+// This monument's own names for its components (js/anatomy-ui.js): the Anatomy view lists these
+// first, under the name and with the note given here, then the rest under their general terms.
+const NAMES = [
+  { key: 'portico', kind: 'portico', name: 'Portico', note: 'Paired white columns under a pediment that carries the name of the Assembly.', view: { pad: 1.15 } },
+  { key: 'chamber', kind: 'hall', name: 'Council Chamber', note: 'A half-round block of several storeys ringed with galleries of windows, where the hill falls away behind. The Central Legislative Assembly sat here from 1925.', view: { az: 180, el: 28, pad: 1.2 } },
+  { key: 'wing', kind: 'wing', name: 'Entrance ranges', note: 'Low cream walls under pitched roofs of sheet iron painted green.', view: { pad: 1.15 } },
+];
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
 const VIEWS = [
-  { id: 'eye', name: 'From the forecourt', pos: [8, 2, 44], target: [0, 6, 10], fov: 52 },
+  { id: 'eye', name: 'From the forecourt', pos: [6, 1.9, 36], target: [0, 6, 10], fov: 58 },
   { id: 'portico', name: 'Portico', box: [-8, 0, 10, 8, 12, 20], az: 20, el: 8 },
   { id: 'chamber', name: 'The chamber', box: [-21, 0, -32, 21, 20, -8], az: 180, el: 26 },
   { id: 'roofs', name: 'Green roofs', box: [-34, 6, -30, 34, 20, 14], az: 30, el: 40 },
