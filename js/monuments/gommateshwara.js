@@ -105,12 +105,12 @@ export function bahubali() {
   placed(leafGeo(0.75, 0.32, 0.07, 0.7), leafS);
   // The curls: rows of small snail-shell knobs over the scalp, down to the hairline (low over the
   // forehead and temples, lower behind), clear of the ears.
-  for (let phi = 0.1; phi < 2.3; phi += 0.095) {
-    const n = Math.max(6, Math.round((2 * Math.PI * Math.sin(phi) * 1.35) / 0.165));
+  for (let phi = 0.1; phi < 2.3; phi += 0.135) {
+    const n = Math.max(6, Math.round((2 * Math.PI * Math.sin(phi) * 1.35) / 0.235));
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2 + phi * 3, p = [Math.sin(phi) * Math.sin(a) * 1.4, 17.75 + Math.cos(phi) * 1.62, -0.05 + Math.sin(phi) * Math.cos(a) * 1.45];
-      const ca = Math.cos(a), line = ca > 0 ? 17.6 + 0.45 * ca : 17.6 + 0.3 * ca;
-      if (p[1] < line || (Math.abs(p[0]) > 0.95 && p[1] < 18.0 && Math.abs(p[2]) < 0.5)) continue;
+      const ca = Math.cos(a), line = ca > 0 ? 18.0 + 0.42 * ca : 18.0 + 1.1 * ca;
+      if (p[1] < line || (Math.abs(p[0]) > 0.85 && p[1] < 18.35 && Math.abs(p[2] + 0.05) < 0.6)) continue;
       curlM.push(skinMatrix(F, p, [Math.cos(a), 0, -Math.sin(a)], -0.03));
     }
   }
@@ -135,8 +135,8 @@ function leafGeo(len, w, t, R) {
 }
 // A curl: a small knob, its top turned in a spiral.
 const CURL = (() => {
-  const geo = new THREE.SphereGeometry(0.09, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), p = geo.attributes.position;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); p.setY(i, y * (1 + 0.25 * Math.sin(a * 1 + r * 55))); }
+  const geo = new THREE.SphereGeometry(0.13, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); p.setY(i, y * (1 + 0.25 * Math.sin(a * 1 + r * 75))); }
   geo.scale(1, 0.6, 1);
   geo.computeVertexNormals();
   return geo;

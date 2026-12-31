@@ -39,14 +39,14 @@ function anjaliField() {
 // Ramanuja, in metres, seated on y = 0, after photographs of the statue: the body from
 // crossLegged() (js/parts/figures.js), bare of its malas, the head shaven, both forearms brought
 // before the chest; its own hands taken off and the joined hands set there instead. On it: long
-// earlobes with rings; the urdhva pundra raised on the brow; the sacred thread from the left
+// pierced earlobes; the urdhva pundra raised on the brow; the sacred thread from the left
 // shoulder to the right hip; two strings of beads, a short one and one hanging to the belly
 // behind the hands; bead bracelets at the wrists; the tridandam, three staves bound as one,
 // standing in the lap and leaning across the chest behind the hands and over the right shoulder,
 // a flag flying from its head; and the small domed water pot before the left knee.
 export function ramanuja() {
   const g = new THREE.Group(), s = new THREE.Group(), k = FIGURE / 0.955;
-  const fig = crossLegged('ramanuja-dhoti2', { male: true, slim: true, adorn: false, dhoti: true, head: 'bare', right: 'chest', left: 'chest', face: { down: -0.7, full: 0.9, lip: 0.5, lids: 0.5 } }, GOLD, detail.low ? 0.012 : 0.009, { low: 2 });
+  const fig = crossLegged('ramanuja-dhoti2', { male: true, slim: true, adorn: false, dhoti: true, head: 'bare', right: 'chest', left: 'chest', portrait: { open: 0.95, smile: 1.25, lips: 1.15, nose: [0.95, 1.05, 1.05], root: 0.5, bridge: 0.8, bulb: 1.1, flare: 1.05, brow: 0.5, brows: 0.35, browThick: 0.6, arch: 1.45, browUp: 0.35, iris: true, eyes: [1.08, 1.15, 0.1], deep: 0.7, shape: [1.08, 0.99, 0.9], long: 0.98, full: 0.2, mouth: [1.18, 0.1], chin: 0.85, jaw: 0.95, ears: 1.2, lobe: 3 }, headCell: 0.0014 }, GOLD, detail.low ? 0.012 : 0.009, { low: 2 });
   fig.mesh.clear();
   // Where the body's surface is, seen from the front at (x, y): the first face behind the arms.
   fig.mesh.updateMatrixWorld(true);
@@ -78,20 +78,13 @@ export function ramanuja() {
     }
   }
   trim.add(inst(bead, beads.map(([x, y, z, r]) => [x, y, z, r, r, r]), GOLD));
-  // Long earlobes, each with a ring.
-  for (const x of [-1, 1]) {
-    const lobe = mesh(new THREE.CapsuleGeometry(0.0085, 0.03, 4, 8), GOLD, x * 0.073, 0.822, -0.012);
-    lobe.scale.z = 1.5;
-    trim.add(lobe, mesh(new THREE.TorusGeometry(0.012, 0.0045, 8, 16), GOLD, x * 0.074, 0.792, -0.012));
-  }
-  // The urdhva pundra, raised on the forehead's slope: two lines from the bridge of the nose
-  // with a third between them.
-  const mark = new THREE.Group();
-  for (const x of [-1, 1]) { const l = mesh(new THREE.CapsuleGeometry(0.0036, 0.05, 3, 8), GOLD_PALE, x * 0.012, 0, 0); l.rotation.z = -x * 0.17; mark.add(l); }
-  mark.add(mesh(new THREE.CapsuleGeometry(0.003, 0.036, 3, 8), GOLD_PALE, 0, 0.004, 0.001), mesh(new THREE.SphereGeometry(0.007, 8, 6), GOLD_PALE, 0, -0.03, 0));
-  mark.position.set(0, 0.893, 0.068);
-  mark.rotation.x = -0.3;
-  trim.add(mark);
+  // The urdhva pundra, raised on the forehead: two lines rising from the bridge of the nose and
+  // spreading a little, with a third between them, laid on its slope.
+  const line = (pts, r, m) => trim.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, front(x, y) + r * 0.2))), 20, r, 6), m));
+  const Y0 = 0.852;
+  for (const x of [-1, 1]) line([0, 1, 2, 3, 4, 5, 6].map((i) => [x * (0.009 + 0.0011 * i), Y0 + i * 0.0085]), 0.0017, GOLD_PALE);
+  line([0, 1, 2, 3, 4].map((i) => [0, Y0 + 0.012 + i * 0.0095]), 0.0021, GOLD_PALE);
+  line([-1, -0.5, 0, 0.5, 1].map((t) => [t * 0.009, Y0 - 0.004 * (1 - t * t)]), 0.0017, GOLD_PALE);
   // The water pot before the left knee: a ribbed dome in tiers under a knob.
   trim.add(at(lathe([[0, 0], [0.05, 0], [0.052, 0.012], [0.044, 0.02], [0.046, 0.034], [0.036, 0.044], [0.037, 0.056], [0.027, 0.066], [0.027, 0.076], [0.016, 0.086], [0.012, 0.098], [0.006, 0.104], [0.009, 0.112], [0, 0.12]], GOLD, 24), POT[0], POT[1], POT[2]));
   s.add(mergeByMaterial(trim));

@@ -180,11 +180,22 @@ export function surfaceNets(f, lo, hi, h) {
     for (let c = 0; c < 8; c++) { const v = C[CI(Ii + (c & 1), J + ((c >> 1) & 1), K + ((c >> 2) & 1))]; if (Math.abs(v) < far) near = true; s += v; if (v < 0) neg++; }
     if (neg > 0 && neg < 8) near = true;
     const i0 = Ii * B, j0 = J * B, k0 = K * B, i1 = Math.min(nx - 1, i0 + B), j1 = Math.min(ny - 1, j0 + B), k1 = Math.min(nz - 1, k0 + B);
-    for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const id = I(i, j, k);
-      if (sampled[id]) continue;
-      if (near) { F[id] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); sampled[id] = 1; }
-      else if (F[id] === 0) F[id] = s > 0 ? far : -far;
+    if (!near) {
+      for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const id = I(i, j, k); if (!sampled[id] && F[id] === 0) F[id] = s > 0 ? far : -far; }
+      continue;
+    }
+    // Then the same test on the block's eighths, two cells wide: only those near the surface are
+    // filled in node by node.
+    const at = (i, j, k) => { const id = I(i, j, k); if (!sampled[id]) { F[id] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); sampled[id] = 1; } return F[id]; };
+    for (let c0 = k0; c0 < k1; c0 += 2) for (let b0 = j0; b0 < j1; b0 += 2) for (let a0 = i0; a0 < i1; a0 += 2) {
+      const a1 = Math.min(a0 + 2, i1), b1 = Math.min(b0 + 2, j1), c1 = Math.min(c0 + 2, k1);
+      let close = false, n = 0, t = 0;
+      for (let c = 0; c < 8; c++) { const v = at(c & 1 ? a1 : a0, c & 2 ? b1 : b0, c & 4 ? c1 : c0); if (Math.abs(v) < far / 2) close = true; t += v; if (v < 0) n++; }
+      if (n > 0 && n < 8) close = true;
+      for (let k = c0; k <= c1; k++) for (let j = b0; j <= b1; j++) for (let i = a0; i <= a1; i++) {
+        if (close) at(i, j, k);
+        else { const id = I(i, j, k); if (!sampled[id] && F[id] === 0) F[id] = t > 0 ? far : -far; }
+      }
     }
   }
   const cx = nx - 1, cy = ny - 1, CC = (i, j, k) => i + cx * (j + cy * k), vid = new Int32Array(cx * cy * (nz - 1)).fill(-1);
@@ -313,14 +324,16 @@ export function sculpt(key, build, { h, reach = h * 6, deep, wear = 0, split = n
       const parts = Array.isArray(split) ? split : [split], ov = 1.5 * h, inset = 0.25 * h;
       const fineSide = (c) => { const t = Math.min(1, Math.max(0, 0.5 - c / ov)); return t * t * (3 - 2 * t); };
       const R = (x, y, z) => { let c = Infinity; for (const p of parts) c = Math.min(c, p.region(x, y, z)); return c; };
-      const fc = (x, y, z) => { const c = R(x, y, z); return smax(f(x, y, z) + inset * fineSide(c), -c - ov, h * 0.3); };
+      // (Well inside a fine region, or well outside it for the part itself, the cut alone decides, and
+      // the figure's field, the costly part, need not be worked out.)
+      const fc = (x, y, z) => { const c = R(x, y, z); if (-c - ov > 2 * h) return -c - ov; return smax(f(x, y, z) + inset * fineSide(c), -c - ov, h * 0.3); };
       // The caps that close each part inside the body are dropped (dropHidden): the skin of a part
       // lies at most a third of a coarse cell inside the figure, its cap far deeper.
       const coarse = dropHidden(surfaceNets(fc, lo, hi, h), f, 0.6 * h);
       if (reach > 0) bakeCavities(coarse, f, reach, deep, { wear });
       const geos = [coarse];
       for (const p of parts) {
-        const ff = (x, y, z) => { const c = p.region(x, y, z); return smax(f(x, y, z) + inset * (1 - fineSide(c)), c - ov, p.h * 0.3); };
+        const ff = (x, y, z) => { const c = p.region(x, y, z); if (c - ov > 2 * h) return c - ov; return smax(f(x, y, z) + inset * (1 - fineSide(c)), c - ov, p.h * 0.3); };
         const fine = dropHidden(surfaceNets(ff, p.lo, p.hi, p.h), f, 0.6 * h);
         // Each part's shading at its own scale: a face's folds are a few of its cells deep.
         if (reach > 0) bakeCavities(fine, f, p.h * 6, deep, { wear });

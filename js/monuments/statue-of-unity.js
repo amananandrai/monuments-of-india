@@ -10,11 +10,11 @@ import { addDetails } from '../details/statue-of-unity.js';
 // Sardar Patel, walking forward a step in dhoti, kurta, bandi and a shawl over the shoulders, arms
 // at his sides. The body, head and hands are one cast skin (js/parts/figures.js); the bandi's
 // buttons and the windows of the viewing gallery are added here, laid on the skin (onSkin). The
-// bronze, weathered to a dull olive-gold, is cast in plates (the 'plates' surface). All in the
+// bronze, weathered to a dull grey-brown, is cast in plates (the 'plates' surface). All in the
 // statue's own units (175.4 to the crown), scaled to 182 m at the end.
 const SLIT = mat('#2a221c', 0.6, 0.3);
 // The statue's bronze, its cladding cast in plates.
-const PLATED = surface(mat('#7b6a48', 0.62, 0.45), 'plates');
+const PLATED = surface(mat('#786d5c', 0.66, 0.3), 'plates');
 export function patel(B) {
   const s = new THREE.Group(), F = patelSurface();
   s.add(patelBody(B));
