@@ -37,7 +37,7 @@ export function angelOfVictory() {
 // her left (js/parts/figures.js). On phones, the enthroned figure of the light kit.
 export function queenVictoria() {
   if (detail.low) return figure(4.4, M.bronze, 'enthroned');
-  const g = new THREE.Group(), B = M.bronze, fig = allegory('victoria', { seated: true, throne: true, mantle: true, head: 'queen', stout: true, right: 'throne', left: 'lap', hand: { l: 'cup' } }, B, 0.018);
+  const g = new THREE.Group(), B = M.bronze, fig = allegory('victoria', { seated: true, throne: true, mantle: true, head: 'queen', stout: true, right: 'throne', left: 'lap', hand: { l: 'cup' }, portrait: { open: 0.6, smile: -0.8, lips: 0.75, nose: [0.9, 0.95, 1.1], hook: 0.35, drop: 0.35, flare: 0.85, brows: 0.3, arch: 0.6, browTilt: -0.3, age: 0.25, shape: [0.97, 1.04, 1.1], long: 0.95, full: 0.9, double: 1, jaw: 1.2, chin: 0.85, mouth: [0.82, 0.1], eyes: [0.98, 1.0, -0.2] }, headCell: 0.002 }, B, 0.018);
   g.add(fig.mesh);
   hold(g, fig, 'r', 'sceptre', B, { axis: [0, 1, 0.12] });
   hold(g, fig, 'l', 'orb', B, { offset: [0, 0.03, 0] });

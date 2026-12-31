@@ -44,6 +44,7 @@ js/
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
     figures.js               the sculpted statues: Patel, Bahubali, Shiva, Netaji, the allegories…
+    heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels
     realism.js               the setting: trees, shrubs, lamps, flags, boats, stalls, towns, traffic
     transport.js             track, trains, platforms, airliners

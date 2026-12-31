@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mat, mesh, at } from '../helpers.js';
 import { ellipsoid as E, cone, chain, blend, carve, mirrorX, flatBase, bounded, sculpt, statueMaterial, onSkin, smin } from '../sdf.js';
+import { setHead } from '../parts/heads.js';
 import { detail } from '../detail.js';
 import { addDetails } from '../details/adiyogi.js';
 
@@ -17,7 +18,7 @@ import { addDetails } from '../details/adiyogi.js';
 // ear. A cobra stands on his right shoulder beside the neck, its broad hood spread and facing
 // forward as high as the jaw, and a thin cord hangs in a V on the chest. The bust faces +z; it
 // stands on a terrace BASE high.
-export const STEEL = mat('#1f1f22', 0.36, 0.55), BASE = 1.6, H = 34.24;
+export const STEEL = mat('#41464d', 0.52, 0.35), BASE = 1.6, H = 34.24;
 const BRIGHT = mat('#c9ccd0', 0.3, 0.8), COPPER = mat('#b9753a', 0.35, 0.8);
 // The head's layout, after the face of the seated Shiva (js/parts/figures.js), in units P maps to
 // metres: S metres a unit, the middle of the skull at y = HY.
@@ -29,6 +30,15 @@ const mound = (x, z) => { const q = 1 - (x / 22.5) ** 2 - ((z + 1) / 11.5) ** 2;
 // The ropes of hair: each starts at the crown, runs over the head towards its own side (phi, the
 // angle from the front) and falls beside the neck and down the shoulders or the back, waving from
 // side to side as it goes. C is the middle of the hair's cap.
+// A rope through points [x, y, z, r]; away from the box that holds it, the distance to that box
+// stands in for it, so a point tests only the few ropes near it.
+function rope(pts) {
+  const f = chain(pts, 0.4), lo = [0, 1, 2].map((a) => Math.min(...pts.map((p) => p[a] - p[3]))), hi = [0, 1, 2].map((a) => Math.max(...pts.map((p) => p[a] + p[3])));
+  return (x, y, z) => {
+    const dx = Math.max(lo[0] - x, 0, x - hi[0]), dy = Math.max(lo[1] - y, 0, y - hi[1]), dz = Math.max(lo[2] - z, 0, z - hi[2]), d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    return d > 1 ? d : f(x, y, z);
+  };
+}
 function ropes(C) {
   const out = [];
   for (const sx of [-1, 1]) for (let i = 0; i < 10; i++) {
@@ -39,13 +49,13 @@ function ropes(C) {
       const a = wave(n + 4), x = R * Math.sin(a), z = Math.max(-14.6, R * 0.8 * Math.cos(a) - 2.2);
       pts.push([x, y || Math.max(0.6, mound(x, z) + 0.35), z, n < 4 ? 1.25 : 0.9]);
     });
-    out.push([chain(pts, 0.4), 0.5]);
+    out.push([rope(pts), 0.16]);
   }
   // Shorter ropes over the temples, from the crown down to above the ears, which stay bare.
   for (const sx of [-1, 1]) for (const [a, e1] of [[0.62, 0.42], [1.08, 0.3]]) {
     const pts = [[0.4 * sx, C[1] + 6.1, C[2] + 2.6, 0.9]];
     for (const [e, r, w, q] of [[1.0, 1.0, 0.1, 1], [0.68, 1.1, -0.08, 1], [e1, 0.5, 0.06, 0.95]]) pts.push([C[0] + 7.4 * q * Math.sin(sx * (a + w)) * Math.cos(e), C[1] + 6.3 * Math.sin(e), C[2] + 7.6 * q * Math.cos(a + w) * Math.cos(e), r]);
-    out.push([chain(pts, 0.4), 0.5]);
+    out.push([rope(pts), 0.16]);
   }
   return blend(out);
 }
@@ -61,38 +71,15 @@ function adiyogiField() {
   ]);
   // The line between the breasts.
   const body = carve(torso, E([0, 7, 11.1], [0.4, 2.6, 0.6]), 0.5);
-  // The head: skull, jaw and chin, cheeks, brow, nose, lips and ears.
-  let head = blend([
-    [E(P(0, 1.4, -0.5), [k(9.8), k(10.8) * 1.08, k(10.3)]), 0],
-    [E(P(0, -5.0, 1.2), [k(7.4), k(5.6) * 1.08, k(7.4)]), k(3)],
-    [mirrorX(E(P(4.6, -2.2, 6.4), [k(3.2), k(2.8), k(2.8)])), k(1.6)],
-    [E(P(0, 2.7, 8.3), [k(6.6), k(1.2), k(2.1)]), k(1.6)],
-    [cone(P(0, 2.0, 9.4), P(0, -2.4, 11.6), k(0.95), k(1.4)), k(0.8)],
-    [E(P(0, -2.6, 11.2), [k(1.7), k(1.25), k(1.3)]), k(0.6)],
-    [mirrorX(E(P(1.45, -3.0, 10.1), [k(1.0), k(0.85), k(0.85)])), k(0.5)],
-    [E(P(0, -8.4, 6.6), [k(3.0), k(2.0), k(2.4)]), k(1.5)],
-    [mirrorX(E(P(9.9, -0.4, -0.6), [k(1.3), k(3.5), k(2.5)])), k(0.6)],
-  ]);
-  head = carve(head, mirrorX(E(P(3.4, 0.5, 9.2), [k(2.4), k(1.5), k(2.0)])), k(0.9));
-  // The eyes closed: the upper lid drawn right down over the eyeball to meet the lower, the line
-  // between them a shallow curve; full lips, the corners turned a little up.
-  head = blend([[head, 0],
-    [mirrorX(E(P(3.4, 0.15, 8.35), [k(2.2), k(1.2), k(1.6)])), k(0.45)],
-    [mirrorX(E(P(3.45, -0.85, 8.0), [k(1.9), k(0.3), k(0.95)])), k(0.3)],
-    [E(P(0, -4.4, 9.4), [k(2.7), k(0.75), k(1.1)]), k(0.5)],
-    [E(P(0, -5.65, 9.1), [k(2.4), k(0.9), k(1.1)]), k(0.5)]]);
-  // The slit between the lids, the line between the lips, the philtrum, the ears' hollows.
-  head = carve(head, mirrorX(E(P(3.4, -0.5, 9.85), [k(1.75), k(0.1), k(0.5)])), k(0.1));
-  head = carve(head, mirrorX(E(P(2.9, -4.85, 9.5), [k(0.3), k(0.22), k(0.3)])), k(0.2));
-  head = carve(head, E(P(0, -5.05, 10.0), [k(2.7), k(0.17), k(1.0)]), k(0.2));
-  head = carve(head, E(P(0, -3.65, 10.4), [k(0.3), k(0.5), k(0.2)]), k(0.2));
-  head = carve(head, mirrorX(E(P(10.7, -0.2, -0.2), [k(0.5), k(2.0), k(1.2)])), k(0.25));
+  // The head (js/parts/heads.js): a long smooth face, the eyes closed, the upper lid drawn right
+  // down to the lower; a straight nose, full lips a little smiling, the ears clear of the hair.
+  const head = setHead({ open: 0, smile: 0.45, lips: 1.35, nose: [0.88, 1.12, 1.1], root: 1.1, bridge: 0.85, hook: 0.05, flare: 1.1, brow: 0.6, brows: 0.3, arch: 1.25, browThick: 0.7, browUp: 0.3, eyes: [1.06, 1.12, 0.05], deep: 0.75, shape: [1, 0.98, 1.03], long: 1.1, mouth: [1.15, -0.1], chin: 1.1, square: 0.5, jaw: 1.15 }, [0, HY, HZ], 0.68, { tall: 1.04, wide: 1.06 });
   // The hair: a full cap over the skull from a hairline high on the brow, deeper behind than the
   // head itself, and the mass that falls behind the neck and spreads over the back of the
   // shoulders; the ropes lie on both.
   const C = P(0, 4.8, -3.0);
   const cap = blend([
-    [E(C, [7.0, 6.2, 7.4]), 0],
+    [E(C, [6.3, 6.2, 7.2]), 0],
     [E(P(0, -1.0, -7.5), [k(11.4), k(12.0), k(7.0)]), k(2.0)],
   ]);
   const headB = bounded(blend([[head, 0], [cap, k(0.6)]]), [0, 25.5, -0.5], 14.5, 1.5);
@@ -110,7 +97,7 @@ function bustMesh() {
   const low = detail.low;
   return mesh(sculpt(low ? 'adiyogi-coarse' : 'adiyogi', adiyogiField, {
     h: low ? 0.4 : 0.2, reach: 1.4, deep: [0.4, 0.4, 0.42], wear: 0.25,
-    split: [{ region: E(P(0, -1.2, 7.4), [k(10.2), k(10.4), k(6.2)]), h: low ? 0.13 : 0.07, lo: [-6.9, 16.6, 1.6], hi: [6.9, 32.4, 9.6] }],
+    split: [{ region: E(P(0, -1.2, 7.4), [k(10.6), k(12.6), k(7.0)]), h: low ? 0.13 : 0.08, lo: [-7.1, 15.4, 1.0], hi: [7.1, 32.6, 10.4] }],
   }), statueMaterial(STEEL));
 }
 

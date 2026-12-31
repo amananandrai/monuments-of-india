@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { V, mat, mesh, cyl, at, ellipsoid, capsule, tube, lathe, surface, doubleSided } from '../helpers.js';
-import { shivaBody, shivaSurface } from '../parts/figures.js';
+import { shivaBody, shivaSurface, SHIVA_FACE, SHIVA_HEAD } from '../parts/figures.js';
 import { detail } from '../detail.js';
 import { snap, normalAt } from '../sdf.js';
 import { mergeByMaterial } from '../parts/components.js';
 
 // The great seated Shiva in the Nageshwar temple garden, about 25 m tall, as photographs show it:
-// a figure in painted terracotta-orange concrete, seated in the half lotus on a mound of rock draped
+// a figure in concrete painted ivory, seated in the half lotus on a mound of rock draped
 // in a tiger skin whose head glares from the front. He has four arms: the front right raised in
 // blessing with the sacred syllable Om painted in red on the palm, the rear right gripping the
 // trishul (a serpent wound round its shaft), the rear left raising the damru, and the front left
@@ -49,6 +49,23 @@ function textures() {
     for (let i = 0; i < 2600; i++) { const v = 70 + Math.floor(rnd() * 110), px = rnd() * 256, py = rnd() * 256; x.strokeStyle = `rgb(${v},${v},${v})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rnd() - 0.5) * 6, py + 6 + rnd() * 8); x.stroke(); }
   });
   fur.repeat.set(5, 5);
+  // The tiger's coat as it is painted: ochre, with dark brown stripes that waver, taper and fork.
+  const stripes = canvas(512, 512, (x) => {
+    x.fillStyle = '#dfae6c'; x.fillRect(0, 0, 512, 512);
+    x.fillStyle = '#6b3a22';
+    for (let i = 0; i < 74; i++) {
+      const px = rnd() * 512, py = (i / 74) * 512, L = 60 + rnd() * 110, w = 4 + rnd() * 5, sl = (rnd() - 0.5) * 0.7, ph = rnd() * 6;
+      for (const ox of [-512, 0, 512]) {
+        x.beginPath();
+        const at = (t) => [px + ox + (t - 0.5) * L, py + sl * (t - 0.5) * L + 7 * Math.sin(t * 6 + ph)];
+        for (let k = 0; k <= 12; k++) { const t = k / 12, [a, b] = at(t); x.lineTo(a, b - w * Math.sin(t * Math.PI)); }
+        for (let k = 12; k >= 0; k--) { const t = k / 12, [a, b] = at(t); x.lineTo(a, b + w * Math.sin(t * Math.PI)); }
+        x.fill();
+      }
+    }
+  });
+  stripes.colorSpace = THREE.SRGBColorSpace;
+  stripes.repeat.set(1.5, 1.5);
   const scales = canvas(256, 256, (x) => {
     x.fillStyle = '#909090'; x.fillRect(0, 0, 256, 256);
     x.strokeStyle = '#303030'; x.lineWidth = 2;
@@ -69,8 +86,8 @@ function textures() {
   om.wrapS = om.wrapT = THREE.ClampToEdgeWrapping;
   // The band of ash: pale blue-white, its three lines a shade darker.
   const ash = canvas(256, 64, (x) => {
-    x.fillStyle = '#dbe7ee'; x.fillRect(0, 0, 256, 64);
-    x.fillStyle = '#b8ccd8';
+    x.fillStyle = '#cfd6d6'; x.fillRect(0, 0, 256, 64);
+    x.fillStyle = '#8d999d';
     for (const y of [15, 31, 47]) x.fillRect(0, y - 2, 256, 4);
   });
   ash.wrapS = ash.wrapT = THREE.ClampToEdgeWrapping;
@@ -85,7 +102,7 @@ function textures() {
     }
   });
   combed.repeat.set(10, 1);
-  tex = { grain, fur, scales, om, ash, combed };
+  tex = { grain, fur, stripes, scales, om, ash, combed };
   return tex;
 }
 let MAT = null;
@@ -93,15 +110,15 @@ function mats() {
   if (MAT) return MAT;
   const t = textures(), plain = (c, r, m, extra = {}) => surface(mat(c, r, m, extra), 'none');
   MAT = {
-    // Concrete painted a warm terracotta orange, matt, with a fine grain.
-    body: plain('#e3a374', 0.72, 0.02, { bumpMap: t.grain, bumpScale: 0.015 }),
-    hair: plain('#d2915f', 0.78, 0.02, { bumpMap: t.grain, bumpScale: 0.03 }),
-    combed: plain('#d2915f', 0.78, 0.02, { bumpMap: t.combed, bumpScale: 0.09 }),
-    fur: plain('#d89463', 0.85, 0, { bumpMap: t.fur, bumpScale: 0.06 }),
-    trim: plain('#cf8b5a', 0.7, 0.02),
-    rudraksha: plain('#7a3826', 0.7, 0.04, { bumpMap: t.grain, bumpScale: 0.05 }),
-    snake: plain('#9a4b30', 0.55, 0.06, { bumpMap: t.scales, bumpScale: 0.04 }),
-    ventral: plain('#e9b58a', 0.6, 0.02),
+    // Concrete painted ivory, the hair and the ornaments' edges picked out in tan, matt.
+    body: plain('#ebe1c9', 0.72, 0.02, { bumpMap: t.grain, bumpScale: 0.015 }),
+    hair: plain('#d0b080', 0.78, 0.02, { bumpMap: t.grain, bumpScale: 0.03 }),
+    combed: plain('#d0b080', 0.78, 0.02, { bumpMap: t.combed, bumpScale: 0.09 }),
+    fur: plain('#ffffff', 0.85, 0, { map: t.stripes, bumpMap: t.fur, bumpScale: 0.06 }),
+    trim: plain('#cdae7e', 0.7, 0.02),
+    rudraksha: plain('#5a3226', 0.7, 0.04, { bumpMap: t.grain, bumpScale: 0.05 }),
+    snake: plain('#54403a', 0.55, 0.06, { bumpMap: t.scales, bumpScale: 0.04 }),
+    ventral: plain('#a98d78', 0.6, 0.02),
     eyeWhite: new THREE.MeshStandardMaterial({ color: '#f1ebe1', roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }),
     iris: new THREE.MeshStandardMaterial({ color: '#6b5242', roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -4 }),
     pupil: new THREE.MeshStandardMaterial({ color: '#1d140f', roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -6 }),
@@ -112,12 +129,13 @@ function mats() {
     snakeEye: plain('#facc15', 0.4, 0, { emissive: '#eab308', emissiveIntensity: 0.6 }),
     tigerEye: plain('#e9d33a', 0.3, 0, { emissive: '#d8b80c', emissiveIntensity: 0.7 }),
     tongue: new THREE.MeshBasicMaterial({ color: '#dc2626' }),
+    gold: plain('#c79a3c', 0.42, 0.5),
     moon: plain('#cfe0ea', 0.5, 0),
     wood: plain('#c27a4c', 0.6, 0.02),
     parchment: plain('#efcfaa', 0.7, 0),
     cord: plain('#a3241c', 0.6, 0),
     om: new THREE.MeshStandardMaterial({ map: t.om, transparent: true, roughness: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
-    base: surface(mat('#cf8f60', 0.9), 'rock'),
+    base: surface(mat('#c98a7c', 0.9), 'rock'),
   };
   return MAT;
 }
@@ -306,9 +324,11 @@ export function mahayogiShiva() {
     ring.rotation.y = Math.PI / 6;
     g.add(ring);
   }
+  // The point of the face in front of (x, y), found by stepping in along z.
+  const onBrow = (x, y, out = 0) => { let z = 3.6; for (let i = 0; i < 60; i++) { const d = f(x, y, z); if (d < 1e-3) break; z -= d * 0.8; } return [x, y, z + out]; };
   // The band of ash painted across the brow from temple to temple, and the third eye painted
   // upright at its middle.
-  const ashBand = mesh(skinSheet(f, (u, v) => [-1.75 + u * 3.5, 22.2 + (1 - v) * 0.58, 2.55 + 0.4 * Math.cos((u - 0.5) * 2.2)], 28, 4, 0.02), T.ashBand);
+  const ashBand = mesh(skinSheet(f, (u, v) => onBrow(-1.6 + u * 3.2, 22.24 + (1 - v) * 0.6), 28, 4, 0.02), T.ashBand);
   ashBand.castShadow = false;
   g.add(ashBand);
   const painted = (geo, m, p, lift) => {
@@ -319,21 +339,20 @@ export function mahayogiShiva() {
     return o;
   };
   painted(almond(0.075, 0.2).rotateZ(Math.PI / 2), T.thirdEye, [0, 22.49, 2.95], 0.03);
-  // The eyes, painted as on the statue: almond whites under lowered lids, light-brown irises half
-  // hidden by the upper lid, a dark line along it; and dark brows arched above.
-  // A disc of radius r at (cx, cy) in the eye's plane, cut off above by the upper lid's curve.
-  const underLid = (r, cx, cy, w, h) => {
-    const sh = new THREE.Shape();
-    for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI * 2, x = cx + Math.cos(a) * r, y = Math.min(cy + Math.sin(a) * r, h * (1 - (x / w) ** 2) - 0.008); i ? sh.lineTo(x, y) : sh.moveTo(x, y); }
-    return new THREE.ShapeGeometry(sh);
-  };
+  // The eyes, painted on the eyeballs under their lids (js/parts/heads.js): the white, a brown iris
+  // and its pupil, each a cap of a ball a little larger than the last; and dark brows above.
+  const { c: [ex, ey, ez], r: er } = SHIVA_FACE.eye, { c: hc, s: hs, tall, wide } = SHIVA_HEAD;
   for (const sd of [-1, 1]) {
-    painted(almond(0.4, 0.14), T.paint, [sd * 0.77, 21.32, 2.65], 0.012);
-    painted(almond(0.36, 0.115), T.eyeWhite, [sd * 0.77, 21.3, 2.65], 0.017);
-    painted(underLid(0.105, 0, 0.055, 0.36, 0.115), T.iris, [sd * 0.77, 21.3, 2.65], 0.022);
-    painted(underLid(0.045, 0, 0.055, 0.36, 0.115), T.pupil, [sd * 0.77, 21.3, 2.65], 0.026);
+    const eye = at(new THREE.Group(), hc[0] + sd * ex * hs * wide, hc[1] + ey * hs * tall, hc[2] + ez * hs);
+    eye.scale.set(hs * wide, hs * tall, hs);
+    for (const [m, r, cap] of [[T.eyeWhite, er + 0.03, 1.5], [T.iris, er + 0.05, 0.44], [T.pupil, er + 0.07, 0.19]]) {
+      const ball = mesh(new THREE.SphereGeometry(r, 28, 14, 0, Math.PI * 2, 0, cap).rotateX(Math.PI / 2), m);
+      ball.rotation.x = -0.06;
+      eye.add(ball);
+    }
+    g.add(eye);
     const brow = [];
-    for (let k = 0; k <= 10; k++) { const t = k / 10; brow.push(snap(f, [sd * (0.22 + t * 1.05), 21.84 + 0.12 * Math.sin(Math.PI * (0.25 + 0.75 * t)), 2.95 - 0.35 * t], 0.02)); }
+    for (let k = 0; k <= 10; k++) { const t = k / 10; brow.push(onBrow(sd * (0.24 + t * 1.1), hc[1] + hs * tall * (2.25 + 1.09 * Math.sin(Math.PI * Math.pow(t, 0.8) * 0.86)), 0.01)); }
     g.add(tube(brow, 0.04, T.paint, 20, 5));
   }
 
@@ -342,7 +361,7 @@ export function mahayogiShiva() {
   // the ears to the shoulders and back.
   // The scalp's hair is combed up to the knot (its strands converge on the top, as the sphere's
   // meridians do); the knot's run up it.
-  g.add(ellipsoid(2.35, 2.75, 2.45, T.combed, 0, 21.75, -0.15));
+  g.add(ellipsoid(2.12, 2.1, 2.4, T.combed, 0, 22.35, -0.38));
   const knot = [[1.38, 0], [1.52, 0.6], [1.36, 1.3], [1.0, 2.0], [0.55, 2.55], [0.1, 2.85], [0, 2.9]];
   g.add(at(lathe(knot, T.combed, 32), 0, 23.55, -0.05));
   // Twisted strands lying on the knot, their ends turned forward at its tip.
@@ -382,10 +401,9 @@ export function mahayogiShiva() {
 }
 
 // The trishul, its foot at the origin, k metres to the unit: a shaft with three turned knops below
-// the prongs, the central blade and two outer prongs curving out and in again; in the statue's
-// own painted concrete.
+// the prongs, the central blade and two outer prongs curving out and in again; painted gold.
 function trishul(T, k) {
-  const g = new THREE.Group(), m = T.body;
+  const g = new THREE.Group(), m = T.gold;
   g.add(cyl(0.085 * k, 0.1 * k, 8.6 * k, m, 0, 0, 0, 16));
   [7.8, 8.15, 8.45].forEach((y, i) => g.add(ellipsoid((0.14 - i * 0.015) * 1.2 * k, (0.14 - i * 0.015) * 0.75 * k, (0.14 - i * 0.015) * 1.2 * k, m, 0, y * k, 0)));
   g.add(mesh(new THREE.ConeGeometry(0.16 * k, 1.65 * k, 16).scale(1, 1, 0.3), m, 0, 9.35 * k, 0));

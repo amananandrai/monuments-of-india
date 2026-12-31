@@ -56,7 +56,7 @@ export function shankaracharya() {
       g.add(p);
     }
   }
-  const fig = crossLegged('shankara', { male: true, head: 'long', right: 'jnana', left: 'knee', drop: 0.25 }, S), s = new THREE.Group();
+  const fig = crossLegged('shankara', { male: true, head: 'long', right: 'jnana', left: 'knee', drop: 0.25, portrait: { open: 0.4, smile: 0.25, lips: 1.05, nose: [1.05, 1.08, 1.05], root: 0.3, hook: 0.2, brows: 0.55, arch: 0.9, brow: 0.9, shape: [1.03, 1.0, 0.93], long: 1.04, full: -0.15, ears: 1.1, lobe: 1.5, mouth: [1.02, 0], eyes: [0.96, 1, 0], flare: 1.15 }, headCell: 0.002 }, S), s = new THREE.Group();
   s.add(fig.mesh);
   hold(s, fig, 'r', 'danda', S, { axis: [-0.35, 1, -0.12] });
   const book = attribute('palmleaf', S);

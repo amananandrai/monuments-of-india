@@ -40,7 +40,7 @@ export function statueOfOneness() {
   fig.add(pot);
   // The mala, its beads strung close from the sides of his neck to his waist, laid on the skin.
   const beads = [];
-  for (let i = 0; i <= 72; i++) { const t = (i / 72) * 2 - 1; beads.push(snap(F, [0.085 * t, 1.21 - 0.33 * (1 - t * t), 0.16], 0.011)); }
+  for (let i = 0; i <= 72; i++) { const t = (i / 72) * 2 - 1; const q = snap(F, [0.085 * t, 1.2 - 0.32 * (1 - t * t), 0.1], 0.009); if (q[1] < 1.215) beads.push(q); }
   const bead = new THREE.IcosahedronGeometry(0.0095, detail.low ? 0 : 1);
   beads.forEach((q) => fig.add(mesh(bead, B, ...q)));
   // Three bands of rudraksha round each upper arm and one at each wrist.

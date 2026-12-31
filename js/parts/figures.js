@@ -3,6 +3,7 @@ import { auto } from '../anatomy.js';
 import { mesh } from '../helpers.js';
 import { ellipsoid as E, cone, chain, blend, carve, mirrorX, flatBase, roundBox, lathe, snap, sculpt, statueMaterial, bounded, smin, smax, torus, turn, slab } from '../sdf.js';
 import { detail } from '../detail.js';
+import { headField, setHead } from './heads.js';
 
 // Human figures in stone and bronze, each body sculpted as one skin from a signed distance field
 // (see js/sdf.js), so arms grow out of shoulders and legs out of hips as in a carving or a casting,
@@ -100,6 +101,9 @@ export function guardian(h, m) {
 // the trishul and the damru; and the feet with their toes: the right foot lying sole up on the left
 // thigh by the resting hand, the left foot tucked under the right knee, its toes showing at the
 // front of the seat. The hair, the serpent and the ornaments are meshes.
+// (Exported for the painted eyes: nageshwar-temple details.)
+export const SHIVA_FACE = headField({ open: 0.85, smile: 0.15, lips: 1.15, nose: [0.85, 1.18, 1.15], hook: 0.4, root: 0.7, drop: 0.25, flare: 0.95, bridge: 0.9, brows: 0.4, browThick: 1.2, arch: 0.7, browTilt: 0.6, brow: 0.7, eyes: [1, 1.05, 0.15], deep: 0.7, shape: [0.98, 1.02, 1.06], long: 1.12, full: 0.8, double: 0.3, mouth: [0.8, -0.05], jaw: 1.1, chin: 1.1, lobe: 1.6 });
+export const SHIVA_HEAD = { c: [0, 21.25, 0.25], s: 0.236, tall: 1.06, wide: 1.06 };
 function shivaField() {
   const legs = mirrorX(blend([[cone([2.6, 6.6, 0], [6.2, 5.8, 3.2], 2.3, 1.9), 0], [E([5.9, 6.0, 3.1], [1.9, 1.7, 1.8]), 0.8]]));
   // The shins cross in front: the left, from the left knee, passes low under the right to the
@@ -176,35 +180,9 @@ function shivaField() {
     [E([x - sx * 0.1, y0 + 0.2, z + 0.32], [0.38, 0.18, 0.26]), 0.06],
   ]);
   const hands = blend([[raised, 0], [resting, 0], [fist(-8.75, 16.6, -0.62, -1), 0], [fist(8.6, 17.7, -0.42, 1), 0]]);
-  // The head: the skull, a jaw tapering to the chin, high cheekbones, a straight brow over
-  // almond eyes set in their sockets under full lids, a long straight nose with its nostrils, full
-  // lips with the line between them, and the ears; laid out as on the Statue of Unity's head, here
-  // about a quarter its size (P scales its units), younger and calmer, without the lines of age.
-  const S = 0.225, P = (x, y, z) => [x * S, 21.2 + y * S * 1.08, 0.3 + z * S], k = (v) => v * S;
-  let head = blend([
-    [E(P(0, 1.4, -0.5), [9.8 * S, 10.8 * S * 1.08, 10.3 * S]), 0],
-    [E(P(0, -5.0, 1.2), [7.4 * S, 5.6 * S * 1.08, 7.4 * S]), k(3)],
-    [mirrorX(E(P(4.6, -2.2, 6.4), [3.2 * S, 2.8 * S, 2.8 * S])), k(1.6)],
-    [E(P(0, 2.7, 8.3), [6.6 * S, 1.2 * S, 2.1 * S]), k(1.6)],
-    [cone(P(0, 2.0, 9.4), P(0, -2.4, 11.6), k(0.95), k(1.35)), k(0.8)],
-    [E(P(0, -2.6, 11.2), [1.6 * S, 1.2 * S, 1.3 * S]), k(0.6)],
-    [mirrorX(E(P(1.4, -3.0, 10.1), [0.95 * S, 0.85 * S, 0.85 * S])), k(0.5)],
-    [E(P(0, -8.4, 6.6), [3.0 * S, 2.0 * S, 2.4 * S]), k(1.5)],
-    [mirrorX(E(P(9.9, -0.4, -0.6), [1.3 * S, 3.5 * S, 2.5 * S])), k(0.6)],
-  ]);
-  head = carve(head, mirrorX(E(P(3.4, 0.5, 9.2), [2.4 * S, 1.5 * S, 2.0 * S])), k(0.9));
-  head = blend([[head, 0],
-    // The eyeball in the socket, and the upper and lower lids round it, the eyes wide open.
-    [mirrorX(E(P(3.4, 0.35, 7.9), [1.95 * S, 1.2 * S, 1.6 * S])), k(0.2)],
-    [mirrorX(E(P(3.4, 1.45, 8.0), [2.2 * S, 0.42 * S, 1.3 * S])), k(0.25)],
-    [mirrorX(E(P(3.45, -0.85, 8.0), [1.9 * S, 0.3 * S, 0.95 * S])), k(0.3)],
-    [E(P(0, -4.4, 9.4), [2.6 * S, 0.65 * S, 1.05 * S]), k(0.5)],
-    [E(P(0, -5.6, 9.1), [2.3 * S, 0.8 * S, 1.05 * S]), k(0.5)]]);
-  head = carve(head, E(P(0, -5.0, 9.95), [2.6 * S, 0.17 * S, 1.0 * S]), k(0.2));
-  head = carve(head, mirrorX(E(P(2.7, -5.2, 9.1), [0.45 * S, 0.28 * S, 0.6 * S])), k(0.2));
-  // The philtrum under the nose, and the ear's hollow.
-  head = carve(head, E(P(0, -3.65, 10.25), [0.35 * S, 0.6 * S, 0.3 * S]), k(0.15));
-  head = carve(head, mirrorX(E(P(10.6, -0.2, -0.2), [0.6 * S, 2.2 * S, 1.4 * S])), k(0.2));
+  // The head (js/parts/heads.js), after the photographs: a full oval face, wide open eyes under
+  // arched brows, a long straight nose, full lips closed and a little smiling, long pierced ears.
+  const head = setHead(SHIVA_FACE, SHIVA_HEAD.c, SHIVA_HEAD.s, SHIVA_HEAD);
   const headB = bounded(head, [0, 21.4, 0.4], 3.2, 0.5);
   const handsB = (x, y, z) => (Math.abs(x) < 5 ? Infinity : hands(x, y, z));
   // The anatomy of a yogi's body, laid on that skin: the abdominal muscles in three pairs, the
@@ -229,7 +207,7 @@ function shivaField() {
 export const shivaBody = (m, { coarse = false } = {}) => body(coarse ? 'shiva-coarse' : 'shiva', shivaField, coarse ? 0.36 : 0.24, m, undefined, {
   split: [
     // The head's region crosses the neck under the cobra's coils, so its seam is hidden.
-    { region: E([0, 21.2, 0.6], [2.9, 3.5, 2.9]), h: coarse ? 0.11 : 0.065, lo: [-3.2, 17.5, -2.6], hi: [3.2, 24.9, 3.8] },
+    { region: E([0, 21.2, 0.6], [2.9, 3.5, 2.9]), h: coarse ? 0.075 : 0.042, lo: [-3.2, 17.5, -2.9], hi: [3.2, 24.9, 3.8] },
     { region: E([-6.6, 17.0, 3.5], [1.6, 1.75, 1.1]), h: coarse ? 0.13 : 0.075, lo: [-8.4, 15.1, 2.3], hi: [-4.9, 18.9, 4.7] },
     // The resting hand and the feet lie on the legs: their regions are their own shapes grown a
     // little, so the change of mesh falls in the crease where they meet the leg, not across it.
@@ -310,13 +288,15 @@ function patelField() {
   // shoulders, open down the front from the collar, widening as it falls, so the bandi shows between
   // its edges; long folds down its front and creases across it over the arms; the hem turned up in
   // a thick rounded band.
-  const cape = lathe([[31.4, 99], [31.0, 104], [29.8, 116], [29.2, 127], [28.8, 133], [27.8, 138.5], [25.4, 142.8], [20.5, 146.4], [11.5, 148.8], [0.1, 149.3]], { sz: 0.62, folds: 22, amp: 0.025, from: 99, to: 130 });
+  const cape = lathe([[32.6, 99], [32.0, 104], [30.7, 113], [29.0, 122], [26.6, 130], [23.4, 136.6], [19.0, 142], [14.0, 146.6], [10.2, 150], [8.4, 151.6], [0.1, 152]], { sz: 0.62, folds: 17, amp: 0.034, from: 99, to: 146 });
   const creases = (x, y, z) => (0.2 * Math.sin(0.62 * y + 0.5 * Math.sin(0.25 * z)) + 0.12 * Math.sin(1.3 * y + 0.4 * z)) * clamp((Math.abs(x) - 21) / 5) * clamp((136 - y) / 6) * clamp((y - 103) / 3);
-  const rim = (x, y, z) => torus([0, 99.6, 0], 31.0, 1.15)(x, y, z / 0.62) * 0.62;
-  const inside = lathe([[28.0, 93], [28.0, 104], [26.8, 118], [0.1, 119]], { sz: 0.58 });
+  const rim = (x, y, z) => torus([0, 99.6, 0], 32.1, 1.15)(x, y, z / 0.62) * 0.62;
+  // The shawl's upper edge, turned over in a thick roll round the back of the neck.
+  const roll = (x, y, z) => torus([0, 149.6, 0], 10.2, 1.5)(x, y + 0.18 * (z + 2), z);
+  const inside = lathe([[28.6, 93], [28.6, 104], [25.6, 118], [0.1, 119]], { sz: 0.58 });
   // The opening is a V at the neck, where the shawl's two ends cross over it, widening fast down
   // the chest and then slowly to the hem.
-  const open = (x, y, z) => Math.max(Math.abs(x) - Math.min(1.5 + (148 - y) * 0.6, 8.2 + (148 - y) * 0.08), -z, y - 148, 80 - y);
+  const open = (x, y, z) => Math.max(Math.abs(x) - (y > 148 ? 2.6 + (y - 148) * 0.5 : Math.min(2.6 + (148 - y) * 0.52, 8.2 + (148 - y) * 0.08)), -z, y - 158, 80 - y);
   // Over the kurta and under the shawl, the bandi: a sleeveless jacket from its band collar to the
   // hips, buttoned down the front on a raised placket, with a welt pocket on the chest and a
   // pocket on each side below, its hem standing proud of the kurta.
@@ -325,7 +305,7 @@ function patelField() {
   const placket = onJacket(0.8, 25.5, 0, 117, 0.35);
   const pockets = (x, y, z) => Math.min(onJacket(1.4, 0.4, 4.6, 117.5, 0.3)(x, y, z), onJacket(2.6, 2.1, 5.9, 99.5, 0.28)(x, y, z), onJacket(2.6, 2.1, -5.9, 99.5, 0.28)(x, y, z));
   const flaps = (x, y, z) => Math.min(onJacket(2.8, 0.45, 5.9, 101.7, 0.5)(x, y, z), onJacket(2.8, 0.45, -5.9, 101.7, 0.5)(x, y, z));
-  const shawl = (x, y, z) => smax(smax(smin(cape(x, y, z) + creases(x, y, z), rim(x, y, z), 0.4), -inside(x, y, z), 0.4), -open(x, y, z), 0.5);
+  const shawl = (x, y, z) => smax(smax(smin(smin(cape(x, y, z) + creases(x, y, z), rim(x, y, z), 0.4), roll(x, y, z), 1.6), -inside(x, y, z), 0.4), -open(x, y, z), 0.5);
   // The hands hang at his sides in loose fists, the backs turned out: the palm, the four fingers
   // curled under it with their knuckles in a row along its lower outer edge, and the thumb laid down
   // the front over the index finger. The kurta's sleeve ends in a cuff at the wrist.
@@ -335,15 +315,18 @@ function patelField() {
     [chain([[20.9, 85.0, 6.9, 1.15], [20.4, 82.0, 7.7, 1.0], [20.7, 79.8, 7.4, 0.85]], 0.2), 0.5],
     [torus([22.4, 89.4, 3.5], 4.35, 0.65), 0.3],
   ]), [21.8, 83.5, 4.5], 8, 1.0));
+  // Above the hips the legs, and below it the shawl, are too far off to touch: their distance in
+  // height stands in for them.
+  const below = (f, top) => (x, y, z) => (y > top + 6 ? y - top : f(x, y, z)), above = (f, foot) => (x, y, z) => (y < foot - 6 ? foot - y : f(x, y, z));
   const b = blend([
     [kurta, 0],
-    [shawl, 1.0],
-    [leg(1, 2.6, 1.0, 6.4), 2.5],
-    [leg(-1, -0.8, 0.2, 3.0), 2.5],
-    [swag, 1.5],
-    [kasta, 0.5],
-    [mirrorX(E([20.5, 136, 0.5], [6.6, 6.2, 5.6])), 2],
-    [mirrorX(cone([20.5, 136, 0.5], [23.6, 111, 2], 6.2, 5.4)), 2],
+    [above(shawl, 96), 1.0],
+    [below(leg(1, 2.6, 1.0, 6.4), 71), 2.5],
+    [below(leg(-1, -0.8, 0.2, 3.0), 71), 2.5],
+    [below(swag, 63), 1.5],
+    [below(kasta, 62), 0.5],
+    [mirrorX(E([17.0, 134, 0.5], [6.0, 6.2, 5.6])), 2],
+    [mirrorX(cone([17.6, 134, 0.5], [23.6, 111, 2], 5.4, 5.4)), 2],
     [mirrorX(cone([23.6, 111, 2], [22.4, 89, 3.5], 5.4, 4.3)), 1.5],
     [fist, 0.6],
     [cone([0, 142, 0], [0, 153, 0.8], 6.4, 6.8), 2],
@@ -355,55 +338,20 @@ function patelField() {
     [pockets, 0.1],
     [flaps, 0.1],
   ]);
-  // The head, about the point (0, 163.6, 1) where its ellipsoid of 10.2 × 11.8 × 10.8 is centred.
-  const P = (x, y, z) => [x, 163.6 + y, 1.0 + z];
-  let head = blend([
-    [E(P(0, 1.4, -0.5), [9.8, 10.8, 10.3]), 0],
-    [E(P(0, -5.2, 1.4), [8.4, 6.0, 8.0]), 3],
-    [mirrorX(E(P(4.7, -2.4, 6.4), [3.4, 3.2, 3.0])), 1.6],
-    [E(P(0, 2.7, 8.3), [6.9, 1.4, 2.2]), 1.6],
-    [cone(P(0, 2.0, 9.4), P(0, -2.5, 11.9), 1.0, 1.5), 0.8],
-    [E(P(0, -2.7, 11.5), [1.7, 1.3, 1.4]), 0.6],
-    [mirrorX(E(P(1.45, -3.1, 10.3), [1.0, 0.9, 0.9])), 0.5],
-    [E(P(0, -8.3, 6.9), [3.3, 2.1, 2.5]), 1.5],
-    [mirrorX(E(P(9.9, -0.4, -0.6), [1.3, 3.5, 2.5])), 0.6],
-    // The full jowls at the corners of the jaw.
-    [mirrorX(E(P(5.8, -7.6, 3.0), [2.3, 2.3, 2.6])), 1.2],
-    // After the portraits: a heavy brow drawn down over the eyes, a broad nose, the fold of a
-    // second chin, and large ears with long lobes.
-    [mirrorX(E(P(3.6, 2.9, 8.5), [3.1, 0.9, 1.8])), 0.9],
-    [E(P(0, -2.9, 11.7), [2.15, 1.45, 1.5]), 0.6],
-    [mirrorX(E(P(1.9, -3.2, 10.3), [1.25, 1.0, 1.0])), 0.5],
-    [E(P(0, -10.0, 3.6), [5.2, 2.2, 4.6]), 1.8],
-    [mirrorX(E(P(10.1, -0.2, -0.8), [1.25, 4.0, 2.9])), 0.6],
-    [mirrorX(E(P(9.7, -4.2, -0.2), [1.0, 1.6, 1.5])), 0.6],
-  ]);
-  head = carve(head, mirrorX(E(P(3.4, 0.5, 9.2), [2.4, 1.5, 2.0])), 0.9);
-  head = blend([[head, 0],
-    // The eyes open under heavy lids, looking ahead.
-    [mirrorX(E(P(3.4, 0.25, 8.15), [1.85, 1.1, 1.5])), 0.3],
-    [mirrorX(E(P(3.4, 1.95, 8.2), [2.25, 0.42, 1.45])), 0.3],
-    [mirrorX(E(P(3.5, -1.3, 8.2), [1.9, 0.5, 1.05])), 0.4],
-    [E(P(0, -4.45, 9.45), [2.8, 0.6, 1.0]), 0.5],
-    [E(P(0, -5.6, 9.05), [2.4, 0.7, 1.0]), 0.5]]);
-  head = carve(head, E(P(0, -5.0, 9.95), [2.7, 0.17, 1.0]), 0.2);
-  head = carve(head, mirrorX(E(P(2.85, -5.35, 9.15), [0.5, 0.3, 0.6])), 0.2);
-  head = carve(head, mirrorX(cone(P(1.95, -2.3, 9.95), P(3.7, -6.7, 8.5), 0.33, 0.33)), 0.4);
-  // The hollow of each ear, shallow, inside its rim; the corners of the mouth drawn down; and a
-  // furrow between the brows.
-  head = carve(head, mirrorX(E(P(11.55, 0.4, -0.5), [0.4, 2.3, 1.4])), 0.35);
-  head = carve(head, mirrorX(cone(P(2.7, -5.0, 9.7), P(3.9, -6.6, 8.7), 0.26, 0.22)), 0.3);
-  head = carve(head, mirrorX(cone(P(0.7, 3.6, 10.6), P(0.5, 1.6, 10.9), 0.2, 0.2)), 0.2);
-  // The iris cut shallow in each eye, and two lines across the forehead.
-  head = carve(head, mirrorX(E(P(3.35, 0.2, 9.75), [0.72, 0.72, 0.3])), 0.12);
-  head = carve(carve(head, E(P(0, 4.6, 10.79), [5.5, 0.3, 1.6]), 0.15), E(P(0, 6.0, 10.27), [5.0, 0.3, 1.6]), 0.15);
-  // The head bowed a little, about the root of the neck.
-  head = turn(head, 'x', 0.09, [0, 152, 1]);
-  // The head drawn a little smaller than the portrait's grid, as the photographs show it against the
-  // broad shawl: 92% about the root of the neck.
-  const hk = 0.92, headS = (x, y, z) => head(x / hk, 152 + (y - 152) / hk, 1 + (z - 1) / hk) * hk;
+  // The head (js/parts/heads.js), bowed a little, after the photographs: the bare crown and lined
+  // forehead, deep-set eyes with pouches under them, a strong broad nose, the folds from it past a
+  // set mouth, jowls, and large ears; and round the back and sides the close-cropped hair, combed
+  // back in short strands from the temples.
+  const skin = headField({ open: 0.6, smile: -0.35, lips: 0.8, nose: [1.2, 1.12, 1.2], hook: 0.35, drop: 0.3, bulb: 1.15, flare: 1.1, jaw: 1.12, chin: 1.12, brow: 1.7, brows: 1.15, arch: 0.55, browTilt: -0.4, age: 0.85, iris: true, ears: 1.18, eyes: [0.98, 0.95, -0.22], shape: [1.02, 0.97, 1.0], long: 1.06, mouth: [1.1, -0.15] });
+  const bald = (x, y, z) => {
+    const d = skin(x, y, z);
+    if (d > 2 || y < -7) return d;
+    const ax = Math.abs(x), w = clamp((-2.6 - z + 0.5 * (ax - 5.5) - 0.35 * Math.max(0, y - 3)) / 1.6) * clamp((8.2 - y) / 2) * clamp((y + 6.5) / 2) * (ax > 7.2 && y < 2.6 && z > -4 ? 0 : 1);
+    return d - w * (0.22 + 0.13 * Math.sin(3.1 * y + 1.1 * z + 0.8 * Math.sin(z * 1.3)));
+  };
+  const headS = setHead(bald, [0, 163.2, 1.6], 0.97, { bow: 0.1, wide: 1.06, tall: 1.03 });
   const all = (x, y, z) => smin(b(x, y, z), y > 147 ? headS(x, y, z) : Infinity, 2);
-  return { f: flatBase(all), lo: [-33, -1, -21], hi: [33, 177, 22] };
+  return { f: flatBase(all), lo: [-34.5, -1, -22], hi: [34.5, 178, 23] };
 }
 let patelF = null;
 export const patelSurface = () => (patelF ||= patelField().f);
@@ -412,7 +360,7 @@ export const patelSurface = () => (patelF ||= patelField().f);
 // bronze are rubbed bright.
 export const patelBody = (m) => body(detail.low ? 'patel-coarse' : 'patel', patelField, detail.low ? 1.5 : 1.1, m, [0.3, 0.34, 0.28], {
   wear: 0.3, split: [
-    { region: E([0, 162.5, 2], [13.5, 13.5, 14]), h: detail.low ? 0.48 : 0.24, lo: [-14, 148, -13], hi: [14, 177, 17] },
+    { region: E([0, 162.5, 2], [13.5, 13.5, 14]), h: detail.low ? 0.32 : 0.17, lo: [-14, 148, -13], hi: [14, 178, 17] },
     // The front of the torso, where the bandi shows between the shawl's ends with its placket,
     // pockets and collar.
     // A box, not an ellipsoid, so its sides cross the shawl squarely and the seam stays a line.
@@ -450,18 +398,18 @@ function bahubaliField() {
     [mirrorX(E([1.0, 0.36, 0.4], [0.8, 0.38, 1.45])), 0.25],
     // The instep, falling from the ankle to the toes.
     [mirrorX(cone([1.0, 0.95, 0.0], [1.02, 0.42, 1.35], 0.5, 0.36)), 0.3],
-    [E([0, 10.3, 0], [1.75, 1.5, 1.35]), 0.9],
-    [E([0, 11.0, 0.7], [1.6, 1.4, 0.95]), 0.8],
-    [E([0, 13.1, 0], [2.75, 2.2, 1.85]), 1.0],
+    [E([0, 10.3, 0], [2.02, 1.6, 1.4]), 0.9],
+    [E([0, 11.0, 0.62], [1.75, 1.5, 0.95]), 0.8],
+    [E([0, 13.0, 0], [2.7, 2.35, 1.75]), 1.1],
     [mirrorX(E([1.3, 13.7, 0.95], [1.4, 1.0, 0.8])), 0.9],
     // The shoulders fall a little from the neck to their rounded ends.
     [E([0, 14.95, -0.2], [2.0, 0.66, 1.15]), 0.7],
-    [mirrorX(cone([0.6, 15.0, -0.15], [2.95, 14.6, -0.05], 0.6, 0.68)), 0.6],
-    [mirrorX(E([3.2, 14.45, 0], [0.88, 0.88, 0.88])), 0.8],
-    [cone([0, 15.0, 0], [0, 16.6, 0.1], 0.85, 0.75), 0.5],
+    [mirrorX(cone([0.6, 15.0, -0.15], [2.95, 14.45, -0.05], 0.66, 0.8)), 0.7],
+    [mirrorX(E([3.2, 14.2, 0], [0.92, 0.98, 0.95])), 0.9],
+    [cone([0, 15.0, 0], [0, 16.7, 0], 1.05, 0.92), 0.5],
     // The arms: the upper arm straight down, the forearm turning in to the hand by the thigh.
-    [mirrorX(chain([[3.35, 14.3, 0, 0.7], [3.42, 11.0, 0.05, 0.56], [2.92, 7.95, 0.14, 0.44]], 0.3)), 0.55],
-    [mirrorX(E([3.42, 13.0, 0], [0.64, 1.3, 0.64])), 0.4],
+    [mirrorX(chain([[3.32, 14.1, 0, 0.84], [3.42, 11.0, 0.05, 0.72], [2.92, 7.95, 0.14, 0.48]], 0.3)), 0.4],
+    [mirrorX(E([3.4, 12.6, 0], [0.84, 1.5, 0.84])), 0.4],
   ]);
   // The feet's toes: five in a row at the front of each foot, long and low, the big toe on the
   // inside and the largest, with a groove between each.
@@ -501,34 +449,11 @@ function bahubaliField() {
     [cone(pel, [pel[0], pel[1] - 1.05, pel[2] + 0.12], 0.26, 0.22), 0.1],
     [E([0, pel[1] - 1.05, pel[2] + 0.13], [0.24, 0.22, 0.24]), 0.06],
   ]);
-  // The head.
-  let head = blend([
-    [E([0, 17.75, -0.05], [1.28, 1.55, 1.32]), 0],
-    [E([0, 16.75, 0.3], [0.98, 0.72, 0.95]), 0.35],
-    [mirrorX(E([0.62, 17.1, 0.85], [0.42, 0.38, 0.38])), 0.2],
-    [E([0, 17.78, 0.95], [0.9, 0.12, 0.26]), 0.25],
-    // The brows, arched ridges over the eyes.
-    [mirrorX(chain([[0.1, 17.72, 1.14, 0.065], [0.42, 17.8, 1.11, 0.07], [0.8, 17.7, 0.96, 0.055]], 0.05)), 0.08],
-    [cone([0, 17.72, 1.22], [0, 17.05, 1.47], 0.1, 0.15), 0.12],
-    [E([0, 17.0, 1.43], [0.2, 0.14, 0.16]), 0.08],
-    [E([0, 16.25, 0.95], [0.38, 0.25, 0.3]), 0.2],
-    // The ears, and the long earlobes hanging flat beside the jaw nearly to the neck's foot.
-    [mirrorX(E([1.25, 17.45, 0], [0.2, 0.5, 0.34])), 0.12],
-    [mirrorX(E([1.17, 16.6, 0.0], [0.13, 0.64, 0.27])), 0.12],
-  ]);
-  // The eye sockets, then the long almond eyes in them under lowered lids, the iris cut shallow.
-  head = carve(head, mirrorX(E([0.47, 17.48, 1.32], [0.36, 0.2, 0.3])), 0.12);
-  head = blend([[head, 0], [mirrorX(E([0.47, 17.43, 1.04], [0.3, 0.17, 0.21])), 0.04], [mirrorX(E([0.47, 17.575, 1.08], [0.33, 0.05, 0.17])), 0.03],
-    [mirrorX(E([0.47, 17.3, 1.06], [0.29, 0.03, 0.17])), 0.03],
-    // The lips: a wide full upper lip and a fuller lower one.
-    [E([0, 16.62, 1.24], [0.3, 0.06, 0.08]), 0.06], [E([0, 16.48, 1.2], [0.24, 0.07, 0.08]), 0.06]]);
-  head = carve(head, mirrorX(E([0.47, 17.42, 1.28], [0.075, 0.075, 0.05])), 0.01);
-  head = carve(head, E([0, 16.555, 1.31], [0.29, 0.016, 0.1]), 0.02);
-  // The corners of the mouth turned up in the calm smile.
-  head = carve(head, mirrorX(E([0.3, 16.58, 1.18], [0.05, 0.035, 0.08])), 0.015);
-  // The slit of each pierced earlobe, and the three lines round the neck.
-  head = carve(head, mirrorX(E([1.29, 16.35, 0.0], [0.08, 0.3, 0.07])), 0.02);
-  for (const [y, R] of [[15.95, 0.79], [16.2, 0.78]]) head = carve(head, torus([0, y, 0.06], R, 0.04), 0.02);
+  // The head (js/parts/heads.js): a broad oval face, the eyes half closed under arched brows, a
+  // long straight nose, full lips just smiling, the pierced lobes hanging by the jaw. Then the three
+  // lines round the neck.
+  let head = setHead({ open: 0.75, smile: 0.75, lips: 1.15, nose: [1.12, 0.85, 0.95], flare: 1.35, bridge: 0.8, root: 0.8, bulb: 0.95, brow: 0.3, brows: 0.3, browThick: 0.55, arch: 1.35, browUp: 0.55, browTilt: -0.35, iris: true, eyes: [1.12, 1.12, -0.05], deep: 0.5, shape: [1.04, 1.04, 1.12], long: 0.96, full: 0.5, mouth: [0.86, 0.25], jaw: 1.2, chin: 1.15, square: 0.6, lobe: 2.2, ears: 1.1 }, [0, 17.7, 0.02], 0.138, { wide: 1.14 });
+  for (const [y, R] of [[15.75, 0.98], [15.98, 0.95]]) head = carve(head, torus([0, y, 0.06], R, 0.04), 0.02);
   const headB = bounded(head, [0, 17.2, 0.3], 2.4, 0.6);
   // The anthills join the legs in a broad fillet; the hands join the forearms in a small one, too
   // small to bridge the gap between the fingertips and the anthills' tops.
@@ -543,7 +468,7 @@ export const bahubaliSurface = () => (bahubaliF ||= bahubaliField().f);
 // fingers and toes stand apart; the ridges are rubbed pale, as weathered granite is.
 export const bahubaliBody = (m) => body(detail.low ? 'bahubali-coarse' : 'bahubali', bahubaliField, detail.low ? 0.26 : 0.17, m, undefined, {
   wear: 0.35, split: [
-    { region: E([0, 16.9, 0.15], [1.85, 1.65, 1.85]), h: detail.low ? 0.07 : 0.045, lo: [-2.2, 14.6, -2.1], hi: [2.2, 19.6, 2.3] },
+    { region: E([0, 17.35, 0.1], [2.1, 2.05, 2.1]), h: detail.low ? 0.045 : 0.025, lo: [-2.2, 14.6, -2.1], hi: [2.2, 19.6, 2.3] },
     ...[-1, 1].flatMap((s) => [
       { region: E([s * 2.82, 6.6, 0.32], [0.5, 1.25, 0.85]), h: detail.low ? 0.09 : 0.06, lo: [s * 2.82 - 0.6, 5.25, -0.65], hi: [s * 2.82 + 0.6, 7.95, 1.3] },
       { region: E([s * 1.0, 0.45, 1.65], [1.05, 0.62, 1.0]), h: detail.low ? 0.1 : 0.07, lo: [s - 1.15, -0.1, 0.55], hi: [s + 1.15, 1.15, 2.75] },
@@ -605,32 +530,12 @@ function thiruvalluvarField() {
     ...[-3.75, -3.38, -3.02, -2.68].map((x, i) => [chain([[x, 29.75, 3.55, 0.17 - i * 0.01], [x, 29.82, 4.05, 0.16 - i * 0.01], [x, 29.62, 4.42, 0.15 - i * 0.01], [x, 29.3, 4.47, 0.14 - i * 0.01]], 0.04), 0.06]),
     [chain([[-3.85, 29.55, 3.6, 0.18], [-3.95, 29.7, 4.0, 0.16]], 0.04), 0.06],
   ]);
-  // The head, laid out as the Statue of Unity's (P scales its units): an old man's face.
-  const S = 0.235, P = (x, y, z) => [x * S, 40.8 + y * S * 1.08, 0.4 + z * S], k = (v) => v * S;
-  let head = blend([
-    [E(P(0, 1.4, -0.5), [9.8 * S, 10.8 * S * 1.08, 10.3 * S]), 0],
-    [E(P(0, -5.2, 1.4), [8.0 * S, 6.0 * S * 1.08, 7.8 * S]), k(3)],
-    [mirrorX(E(P(4.7, -2.4, 6.4), [3.4 * S, 3.2 * S, 3.0 * S])), k(1.6)],
-    [E(P(0, 2.7, 8.3), [6.9 * S, 1.5 * S, 2.2 * S]), k(1.6)],
-    [cone(P(0, 2.0, 9.4), P(0, -2.6, 12.1), k(1.0), k(1.5)), k(0.8)],
-    [E(P(0, -2.8, 11.6), [1.7 * S, 1.3 * S, 1.4 * S]), k(0.6)],
-    [mirrorX(E(P(1.45, -3.2, 10.3), [1.0 * S, 0.9 * S, 0.9 * S])), k(0.5)],
-    [mirrorX(E(P(9.9, -0.4, -0.6), [1.3 * S, 3.5 * S, 2.5 * S])), k(0.6)],
-  ]);
-  head = carve(head, mirrorX(E(P(3.4, 0.5, 9.2), [2.4 * S, 1.5 * S, 2.0 * S])), k(0.9));
-  head = blend([[head, 0],
-    // The eyes open under heavy lids: the eyeball between them, the lids thin at its middle.
-    [mirrorX(E(P(3.4, 0.25, 8.0), [1.9 * S, 1.15 * S, 1.6 * S])), k(0.2)],
-    [mirrorX(E(P(3.4, 1.3, 8.1), [2.2 * S, 0.5 * S, 1.4 * S])), k(0.25)],
-    [mirrorX(E(P(3.45, -0.85, 8.15), [1.9 * S, 0.32 * S, 0.95 * S])), k(0.3)],
-    [E(P(0, -5.6, 9.05), [2.4 * S, 0.7 * S, 1.0 * S]), k(0.5)]]);
-  head = carve(head, mirrorX(cone(P(1.95, -2.3, 9.95), P(3.9, -6.2, 8.6), k(0.33), k(0.33))), k(0.4));
-  // The iris, cut shallow in each eyeball, as carved stone shows the gaze.
-  head = carve(head, mirrorX(E(P(3.35, 0.25, 9.55), [0.6 * S, 0.6 * S, 0.3 * S])), k(0.1));
-  head = carve(head, mirrorX(E(P(10.6, -0.2, -0.2), [0.6 * S, 2.2 * S, 1.4 * S])), k(0.2));
+  // The head (js/parts/heads.js): an old sage's face, the eyes open under a strong brow.
+  const S = 0.235, k = (v) => v * S;
+  const head = setHead({ open: 0.75, lips: 0.9, nose: [1.25, 1.05, 1.15], bridge: 1.08, root: 0.3, hook: 0.15, flare: 1.1, bulb: 1.1, brow: 1.3, brows: 1.05, browThick: 1.2, arch: 0.6, browTilt: 0.2, deep: 1.2, age: 0.35, iris: true, ears: 1.15, lobe: 1.4, shape: [1, 1.02, 1.08], full: -0.3, long: 1.05, eyes: [1, 0.95, -0.05] }, [0, 40.9, 0.35], 0.248, { tall: 1.03, wide: 1.06 });
   // The moustache: two thick locks from under the nose sweeping down past the corners of the
   // mouth into the beard.
-  const tache = mirrorX(chain([[0.1, 39.82, 2.86, 0.14], [0.5, 39.74, 2.7, 0.15], [0.85, 39.5, 2.42, 0.13], [1.0, 39.15, 2.2, 0.1]], 0.05));
+  const tache = mirrorX(chain([[0.08, 39.72, 2.82, 0.17], [0.5, 39.62, 2.7, 0.2], [0.95, 39.4, 2.38, 0.18], [1.35, 39.42, 1.98, 0.12], [1.55, 39.62, 1.75, 0.07]], 0.05));
   // The beard, from the cheeks and jaw down to the chest in a full rounded mass, combed in
   // strands that run down it.
   const beardMass = blend([
@@ -641,11 +546,11 @@ function thiruvalluvarField() {
     [E([0, 35.45, 3.3], [1.05, 0.65, 0.7]), 0.4],
   ]);
   // Strands down the beard, a little wavy, cut deeper towards its end.
-  const beard = (x, y, z) => beardMass(x, y, z) + (0.06 + 0.03 * Math.max(0, 38.5 - y)) * Math.sin(20 * Math.atan2(x, z - 0.4) + 1.4 * y + 0.4 * Math.sin(3 * y));
+  const beard = (x, y, z) => beardMass(x, y, z) + (0.09 + 0.035 * Math.max(0, 38.5 - y)) * Math.sin(17 * Math.atan2(x, z - 0.4) + 1.1 * Math.sin(2.6 * y + 2.2 * Math.abs(x)));
   // The hair, combed back over the skull in strands from the hairline, and the knot bound on the
   // crown.
   const hairMass = blend([[E([0, 41.95, -0.45], [2.42, 2.45, 2.45]), 0], [E([0, 44.55, -0.65], [1.05, 0.95, 1.05]), 0.35], [torus([0, 44.0, -0.6], 0.92, 0.16), 0.1]]);
-  const hair = (x, y, z) => hairMass(x, y, z) + 0.035 * Math.sin(30 * Math.atan2(x, z + 0.5) + (y > 43.8 ? 3 * y : 0));
+  const hair = (x, y, z) => hairMass(x, y, z) + 0.06 * Math.sin(26 * Math.atan2(x, z + 0.5) + (y > 43.8 ? 3 * y : 0));
   const headAll = blend([[head, 0], [tache, k(0.3)], [beard, 0.15], [hair, 0.12]]);
   const headB = bounded(headAll, [0, 40.2, 0.8], 5.6, 2.0);
   const handsF = (x, y, z) => (x > 1.9 && y > 34.8 && z > 3.2 ? raised(x, y, z) : x < -1.8 && y < 31 ? holding(x, y, z) : Infinity);
@@ -667,7 +572,7 @@ export const thiruvalluvarBody = (m) => body(detail.low ? 'thiruvalluvar-coarse'
     // The head's region is an ellipsoid crossing the neck and the beard squarely below the chin and
     // passing above the shoulders, as on the Statue of Unity; the beard's end lies on the robe in
     // the body's own cells.
-    { region: E([0, 40.9, 0.9], [2.55, 3.75, 2.75]), h: detail.low ? 0.11 : 0.065, lo: [-2.9, 36.9, -2.2], hi: [2.9, 45.6, 4.0] },
+    { region: E([0, 40.9, 0.9], [2.55, 3.75, 2.75]), h: detail.low ? 0.075 : 0.042, lo: [-2.9, 36.9, -2.4], hi: [2.9, 45.6, 4.0] },
     // (The parts are laid out before the field is turned over, so they are looked up at -x.)
     { region: (x, y, z) => Math.min(9, thiruParts().raised(-x, y, z) - 0.35), h: detail.low ? 0.12 : 0.07, lo: [-4.4, 35.0, 3.3], hi: [-1.9, 38.9, 5.0] },
     { region: (x, y, z) => Math.min(9, thiruParts().holding(-x, y, z) - 0.35), h: detail.low ? 0.12 : 0.07, lo: [2.1, 28.6, 2.6], hi: [4.6, 30.5, 5.1] },
@@ -783,20 +688,20 @@ function netajiField() {
     [roundBox([0, 0.015, 0.0], [0.26, 0.015, 0.22], 0.005), 0.01],
   ]);
   // The head: a full round face, clean-shaven; the side cap, boat-shaped, creased along its top.
-  const head = face(netajiP, NETAJI_HEAD.S, { full: 2.4, lids: 0.1, tall: 0.96, cheek: 1, chin: 0.7, lip: 0.5, noseW: 0.5, brow: 0.3, open: 1 });
+  const head = setHead({ open: 0.8, lips: 1, smile: 0, nose: [1.15, 0.92, 0.95], hook: -0.25, bulb: 1.15, flare: 1.05, bridge: 1.05, brows: 0.6, arch: 0.75, iris: true, shape: [1.05, 1.05, 1.07], long: 0.93, full: 0.8, double: 0.4, mouth: [0.86, 0.1], jaw: 1.15, chin: 1, eyes: [1, 0.95, 0], brow: 0.8 }, netajiP(0, 0.2, 0), NETAJI_HEAD.S * 1.03, { wide: 1.1 });
   // The side cap: two flat sides rising from a band round the head to a creased top, longer than
   // the head front to back and pointed at each end, set low over the forehead and tilted down to
   // the right.
   const capShape = (x, y, z) => { const u = Math.max(0, Math.min(1, (y - 1.715) / 0.082)); return Math.max(Math.abs(x) - (0.086 - 0.06 * u * u), Math.abs(z) - (0.124 - 0.04 * u * u * u), 1.715 - y, y - 1.797 - 0.01 * (1 - (z / 0.12) ** 2)); };
   const cap = turn((x, y, z) => capShape(x, y + 0.012, z) - 0.003, 'z', 0.2, [0, 1.73, 0]);
-  const all = (x, y, z) => smin(b(x, y, z), y > 1.55 ? smin(head(x, y, z), cap(x, y, z), 0.004) : Infinity, 0.012);
+  const all = (x, y, z) => smin(b(x, y, z), y > 1.48 ? smin(head(x, y, z), cap(x, y, z), 0.004) : Infinity, 0.012);
   return { f: flatBase(all), lo: [-0.53, -0.01, -0.26], hi: [0.34, 1.86, 0.2] };
 }
 // The body on 1.2 cm cells (5.5 cm on the statue), the front of the tunic (its pockets and belt) on
 // 7 mm, and the head with the saluting hand, and the fist, on 5 mm (on phones 2, 1.2 and 0.9 cm).
 export const netajiBody = (m) => body(detail.low ? 'netaji-coarse' : 'netaji', netajiField, detail.low ? 0.02 : 0.009, m, undefined, {
   wear: 0.2, split: [
-    { region: (x, y, z) => Math.min(E([0, 1.71, 0.02], [0.11, 0.14, 0.14])(x, y, z), E([-0.15, 1.69, 0.1], [0.065, 0.09, 0.045])(x, y, z)), h: detail.low ? 0.009 : 0.0036, lo: [-0.22, 1.56, -0.13], hi: [0.12, 1.86, 0.17] },
+    { region: (x, y, z) => Math.min(E([0, 1.68, 0.02], [0.125, 0.185, 0.185])(x, y, z), E([-0.15, 1.69, 0.1], [0.065, 0.09, 0.045])(x, y, z)), h: detail.low ? 0.005 : 0.0022, lo: [-0.22, 1.49, -0.17], hi: [0.13, 1.87, 0.21] },
     { region: (x, y, z) => Math.max(Math.abs(x) - 0.185, Math.abs(y - 1.12) - 0.36, 0.03 - z), h: detail.low ? 0.012 : 0.007, lo: [-0.2, 0.75, 0.02], hi: [0.2, 1.49, 0.16] },
     { region: E([0.236, 0.82, 0.035], [0.044, 0.075, 0.06]), h: detail.low ? 0.009 : 0.005, lo: [0.19, 0.74, -0.03], hi: [0.285, 0.9, 0.1] },
   ],
@@ -805,13 +710,13 @@ export const netajiBody = (m) => body(detail.low ? 'netaji-coarse' : 'netaji', n
 export function netajiSpectacles(m) {
   const g = new THREE.Group(), P = netajiP, S = NETAJI_HEAD.S;
   for (const sx of [-1, 1]) {
-    const c = P(sx * 3.4, 0.3, 10.7), rim = mesh(new THREE.TorusGeometry(2.9 * S, 0.004, 6, 28), m, ...c);
+    const c = P(sx * 3.55, 0.35, 10.2), rim = mesh(new THREE.TorusGeometry(2.6 * S, 0.004, 6, 28), m, ...c);
     rim.rotation.y = sx * 0.12;
     g.add(rim);
-    const arm = new THREE.CatmullRomCurve3([P(sx * 6.3, 0.6, 10.0), P(sx * 9.4, 0.7, 6.0), P(sx * 10.2, 0.5, 1.0)].map((q) => new THREE.Vector3(...q)));
+    const arm = new THREE.CatmullRomCurve3([P(sx * 6.1, 0.6, 9.8), P(sx * 8.5, 0.7, 5.6), P(sx * 9.0, 0.6, -0.4)].map((q) => new THREE.Vector3(...q)));
     g.add(mesh(new THREE.TubeGeometry(arm, 10, 0.0035, 5, false), m));
   }
-  const bridge = new THREE.CatmullRomCurve3([P(-0.6, 0.8, 11.2), P(0, 1.2, 11.6), P(0.6, 0.8, 11.2)].map((q) => new THREE.Vector3(...q)));
+  const bridge = new THREE.CatmullRomCurve3([P(-1.05, 0.9, 10.3), P(0, 1.3, 10.6), P(1.05, 0.9, 10.3)].map((q) => new THREE.Vector3(...q)));
   g.add(mesh(new THREE.TubeGeometry(bridge, 6, 0.0035, 5, false), m));
   return g;
 }
@@ -872,7 +777,7 @@ function shivajiField() {
     [swordHand, 0.012],
   ]);
   const P = shivajiP, S = SHIVAJI_HEAD.S, k = (v) => v * S;
-  let head = face(P, S, { age: 0.2, lids: 0.15, brow: 0.6, cheek: 0.5, nose: 0.5, open: 1 });
+  let head = setHead({ open: 0.85, lips: 0.9, nose: [0.85, 1.18, 1.35], hook: 0.7, drop: 0.45, bridge: 0.9, flare: 0.9, bulb: 0.85, root: 0.4, cheek: 1.5, brow: 1, brows: 0.9, arch: 0.9, browTilt: 0.5, iris: true, shape: [1, 0.95, 0.9], long: 1.1, full: -0.5, chin: 0.95, chinOut: 0.4, eyes: [0.96, 1, 0.15] }, P(0, 0.2, 0), S * 1.03, { wide: 1.05 });
   // After the photograph of the statue: a strong straight nose; a thick moustache swept up at its
   // ends; a full beard cut short, from the sideburns round the jaw to a blunt point under the chin,
   // combed in strands; and a ring in each ear.
@@ -883,10 +788,9 @@ function shivajiField() {
     [mirrorX(E(P(8.5, -1.2, 2.4), [1.2 * S, 3.4 * S, 2.2 * S])), k(1.0)],
   ]);
   head = blend([[head, 0],
-    [cone(P(0, 2.6, 9.8), P(0, -1.6, 12.3), k(0.9), k(1.25)), k(0.6)],
     [(x, y, z) => beard(x, y, z) + strands(x, y, z), k(1.6)],
     [mirrorX(chain([[...P(0.4, -4.0, 11.1), k(0.95)], [...P(2.6, -4.2, 10.6), k(1.0)], [...P(4.9, -3.6, 9.4), k(0.7)], [...P(6.4, -2.2, 8.2), k(0.4)]], k(0.5))), k(0.35)],
-    [mirrorX(turn(torus(P(10.3, -4.7, -0.3), k(0.95), k(0.3)), 'z', Math.PI / 2, P(10.3, -4.7, -0.3))), k(0.15)]]);
+    [mirrorX(turn(torus(P(8.2, -4.9, -1.2), k(0.95), k(0.3)), 'z', Math.PI / 2, P(8.2, -4.9, -1.2))), k(0.15)]]);
   // The lips, cut again under the moustache.
   head = carve(head, E(P(0, -5.3, 10.6), [1.9 * S, 0.2 * S, 1.2 * S]), k(0.2));
   // The Maratha turban: a close round cap wound smooth, a band across the brow that climbs to
@@ -909,7 +813,7 @@ function shivajiField() {
 // head on 3 mm; each fist on 3.5 mm, to part its fingers.)
 export const shivajiBody = (m) => body(detail.low ? 'shivaji-coarse' : 'shivaji', shivajiField, detail.low ? 0.02 : 0.008, m, undefined, {
   wear: 0.25, split: [
-    { region: E([0, 0.87, 0.02], [0.11, 0.15, 0.13]), h: detail.low ? 0.009 : 0.003, lo: [-0.13, 0.71, -0.16], hi: [0.13, 1.1, 0.16] },
+    { region: E([0, 0.87, 0.02], [0.11, 0.15, 0.13]), h: detail.low ? 0.0045 : 0.002, lo: [-0.13, 0.71, -0.16], hi: [0.13, 1.1, 0.16] },
     ...(detail.low ? [] : [[-0.335, 0.17, -0.13], [0.09, 0.42, 0.37]].map((c) => ({ region: E(c, [0.075, 0.085, 0.08]), h: 0.0035, lo: c.map((v) => v - 0.1), hi: c.map((v) => v + 0.1) }))),
   ],
 });
@@ -956,8 +860,9 @@ function shankaraField() {
     [cone([0.195, 0.95, -0.01], [0.21, 0.76, 0.05], 0.033, 0.026), 0.012],
     [E([0.21, 0.73, 0.06], [0.024, 0.034, 0.028]), 0.008],
   ]);
-  const P = shankaraP, S = SHANKARA_HEAD.S;
-  const head = face(P, S, { full: 1.4, lids: 0.75, tall: 0.9 });
+  const S = SHANKARA_HEAD.S;
+  // A boy's face: smooth, round-cheeked, the eyes lowered.
+  const head = setHead({ open: 0.8, smile: 0.35, lips: 1.15, nose: [0.92, 0.8, 0.78], hook: -0.4, drop: -0.3, bulb: 0.95, flare: 0.95, bridge: 0.85, brow: 0.3, brows: 0.4, arch: 1.1, browUp: 0.3, browThick: 0.8, eyes: [1.06, 1.22, 0.05], deep: 0.7, shape: [1.05, 1.03, 0.96], long: 0.9, full: 0.7, mouth: [0.85, 0.2], chin: 0.85, ears: 1.1, lobe: 1.2 }, [0, SHANKARA_HEAD.y + 0.4 * S, SHANKARA_HEAD.z], S * 1.06, { wide: 1.06 });
   const knot = E([0, 1.445, -0.075], [0.016, 0.014, 0.016]);
   const all = (x, y, z) => smin(b(x, y, z), y > 1.2 ? smin(head(x, y, z), knot(x, y, z), 0.008) : Infinity, 0.01);
   return { f: flatBase(all), lo: [-0.28, -0.01, -0.14], hi: [0.28, 1.52, 0.27] };
@@ -968,7 +873,7 @@ export const shankaraSurface = () => (shankaraF ||= shankaraField().f);
 // phones 1.9, 0.9 and 0.9 cm): it stands high on its hill, seen from afar.
 export const shankaraBody = (m) => body(detail.low ? 'shankara-coarse' : 'shankara', shankaraField, detail.low ? 0.019 : 0.01, m, undefined, {
   split: [
-    { region: E([0, 1.37, 0.015], [0.11, 0.13, 0.11]), h: detail.low ? 0.009 : 0.0045, lo: [-0.12, 1.23, -0.1], hi: [0.12, 1.52, 0.13] },
+    { region: E([0, 1.36, 0.03], [0.115, 0.15, 0.14]), h: detail.low ? 0.006 : 0.0017, lo: [-0.13, 1.2, -0.12], hi: [0.13, 1.53, 0.18] },
     { region: E([-0.098, 0.85, 0.162], [0.036, 0.046, 0.042]), h: detail.low ? 0.009 : 0.005, lo: [-0.14, 0.8, 0.115], hi: [-0.055, 0.9, 0.21] },
     { region: E([0.21, 0.73, 0.06], [0.036, 0.046, 0.042]), h: detail.low ? 0.009 : 0.005, lo: [0.17, 0.68, 0.015], hi: [0.25, 0.78, 0.105] },
   ],
@@ -1057,8 +962,9 @@ const HAND_POSES = {
 // and what covers it, and the arms in their poses. head: 'hair' (waved, drawn back to a knot),
 // 'queen' (a veil and a small crown) or 'helmet' (Britannia's, crested); stout: the fuller figure
 // and the face of age; slim: a man's body without the breadth and the heavy arms; face: options
-// for face(), over the defaults.
-function upperBody(sy, oz, { right = 'down', left = 'down', head = 'hair', stout = false, male = false, slim = false, face: faceOpts = {}, hand: handOpt = null, mitten = false } = {}) {
+// for face(), over the defaults; portrait: options for headField() (js/parts/heads.js) instead, the
+// finer head of a statue seen close, for a figure whose head is meshed finely enough (headCell).
+function upperBody(sy, oz, { right = 'down', left = 'down', head = 'hair', stout = false, male = false, slim = false, face: faceOpts = {}, portrait = null, hand: handOpt = null, mitten = false } = {}) {
   const dy = sy - 1.41, Y = (y) => y + dy, Z = (z) => z + oz, w = stout ? 1.2 : male && !slim ? 1.12 : 1, ar = slim ? 0.86 : 1;
   const parts = [
     [E([0, Y(1.08), Z(0)], [0.135 * w, 0.09, 0.1 * w]), 0],
@@ -1093,7 +999,7 @@ function upperBody(sy, oz, { right = 'down', left = 'down', head = 'hair', stout
     upper[side < 0 ? 'r' : 'l'] = [sh, elbow];
   }
   const S = 0.0076, P = (x, y, z) => [x * S, Y(1.628) + y * S * 1.05, Z(0.015) + z * S];
-  const faceF = face(P, S, { full: stout ? 1.8 : 0.2, age: stout ? 0.8 : 0, lids: 0.55, ...faceOpts });
+  const faceF = portrait ? setHead(portrait, P(0, 0.2, 0), S * 1.05, { wide: 1.04 }) : face(P, S, { full: stout ? 1.8 : 0.2, age: stout ? 0.8 : 0, lids: 0.55, ...faceOpts });
   let top;
   if (head === 'queen') {
     // The veil falls from under the crown over the back of the head to the shoulders.
@@ -1230,7 +1136,7 @@ export function allegory(key, opts, m, h = 0.016) {
   const build = () => (opts.seated ? seatedField(opts) : standingField(opts));
   const parts = build(), c = parts.centre, k = detail.low ? 1.6 : 1;
   const o = body('allegory-' + key + (detail.low ? '-low' : ''), build, h * k, m, undefined, {
-    wear: 0.2, split: { region: E(c, [0.1, 0.12, 0.11]), h: (h * k) / 2.6, lo: [c[0] - 0.12, c[1] - 0.15, c[2] - 0.13], hi: [c[0] + 0.12, c[1] + 0.2, c[2] + 0.14] },
+    wear: 0.2, split: { region: opts.headCell ? E([c[0], c[1], c[2] + 0.02], [0.115, 0.128, 0.14]) : E(c, [0.1, 0.12, 0.11]), h: opts.headCell ? opts.headCell * (detail.low ? 3.5 : 1) : (h * k) / 2.6, lo: [c[0] - 0.125, c[1] - 0.15, c[2] - 0.13], hi: [c[0] + 0.125, c[1] + 0.2, c[2] + 0.18] },
   });
   addHands(o, 'allegory-' + key, build, h, m);
   return { mesh: o, hands: parts.hands, dirs: parts.dirs };
@@ -1414,7 +1320,7 @@ export function crossLegged(key, opts, m, h = 0.012, { low = 1.6 } = {}) {
   const build = () => crossLeggedField(opts);
   const parts = build(), c = parts.centre, k = detail.low ? low : 1;
   const o = body('crossleg-' + key + (detail.low ? '-low' : ''), build, h * k, m, undefined, {
-    wear: 0.2, split: { region: E(c, [0.1, 0.12, 0.11]), h: (h * k) / 2.4, lo: [c[0] - 0.12, c[1] - 0.15, c[2] - 0.13], hi: [c[0] + 0.12, c[1] + 0.25, c[2] + 0.14] },
+    wear: 0.2, split: { region: opts.headCell ? E([c[0], c[1], c[2] + 0.03], [0.115, 0.128, 0.14]) : E(c, [0.1, 0.12, 0.11]), h: opts.headCell ? opts.headCell * (detail.low ? 3.5 : 1) : (h * k) / 2.4, lo: [c[0] - 0.125, c[1] - 0.165, c[2] - 0.13], hi: [c[0] + 0.125, c[1] + 0.25, c[2] + 0.18] },
   });
   addHands(o, 'crossleg-' + key, build, h, m);
   return { mesh: o, hands: parts.hands, dirs: parts.dirs };
