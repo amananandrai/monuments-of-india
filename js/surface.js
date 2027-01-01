@@ -30,6 +30,8 @@ export const SHADE_SPAN = 8;
 // Lawns, earth and the open land take their grain from these and their colour from themselves.
 const grey = (v) => { const t = new THREE.DataTexture(new Uint8Array([v, v, v, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 export const groundPhotos = { turf: { value: grey(69) }, soil: { value: grey(65) } };
+// How weathered the monument shown is, 0 (new or freshly kept) to 1 (js/weather.js).
+export const stoneAge = { value: 0.5 };
 export const groundShade = { map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, on: { value: 0 } };
 
 // The Anatomy view (js/anatomy.js): every vertex of a tagged component carries its number, and
@@ -152,6 +154,7 @@ vec3 sEarth(vec3 b, vec2 p, float px, float worn, out float h) {
 uniform vec4 sWornB; // the edges of a lawn or pavement (min x, min z, max x, max z)
 float sEdge(vec2 p) { return min(min(p.x - sWornB.x, sWornB.z - p.x), min(p.y - sWornB.y, sWornB.w - p.y)); }
 #endif
+uniform float sAge;
 #if SURF_KIND == 9
 uniform float sTime;
 #ifdef SURF_REFLECT
@@ -575,31 +578,55 @@ const PATTERN = /* glsl */ `
   sTint = mix(sTint, 1.0, 0.7);
 #endif
 #if SURF_KIND == 1 || SURF_KIND == 2 || SURF_KIND == 3 || SURF_KIND == 11 || SURF_KIND == 12 || SURF_KIND == 13 || SURF_KIND == 16 || SURF_KIND == 17 || SURF_KIND == 23 || SURF_KIND == 24
-  // Weathering, from world position alone (no geometry): strongest on brick and old stone, about
-  // half on marble, none on gilt, glass or ground (other kinds). sWx is that strength.
+  // Weathering, from world position alone (no geometry), as a photograph shows old stone: blocks
+  // each of their own colour with worn edges, black crust where rain runs and lies, pale lichen on
+  // what faces the sky, damp at the foot. sAge (js/weather.js) is how old and how kept the monument
+  // is, 0 to 1; sWx how readily the surface takes it: most on brick, little on polished marble.
   #if SURF_KIND == 2
-  float sWx = 0.5;
+  float sWx = 0.36;
   #elif SURF_KIND == 3 || SURF_KIND == 23
-  float sWx = 1.2;
+  float sWx = 0.85;
+  #elif SURF_KIND == 13 || SURF_KIND == 24
+  float sWx = 0.4;
   #else
   float sWx = 1.0;
   #endif
-  float sWall = 1.0 - abs(sn.y);
-  // Grime near the ground, and on walls a band of damp at their foot, darker and a little
-  // green-brown, its top edge ragged.
-  sTint *= mix(1.0 - 0.2 * sWx, 1.0, smoothstep(0.0, 5.0, sp.y));
-  float sDamp = (1.0 - smoothstep(0.4, 1.6, sp.y + (sNoise(vec3(sp.xz * 1.7, 2.0)) - 0.5) * 0.9)) * sWall * sWx;
-  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.72, 0.74, 0.66), 0.55 * sDamp);
-  // Rain streaks down the walls, long and uneven, darker where the water runs off ledges.
-  float sStreak = smoothstep(0.5, 0.88, sNoise(vec3(sp.x * 1.3, sp.y * 0.05, sp.z * 1.3))) * smoothstep(0.3, 0.7, sNoise(vec3(sp.x * 0.2, sp.y * 0.3, sp.z * 0.2)));
-  #if SURF_KIND == 12
-  // Free-standing sculpture weathers in deeper streaks, the rain running down it unbroken by ledges.
-  sTint *= 1.0 - 0.3 * sStreak * sWall;
-  #else
-  sTint *= 1.0 - 0.16 * sWx * sStreak * sWall;
-  #endif
-  // Soot and age in broad patches over every face.
-  sTint *= 1.0 - 0.1 * sWx * smoothstep(0.45, 0.8, sFbm(sp * 0.09 + vec3(5.0)));
+  {
+    vec3 c = diffuseColor.rgb;
+    // Paint in blues and greens is renewed, and stains less.
+    sWx *= 1.0 - 0.6 * smoothstep(0.0, 0.15, (max(c.b, c.g) - c.r) / max(max(c.r, max(c.g, c.b)), 0.02));
+    float age = sAge * sWx, wall = 1.0 - abs(sn.y), up = smoothstep(0.35, 0.85, sn.y), under = smoothstep(0.25, 0.8, -sn.y);
+    float wide = sFbm(sp * 0.13 + 5.0) * 1.07, med = sFbm(sp * 0.7 + 3.0) * 1.07, grit = sNoise(sp * 9.0);
+    #if (SURF_KIND == 1 || SURF_KIND == 2) && !defined(SURF_RENDERED)
+    // The blocks: lighter, darker, rustier, now and then a pale one put in later.
+    vec2 bs = (SURF_KIND == 2 ? vec2(1.6, 0.8) : vec2(1.2, 0.6)), uv = sFaceUV(sp, sn) / bs; uv.x += 0.5 * mod(floor(uv.y), 2.0);
+    vec2 bf = fract(uv), bd = min(bf, 1.0 - bf) * bs; vec3 id = vec3(floor(uv), floor(dot(sp, sn) * 0.5) + 11.0);
+    float k1 = sHash(id), k2 = sHash(id + 5.3), seen = 1.0 - smoothstep(0.15, 0.6, sFw), ed = min(bd.x, bd.y) + (sNoise(sp * 3.1) - 0.5) * 0.02;
+    float own = (0.25 + 0.75 * sAge) * mix(0.35, 1.0, sWx) * seen;
+    c *= 1.0 + 0.42 * own * (k1 - 0.5);
+    c = mix(c, c * vec3(1.06, 0.9, 0.76), 0.7 * own * smoothstep(0.45, 0.95, k2));
+    c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(1.45, 1.38, 1.25), 0.45 * own * step(0.965, k2));
+    float arris = (1.0 - smoothstep(0.0, 0.08, ed)) * sNear, joint = (1.0 - smoothstep(0.008, 0.022 + 0.02 * sAge, ed)) * sNear;
+    c *= 1.0 - (0.18 + 0.4 * age) * joint;
+    sH -= arris * arris * 0.5 * sAge + joint * (0.3 + 0.5 * age);
+    #endif
+    c *= 1.0 + 0.3 * age * (med - 0.5);
+    // Black crust: on ledges, in runs down the walls from them, and in broad stains, heavier high
+    // up, where the rain strikes; not under the eaves.
+    float run = smoothstep(0.42, 0.72, sNoise(vec3(sp.x * 1.9, sp.y * 0.09, sp.z * 1.9)) * 0.7 + med * 0.4);
+    float fine = smoothstep(0.5, 0.88, sNoise(vec3(sp.x * 5.3, sp.y * 0.16, sp.z * 5.3))) * smoothstep(0.3, 0.7, sNoise(vec3(sp.x * 0.4, sp.y * 0.3, sp.z * 0.4)));
+    float crust = (up * (0.3 + 0.55 * med) + wall * (run * (0.3 + 0.75 * wide) + 0.25 * fine) + smoothstep(0.55, 0.78, wide) * 0.4) * age * mix(0.55, 1.0, smoothstep(0.0, 14.0, sp.y)) * (1.0 - 0.85 * under) * (0.75 + 0.5 * grit);
+    c = mix(c, mix(vec3(0.045, 0.037, 0.031), c * 0.45, 0.35) * (0.75 + 0.5 * grit), clamp(crust * 0.85, 0.0, 0.8) * mix(0.5, 1.0, smoothstep(0.06, 0.3, dot(c, vec3(0.3, 0.59, 0.11)))));
+    // Lichen: pale grey-green rounds, mostly on what faces the sky.
+    float li = smoothstep(0.64, 0.8, sNoise(sp * 2.3 + 11.0) * 0.6 + sNoise(sp * 7.0) * 0.4) * (0.12 + 0.88 * up) * smoothstep(0.35, 0.6, med);
+    c = mix(c, mix(vec3(0.2, 0.2, 0.145), c, 0.35) * (0.8 + 0.4 * grit), li * 0.32 * age * smoothstep(0.3, 0.8, sAge));
+    // Damp and splashed soil at the foot, its top edge ragged.
+    float foot = (1.0 - smoothstep(0.2, 1.7, sp.y + (med - 0.5) * 1.4)) * wall;
+    c *= mix(vec3(1.0), vec3(0.66, 0.67, 0.55), foot * (0.25 + 0.45 * sAge) * min(1.0, sWx * 1.3));
+    diffuseColor.rgb = c;
+    sRough += 0.25 * clamp(crust, 0.0, 1.0);
+    sH += (grit - 0.5) * 0.25 * age;
+  }
 #endif
 #if SURF_KIND != 5 && SURF_KIND != 9
   sTint *= 0.95 + 0.1 * vSurfVar;
@@ -671,6 +698,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
     shader.uniforms.sLand = landColor;
   }
   if (worn) { shader.defines.SURF_WORN = 1; shader.uniforms.sWornB = { value: new THREE.Vector4(...worn) }; }
+  shader.uniforms.sAge = stoneAge;
   shader.uniforms.sTurf = groundPhotos.turf;
   shader.uniforms.sSoil = groundPhotos.soil;
   if (kind !== KINDS.water) {
@@ -741,6 +769,7 @@ function guess(m) {
   return 'masonry';
 }
 
+const rendered = (m) => /^(plaster|concrete|timber)/.test(m.userData.photoKey || '');
 // Hook the procedural surface into a MeshStandardMaterial (done for every material made with mat()).
 export function attachSurface(m) {
   if (!m.isMeshStandardMaterial) return m;
@@ -749,11 +778,13 @@ export function attachSurface(m) {
   m.onBeforeCompile = (shader) => {
     const kind = guess(m), key = m.userData.photoKey;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
+    // Plaster, concrete and planks show no blocks of stone.
+    if (rendered(m)) shader.defines = { ...(shader.defines || {}), SURF_RENDERED: 1 };
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain, m.userData.worn);
     if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);
   };
-  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
+  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (rendered(m) ? ':rendered' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
   return m;
 }
 

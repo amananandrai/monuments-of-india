@@ -7,7 +7,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { nightState, V } from './helpers.js';
-import { attachSurface, surface, waterTime, landColor, reflection, groundShade, SHADE_SPAN } from './surface.js';
+import { attachSurface, surface, waterTime, landColor, reflection, groundShade, stoneAge, SHADE_SPAN } from './surface.js';
+import { weatherOf } from './weather.js';
 import { blendIntoLand, siteLand } from './landscape.js';
 import { separateCoplanar, separateMerged } from './coplanar.js';
 import { frameBox } from './framing.js';
@@ -833,6 +834,7 @@ async function select(i, instant = false) {
   anatomy.show(MONUMENTS[i], r);
   bakeGroundShade(r);
   pace.skip = 90; pace.times = [];
+  stoneAge.value = weatherOf(MONUMENTS[i]);
   siteGround = r.land;
   paintLand();
   skySeed = [Math.abs(MONUMENTS[i].lng * 7.31) % 1, Math.abs(MONUMENTS[i].lat * 3.77) % 1];

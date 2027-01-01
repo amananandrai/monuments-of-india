@@ -66,6 +66,12 @@ drifts of dry grass on sandy land. Lawns are trodden to soil along their edges, 
 over the edges of pavements (`worn`, set in `js/landscape.js`). It is all in the shader: no blades of grass
 are modelled, so it costs no triangles.
 
+**Weathered stone.** Blocks are each their own colour, with worn edges; black crust lies on ledges and runs down
+from them, heavier high up and not under the eaves; lichen grows on what faces the sky, and damp at the foot.
+How much of it there is follows the monument's `year`, or a figure of its own where it has been washed, painted
+or rebuilt since (`js/weather.js`). Marble takes little of it, and a building of the last few decades hardly any. A
+stone cut in one piece (a wheel, a statue) should use `carved(m, 'carved')`, which draws no joints.
+
 **Daylight.** The sun lamp and the sky keep the strengths they have beside one another in nature, and both are
 exposed as a camera would for sunlit stone (`drawSky` in `js/main.js`). The picture is toned with AgX, then
 given a photograph's contrast and colour. Night keeps its own, gentler toning.

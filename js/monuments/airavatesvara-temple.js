@@ -3,7 +3,7 @@ import { part } from '../anatomy.js';
 import { mesh, box, at, onFace } from '../helpers.js';
 import { dravidaVimana, dravidaDress, gopuram, wallWithGaps, nandiMandapa, carvedPillar } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
-import { mergeByMaterial } from '../parts/components.js';
+import { carved, mergeByMaterial } from '../parts/components.js';
 import { carvedWheelGeo, haraRow } from '../parts/sculpture.js';
 import { horse, elephant } from '../parts/animals.js';
 import { detail } from '../detail.js';
@@ -49,7 +49,7 @@ export function buildAiravatesvara() {
   // wheels.
   const wheel = carvedWheelGeo(1.35, { low: detail.low });
   for (const s of [-1, 1]) {
-    const w = mesh(wheel, Sd, s * (aw / 2 + 0.02), 1.4, -ad / 2 + 4.5);
+    const w = mesh(wheel, carved(Sd, 'carved'), s * (aw / 2 + 0.02), 1.4, -ad / 2 + 4.5);
     w.rotation.y = s * Math.PI / 2;
     ah.add(w);
     ah.add(onFace(at(steps(2.6, AB, 9, S), 0, 0, 0), s * Math.PI / 2, aw / 2, ad / 2 - 3.2));

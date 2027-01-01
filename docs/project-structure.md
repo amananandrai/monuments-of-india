@@ -20,6 +20,7 @@ js/
   helpers.js               primitives, shared stones (M), domes, spires, flags, placing helpers
   surface.js               drawn surfaces: masonry, marble, brick, jali, water… (the shader)
   textures.js              photo textures over the drawn surfaces
+  weather.js               how weathered each monument's stone is, from its year
   sky.js                   the day sky and its clouds
   sdf.js                   sculpting with signed distance fields, for statues and animals
   baked.js, paint.js       sculpture baked by tools/bake: loading it, and its paint

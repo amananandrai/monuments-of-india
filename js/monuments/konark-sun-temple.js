@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { M, flat, mesh, box, cyl, at, onFace, FACES, kalash, bell, pidaRoof, rng } from '../helpers.js';
 import { templeDoorway, grandStair } from '../parts/doorways.js';
-import { mergeByMaterial, frieze } from '../parts/components.js';
+import { carved, mergeByMaterial, frieze } from '../parts/components.js';
 import { figure, instances, carvedWheelGeo } from '../parts/sculpture.js';
 import { addDetails } from '../details/konark-sun-temple.js';
 import { detail } from '../detail.js';
@@ -21,7 +21,7 @@ export function buildKonark() {
     const z = i < 10 ? z0 + i * ((gap0 - z0) / 9) : gap1 + 1 + (i - 10) * ((zf - 3 - gap1 - 1));
     for (const s of [-1, 1]) wl.push([s * 16.14, 2.4, z, 1, 1, 1, s * Math.PI / 2]);
   }
-  f.add(instances(carvedWheelGeo(1.95, { low: detail.low }), wl, Kd));
+  f.add(instances(carvedWheelGeo(1.95, { low: detail.low }), wl, carved(Kd, 'carved')));
   for (let k = 0; k < 4; k++) f.add(box(10, B - k * 1.5, 2, K, 0, 0, zf + 1 + k * 2));
   // Jagamohana (the surviving porch) with three tiers of pida roof
   f.add(part('jagamohana', box(26, 12, 26, K, 0, B, jz), box(30, 12, 16, K, 0, B, jz), box(16, 12, 30, K, 0, B, jz)));
