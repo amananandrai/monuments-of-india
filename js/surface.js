@@ -64,7 +64,7 @@ const PART_TINT = /* glsl */ `
       outgoingLight = mix(vec3(pL), outgoingLight, 0.55) * 0.9;
     }
   }`;
-function patchPart(shader) {
+export function patchPart(shader) {
   shader.uniforms.sPartMode = partView.mode;
   shader.uniforms.sPartSel = partView.sel;
   shader.uniforms.sPartPal = partView.pal;

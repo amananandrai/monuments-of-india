@@ -20,6 +20,7 @@ js/
   helpers.js               primitives, shared stones (M), domes, spires, flags, placing helpers
   surface.js               drawn surfaces: masonry, marble, brick, jali, water… (the shader)
   textures.js              photo textures over the drawn surfaces
+  sky.js                   the day sky and its clouds
   sdf.js                   sculpting with signed distance fields, for statues and animals
   baked.js, paint.js       sculpture baked by tools/bake: loading it, and its paint
   naturalize.js            rebuilds rocks, hills and tree crowns smoother, with noise
@@ -44,6 +45,7 @@ js/
     sikh.js                  gurdwara domes, storeys and the Nishan Sahib
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
+    foliage.js              real trees and shrubs, put in place of the plain ones
     figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…
     heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels

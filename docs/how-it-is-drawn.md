@@ -23,7 +23,7 @@ runs these steps, showing each one in the loading bar:
 | --- | --- | --- |
 | Fetch | The monument's two modules are imported, and whichever shared parts they use | `load()` in `js/data.js` |
 | Build | The builder runs and returns `{ group, focus, view, … }` | `js/monuments/<id>.js`, `js/details/<id>.js` |
-| Plant | On desktops: grass tufts and stones on open ground, then fuller trees, for as long as the model stays under the planting budget | `scatterGround`, `upgradeTrees` in `js/parts/realism.js` |
+| Plant | On desktops: grass tufts and stones on open ground. Everywhere: real trees and leafy shrubs in place of the plain ones | `scatterGround` in `js/parts/realism.js`, `growTrees` in `js/parts/foliage.js` |
 | Colour | Rocks, hills and tree crowns are rebuilt smoother and sculpted with noise | `js/naturalize.js` |
 | Depth | Faces that share a plane are given depth offsets | `js/coplanar.js` |
 | Land | Lawns and pavements fade into the open land; seas and long rivers run to the horizon | `js/landscape.js` |
@@ -60,7 +60,9 @@ drawn once more from a mirrored camera into a texture that the water's shader re
 
 ## Landscape and sky
 
-A sky with haze, distant hills, the sun and drifting clouds by day, and stars by night. The land
+By day, a panorama of sunlight scattered by air and haze with cumulus clouds, worked out ray by ray on
+the graphics card and drawn once for each monument (`js/sky.js`), each with clouds of its own; it also
+lights the scene, colours the haze and is mirrored in water. By night, stars. Distant hills line both. The land
 runs out to the horizon. Each monument's lawns and pavements fade into it at their open edges, and
 seas and long rivers carry on to the horizon (`js/landscape.js`). Where a site's outer ground is
 natural (a lawn, a meadow, a forested or rocky hill), the open land round it takes that colour
@@ -176,7 +178,7 @@ own sun direction. The scene follows the device's dark mode until the Night butt
 then remembers the choice. At night the sun becomes moonlight, floodlights and festival lights
 come on (parts register their lamps with `nightState` in `js/helpers.js`), and stars fill the sky.
 
-On desktops the picture passes through ambient occlusion (GTAO), bloom, SMAA antialiasing and a
+On desktops the picture passes through ambient occlusion (GTAO), bloom, four-sample antialiasing and a
 gentle warm colour grade (three.js post-processing passes).
 
 ## The camera
@@ -238,10 +240,10 @@ camera moves. `node tools/check-flicker.mjs` runs the same passes and reports wh
 | --- | --- | --- |
 | Detail level (`js/detail.js`) | `high` | `low`: a touch screen under 600 px on its shorter side, or 2 GB of memory or less |
 | Triangles a monument | up to 800,000 (1,000,000 with statues) | up to 300,000 |
-| Trees and ground | fuller trees, grass tufts and stones | plain trees, bare ground |
+| Trees and ground | real trees, the nearest in full, grass tufts and stones | lighter real trees, the distant ones as pictures, bare ground |
 | Carving and statues | everything | the finest carving thinned, statues on coarser cells |
 | Shadow map | 4096 | 2048 |
-| Post-processing | ambient occlusion, bloom, SMAA, colour grade | below 760 px wide, ambient occlusion and reflections are skipped |
+| Post-processing | ambient occlusion, bloom, four-sample antialiasing, colour grade | below 760 px wide, ambient occlusion and reflections are skipped |
 | Photo textures | diffuse, normal and roughness maps | diffuse only |
 | Built models kept | 4 | 2 |
 

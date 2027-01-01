@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { part } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, at, rng, onFace, FACES, onionDome, finial, minaret } from '../helpers.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
+import { trees } from '../parts/realism.js';
 import { addDetails } from '../details/hazratbal-shrine.js';
 
 const HILL = mat('#5d6b4a', 0.95, 0, { flatShading: true });
-const CHINAR = mat('#c8642c', 0.9, 0, { flatShading: true });
 
 export function buildHazratbal() {
   const Mb = M.marble, g = new THREE.Group(), f = new THREE.Group(), R = rng(13);
@@ -16,10 +16,13 @@ export function buildHazratbal() {
     const h = 70 + R() * 50, x = -260 + i * 130 + R() * 40;
     g.add(mesh(new THREE.ConeGeometry(h * 1.6, h, 8).translate(0, h / 2, 0), HILL, x * 1.4, 0, 600 + R() * 60));
   }
+  // Chinars in their autumn colour, either side of the shrine.
+  const chinars = [];
   for (let i = 0; i < 9; i++) {
     const x = (R() < 0.5 ? -1 : 1) * (45 + R() * 50), z = -50 + R() * 70;
-    f.add(cyl(0.8, 1.1, 6, M.wood, x, 0, z, 8), at(mesh(new THREE.IcosahedronGeometry(6 + R() * 2, 1), CHINAR), x, 10, z));
+    chinars.push([x, z, 15 + R() * 3]);
   }
+  f.add(trees(chinars, { kind: 'autumn', seed: 5 }));
   f.add(box(60, 1.2, 50, M.marbleShade, 0, 0, 0));
   const b = 1.2;
   // The shrine: arcaded marble hall, a single great dome and one minaret
@@ -36,7 +39,7 @@ export function buildHazratbal() {
   f.add(at(minaret(34, 2, Mb, { balconies: 3, cap: 'onion' }), 24, b, 12));
   addDetails(f, g);
   // Framed on the monument itself, closer than its grounds would set.
-  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], zoom: 0.62 };
+  return { views: VIEWS, group: g, focus: f, view: [0.6, 0.3, 1.25], zoom: 1.35 };
 }
 
 // Camera views of this monument's own, beside the standard ones (js/views.js).
