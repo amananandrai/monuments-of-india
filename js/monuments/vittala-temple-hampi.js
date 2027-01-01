@@ -5,7 +5,7 @@ import { heightField, fbm, smooth, tors, boulders, COUNTRY } from '../parts/terr
 import { elephant } from '../parts/animals.js';
 import { trabeateGate, wallWithGaps } from '../parts/temples.js';
 import { templeDoorway, grandStair, steps } from '../parts/doorways.js';
-import { mergeByMaterial } from '../parts/components.js';
+import { carved, mergeByMaterial } from '../parts/components.js';
 import { clusterPillar, yaliPillar, carvedWheelGeo } from '../parts/sculpture.js';
 import { addDetails } from '../details/vittala-temple-hampi.js';
 import { detail } from '../detail.js';
@@ -75,7 +75,7 @@ export function buildVittala() {
   const ch = new THREE.Group();
   ch.add(part('ratha', box(6, 3.6, 9, GRANITE), box(6.6, 0.6, 9.6, GRANITE_DARK, 0, 3.6)));
   for (const x of [-3, 3]) for (const z of [-2.8, 2.8]) {
-    const w = mesh(carvedWheelGeo(1.45, { low: detail.low }), GRANITE_DARK, x, 1.5, z);
+    const w = mesh(carvedWheelGeo(1.45, { low: detail.low }), carved(GRANITE_DARK, 'carved'), x, 1.5, z);
     w.rotation.y = Math.sign(x) * Math.PI / 2;
     ch.add(w);
   }
