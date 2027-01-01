@@ -13,7 +13,7 @@ const PACK = `
   // Thinned to about n triangles, keeping the lie of the normals and the edges of the paint (w: their
   // weights). front: the back, which stands against a wall, is left out.
   const thin = (g0, n, { front = false, w = [0.2, 0.2] } = {}) => {
-    let g = g0.clone(); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', 'pw'].includes(k)) g.deleteAttribute(k); if (!g.index) g = mergeVertices(g);
+    let g = g0.clone(); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', 'pw', 'uv'].includes(k)) g.deleteAttribute(k); if (!g.index) g = mergeVertices(g);
     const p = g.attributes.position, m = g.attributes.normal, q = g.attributes.pw || g.attributes.color, qs = q ? (g.attributes.pw ? 4 : 1) : 0, S = 3 + qs, N = p.count, pos = new Float32Array(N * 3), at = new Float32Array(N * S); let I = [...g.index.array];
     for (let i = 0; i < N; i++) { pos.set([p.getX(i), p.getY(i), p.getZ(i)], i * 3); at.set([m.getX(i), m.getY(i), m.getZ(i)], i * S); for (let k = 0; k < qs; k++) at[i * S + 3 + k] = q.getComponent(i, k); }
     if (front) { const J = []; for (let i = 0; i < I.length; i += 3) if (Math.max(m.getZ(I[i]), m.getZ(I[i + 1]), m.getZ(I[i + 2])) > -0.45) J.push(I[i], I[i + 1], I[i + 2]); I = J; }
@@ -36,6 +36,7 @@ const PACK = `
       if (fine) H.qw = 2; H.p = put(P); H.q = put(Q);
       if (c) { const C = new Uint8Array(N); for (let i = 0; i < N; i++) C[i] = Math.max(0, Math.min(255, Math.round(c.getX(i) * 220))); H.c = put(C); }
       if (w) { const C = new Uint8Array(N * 4); for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) C[i * 4 + k] = Math.round(w.getComponent(i, k) * 255); H.k = put(C); }
+      if (g.attributes.uv) { const t = g.attributes.uv.array, U = new Int16Array(N * 2); let m = 1; for (let i = 0; i < N * 2; i++) m = Math.max(m, Math.abs(t[i])); for (let i = 0; i < N * 2; i++) U[i] = Math.round(t[i] / m * 32767); H.um = m; H.u = put(U); }
       const I = N < 65536 ? new Uint16Array(g.index.array) : new Uint32Array(g.index.array); H.i = put(I); H.ni = I.length; H.w = N < 65536 ? 2 : 4; head.push(H);
     }
     const j = new TextEncoder().encode(JSON.stringify(head)), J = (j.length + 3) & ~3, out = new Uint8Array(4 + J + at); new DataView(out.buffer).setUint32(0, J, true); out.fill(32, 4, 4 + J); out.set(j, 4);
@@ -49,7 +50,23 @@ const adiyogi = (N, C) => `const F = await import('/tools/bake/adiyogi.js'), a =
 const shiva = (...n) => `const F = await import('/tools/bake/shiva.js'), g = F.shiva(1), w = [0.25, 0.5]; return pack([['head', thin(g[0], ${n[0]}, { w })], ['shiva', thin(g[1], ${n[1]}, { w })], ['seat', thin(g[2], ${n[2]}, { w })]]);`;
 // Lepakshi's Nagalinga.
 const naga = (n) => `const H = await import('/tools/bake/hampi.js'); return pack([['naga', thin(H.naga(0.032), ${n})]]);`;
+// Trees grown by EZ-Tree (MIT, Daniel Greenheck), a unit high, for js/parts/foliage.js: the bark thinned, and a
+// share of the crown's leaf cards kept, each grown larger to make up for the rest. EZ-Tree is not among
+// the tools' packages; before baking trees: npm install --no-save --legacy-peer-deps @dgreenheck/ez-tree
+const grow = (bark, cards) => `const { Tree, TreePreset } = await import('/tools/node_modules/@dgreenheck/ez-tree/build/ez-tree.es.js'), out = [];
+    const few = (g, n) => { const p = g.attributes.position, N = p.count / 4, share = Math.min(1, n / N), big = Math.min(3.2, Math.pow(1 / share, 0.5)), P = [], Q = [], U = [], I = [];
+      for (let q = 0; q < N; q++) { if ((q * 0.6180339) % 1 >= share) continue; const b = P.length / 3, c = [0, 1, 2].map((k) => [0, 1, 2, 3].reduce((s, j) => s + p.getComponent(q * 4 + j, k), 0) / 4);
+        for (let j = 0; j < 4; j++) { const v = q * 4 + j; for (let k = 0; k < 3; k++) { P.push(c[k] + (p.getComponent(v, k) - c[k]) * big); Q.push(g.attributes.normal.getComponent(v, k)); } U.push(g.attributes.uv.getX(v), g.attributes.uv.getY(v)); } I.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+      const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(Q, 3)); o.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); o.setIndex(I); return o; };
+    const tree = (name, preset, seed, edit) => { const t = new Tree(); t.options.copy(JSON.parse(JSON.stringify(TreePreset[preset]))); t.options.seed = seed; edit(t.options); t.generate();
+      const b = t.branchesMesh.geometry, l = t.leavesMesh.geometry; b.computeBoundingBox(); l.computeBoundingBox(); const k = 1 / Math.max(b.boundingBox.max.y, l.boundingBox.max.y); b.scale(k, k, k); l.scale(k, k, k); if (!l.attributes.normal) l.computeVertexNormals();
+      console.log(name, l.index.count / 3, l.attributes.position.count, [...l.index.array.slice(0, 12)].join()); out.push([name + ':bark', thin(b, ${bark}, { w: [0.02, 0] })], [name + ':leaf', few(l, ${cards})]); };
+    tree('ash', 'Ash Medium', 11, (o) => { o.leaves.count = Math.round(o.leaves.count * 1.5); o.leaves.size *= 1.15; });
+    tree('oak', 'Oak Medium', 5, (o) => { o.leaves.size *= 1.1; });
+    tree('ash2', 'Ash Medium', 77, (o) => { o.leaves.count = Math.round(o.leaves.count * 1.5); o.leaves.size *= 1.2; o.branch.angle[1] += 12; });
+    return pack(out);`;
 const JOBS = {
+  trees: grow(2600, 3600), 'trees-low': grow(420, 520),
   naga: naga(16000), 'naga-low': naga(2400),
   adiyogi: adiyogi(150000, 7000), 'adiyogi-low': adiyogi(42000, 1800),
   shiva: shiva(46000, 76000, 36000), 'shiva-low': shiva(13000, 20000, 9000),
@@ -71,7 +88,7 @@ const JOBS = {
 for (const [n, code] of Object.entries(JOBS)) {
   if (only.length && !only.includes(n)) continue;
   const r = await page.run(PACK + code, {}), b = Buffer.from(r.b64, 'base64');
-  fs.writeFileSync(new URL(`../../assets/sculpture/${n}.bin`, import.meta.url), b);
+  fs.writeFileSync(new URL(`../../assets/${n.startsWith('trees') ? 'trees' : 'sculpture'}/${n}.bin`, import.meta.url), b);
   console.log(n, (b.length / 1024).toFixed(0) + ' KB', r.info.join(', '));
 }
 await page.close();

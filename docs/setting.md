@@ -27,7 +27,7 @@ Everything that stands round a monument, and is not the monument, comes from one
   looks the same on every visit. Change `seed` to get a different arrangement.
 - **Two groups.** `addDetails(f, g)` receives `f`, the group the home view frames, and `g`, the
   whole site. Scenery that should not pull the camera back (a river, a town) goes on `g`.
-- **Phones.** On phones (`detail.low`) trees keep their plain form, the ground has no tufts, and
+- **Phones.** On phones (`detail.low`) trees are lighter and the far ones are pictures, the ground has no tufts, and
   towns and traffic are thinned.
 
 ### Laying out spots
@@ -69,11 +69,14 @@ bark. Four silhouettes cover them all.
 
 Each kind has two forms:
 
-- **Plain:** a trunk and one leafy crown. Every tree starts plain, and stays plain on phones.
-- **Full:** a leaning trunk, limbs, and separate leaf clumps at their ends (fronds with leaflets
-  for the palm, whorls of boughs for the conifers). On desktops `upgradeTrees()` replants a
-  monument's trees in the full form, smallest planting first, for as long as the monument stays
-  inside its triangle budget. A forest of 160 trees usually stays plain; six specimen trees do not.
+- **Plain:** a trunk and one leafy crown. Every tree is planted plain.
+- **Real:** once the monument is built, `growTrees()` (`js/parts/foliage.js`) puts trees with leaves and bark
+  in their place: three grown trees (EZ-Tree, baked by `tools/bake`) shaped to each broadleaf kind, and
+  palms and conifers made there. Those nearest the monument are the finest (about 10,000 triangles), then
+  lighter ones (about 1,500), and past the budget (`treeBudget`) pictures of the trees, turned to the
+  viewer. Phones start from the lighter ones. Shrubs get leaves and blooms.
+- **Full:** an older form of plain shapes (`upgradeTrees()`), which the film uses and the site falls back to
+  if the trees' files do not load.
 
 Each tree takes one of three forms of its kind, so a row is not a row of clones.
 

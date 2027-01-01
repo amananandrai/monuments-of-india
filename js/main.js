@@ -6,7 +6,6 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { nightState, V } from './helpers.js';
 import { attachSurface, surface, waterTime, landColor, reflection, groundShade, SHADE_SPAN } from './surface.js';
 import { blendIntoLand, siteLand } from './landscape.js';
@@ -14,6 +13,8 @@ import { separateCoplanar, separateMerged } from './coplanar.js';
 import { frameBox } from './framing.js';
 import { batchStatic } from './batch.js';
 import { upgradeTrees, scatterGround } from './parts/realism.js';
+import { growTrees, treeBudget } from './parts/foliage.js';
+import { createSky, sunlight } from './sky.js';
 import { naturalize } from './naturalize.js';
 import { loadPhotoTextures } from './textures.js';
 import { MONUMENTS } from './data.js';
@@ -75,19 +76,19 @@ controls.maxPolarAngle = Math.PI / 2 - 0.01;
 const DEFAULT_SUN = V(-0.55, 0.85, 0.45).normalize();
 const SUN_DIR = DEFAULT_SUN.clone();
 
-// The sky: --sky-top fading to --sky-horizon, a haze band and a low line of distant hills on the
-// skyline, the sun, and clouds by day; stars by night. Clouds drift unless the visitor has asked
-// for reduced motion, when they stay where they are.
+// The sky. By day, a panorama of sunlight scattered by air and haze, with cumulus clouds (js/sky.js),
+// the sun's disc over it; by night, --sky-top fading to --sky-horizon, and stars. Both have a low
+// line of distant hills on the skyline.
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false,
   uniforms: {
     top: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, land: { value: new THREE.Color() },
-    sunDir: { value: SUN_DIR }, night: { value: 0 }, time: { value: 0 },
+    sunDir: { value: SUN_DIR }, night: { value: 0 }, pano: { value: null }, gain: { value: 1 }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, haze: { value: new THREE.Color() },
   },
   vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: /* glsl */ `
     uniform vec3 top, horizon, land, sunDir;
-    uniform float night, time;
+    uniform float night, gain, disc; uniform sampler2D pano; uniform vec3 sunCol, haze;
     varying vec3 vDir;
     float kHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float kNoise(vec2 p) {
@@ -97,23 +98,24 @@ const skyMat = new THREE.ShaderMaterial({
     }
     void main() {
       vec3 dir = normalize(vDir);
-      float h = dir.y, day = 1.0 - night;
-      vec3 col = mix(horizon, top, pow(clamp(h, 0.0, 1.0), 0.55));
-      col = mix(col, horizon * mix(vec3(1.06, 1.02, 0.95), vec3(1.0), night), (1.0 - smoothstep(0.0, 0.2, h)) * 0.6);
-      float sd = max(dot(dir, sunDir), 0.0);
-      col += day * (vec3(1.0, 0.93, 0.78) * pow(sd, 1500.0) * 2.0 + vec3(1.0, 0.9, 0.7) * pow(sd, 12.0) * 0.12);
-      // Clouds on a plane overhead, thinning out towards the horizon.
-      vec2 cuv = dir.xz / (h + 0.12);
-      float n = kNoise(cuv * 1.6 + vec2(time * 0.01, 0.0)) * 0.6 + kNoise(cuv * 4.1 - vec2(0.0, time * 0.006)) * 0.4;
-      col = mix(col, mix(vec3(1.0), horizon, 0.25), smoothstep(0.5, 0.75, n) * smoothstep(0.03, 0.25, h) * 0.7 * day);
+      float h = dir.y;
+      vec3 far = horizon, col;
+      if (night < 0.5) {
+        col = textureLod(pano, vec2(atan(dir.z, dir.x) * 0.15915494 + 0.5, asin(clamp(dir.y, -1.0, 1.0)) * 0.31830989 + 0.5), 0.0).rgb * gain;
+        col += sunCol * smoothstep(0.99994, 0.99999, dot(dir, sunDir)) * 12.0 * disc;
+        far = haze;
+      } else {
+      col = mix(horizon, top, pow(clamp(h, 0.0, 1.0), 0.55));
+      col = mix(col, horizon, (1.0 - smoothstep(0.0, 0.2, h)) * 0.6);
       // Stars: one in a few hundred cells of a fine grid on the sky, round and fading near the horizon.
       vec3 sc = dir * 400.0, sf = fract(sc) - 0.5;
       float star = step(0.996, fract(sin(dot(floor(sc), vec3(12.9898, 78.233, 37.719))) * 43758.5453));
-      col += vec3(0.9, 0.92, 1.0) * star * smoothstep(0.35, 0.1, length(sf)) * smoothstep(0.08, 0.3, h) * night * 0.9;
+      col += vec3(0.9, 0.92, 1.0) * star * smoothstep(0.35, 0.1, length(sf)) * smoothstep(0.08, 0.3, h) * 0.9;
+      }
       // Distant hills: a soft ridge a degree or so above the horizon, all the way round.
       vec2 az = normalize(dir.xz + vec2(1e-5));
       float ridge = 0.006 + 0.024 * (kNoise(az * 3.0 + 7.0) * 0.65 + kNoise(az * 9.0 + 2.0) * 0.35);
-      vec3 hills = mix(horizon, land, 0.38);
+      vec3 hills = mix(far, land, night < 0.5 ? 0.1 : 0.38);
       col = mix(col, hills, 1.0 - smoothstep(ridge - 0.002, ridge, h));
       gl_FragColor = vec4(col, 1.0);
       #include <colorspace_fragment>
@@ -165,25 +167,26 @@ envScene.add(envGround);
 let envRT = null;
 function updateEnvironment() {
   if (envRT) envRT.dispose();
+  // Without the sun's disc, whose light the sun lamp gives already.
+  skyMat.uniforms.disc.value = 0;
   envRT = pmrem.fromScene(envScene, 0.04);
+  skyMat.uniforms.disc.value = 1;
   scene.environment = envRT.texture;
 }
 
 // Post-processing: ambient occlusion in corners and under eaves, and a glow for lights at night.
-const composer = new EffectComposer(renderer);
+// Desktops at full detail draw into a target of four samples a pixel, which smooths the edges of
+// stone and of the leaves alike.
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: hd ? 4 : 0 }));
 composer.addPass(new RenderPass(scene, camera));
 const gtao = new GTAOPass(scene, camera, 1, 1);
 gtao.enabled = fancy;
 composer.addPass(gtao);
+// Leaves are cut from cards, which the occlusion pass would see whole: it leaves them out.
+{ const hide = gtao.overrideVisibility.bind(gtao); gtao.overrideVisibility = () => { hide(); scene.traverse((o) => { if (o.userData.noAO && o.visible) { gtao._visibilityCache.set(o, true); o.visible = false; } }); }; }
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.7, 0.5, 0.9);
 bloom.enabled = false;
 composer.addPass(bloom);
-// Antialiasing on desktops at full detail: SMAA smooths the stair-stepped edges of railings,
-// spires and cornices. The scene is drawn into the composer's own target, which is not
-// multisampled, so without this pass there is no antialiasing at all.
-const smaa = new SMAAPass(1, 1);
-smaa.enabled = hd;
-composer.addPass(smaa);
 composer.addPass(new OutputPass());
 // A gentle colour grade on desktops, after tone mapping: warmer light, shadows lifted a touch
 // towards a warm grey, and a little more saturation, for the look of hazy Indian daylight.
@@ -218,6 +221,28 @@ function paintLand() {
   envGroundMat.color.copy(land).multiplyScalar(0.8);
 }
 
+// The day sky over the monument shown: drawn small at once, then in full, a tile a frame (loop()).
+// It is as bright beside the sun lamp as the sky is beside the sun. Each monument has clouds of its own.
+const DAY_SUN = 2.8, SKY_GAIN = DAY_SUN / 22 * 1.7, HAZE = 1.15;
+const skyMaker = createSky(renderer, { low: detail.low });
+let skySeed = null, skyTimer = 0;
+function drawSky() {
+  if (!skySeed || skyMat.uniforms.night.value) return;
+  skyMaker.set({ sun: SUN_DIR, land, cover: 0.44, seed: skySeed, haze: HAZE });
+  const rt = skyMaker.quick(), u = skyMat.uniforms;
+  u.pano.value = rt.texture;
+  u.gain.value = SKY_GAIN;
+  u.sunCol.value.copy(sunlight(SUN_DIR, HAZE));
+  // The haze over distant land takes the colour of the sky near the horizon.
+  const px = new Uint16Array(4 * 512), c = scene.fog.color.setRGB(0, 0, 0);
+  renderer.readRenderTargetPixels(rt, 0, 131, 512, 1, px);
+  for (let i = 0; i < 512; i++) { c.r += THREE.DataUtils.fromHalfFloat(px[i * 4]) / 512; c.g += THREE.DataUtils.fromHalfFloat(px[i * 4 + 1]) / 512; c.b += THREE.DataUtils.fromHalfFloat(px[i * 4 + 2]) / 512; }
+  c.multiplyScalar(0.9 * SKY_GAIN);
+  u.haze.value.copy(c);
+  clearTimeout(skyTimer);
+  skyTimer = setTimeout(() => skyMaker.begin(), 60);
+}
+
 function applyTheme() {
   const cs = getComputedStyle(document.documentElement);
   const col = (n) => new THREE.Color(cs.getPropertyValue(n).trim() || '#888');
@@ -239,8 +264,9 @@ function applyTheme() {
     flood.intensity = 1.6;
   } else {
     hemiLight.color.set('#d4e4ff'); hemiLight.groundColor.set('#b49a72'); hemiLight.intensity = 0.45;
-    sun.color.set('#fff1dc'); sun.intensity = 2.8;
+    sun.color.set('#fff1dc'); sun.intensity = DAY_SUN;
     flood.intensity = 0;
+    drawSky();
   }
   updateEnvironment();
 }
@@ -283,7 +309,7 @@ const built = new Map();
 let current = -1, home = null, tween = null;
 
 // A monument is built the first time it is opened: its module is fetched, the model built and
-// finished (fuller trees, natural colour, depth offsets, the land round it), then kept. The promise
+// finished (real trees, natural colour, depth offsets, the land round it), then kept. The promise
 // is kept too, so asking twice while it loads builds it once.
 const loading = new Map(), progress = new Map();
 // The steps of a first open: the share of the bar each ends at, and about how long it takes (the
@@ -312,10 +338,13 @@ function getBuilt(i) {
       r.focus = r.focus || r.group;
       // The colour of the land round the site, read before the seas are extended over it.
       r.land = siteLand(r);
-      // On desktops, grass tufts and stones on the open ground round it (js/parts/realism.js), then
-      // fuller trees, each while the monument has triangles to spare under the desktop budget
-      // (js/detail.js). Phones keep plain trees and bare ground.
-      if (!detail.low) { await step('plant'); scatterGround(r, detail.budget); upgradeTrees(r.group, detail.budget); }
+      // On desktops, grass tufts and stones on the open ground round it (js/parts/realism.js), while
+      // the monument has triangles to spare under the desktop budget (js/detail.js).
+      await step('plant');
+      if (!detail.low) scatterGround(r, detail.budget);
+      // Real trees in place of the plain ones (js/parts/foliage.js); should their files not come,
+      // the fuller trees of plain shapes.
+      try { await growTrees(r, renderer, treeBudget(r)); } catch (e) { console.warn('Trees not loaded, using plain ones:', e.message); if (!detail.low) upgradeTrees(r.group, detail.budget); }
       await step('colour');
       naturalize(r.group);
       await step('depth');
@@ -784,11 +813,11 @@ async function select(i, instant = false) {
   anatomy.show(MONUMENTS[i], r);
   bakeGroundShade(r);
   pace.skip = 90; pace.times = [];
-  if (!(r.land ? siteGround && siteGround.equals(r.land) : !siteGround)) {
-    siteGround = r.land;
-    paintLand();
-    updateEnvironment();
-  }
+  siteGround = r.land;
+  paintLand();
+  skySeed = [Math.abs(MONUMENTS[i].lng * 7.31) % 1, Math.abs(MONUMENTS[i].lat * 3.77) % 1];
+  drawSky();
+  updateEnvironment();
   flyTo(home, first || instant);
   renderInfo(MONUMENTS[i]);
   mirror = fancy ? r.mirror : null;
@@ -1236,7 +1265,8 @@ function loop(now) {
   if (mode !== 'monument') { looping = false; return; }
   requestAnimationFrame(loop);
   if (current === -1) return;
-  if (!reduceMotion) waterTime.value = skyMat.uniforms.time.value = now / 1000;
+  if (!reduceMotion) waterTime.value = now / 1000;
+  if (skyMaker.busy) { const p = skyMaker.step(detail.low ? 1 : 2); if (p) skyMat.uniforms.pano.value = p.texture; }
   if (tween) {
     const k = Math.min(1, (now - tween.t0) / tween.dur), c = tween.at(ease(k));
     camera.position.copy(c.pos);

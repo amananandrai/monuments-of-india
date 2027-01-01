@@ -115,6 +115,7 @@ const trunkGeo = new THREE.CylinderGeometry(0.11, 0.2, 1, 7).translate(0, 0.5, 0
 //   jamun     darker and narrower than mango         tamarind  a wide dark crown on a long trunk
 //   peepal    wider than tall, the crown starting low (the bodhi tree); no aerial roots
 //   chinar    a very wide pale crown on a thick trunk (Kashmir)
+//   autumn    a chinar in October, turned to russet
 //   teak      a tall straight trunk, the crown held high       sal   the same, a little narrower
 //   willow    medium, pale, the crown drooping       poplar    a tall pale column (Ladakh)
 //   ber, babul, khejri, dhok   the small dry trees of desert, scrub and thorn forest
@@ -130,6 +131,7 @@ const KINDS = {
   tamarind: { h: 11, plain: [0.42, 0.34, 0.55], full: [0.42, 0.52, 5], leaf: FOLIAGE_DARK },
   peepal: { h: 14, plain: [0.66, 0.36, 0.34], full: [0.62, 0.32, 5], leaf: FOLIAGE, bark: '#8a7c68' },
   chinar: { h: 14, plain: [0.64, 0.36, 0.4], full: [0.6, 0.38, 5], leaf: FOLIAGE_PALE, thick: 1.5 },
+  autumn: { h: 16, plain: [0.5, 0.36, 0.4], full: [0.5, 0.38, 5], leaf: surface(mat('#c8642c', 0.95), 'foliage'), thick: 1.5 },
   teak: { h: 14, plain: [0.36, 0.3, 0.68], full: [0.36, 0.62, 4], leaf: FOLIAGE },
   sal: { h: 14, plain: [0.3, 0.3, 0.68], full: [0.3, 0.62, 4], leaf: FOLIAGE_DARK },
   willow: { h: 9, plain: [0.46, 0.44, 0.42], full: [0.44, 0.42, 5], leaf: FOLIAGE_PALE, droop: true },
@@ -344,7 +346,9 @@ const flowerMats = new Map();
 export function shrubs(spots, { seed = 2, y = 0, size = 1.2, dry = false, flowers = null } = {}) {
   const R = rng(seed);
   const places = spots.map(([x, z, s, yy]) => { const k = (s || size) * (0.8 + R() * 0.4); return [x, (yy ?? y) + k * 0.35, z, [k, k * 0.6, k], R() * 6.28]; });
-  if (!flowers) return copies(crownGeo(5, seed + 4), dry ? FOLIAGE_DRY : FOLIAGE, places);
+  // Remembered, so growTrees (js/parts/foliage.js) can set leaves on them.
+  const told = (o) => { o.userData.shrubs = { places, dry, flowers }; return o; };
+  if (!flowers) return told(copies(crownGeo(5, seed + 4), dry ? FOLIAGE_DRY : FOLIAGE, places));
   if (!flowerMats.has(flowers)) {
     const c = new THREE.Color(flowers).lerp(new THREE.Color('#3d6331'), 0.35);
     flowerMats.set(flowers, surface(mat('#' + c.getHexString(), 0.95), 'foliage'));
@@ -352,7 +356,7 @@ export function shrubs(spots, { seed = 2, y = 0, size = 1.2, dry = false, flower
   const g = new THREE.Group();
   g.add(copies(crownGeo(5, seed + 4), FOLIAGE_DARK, places.map(([x, yy, z, [k], ry]) => [x, yy - k * 0.08, z, [k * 0.85, k * 0.5, k * 0.85], ry])));
   g.add(copies(crownGeo(5, seed + 5), flowerMats.get(flowers), places.map(([x, yy, z, [k], ry]) => [x, yy + k * 0.16, z, [k * 0.62, k * 0.3, k * 0.62], ry + 1.3])));
-  return g;
+  return told(g);
 }
 
 /* ---------- street furniture ---------- */

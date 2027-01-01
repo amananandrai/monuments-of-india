@@ -42,7 +42,7 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
   temple towers) and sculpted figures. No scans, and no models made elsewhere.
 - **A map of India to start from**, with a pin for every monument, a list by state, a search box,
   and filters by architectural style and by main material.
-- **Each monument in its setting:** the trees of its region, water that reflects it, towns, boats,
+- **Each monument in its setting:** a sky with clouds, the trees of its region in leaf, water that reflects it, towns, boats,
   flags, lamps and animals, on land that runs out to the horizon.
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
@@ -111,7 +111,7 @@ monument's `year` from `js/data.js`.
 ## Technology
 
 - **[three.js](https://threejs.org/) 0.160**, loaded from a CDN, with its post-processing passes
-  (ambient occlusion, bloom, SMAA antialiasing).
+  (ambient occlusion, bloom, antialiasing).
 - **A static site with no build step:** `index.html`, `css/style.css` and ES modules in `js/`.
 - **One file per monument** in `js/monuments/`, and one for its finer detail and setting in
   `js/details/`, both named after the monument's id in `js/data.js`. A monument's code is fetched
@@ -144,6 +144,7 @@ js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: taggi
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
 assets/sculpture            statues and carved figures baked from tools/bake
+assets/trees                leaves, bark and the baked trees
 assets/thumbs               the same pictures, small, for the map's tooltip
 docs/, img/                 the guides, and a picture of every shared part
 monuments.md                all 250 monuments by state (generated)
@@ -229,6 +230,9 @@ Hosted on Vercel as a static site. Every push to `main` deploys to production.
   granite_wall, rock_face_03, coral_fort_wall_03, stone_brick_wall_001, rough_block_wall,
   concrete_wall_008 and weathered_brown_planks. `tools/pack-textures.py` fetches them and packs
   each one's normal and roughness maps into `<name>_nr.jpg`.
+- **Trees** are grown with [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck (MIT; its
+  licence is in `assets/trees`). The leaf and bark pictures there, and the day sky, come from
+  [Indian Monuments](https://github.com/amananandrai/indian-monuments).
 - **Map data:** state boundaries and India's outline come from
   [Natural Earth](https://www.naturalearthdata.com) (public domain), using its India point-of-view
   boundaries, simplified into `js/india-map.js`.
