@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { auto, tag } from './anatomy.js';
 import { attachSurface, surface } from './surface.js';
 import { detail } from './detail.js';
+import { statueMaterial } from './sdf.js';
 export { surface };
 
 // Give a material a photo texture set (js/textures.js) by key: 'laterite', 'blocks', 'rubble',
@@ -499,8 +500,9 @@ export function instBoxes(list, m) {
 
 
 // Instanced copies of a base-anchored geometry: list items are [x, y, z, sx, sy, sz, rotY?].
+// A baked carving (js/parts/sculpture.js) is drawn as sculpture: its hollows dark, no block joints.
 export function inst(geo, list, m) {
-  const im = new THREE.InstancedMesh(geo, m, list.length);
+  const im = new THREE.InstancedMesh(geo, geo.userData.carved ? statueMaterial(m) : m, list.length);
   const o = new THREE.Object3D();
   list.forEach(([x, y, z, sx, sy, sz, ry = 0], i) => {
     o.position.set(x, y, z);

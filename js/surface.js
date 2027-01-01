@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PAINTS } from './paint.js';
 
 // Procedural surfaces for the stone, brick and earth materials. Everything is computed in the
 // shader from world-space position, so no texture files are needed and a 1 m block is the same
@@ -696,9 +697,10 @@ export function attachSurface(m) {
     const kind = guess(m), key = m.userData.photoKey;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain);
+    if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);
   };
-  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.reflect ? ':reflect' : '');
+  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
   return m;
 }
 

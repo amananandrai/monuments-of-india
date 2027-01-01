@@ -5,7 +5,8 @@ import { frieze, mergeByMaterial, mouldings, templeNiche, pilasters, idol, place
 import { templeDoorway, templePorch, steps, grandStair, doorFrame, doorLeaves, guardian } from './doorways.js';
 import { lion, elephant, horse, nandi } from './animals.js';
 import { detail } from '../detail.js';
-import { figureGeo, kutaGeo, kuduGeo, instances, figureFrieze, miniSpireGeo, kuta, shala, figure, haraRow } from './sculpture.js';
+import { attachSurface } from '../surface.js';
+import { figureGeo, kutaGeo, kuduGeo, instances, figureFrieze, miniSpireGeo, kuta, shala, figure, haraRow, carving, unitCarving } from './sculpture.js';
 const D_BRASS = mat('#b8913f', 0.35, 0.8);
 const DARK_STONE = mat('#4a4541', 0.9);
 
@@ -411,9 +412,22 @@ export function dwajasthambha(x, z, h) {
 // doorframes, its great doors standing open, then tapering storeys of painted stucco figures and
 // a barrel-vault crown.
 const paletteMats = new Map();
+// The stucco figures' material: painted part by part where the tower's palette is a painter's
+// (js/paint.js), or the one colour of each figure where it is bare stone or plaster.
+const stuccoMats = new Map();
+function stuccoMaterial(palette) {
+  const c = new THREE.Color(), hsl = {}, painted = palette.reduce((s, p) => s + c.set(p).getHSL(hsl).s, 0) / palette.length > 0.4;
+  if (!stuccoMats.has(painted)) {
+    const m = attachSurface(new THREE.MeshStandardMaterial({ roughness: 0.75, envMapIntensity: 0.7, vertexColors: true }));
+    m.userData = { surface: 'none', ...(painted ? { paint: 'stucco' } : {}) };
+    stuccoMats.set(painted, m);
+  }
+  return stuccoMats.get(painted);
+}
+const stuccoGeo = (name) => unitCarving('stucco-' + name);
 // cheap: the simplest stucco figure ('stuccoLow'), for phones (js/detail.js). By default the
 // figures stand closer, with a kudu over every second bay, on desktops.
-export function gopuram(w, d, h, tiers, seed, palette = PAINT, { pitch = detail.low ? 2.1 : 1.8, kuduEvery = detail.low ? 3 : 2, cheap = false } = {}) {
+export function gopuram(w, d, h, tiers, seed, palette = PAINT, { pitch = detail.low ? 2.1 : 1.8, kuduEvery = detail.low ? 3 : 2, cheap = false, manyFigures = false } = {}) {
   if (!paletteMats.has(palette)) paletteMats.set(palette, palette.map((c) => mat(c, 0.75)));
   const pm = paletteMats.get(palette);
   const g = new THREE.Group(), R = rng(seed), figs = [], pilas = [], kudus = [], kutas = [];
@@ -493,8 +507,27 @@ export function gopuram(w, d, h, tiers, seed, palette = PAINT, { pitch = detail.
   const nk = Math.max(3, Math.round(sl / 2.6) | 1);
   for (let k = 0; k < nk; k++) g.add(at(kalash(Math.min(2.2, sr * 0.9), M.gild), -sl / 2 + (k + 0.5) * (sl / nk), y + sr * 1.45, 0));
   // The painted stucco figures, in two poses, each in a colour of the palette.
-  const c = new THREE.Color();
-  for (const [pose, part] of cheap ? [['stuccoLow', 0], ['stuccoLow', 1]] : [['stucco', 0], ['stuccoArm', 1]]) {
+  // On desktops they are sculpted gods, goddesses, dancers, door guardians, attendants and drummers
+  // (js/baked.js), each in cloth of a colour of the palette; finer on a tower with few of them,
+  // and lighter (manyFigures) at a temple that carries them by the thousand.
+  const c = new THREE.Color(), sculpted = !cheap && !detail.low && carving('stucco-god:mid');
+  if (sculpted) {
+    const weight = manyFigures ? ':far' : figs.length < 110 ? ':near' : ':mid', kinds = ['god', 'goddess', 'dancer', 'attendant', 'guard', 'drummer'], lists = kinds.map(() => []);
+    figs.forEach((q, k) => lists[(k * 5 + (k >> 2) + seed) % kinds.length].push(q));
+    lists.forEach((list, i) => {
+      if (!list.length) return;
+      const geo = stuccoGeo(kinds[i] + weight), { wide, deep } = geo.userData;
+      const im = new THREE.InstancedMesh(geo, stuccoMaterial(palette), list.length), o = new THREE.Object3D();
+      list.forEach(([x, y0, z, , sy, , ry], k) => {
+        const h1 = sy * 1.12, w1 = Math.min(h1 * wide, pitch * 0.92);
+        o.position.set(x, y0, z); o.rotation.set(0, ry, 0); o.scale.set(w1, h1, h1 * deep); o.updateMatrix();
+        im.setMatrixAt(k, o.matrix);
+        im.setColorAt(k, c.set(palette[Math.floor(R() * palette.length)]));
+      });
+      im.castShadow = im.receiveShadow = true;
+      g.add(im);
+    });
+  } else for (const [pose, part] of cheap ? [['stuccoLow', 0], ['stuccoLow', 1]] : [['stucco', 0], ['stuccoArm', 1]]) {
     const mine = figs.filter((_, k) => k % 2 === part), im = instances(figureGeo(pose), mine, mat('#ffffff', 0.75));
     mine.forEach((_, k) => im.setColorAt(k, c.set(palette[Math.floor(R() * palette.length)])));
     g.add(im);

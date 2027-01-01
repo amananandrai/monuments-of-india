@@ -21,6 +21,7 @@ js/
   surface.js               drawn surfaces: masonry, marble, brick, jali, water… (the shader)
   textures.js              photo textures over the drawn surfaces
   sdf.js                   sculpting with signed distance fields, for statues and animals
+  baked.js, paint.js       sculpture baked by tools/bake: loading it, and its paint
   naturalize.js            rebuilds rocks, hills and tree crowns smoother, with noise
   coplanar.js              gives faces that share a plane a depth offset, so they don't flicker
   landscape.js             fades a site's ground into the open land; runs seas to the horizon
@@ -43,7 +44,7 @@ js/
     sikh.js                  gurdwara domes, storeys and the Nishan Sahib
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
-    figures.js               the sculpted statues: Patel, Bahubali, Shiva, Netaji, the allegories…
+    figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…
     heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels
     realism.js               the setting: trees, shrubs, lamps, flags, boats, stalls, towns, traffic
@@ -53,6 +54,7 @@ js/
   details/<id>.js          one file per monument: finer architecture and the setting
 assets/
   views/<id>.png           the home view of each monument (drawn by the screenshot workflow)
+  sculpture/               statues and carved figures baked by tools/bake
   textures/                CC0 photo textures and their normal-and-roughness maps
   blog/                    pictures used by articles about the site
 docs/                      the guides

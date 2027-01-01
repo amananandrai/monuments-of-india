@@ -6,7 +6,7 @@ permalink: /
 
 250 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
 [three.js](https://threejs.org/). Every model is built in code at roughly real-world proportions,
-from shared parts, carved detail and sculpted figures: there are no model files or scans.
+from shared parts, carved detail and sculpted figures: no scans, and no models made elsewhere.
 
 [Open the live site](https://monuments-of-india-nu.vercel.app){: .btn .btn-primary .mr-2 }
 [Start with the project structure](project-structure.md){: .btn }

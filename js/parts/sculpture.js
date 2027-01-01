@@ -4,6 +4,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mesh, box, cyl, at, lathe, nagaraProfile, finial, inst, ribbed, ellipsoid, face } from '../helpers.js';
 import { petalRing, bracketGeo, placeAll, frieze, mergeByMaterial } from './components.js';
 import { detail } from '../detail.js';
+import { loadBaked } from '../baked.js';
+import { statueMaterial } from '../sdf.js';
 
 // Sculpture and the small architectural parts that carry it: carved figures, elephants and horses
 // for friezes, the miniature shrines (kutas and shalas) that line the storeys of a Dravidian tower,
@@ -14,6 +16,34 @@ import { detail } from '../detail.js';
 // y from 0 to 1, facing +z), like helpers.unitBox(), so a row of blocks drawn with inst(unitBox(), …)
 // becomes a row of carvings by passing one of these instead. Everything else is a group facing +z
 // standing on y = 0, as in the rest of the detail kit.
+
+/* ---------- the baked carvings ---------- */
+
+// The figures and beasts sculpted beforehand (tools/bake/figures.js, deities.js, hampi.js), fetched
+// with this module, so every builder finds them in place. Should the file not come, the plain
+// shapes below stand in for them, and the monument still opens.
+const carvings = await loadBaked('carved').catch((e) => { console.warn('Carvings not loaded, using plain figures:', e.message); return {}; });
+export const carving = (name) => carvings[name] || null;
+// A carving fitted into the unit box as bake() leaves one, its own proportions kept in userData.
+const unitCarvings = new Map();
+export function unitCarving(name) {
+  const src = carvings[name];
+  if (!src) return null;
+  if (!unitCarvings.has(name)) {
+    const geo = src.clone(), s = new THREE.Vector3(), n = geo.attributes.normal;
+    geo.computeBoundingBox();
+    const b = geo.boundingBox;
+    b.getSize(s);
+    geo.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
+    geo.scale(1 / s.x, 1 / s.y, 1 / s.z);
+    n.needsUpdate = true;
+    geo.userData = { carved: true, wide: s.x / s.y, deep: s.z / s.y };
+    geo.computeBoundingBox();
+    geo.computeBoundingSphere();
+    unitCarvings.set(name, geo);
+  }
+  return unitCarvings.get(name);
+}
 
 /* ---------- baking parts into one unit-sized geometry ---------- */
 
@@ -189,13 +219,25 @@ function stuccoParts(raised, low = false) {
   return g;
 }
 const figCache = new Map();
+// Drawn by the dozen: the baked carving thinned to the weight of a figure of plain shapes, or lighter
+// on phones (js/detail.js). The poses with no carving ('enthroned', 'stucco…') are the plain shapes.
 export function figureGeo(pose = 'standing') {
+  const baked = unitCarving(pose + (detail.low ? ':low' : ':mid'));
+  if (baked) return baked;
   const key = pose + (detail.low ? ':low' : '');
   if (!figCache.has(key)) figCache.set(key, bake(pose.startsWith('stucco') ? stuccoParts(pose === 'stuccoArm', pose === 'stuccoLow') : figureParts(pose)));
   return figCache.get(key);
 }
 // A single figure about h tall as a mesh facing +z on y = 0 (its width and depth follow h).
+// One that stands alone is the finer carving, if it is large enough to be looked at.
 export function figure(h, m, pose = 'standing') {
+  const baked = unitCarving(pose + (detail.low ? ':low' : h >= 1.6 ? ':near' : ':mid'));
+  if (baked) {
+    const o = mesh(baked, statueMaterial(m)), { wide, deep } = baked.userData;
+    // A seated figure is held to the breadth of the niches made for it.
+    o.scale.set(h * (pose === 'seated' ? 0.74 : wide), h, h * (pose === 'seated' ? 0.42 : deep));
+    return o;
+  }
   const o = mesh(figureGeo(pose), m);
   o.scale.set(h * (pose === 'seated' ? 0.52 : pose === 'enthroned' ? 0.4 : 0.36), h, h * (pose === 'enthroned' ? 0.4 : 0.24));
   return o;
@@ -225,8 +267,8 @@ function horseParts() {
   return g;
 }
 let eleGeo = null, horseGeo_ = null;
-export function elephantGeo() { return eleGeo || (eleGeo = bake(elephantParts())); }
-export function horseGeo() { return horseGeo_ || (horseGeo_ = bake(horseParts())); }
+export function elephantGeo() { return unitCarving('elephant:mid') || eleGeo || (eleGeo = bake(elephantParts())); }
+export function horseGeo() { return unitCarving('horse:mid') || horseGeo_ || (horseGeo_ = bake(horseParts())); }
 
 // A small curved spire (latina shikhara with its amalaka and kalash), for the rows of shrine cells
 // at Dilwara, Ranakpur and Palitana, in place of four-sided pyramids.
@@ -263,7 +305,7 @@ export function figureFrieze(len, h, m, { pitch = h * 0.7, kinds = ['standing', 
   }
   for (const [kind, list] of lists) {
     const geo = kind === 'elephant' ? elephantGeo() : kind === 'horse' ? horseGeo() : figureGeo(kind);
-    const im = new THREE.InstancedMesh(geo, m, list.length), o = new THREE.Object3D();
+    const im = new THREE.InstancedMesh(geo, geo.userData.carved ? statueMaterial(m) : m, list.length), o = new THREE.Object3D();
     list.forEach(([x, y, z, sx, sy, sz], i) => { o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
     im.castShadow = true;
     im.receiveShadow = true;
@@ -366,8 +408,15 @@ export function yaliPillar(h, m, { rich = false } = {}) {
   for (const t of [0.3, 0.62]) g.add(box(w * 1.25, h * 0.06, w * 1.25, frieze(m), 0, h * t));
   g.add(box(w * 1.4, h * 0.06, w * 1.4, m, 0, h * 0.94));
   g.add(placeAll(bracketGeo(h * 0.08, w * 1.1, w * 0.7), [0, Math.PI / 2, Math.PI, -Math.PI / 2].map((a) => [Math.sin(a) * w * 0.5, h, Math.cos(a) * w * 0.5, a]), m));
-  // The beast, against the front face of the shaft.
-  const b = new THREE.Group(), z0 = w * 0.5, u = h / 10;
+  // The beast, against the front face of the shaft: the baked yali, rearing on its small elephant
+  // with its rider behind its head (4 units high, its back at z = 0).
+  const b = new THREE.Group(), z0 = w * 0.5, u = h / 10, beast = carving(rich ? 'yali:near' : 'yali:low');
+  if (beast) {
+    const o = mesh(beast, statueMaterial(m), 0, h * 0.08, z0 - 0.02), k = (h * 0.84) / 3.9;
+    o.scale.set(k, k, k * 0.85);
+    g.add(o);
+    return mergeByMaterial(g);
+  }
   if (rich) {
     const e = mesh(elephantGeo(), m, 0, h * 0.08, z0 + u * 0.75);
     e.scale.set(u * 1.0, u * 1.3, u * 1.5);

@@ -85,6 +85,9 @@ while (queue.length) {
 /* ---------- textures and fonts ---------- */
 rmSync(join(here, 'assets/textures'), { recursive: true, force: true });
 cpSync(join(repo, 'assets/textures'), join(here, 'assets/textures'), { recursive: true });
+// The baked sculpture, which the site's js/baked.js looks for beside its own js folder.
+rmSync(join(here, 'site/assets'), { recursive: true, force: true });
+cpSync(join(repo, 'assets/sculpture'), join(here, 'site/assets/sculpture'), { recursive: true });
 
 // The face for each language's name, and the files it needs (Fontsource, OFL).
 const SCRIPTS = {
