@@ -125,16 +125,18 @@ export function blendIntoLand(r) {
   const FAR = Math.max(6000, new THREE.Box3().setFromObject(r.focus).getSize(new THREE.Vector3()).length() * 15);
   const inFocus = new Set();
   if (r.focus !== r.group) r.focus.traverse((o) => inFocus.add(o));
-  const onGround = [], candidates = [];
+  const onGround = [], candidates = [], slabs = [];
   r.group.traverse((o) => {
     if (!o.isMesh || !o.visible) return;
     const b = new THREE.Box3().setFromObject(o);
     if (b.min.y > 0.6 || b.max.y < -0.5) return;
-    onGround.push(b);
+    // (A ring of hills has a box that holds the whole site, but lies only round it.)
+    if (!Array.isArray(o.material) && o.material.userData.surface !== 'terrain') onGround.push(b);
     const q = o.getWorldQuaternion(new THREE.Quaternion());
     if (o.isInstancedMesh || inFocus.has(o) || Math.abs(q.w) < 0.9999) return;
     const sheet = o.geometry.type === 'PlaneGeometry' && o.material.userData.surface === 'water';
     const slab = o.geometry.type === 'BoxGeometry' && b.max.y - b.min.y <= 0.8 && b.min.y < 0.35 && o.material.userData.surface !== 'water';
+    if (slab && Math.min(b.max.x - b.min.x, b.max.z - b.min.z) >= 3) slabs.push({ o, b });
     if ((sheet || slab) && Math.max(b.max.x - b.min.x, b.max.z - b.min.z) >= 40) candidates.push({ o, b, sheet });
   });
   for (const { o, b, sheet } of candidates) {
@@ -163,6 +165,14 @@ export function blendIntoLand(r) {
     if (!fade.some(Boolean)) continue;
     const m = attachSurface(o.material.clone());
     m.userData.patch = { bounds: [b.min.x, b.min.z, b.max.x, b.max.z], fade };
+    o.material = m;
+  }
+  // The edges of lawns and pavements are worn (js/surface.js): the largest ones, one material each.
+  slabs.sort((p, q) => (q.b.max.x - q.b.min.x) * (q.b.max.z - q.b.min.z) - (p.b.max.x - p.b.min.x) * (p.b.max.z - p.b.min.z));
+  for (const { o, b } of slabs.slice(0, 48)) {
+    if (!o.material.isMeshStandardMaterial || o.material.vertexColors) continue;
+    const m = attachSurface(o.material.clone());
+    m.userData.worn = [b.min.x, b.min.z, b.max.x, b.max.z];
     o.material = m;
   }
 }

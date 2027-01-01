@@ -58,10 +58,10 @@ float lN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 
 // Leaves: lit as a crown and not as loose cards (the normals lean out from its middle, at height
 // mid), sunlight showing through them from behind, dark within the crown, stirred by the wind.
-function leafMaterial(map, tint, { mid = 0.45, round = 0.65, wind = 0.05, r = 0.42, inner = 0.72 } = {}) {
+function leafMaterial(map, tint, { mid = 0.45, round = 0.65, wind = 0.05, r = 0.42, inner = 0.72, lift = 1 } = {}) {
   const m = new THREE.MeshStandardMaterial({ map, color: tint, roughness: 0.92, side: THREE.DoubleSide, alphaTest: map ? 0.42 : 0, envMapIntensity: 0.85 });
   // The leaves' pictures are dark, as leaves are under a brighter exposure than this page's.
-  m.color.multiplyScalar(map ? 4.6 : 1.3);
+  m.color.multiplyScalar(map ? 2.9 * lift : 1.1);
   if (map) m.alphaToCoverage = true;
   m.userData.surface = 'none';
   m.onBeforeCompile = (s) => {
@@ -213,7 +213,7 @@ async function load() {
       const K = KINDS[kind], map = K.from === 'palm' ? null : maps[K.leaf || LEAF[K.from]], geo = [null, null];
       const e = {
         map, bark: barkOf(BARK[kind] || BARK[K.from] || '#a99a86'), depth: map ? depth.get(map) : null,
-        leaf: K.from === 'palm' ? leafMaterial(null, K.tint, { round: 0.3, r: 0.4, inner: 0.8 }) : leafMaterial(map, K.tint, { r: Math.max(0.12, K.r), wind: K.r < 0.2 ? 0.02 : 0.05 }),
+        leaf: K.from === 'palm' ? leafMaterial(null, K.tint, { round: 0.3, r: 0.4, inner: 0.8 }) : leafMaterial(map, K.tint, { lift: K.from === 'conifer' ? 0.72 : 1, r: Math.max(0.12, K.r), wind: K.r < 0.2 ? 0.02 : 0.05 }),
         geo: (w) => (geo[w] ||= K.from === 'palm' ? (w ? palm(24, 40) : palm(15, 15)) : K.from === 'conifer' ? conifer(K, (w ? 1700 : 420) * (K.few || 1)) : shaped(files[w][`${K.from}:bark`], files[w][`${K.from}:leaf`], K)),
       };
       made.set(kind, e);

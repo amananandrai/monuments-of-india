@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { M } from './helpers.js';
-import { PHOTOS, photoLoaded, photoRequest } from './surface.js';
+import { PHOTOS, photoLoaded, photoRequest, groundPhotos } from './surface.js';
 
 // CC0 photo textures from Poly Haven (https://polyhaven.com) in assets/textures: for each set a 1K
 // diffuse map and a 512 px map of its normals and roughness (<file>_nr.jpg; tools/pack-textures.py
@@ -57,6 +57,11 @@ export function loadPhotoTextures(renderer, { maps = true } = {}) {
     tex.anisotropy = aniso;
     done(tex);
   }, undefined, fail));
+  // The turf and the soil every site's ground is drawn with, half the size on phones.
+  for (const name of ['turf', 'soil']) loader.load(`assets/ground/${name}${maps ? '' : '-low'}.webp`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+    groundPhotos[name].value = t;
+  });
   photoRequest.load = (key) => {
     const set = SETS[key];
     if (!set || asked.has(key)) return;
