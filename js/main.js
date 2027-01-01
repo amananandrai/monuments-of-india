@@ -303,6 +303,8 @@ function getBuilt(i) {
     try {
       await step('fetch');
       const mod = await m.load();
+      // Sculpture baked into files of its own (js/baked.js) is fetched before the builder runs.
+      if (mod.preload) await mod.preload();
       await step('build');
       // Components the builder tags (js/anatomy.js) are numbered from 1 for each monument.
       resetParts();

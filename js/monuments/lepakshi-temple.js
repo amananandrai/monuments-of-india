@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { mesh, box, cyl, at } from '../helpers.js';
+import { mat, mesh, box, at, lathe } from '../helpers.js';
 import { dravidaVimana, dravidaDress, gopuram, wallWithGaps, trabeateGate } from '../parts/temples.js';
 import { templeDoorway, steps } from '../parts/doorways.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { clusterPillar } from '../parts/sculpture.js';
 import { nandi } from '../parts/animals.js';
 import { detail } from '../detail.js';
+import { loadBaked, bakedNow } from '../baked.js';
+import { statueMaterial } from '../sdf.js';
 import { addDetails, GRANITE as S, SHADE as Sd, STUCCO, DIMS } from '../details/lepakshi-temple.js';
 
 // A pillared hall w × d on a plinth P high, its pillars h tall and about `step` apart, under a flat
@@ -30,26 +32,17 @@ function hall(w, d, P, h, step, { roof = true, figures = false } = {}) {
 }
 
 // The Nagalinga: a linga sheltered by a great serpent, its body coiled three times under the linga
-// and its seven hoods spread over it, carved from one granite boulder (about 6 m high).
+// and its seven hoods spread over it, carved from one granite boulder (about 6 m high). The serpent
+// is baked (tools/bake/hampi.js), fetched before the builder runs; the linga, of black stone, is set
+// in the top coil.
+const naga = () => (detail.low ? 'naga-low' : 'naga');
+export const preload = () => loadBaked(naga());
+const LINGA = mat('#26231f', 0.4);
 function nagalinga(m) {
-  const g = new THREE.Group();
-  g.add(box(5.4, 0.6, 5.4, Sd));
-  for (let k = 0; k < 3; k++) {
-    const t = mesh(new THREE.TorusGeometry(1.75 - k * 0.3, 0.42, 10, 28), m, 0, 1.0 + k * 0.72, 0);
-    t.rotation.x = Math.PI / 2;
-    g.add(t);
-  }
-  g.add(cyl(0.75, 0.75, 1.4, m, 0, 2.4, 0, 20), at(mesh(new THREE.SphereGeometry(0.75, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), m), 0, 3.8, 0));
-  // The neck rising behind the linga, and the seven hoods fanned over it.
-  const neck = mesh(new THREE.CylinderGeometry(0.5, 0.65, 3.4, 12), m, 0, 3.6, -1.15);
-  neck.rotation.x = 0.18;
-  g.add(neck);
-  for (let k = 0; k < 7; k++) {
-    const a = (k - 3) * 0.36, hood = mesh(new THREE.SphereGeometry(0.85, 12, 8), m, Math.sin(a) * 1.45, 5.0 + Math.cos(a) * 0.75, -0.75 + Math.cos(a) * 0.3);
-    hood.scale.set(0.7, 1.05, 0.32);
-    hood.rotation.set(-0.5, 0, -a * 0.9);
-    g.add(hood);
-  }
+  const g = new THREE.Group(), k = 1.3, s = mesh(bakedNow(naga()).naga, statueMaterial(m), 0, 0.6, 0);
+  s.scale.setScalar(k);
+  g.add(box(5.0, 0.6, 5.0, Sd), s);
+  g.add(at(lathe([[0.62, 1.8], [0.66, 2.05], [0.6, 2.2], [0.4, 2.22], [0.4, 2.75], [0.36, 2.92], [0.24, 3.05], [0, 3.1]].map(([r, y]) => [r * k, y * k]), LINGA, 28), 0, 0.6, 0));
   return mergeByMaterial(g);
 }
 

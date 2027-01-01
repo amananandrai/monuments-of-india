@@ -87,6 +87,14 @@ limbs grow out of bodies as in a carving. Every statue is pictured in
   On desktops the life-size statues have heads on 3 mm cells and fists on 3.5 mm, and bodies fine
   enough for folds of cloth to hold. The caps that would close each part
   inside the body are dropped, which saves a tenth to a fifth of the triangles.
+- **Baked sculpture.** What is too fine to mesh in a visitor's browser is meshed beforehand from the
+  same kind of field, thinned, and kept in `assets/sculpture/` with its cavity shading and its
+  paint at every vertex: the Adiyogi bust, the seated Shiva of Nageshwar, Lepakshi's Nagalinga, and
+  one shared file (`carved.bin`, about 460 KB) of dancers, musicians, attendants, a seated Buddha or Jina, a
+  standing leader, the stucco gods of the gopurams, yalis and the beasts of the friezes, each at
+  two or three weights. `js/baked.js` reads them, `js/paint.js` paints them, and
+  `node bake/bake-sculpture.mjs` in `tools/` makes them. Should the shared file not load, figures of
+  plain shapes stand in.
 - **Things laid on the skin.** Creepers, hems, curls, threads and leaves are moved onto the skin
   with `snap()` and `skinMatrix()` rather than placed by hand, so they never float.
 - **Portraits.** The portrait statues get their sitters' features through options of one shared
@@ -103,7 +111,7 @@ limbs grow out of bodies as in a carving. Every statue is pictured in
 - **Animals.** Nandis, elephants plain and dressed, Konark's war horses, temple lions, the Lion
   Capital, the couchant lion and tiger, the Kangla Sha.
 
-Twelve monuments whose subject is sculpture may build to a million triangles on desktops
+Thirteen monuments whose subject is sculpture, or which carry it by the thousand, may build to a million triangles on desktops
 (`STATUES` in `js/detail.js`) and spend the difference on their statues. On phones the great
 statues are meshed on coarser cells and the colonial allegories are the light kit's robed figures.
 A figure is meshed when its monument is first opened, behind the Loading notice, and kept for
@@ -204,7 +212,7 @@ glossary and the coverage check.
 
 ## Budgets and loading
 
-- **Triangles.** Each monument stays under 800,000 triangles on desktops, 1,000,000 for the twelve
+- **Triangles.** Each monument stays under 800,000 triangles on desktops, 1,000,000 for the thirteen
   with large statues, and 300,000 on phones (`budgetFor` in `js/detail.js`). Trees and ground
   cover are planted only up to 650,000, so the rest goes to the architecture.
   `node tools/check-budgets.mjs` checks every model at both levels.

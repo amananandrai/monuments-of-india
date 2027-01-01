@@ -4,6 +4,8 @@ import { partOf, stampPart, evenParts, keepMarks, auto } from '../anatomy.js';
 import { M, mat, mesh, box, cyl, lathe, at, surface, doubleSided, rise, ONION, ellipseWall, ribbed, finial, inst, unitBox, unitCyl } from '../helpers.js';
 import { attachSurface } from '../surface.js';
 import { detail } from '../detail.js';
+import { bakedNow } from '../baked.js';
+import { statueMaterial } from '../sdf.js';
 
 // Fine architectural parts shared by the detail modules: mouldings, arch rings, niches, roundels,
 // corbels, balustrades, eaves, merlons, lotus petals, finials, kiosks and carved lettering. Each
@@ -674,12 +676,20 @@ export function panel(w, h, band, m, field = frieze(m), depth = 0.06) {
   return g;
 }
 
-// A small standing image in relief, about h tall, facing +z on y = 0: a pedestal, legs and robe, a
-// torso, arms at the sides, a head and a tall crown. Cheap enough to fill rows of niches where the
+// A small standing image, about h tall, facing +z on y = 0: a crowned figure with a staff on a
+// pedestal, the lightest of the baked carvings (js/baked.js; plain shapes where they have not been
+// fetched: js/parts/sculpture.js fetches them). Cheap enough to fill rows of niches where the
 // sculpted guardian (figures.js) would cost too much.
 export function idol(h, m) {
   const g = new THREE.Group(), u = h / 10;
   g.add(box(u * 3, u * 0.7, u * 1.6, m));
+  const baked = bakedNow('carved');
+  if (baked) {
+    const o = mesh(baked['standing:low'], statueMaterial(m), 0, u * 0.7, 0);
+    o.scale.setScalar((u * 9.1) / 2.1);
+    g.add(o);
+    return g;
+  }
   g.add(cyl(u * 1.0, u * 1.35, u * 3.6, m, 0, u * 0.7, 0, 10));
   g.add(cyl(u * 1.15, u * 0.95, u * 2.4, m, 0, u * 4.3, 0, 10));
   for (const s of [-1, 1]) g.add(cyl(u * 0.32, u * 0.38, u * 2.6, m, s * u * 1.35, u * 4.0, 0, 6));

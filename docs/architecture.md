@@ -613,11 +613,11 @@ Mahal; the rest are for new monuments and for reworking old ones.
 
 | Part | File | What it is |
 | --- | --- | --- |
-| `figure(h, m, pose)` | sculpture | A carved figure, standing or dancing; `'robed'` is a classical allegory in drapery, for the colonial buildings |
+| `figure(h, m, pose)` | sculpture | A carved figure, baked (`js/baked.js`): `'standing'`, `'dancer'`, `'musician'`, `'mirror'`, `'thorn'`, `'chauri'`, `'seated'` (a Buddha or a Jina), `'leader'` (a modern statue) and `'robed'` (a classical allegory in drapery, for the colonial buildings). One 1.6 m or taller is the finer carving |
 | `figureGeo(pose)`, `elephantGeo()`, `horseGeo()`, `kutaGeo()`, `kuduGeo()`, `carvedWheelGeo(r)` | sculpture | The same carvings as unit geometries, for instancing hundreds at once: figures, elephants, horses, miniature shrines, horseshoe gables and Konark’s wheel |
 | `figureRow(list, m, { poses })` | sculpture | A row of carved figures at the places of an `inst()` list, poses alternating: the figures round a gopuram’s tiers or a temple wall |
 | `figureFrieze(len, h, m, { kinds })` | sculpture | A band of figures, elephants or horses in relief |
-| `idol(h, m)` | components | A cheap standing image in relief, for rows of niches |
+| `idol(h, m)` | components | A small standing image, crowned and holding a staff, on a pedestal: the lightest baked carving, for rows of niches |
 | `guardian(h, m)` | figures | A door guardian (dvarapala): a fierce face, tall crown, jewellery and a ribbed club; a large one on a desktop gets a finely meshed head. Also exported from doorways |
 | `statue(h, m, pose)` | sculpture | A statue on a pedestal |
 | `urn(h, m)`, `pinnacle(h, m)` | sculpture | Roofline ornaments: a classical urn, a plain pinnacle |
@@ -638,11 +638,13 @@ free-standing statue, with a picture and what it shows, is in
 ### Sculpting tools
 
 The great statues are sculpted as one continuous skin in `js/parts/figures.js` and `js/sdf.js`,
-or, where a statue belongs to one monument only (Adiyogi, Ramanuja), in that monument's own file.
+or, where a statue belongs to one monument only (Ramanuja), in that monument's own file. Adiyogi,
+the Shiva of Nageshwar, the Nagalinga and the shared carved figures are sculpted in `tools/bake/` and
+baked; a builder that needs a file of its own exports `preload()`, which the site awaits first.
 
 | Tool | File | What it does |
 | --- | --- | --- |
-| `patelBody(m)`, `bahubaliBody(m)`, `thiruvalluvarBody(m)`, `shivaBody(m)`, `netajiBody(m)`, `shivajiBody(m)`, `shankaraBody(m)` | figures | The sculpted bodies of the great statues, each meshed once and kept; the monument's own file sets the face, ornaments and what the figure holds on it (the `…Surface()` exports give the field, for `snap`) |
+| `patelBody(m)`, `bahubaliBody(m)`, `thiruvalluvarBody(m)`, `netajiBody(m)`, `shivajiBody(m)`, `shankaraBody(m)` | figures | The sculpted bodies of the great statues, each meshed once and kept; the monument's own file sets the face, ornaments and what the figure holds on it (the `…Surface()` exports give the field, for `snap`) |
 | `sculpt(key, build, { h, split, wear })` | sdf | Meshes a field once and keeps it. `split: { region, h, lo, hi }` (or a list of them) meshes the part inside `region` (an ellipsoid round a head, or round the feet) on its own finer grid, the two parts crossing over without a seam; `wear` rubs the ridges pale |
 | `snap(f, p, offset)`, `onSkin(f, pts, offset)` | sdf | Moves a point, or every point of a curve, onto the skin or `offset` outside it: creepers, threads, hems and placket in relief |
 | `skinMatrix(f, p, dir, offset, scale)` | sdf | A matrix that lays a part flat on the skin, its length along `dir`: leaves and curls, instanced |

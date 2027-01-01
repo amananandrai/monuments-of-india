@@ -29,6 +29,10 @@ With no ids, a check runs over all 250 monuments. `npm run check [-- id ...]` ru
 height, budget and flicker checks one after another and stops at the first that fails (about nine
 minutes over all 250).
 
+`node bake/bake-sculpture.mjs [name ...]` bakes the sculpture in `tools/bake/` into
+`assets/sculpture/`: `adiyogi`, `shiva`, `naga` (and their `-low` versions for phones) and `carved`, the
+shared figures. Run it by hand after changing a file there; the two colossi take the longest.
+
 `python3 pack-textures.py [slug ...]` fetches photo textures from Poly Haven into `assets/textures`
 (the 1K diffuse map, and a 512 px map of the normals and roughness) and prints the average colour
 and roughness that `js/textures.js` records for each set. It needs Pillow and network access to

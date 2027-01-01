@@ -33,6 +33,7 @@ const PARTS = `
   const IG = await import('/js/details/india-gate.js'), GoI = await import('/js/details/gateway-of-india.js'), VM = await import('/js/monuments/victoria-memorial.js');
   const Cs = await import('/js/monuments/csmt.js'), CsD = await import('/js/details/csmt.js'), Mys = await import('/js/details/mysore-palace.js');
   const Adi = await import('/js/monuments/adiyogi.js'), SoE = await import('/js/monuments/statue-of-equality.js'), Te = await import('/js/parts/terrain.js');
+  await Adi.preload(); await Nag.preload();
   // Allegories in a row, each with what it holds: [opts, [[side, kind, holdOpts]]].
   const allegories = (list, m, gap = 1.6) => group(...list.map(([key, o, held], i) => { const a = Fi.allegory(key, o, m), g = new THREE.Group(); g.add(a.mesh); for (const [sd, k, ho] of held) Fi.hold(g, a, sd, k, m, ho); return at(g, i * gap, 0, 0); }));
   detail.level = 'high';

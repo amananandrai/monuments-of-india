@@ -16,6 +16,7 @@
     "gallery": "node update-gallery.mjs"
   },
   "devDependencies": {
+    "meshoptimizer": "^1.3.0",
     "playwright": "1.63.0",
     "three": "0.160.0"
   }

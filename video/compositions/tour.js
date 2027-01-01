@@ -23,7 +23,10 @@ import { blendIntoLand } from '../site/js/landscape.js';
 import { upgradeTrees, scatterGround } from '../site/js/parts/realism.js';
 import { loadPhotoTextures } from '../site/js/textures.js';
 import { MONUMENTS } from '../site/js/data.js';
-import { BUILDERS } from '../site/js/builders.js';
+import { BUILDERS, preloadSculpture } from '../site/js/builders.js';
+
+// The sculpture baked into files of its own, fetched here so any monument can be built at once.
+await preloadSculpture();
 
 const W = 1920, H = 1080, FOV = 38, SWEEP = THREE.MathUtils.degToRad(40);
 // The site's day palette (css/style.css).

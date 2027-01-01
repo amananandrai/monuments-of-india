@@ -510,4 +510,4 @@ export const MONUMENTS = [
 ];
 
 // build(): the monument's { group, focus, view, ... }, once its module has loaded.
-for (const m of MONUMENTS) m.build = async () => (await m.load())[m.fn]();
+for (const m of MONUMENTS) m.build = async () => { const mod = await m.load(); if (mod.preload) await mod.preload(); return mod[m.fn](); };

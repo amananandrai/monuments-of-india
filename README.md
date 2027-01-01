@@ -9,8 +9,8 @@
 
 250 Indian landmarks across 35 states and union territories, modelled in interactive 3D with
 [three.js](https://threejs.org/). Every model is built in code at roughly real-world proportions,
-from simple shapes, carved detail and sculpted figures: there are no model files or scans to
-download.
+from simple shapes, carved detail and sculpted figures: there are no scans and no bought or borrowed
+models.
 
 | ![Taj Mahal](assets/views/taj-mahal.png) | ![Meenakshi Temple](assets/views/meenakshi-temple.png) | ![Golden Temple](assets/views/golden-temple.png) |
 | :---: | :---: | :---: |
@@ -39,7 +39,7 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
 - **250 monuments in 3D**, across 35 states and union territories: temples, gurdwaras, churches,
   mosques, synagogues, Harappan cities, forts and palaces, tombs and memorials, bridges, railway stations, airports and civic buildings, each at roughly its real proportions.
 - **Built in code.** Every model is assembled from shared parts (domes, kiosks, pillars, arches,
-  temple towers) and sculpted figures. There are no model files or scans to download.
+  temple towers) and sculpted figures. No scans, and no models made elsewhere.
 - **A map of India to start from**, with a pin for every monument, a list by state, a search box,
   and filters by architectural style and by main material.
 - **Each monument in its setting:** the trees of its region, water that reflects it, towns, boats,
@@ -120,10 +120,11 @@ monument's `year` from `js/data.js`.
 - **Procedural surfaces** in `js/surface.js`, generated in the shader from world position, with
   CC0 photo textures and their normal and roughness maps over them (`js/textures.js`).
 - **Sculpted figures:** statues and temple animals are grown from signed distance fields and
-  meshed in the browser (`js/sdf.js`), from the 182 m Statue of Unity to the
+  meshed in the browser (`js/sdf.js`) or, where that would take too long, baked beforehand into
+  `assets/sculpture/` (`tools/bake/`), from the 182 m Statue of Unity to the
   Adiyogi bust and Ramanuja of the Statue of Equality.
 - **Triangle budgets** for each monument (`js/detail.js`): 800,000 on desktops, 1,000,000 for the
-  twelve with large sculpted figures, and 300,000 on phones. Trees and ground cover are planted
+  thirteen with large sculpted figures, and 300,000 on phones. Trees and ground cover are planted
   only up to 650,000, so the rest goes to the architecture and the statues. Repeated parts are
   instanced.
 - **Headless checks** in `tools/`, run with Node and Playwright.
@@ -142,6 +143,7 @@ js/views.js                 camera views: elevations, plan, close-ups, and fligh
 js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: tagging, labels, terms
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
+assets/sculpture            statues and carved figures baked from tools/bake
 assets/thumbs               the same pictures, small, for the map's tooltip
 docs/, img/                 the guides, and a picture of every shared part
 monuments.md                all 250 monuments by state (generated)
