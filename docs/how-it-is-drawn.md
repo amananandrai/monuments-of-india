@@ -83,7 +83,9 @@ runs out to the horizon. Each monument's lawns and pavements fade into it at the
 seas and long rivers carry on to the horizon (`js/landscape.js`). Where a site's outer ground is
 natural (a lawn, a meadow, a forested or rocky hill), the open land round it takes that colour
 (`siteLand`), so a green site does not end on a sandy plain; paved and sandy sites keep the sandy
-land. A haze in the horizon's colour thickens with distance, so far hills fade as they do in a
+land. Woods and scattered trees stand on that land out to where the haze closes in (`plantHorizon` in
+`js/parts/foliage.js`), each a picture of a tree, two triangles, with a soft shade of two more: see
+[The setting: Trees](setting.md#trees). A haze in the horizon's colour thickens with distance, so far hills fade as they do in a
 photograph.
 
 Hills, ridges and mountain rings are single height-field meshes (`js/parts/terrain.js`), drawn by

@@ -257,7 +257,7 @@ function pictures(renderer, K) {
       .replace('#include <begin_vertex>', `vec3 transformed = at4.xyz + (rt * position.x * (kd.y > 0.5 ? 1.0 : -1.0) + upv * position.y) * at4.w; vU = vec2(position.x / ${CW} + 0.5, (position.y + ${FOOT}) / ${CH}); vK = kd.x; vS = kd.y;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tT; varying vec2 vU; varying float vK, vS;')
       .replace('#include <map_fragment>', `vec4 tc = texture2D(tT, (vec2(mod(vK + 0.5, ${COLS}.0) - 0.5, floor((vK + 0.5) / ${COLS}.0)) + clamp(vU, 0.008, 0.992)) / vec2(${COLS}.0, ${ROWS}.0));
-  diffuseColor = vec4(tc.rgb / max(tc.a, 0.3) * (0.8 + 0.35 * vS) * mix(0.6, 1.05, smoothstep(0.05, 0.6, vU.y)), tc.a);`)
+  diffuseColor = vec4(tc.rgb / max(tc.a, 0.3) * (0.44 + 0.24 * vS) * mix(0.55, 1.05, smoothstep(0.05, 0.65, vU.y)), tc.a);`)
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  normal = normalize(vNormal);')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n  reflectedLight.directSpecular *= 0.0; reflectedLight.indirectSpecular *= 0.2;');
     patchPart(s);
@@ -333,3 +333,129 @@ export async function growTrees(r, renderer, spare) {
 }
 // The triangles trees may take at a monument that already has `used`.
 export const treeBudget = (r) => { const used = trisOf(r.group); return detail.low ? Math.max(45000, 300000 - used) : Math.max(220000, 1000000 - used); };
+
+/* ---------- the woods round a site, out to the horizon ---------- */
+
+// What stands where, seen from straight above: the height of the topmost thing and whether trees may
+// grow there (open ground, not water, paving, buildings, bare rock or snow), drawn by the graphics card
+// over the square `half` either side of (cx, cz). at(x, z) gives the ground's height and its rise over
+// a cell, or null. Where the site has no land of its own lies the page's plain, at height nought.
+function openGround(renderer, root, cx, cz, half) {
+  const N = detail.low ? 512 : 1024, rt = new THREE.WebGLRenderTarget(N, N, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+  const cam = new THREE.OrthographicCamera(-half, half, half, -half, 1, 20000); cam.position.set(cx, 10000, cz); cam.up.set(0, 0, -1); cam.lookAt(cx, 0, cz); cam.updateMatrixWorld();
+  const top = (shut, vertexColors = false) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexColors, uniforms: { shut: { value: shut } }, vertexShader: `varying float vY; varying vec3 vC;
+    void main() { vC = vec3(0.0, 1.0, 0.0);
+      #ifdef USE_COLOR
+      vC = color.rgb;
+      #endif
+      vec4 p = vec4(position, 1.0);
+      #ifdef USE_INSTANCING
+      p = instanceMatrix * p;
+      #endif
+      p = modelMatrix * p; vY = p.y; gl_Position = projectionMatrix * viewMatrix * p; }`, fragmentShader: `uniform float shut; varying float vY; varying vec3 vC;
+    void main() { float a = max(vC.r, max(vC.g, vC.b)), b = min(vC.r, min(vC.g, vC.b));
+      // Painted land: rock and snow are grey or white, and a river is blue.
+      gl_FragColor = vec4(vY, max(shut, max(step(a - b, 0.3 * a), step(a, vC.b))), 0.0, 1.0); }` });
+  const open = top(0), land = top(0, true), shut = top(1), was = [], hsl = {};
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    was.push([o, o.material, o.visible]);
+    const m = o.material, kind = m.userData && m.userData.surface, c = m.color && m.color.getHSL(hsl);
+    // Trees and lamps do not count; the far trees have a geometry only their own shader can place.
+    if (o.userData.dressing || Array.isArray(m)) { o.visible = false; return; }
+    // Lawns, earth and sand: what js/surface.js draws as ground, in a colour of turf or soil.
+    const natural = !o.isInstancedMesh && !m.vertexColors && kind !== 'water' && kind !== 'terrain' && kind !== 'paving' && c && c.s > 0.12 && c.l > 0.06 && ((c.h > 0.17 && c.h < 0.45) || kind === 'ground');
+    o.material = natural ? open : kind === 'terrain' && o.geometry.attributes.color ? land : shut;
+  });
+  const sc = new THREE.Scene(), parent = root.parent, seen = root.visible, t0 = renderer.getRenderTarget(), cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), sh = renderer.shadowMap.needsUpdate, tm = renderer.toneMapping;
+  renderer.shadowMap.needsUpdate = false; renderer.toneMapping = THREE.NoToneMapping; renderer.setClearColor(0x000000, 0);
+  root.visible = true; sc.add(root);
+  renderer.setRenderTarget(rt); renderer.clear(); renderer.render(sc, cam);
+  const px = new Float32Array(N * N * 4); renderer.readRenderTargetPixels(rt, 0, 0, N, N, px);
+  renderer.setRenderTarget(t0); renderer.setClearColor(cc, ca); renderer.toneMapping = tm; renderer.shadowMap.needsUpdate = sh;
+  sc.remove(root); if (parent) parent.add(root); root.visible = seen;
+  was.forEach(([o, m, v]) => { o.material = m; o.visible = v; });
+  rt.dispose(); open.dispose(); land.dispose(); shut.dispose();
+  const cell = (2 * half) / N;
+  return (x, z) => {
+    const i = Math.floor((x - cx + half) / cell), j = Math.floor((cz + half - z) / cell);
+    if (i < 1 || j < 1 || i >= N - 1 || j >= N - 1) return null;
+    // Nothing shut in the cell or beside it, no edge of the land, and no steep slope.
+    const y = px[(j * N + i) * 4]; let rise = 0;
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const q = ((j + b) * N + i + a) * 4; rise = Math.max(rise, Math.abs(px[q] - y)); if (px[q + 1] > 0.5 || rise > 0.3 + cell * 0.55) return null; }
+    return { y, slope: rise / cell };
+  };
+}
+
+// The trees of a region, for a site whose builder planted none: [kind, share].
+const REGIONS = {
+  Rajasthan: [['babul', 3], ['khejri', 3], ['neem', 1]], Gujarat: [['babul', 3], ['neem', 2], ['ber', 1]], Kerala: [['palm', 4], ['mango', 2], ['jamun', 1]], Goa: [['palm', 3], ['mango', 2], ['casuarina', 1]],
+  'Himachal Pradesh': [['deodar', 1]], Uttarakhand: [['deodar', 1]], Sikkim: [['fir', 1]], 'Arunachal Pradesh': [['fir', 1]], 'Jammu and Kashmir': [['chinar', 1], ['poplar', 1]], Ladakh: [],
+};
+// Too high for trees, as all Ladakh is.
+const BARE = new Set(['kedarnath-temple', 'badrinath-temple', 'hemkund-sahib']);
+const PLAIN = [['neem', 3], ['mango', 2], ['tamarind', 1], ['jamun', 1]];
+const SCRUB = new Set(['khejri', 'babul', 'ber', 'dhok']), FORMAL = new Set(['cypress', 'ashoka', 'autumn']);
+
+// The country round a site, as pictures of its own trees (two triangles each), from a little beyond
+// the camera's usual distance (`dist`) to where the haze closes in (`fog` such distances): groves and
+// scattered trees close to, thickening into a line of woods along the horizon. They keep to open
+// ground. Returns how many were planted.
+export async function plantHorizon(r, renderer, { dist, fog, center, state, id }) {
+  const tally = new Map();
+  r.group.traverse((o) => { const t = o.userData.trees; if (t && !FORMAL.has(t.kind)) tally.set(t.kind, (tally.get(t.kind) || 0) + t.items.length); });
+  // What the site grows, no one kind past three-fifths of the whole, and the region's own beside them.
+  const region = REGIONS[state] || PLAIN, own = [...tally].filter(([, n]) => n), sum = own.reduce((s, [, n]) => s + n, 0), mix = own.map(([k, n]) => [k, 0.65 * Math.min(0.6, n / sum)]);
+  if (state === 'Ladakh' || BARE.has(id)) return 0;
+  const all = region.reduce((s, [, n]) => s + n, 0) || 1;
+  region.forEach(([k, n]) => mix.push([k, (own.length ? 0.35 : 1) * n / all]));
+  const total = mix.reduce((s, [, n]) => s + n, 0);
+  if (!total) return 0;
+  const dry = mix.reduce((s, [k, n]) => s + (SCRUB.has(k) ? n : 0), 0) / total;
+  const K = await loadFoliage(), R = rng(Math.round(Math.abs(center.x * 3 + center.z * 7)) + 29);
+  const near = Math.max(60, dist * 1.25), far = Math.min(4000, Math.max(near * 2.2, dist * Math.min(fog, 9) * 1.05)), wide = openGround(renderer, r.group, center.x, center.z, far), mid = Math.min(far, near * 3), fine = openGround(renderer, r.group, center.x, center.z, mid),
+    at = (x, z) => (Math.max(Math.abs(x - center.x), Math.abs(z - center.z)) < mid * 0.98 ? fine : wide)(x, z);
+  // Groves: smooth noise over the plain, two sizes of it.
+  const hash = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7 + center.x) * 43758.5453; return v - Math.floor(v); };
+  const noise = (x, z, s) => { const i = Math.floor(x), j = Math.floor(z), e = (t) => t * t * (3 - 2 * t), u = e(x - i), v = e(z - j), l = (a, b, t) => a + (b - a) * t; return l(l(hash(i, j, s), hash(i + 1, j, s), u), l(hash(i, j + 1, s), hash(i + 1, j + 1, s), u), v); };
+  const want = Math.round((detail.low ? 1100 : 4200) * (1 - 0.72 * dry)), list = [], pick = () => { let q = R() * total; for (const [k, n] of mix) { q -= n; if (q <= 0) return k; } return mix[0][0]; };
+  const g1 = Math.max(70, dist * 0.45), cover = 0.52 + 0.1 * dry;
+  let grove = pick();
+  // So many tries and no more: a site half in the sea has half the trees, not a jungle on the shore.
+  for (let i = 0; i < want * 1.8 && list.length < want; i++) {
+    // Evenly by distance, so the ring is as full far off as close to, seen edge on.
+    const t = Math.pow(R(), 0.8), d = near + (far - near) * t, a = R() * Math.PI * 2, x = center.x + Math.cos(a) * d, z = center.z + Math.sin(a) * d;
+    const n = noise(x / g1, z / g1, 1) * 0.68 + noise(x / g1 * 3.1, z / g1 * 3.1, 2) * 0.32;
+    // Out of the groves a tree here and there; towards the haze the groves close up.
+    if (n < cover - 0.3 * t * t && R() > 0.05) continue;
+    const g = at(x, z);
+    if (!g) continue;
+    // A grove is mostly of one kind.
+    if (i % 23 === 0) grove = pick();
+    const kind = R() < 0.55 ? grove : pick();
+    list.push({ at: new THREE.Vector3(x, g.y - 0.1 - g.slope * 0.8, z), kind, level: g.slope < 0.03, s: HEIGHT[kind] * (0.75 + 0.5 * R()) });
+  }
+  if (!list.length) return 0;
+  const w = new THREE.Group(); w.userData.trees = { items: [], kind: 'neem', seed: 1 };
+  w.add(shades(list.filter((t) => t.level)), farTrees(pictures(renderer, K), list));
+  r.group.add(w);
+  return list.length;
+}
+const HEIGHT = { neem: 9, banyan: 11, mango: 8, jamun: 10, tamarind: 11, peepal: 13, chinar: 14, teak: 13, sal: 14, willow: 9, poplar: 15, ber: 4.5, babul: 5.5, khejri: 5.5, dhok: 5, palm: 12, deodar: 18, fir: 13, casuarina: 12 };
+
+// The shade under each far tree: a soft dark round on the ground, so none seems to float.
+let shadeMat = null;
+function shades(list) {
+  if (!shadeMat) {
+    shadeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16, fog: true, uniforms: THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
+      vertexShader: '#include <common>\n#include <fog_pars_vertex>\nattribute vec4 at4; varying vec2 u; void main() { u = position.xz * 2.0; vec3 transformed = at4.xyz + vec3(position.x, 0.0, position.z) * at4.w + vec3(0.0, 0.16, 0.0); vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+      fragmentShader: 'uniform float fogDensity; varying float vFogDepth; varying vec2 u; void main() { float f = exp(-fogDensity * fogDensity * vFogDepth * vFogDepth); gl_FragColor = vec4(0.02, 0.025, 0.012, 0.55 * smoothstep(1.0, 0.15, length(u)) * f); }' });
+  }
+  const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), a = new Float32Array(list.length * 4);
+  g.index = q.index; g.setAttribute('position', q.attributes.position);
+  list.forEach((t, i) => a.set([t.at.x + t.s * 0.14, t.at.y, t.at.z - t.s * 0.12, t.s * Math.max(0.5, 2.3 * (KINDS[t.kind].r || 0.36))], i * 4));
+  g.setAttribute('at4', new THREE.InstancedBufferAttribute(a, 4)); g.instanceCount = list.length;
+  const o = new THREE.Mesh(g, shadeMat); o.frustumCulled = false; o.userData.dressing = o.userData.noAO = true;
+  return o;
+}
