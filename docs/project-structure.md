@@ -46,7 +46,7 @@ js/
     sikh.js                  gurdwara domes, storeys and the Nishan Sahib
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
-    foliage.js              real trees and shrubs, put in place of the plain ones
+    foliage.js              real trees and shrubs, put in place of the plain ones; the woods out to the horizon
     figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…
     heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels

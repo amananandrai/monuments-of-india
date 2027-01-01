@@ -77,6 +77,12 @@ Each kind has two forms:
   viewer. Phones start from the lighter ones. Shrubs get leaves and blooms.
 - **Full:** an older form of plain shapes (`upgradeTrees()`), which the film uses and the site falls back to
   if the trees' files do not load.
+- **The country round about:** `plantHorizon()` (same file) fills the land from just beyond the home view
+  out to the haze: up to 4,200 pictures of trees on desktops, 1,100 on phones, thicker towards the horizon.
+  It needs nothing from a builder. The kinds are those the site plants, with its state's beside them
+  (`REGIONS`); thorn country gets far fewer. The graphics card draws the site once from straight above
+  to find open ground, so they keep off water, paving, buildings, bare rock and snow. Ladakh and the sites
+  in `BARE` are above the trees and get none.
 
 Each tree takes one of three forms of its kind, so a row is not a row of clones.
 

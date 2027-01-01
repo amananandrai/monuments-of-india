@@ -14,7 +14,7 @@ import { separateCoplanar, separateMerged } from './coplanar.js';
 import { frameBox } from './framing.js';
 import { batchStatic } from './batch.js';
 import { upgradeTrees, scatterGround } from './parts/realism.js';
-import { growTrees, treeBudget } from './parts/foliage.js';
+import { growTrees, plantHorizon, treeBudget } from './parts/foliage.js';
 import { createSky, sunlight } from './sky.js';
 import { naturalize } from './naturalize.js';
 import { loadPhotoTextures } from './textures.js';
@@ -386,6 +386,8 @@ function getBuilt(i) {
       // Monuments of many separate parts are merged into a few draw calls (js/batch.js).
       if (r.batch) { batchStatic(r.focus); if (r.focus !== r.group) batchStatic(r.group, r.focus); }
       r.mirror = findMirror(r.group);
+      // The country beyond the site, last, so that it changes none of the boxes measured above.
+      try { const h = computeHome(r); await plantHorizon(r, renderer, { dist: h.dist, fog: h.fog, center: h.target, state: m.state, id: m.id }); } catch (e) { console.warn('No woods on the horizon:', e.message); }
       r.group.visible = false;
       scene.add(r.group);
       built.set(i, r);

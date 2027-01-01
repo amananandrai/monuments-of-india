@@ -43,7 +43,7 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
 - **A map of India to start from**, with a pin for every monument, a list by state, a search box,
   and filters by architectural style and by main material.
 - **Each monument in its setting:** a sky with clouds, the trees of its region in leaf, water that reflects it, towns, boats,
-  flags, lamps and animals, on land that runs out to the horizon.
+  flags, lamps and animals, on land that runs out to a wooded horizon.
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone.
