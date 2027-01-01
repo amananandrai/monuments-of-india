@@ -1,4 +1,4 @@
-# Keep the deploy to what the site loads: index.html, css/, js/, assets/textures/, assets/sculpture/, assets/trees/ and assets/thumbs/.
+# Keep the deploy to what the site loads: index.html, css/, js/, assets/textures/, assets/sculpture/, assets/ground/, assets/trees/ and assets/thumbs/.
 # Everything below is for GitHub, the docs or local tools, and is never fetched by the site.
 
 # Monument screenshots, refreshed by the screenshot workflow on every push (about 69 MB)

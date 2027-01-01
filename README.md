@@ -144,6 +144,7 @@ js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: taggi
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
 assets/sculpture            statues and carved figures baked from tools/bake
+assets/ground               photographs of turf and soil, full size and small
 assets/trees                leaves, bark and the baked trees
 assets/thumbs               the same pictures, small, for the map's tooltip
 docs/, img/                 the guides, and a picture of every shared part
@@ -231,7 +232,7 @@ Hosted on Vercel as a static site. Every push to `main` deploys to production.
   concrete_wall_008 and weathered_brown_planks. `tools/pack-textures.py` fetches them and packs
   each one's normal and roughness maps into `<name>_nr.jpg`.
 - **Trees** are grown with [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck (MIT; its
-  licence is in `assets/trees`). The leaf and bark pictures there, and the day sky, come from
+  licence is in `assets/trees`). The leaf and bark pictures there, the turf and soil of `assets/ground`, and the day sky come from
   [Indian Monuments](https://github.com/amananandrai/indian-monuments).
 - **Map data:** state boundaries and India's outline come from
   [Natural Earth](https://www.naturalearthdata.com) (public domain), using its India point-of-view

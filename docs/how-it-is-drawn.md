@@ -60,6 +60,16 @@ drawn once more from a mirrored camera into a texture that the water's shader re
 
 ## Landscape and sky
 
+**Ground.** Lawns, earth and the open land keep the colour their builder gave them and take their grain from
+two photographs, turf and bare soil (`sEarth` in `js/surface.js`): greener and drier patches, worn soil,
+drifts of dry grass on sandy land. Lawns are trodden to soil along their edges, and soil and tufts creep
+over the edges of pavements (`worn`, set in `js/landscape.js`). It is all in the shader: no blades of grass
+are modelled, so it costs no triangles.
+
+**Daylight.** The sun lamp and the sky keep the strengths they have beside one another in nature, and both are
+exposed as a camera would for sunlit stone (`drawSky` in `js/main.js`). The picture is toned with AgX, then
+given a photograph's contrast and colour. Night keeps its own, gentler toning.
+
 By day, a panorama of sunlight scattered by air and haze with cumulus clouds, worked out ray by ray on
 the graphics card and drawn once for each monument (`js/sky.js`), each with clouds of its own; it also
 lights the scene, colours the haze and is mirrored in water. By night, stars. Distant hills line both. The land

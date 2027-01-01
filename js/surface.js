@@ -26,6 +26,10 @@ export const reflection = { map: { value: null }, matrix: { value: new THREE.Mat
 // under an eave, in the corner of a court, on a terrace beside a tower. box is the map's footprint
 // in the world (min x, min z, width, depth).
 export const SHADE_SPAN = 8;
+// Photographs of turf and bare soil (js/textures.js loads them; until then, their average greys).
+// Lawns, earth and the open land take their grain from these and their colour from themselves.
+const grey = (v) => { const t = new THREE.DataTexture(new Uint8Array([v, v, v, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+export const groundPhotos = { turf: { value: grey(69) }, soil: { value: grey(65) } };
 export const groundShade = { map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, on: { value: 0 } };
 
 // The Anatomy view (js/anatomy.js): every vertex of a tagged component carries its number, and
@@ -118,6 +122,36 @@ uniform sampler2D sShadeMap;
 uniform vec4 sShadeBox;
 uniform float sShadeOn;
 #endif
+#if SURF_KIND == 5 || SURF_KIND == 18 || SURF_KIND == 28 || defined(SURF_PATCH)
+uniform sampler2D sTurf, sSoil;
+// Turf or earth of colour b at p (x and z, metres; px: metres a pixel), and its height in h. Green is turf: its colour
+// drawn towards real grass, greener and drier in patches, worn to the soil here and there. Sandy
+// colours are earth: lighter and darker beds of it, with dry grass in drifts. Each photograph is
+// laid at two sizes and turns, so its repeat does not show; far off, the patches are left. Colours that are neither
+// (asphalt, timber) are mottled and no more. worn: how far the turf is trodden away.
+vec3 sEarth(vec3 b, vec2 p, float px, float worn, out float h) {
+  mat2 ro = mat2(0.8, 0.6, -0.6, 0.8);
+  float lum = dot(b, vec3(0.3, 0.59, 0.11)), green = smoothstep(0.0, 0.16, (b.g - b.r) / max(b.g, 0.01)), sandy = (1.0 - green) * smoothstep(0.08, 0.2, (b.r - b.b) / max(b.r, 0.01)) * smoothstep(0.07, 0.13, lum);
+  float big = sFbm(vec3(p * 0.021, 4.0)) * 1.07, med = sFbm(vec3(p * 0.16, 8.0)) * 1.07, e = sNoise(vec3(p * 1.3, 1.0)) - 0.5, e2 = sNoise(vec3(p * 5.0, 2.0)) - 0.5;
+  float tl = dot(texture2D(sTurf, p * 0.31).rgb * 0.6 + texture2D(sTurf, ro * p * 0.083).rgb * 0.4, vec3(0.333)) / 0.0588;
+  float sl = dot(texture2D(sSoil, p * 0.36).rgb * 0.6 + texture2D(sSoil, ro * p * 0.09).rgb * 0.4, vec3(0.333)) / 0.0523;
+  float dry = smoothstep(0.34, 0.74, big * 0.6 + med * 0.4), field = smoothstep(0.38, 0.68, sFbm(vec3(p * 0.006, 2.0)) * 1.07) * smoothstep(0.1, 0.8, px);
+  vec3 turf = mix(b * 0.72, mix(vec3(0.098, 0.13, 0.034), vec3(0.19, 0.185, 0.066), dry) * clamp(lum / 0.19, 0.6, 1.25), 0.72);
+  turf = mix(turf, vec3(0.2, 0.185, 0.075), 0.45 * field) * mix(1.0, clamp(tl, 0.3, 2.0), 0.75);
+  vec3 soil = mix(vec3(0.3, 0.215, 0.13), vec3(0.4, 0.3, 0.195), med) * mix(1.0, clamp(sl, 0.4, 1.7), 0.5);
+  float bare = max(smoothstep(0.64, 0.78, med * 0.72 + big * 0.36 + e * 0.1) * mix(0.75, 0.3, smoothstep(0.15, 1.2, px)), smoothstep(0.35, 0.65, worn + e * 0.55 + e2 * 0.3) * step(0.01, worn));
+  vec3 lawn = mix(turf, soil, bare);
+  vec3 earth = b * 0.9 * mix(0.82, 1.12, med) * mix(1.0, clamp(sl, 0.4, 1.7), 0.5) * mix(vec3(1.0), vec3(0.94, 0.9, 0.8), dry * 0.6);
+  float drift = smoothstep(0.5, 0.68, big * 0.5 + med * 0.5 + e * 0.12 + (tl - 1.0) * 0.06);
+  earth = mix(earth, mix(vec3(0.2, 0.18, 0.075), b * 0.55, 0.4) * mix(1.0, clamp(tl, 0.3, 2.0), 0.7), drift * 0.6);
+  h = mix(sl, tl, green * (1.0 - bare)) * 0.55 * (1.0 - smoothstep(0.02, 0.1, px)) * max(green, sandy);
+  return mix(mix(b * (0.84 + 0.32 * med + 0.1 * e2), earth, sandy), lawn, green);
+}
+#endif
+#ifdef SURF_WORN
+uniform vec4 sWornB; // the edges of a lawn or pavement (min x, min z, max x, max z)
+float sEdge(vec2 p) { return min(min(p.x - sWornB.x, sWornB.z - p.x), min(p.y - sWornB.y, sWornB.w - p.y)); }
+#endif
 #if SURF_KIND == 9
 uniform float sTime;
 #ifdef SURF_REFLECT
@@ -206,8 +240,15 @@ const PATTERN = /* glsl */ `
   sTint = 0.72 + 0.42 * big + 0.16 * (fine - 0.5);
   sH = big * 2.0 + fine;
 #elif SURF_KIND == 5
-  sTint = 0.84 + 0.3 * sFbm(sp * 0.05) + 0.1 * (sNoise(sp * 2.5) - 0.5);
-  sH = sNoise(sp * 3.0) * 0.3;
+  // (The cut side of a lawn or a bank, seen from the ground, is soil.)
+  if (sn.y < 0.12) diffuseColor.rgb = sEarth(diffuseColor.rgb, vec2(sp.x + sp.z, sp.y), sFw, 1.6, sH);
+  else {
+    float sWorn = 0.0;
+    #ifdef SURF_WORN
+    sWorn = 1.0 - smoothstep(0.1, 1.5, sEdge(sp.xz));
+    #endif
+    diffuseColor.rgb = sEarth(diffuseColor.rgb, sp.xz, sFw, sWorn, sH);
+  }
 #elif SURF_KIND == 28
   // Terrain (js/parts/terrain.js): rock and cover decided at every pixel, not at the vertices of a
   // coarse grid. Rock shows where the ground is steep, the line between the two ragged, and breaks
@@ -241,6 +282,7 @@ const PATTERN = /* glsl */ `
   // water's edge, the line wavering as the last wave left it.
   float tWetK = tWet.w > 0.0 ? 1.0 - smoothstep(0.0, tWet.w, dot(sp.xz, tWet.xy) + tWet.z + 4.0 * (tMid - 0.5)) : 0.0;
   tC *= mix(1.0, 0.58, tWetK);
+  { float th; tC = mix(sEarth(tCover, sp.xz, sFw, 0.0, th) * mix(1.0, 0.58, tWetK), tC, max(tPar.w, tSand)); tFine += 0.5 * th * (1.0 - tPar.w); }
   vec3 tCol = mix(tC, tR, tRock);
   tCol = mix(tCol, mix(tRockB, tCover, 0.35) * (0.85 + 0.3 * tFine), 2.0 * tRock * (1.0 - tRock));
   float tSnow = smoothstep(0.0, 14.0, sp.y - tPar.z - 30.0 * (tBig - 0.5) - 10.0 * (tMid - 0.5)) * smoothstep(0.35, 0.6, tUp);
@@ -496,6 +538,14 @@ const PATTERN = /* glsl */ `
   float tone = (sHash(vec3(floor(xo / wdt), row, 5.0)) - 0.5) * (1.0 - smoothstep(0.08, 0.3, sFw));
   sTint = 0.95 + 0.18 * tone + 0.12 * (sFbm(sp * 0.25) - 0.5) + 0.05 * (sNoise(sp * 5.0) - 0.5) - 0.24 * j;
   sH = sNoise(sp * 6.0) * 0.3 + tone * 0.5 - j;
+  #ifdef SURF_WORN
+  // Soil and tufts creep in over the stones along the pavement's edges, and into its joints there.
+  if (sn.y > 0.5) {
+    float eh, sIn = sEdge(sp.xz), cr = smoothstep(0.42, 0.7, 1.0 - smoothstep(0.0, 1.1, sIn) + 0.9 * (sNoise(vec3(sp.xz * 1.1, 6.0)) - 0.5) + 0.25 * j);
+    vec3 sTurfy = sEarth(mix(vec3(0.4, 0.3, 0.19), vec3(0.147, 0.254, 0.072), smoothstep(0.45, 0.6, sNoise(vec3(sp.xz * 0.5, 9.0)))), sp.xz, sFw, 0.0, eh);
+    diffuseColor.rgb = mix(diffuseColor.rgb, sTurfy / max(sTint, 0.3), cr * 0.85);
+  }
+  #endif
 #elif SURF_KIND == 9
   // Broad patches of slightly darker and lighter water, as wind and depth vary, and wind slicks:
   // rough and glassy streaks a few hundred metres long that break up the sky's reflection.
@@ -576,7 +626,7 @@ const PATTERN = /* glsl */ `
   vec4 pk = clamp((pe + (sNoise(vec3(sp.xz * 0.04, 3.0)) - 0.5) * sPatchF * 0.9) / max(sPatchF, vec4(1e-3)), 0.0, 1.0);
   pk = mix(vec4(1.0), pk, step(vec4(1e-3), sPatchF));
   sKeep = smoothstep(0.0, 1.0, pk.x * pk.y * pk.z * pk.w);
-  diffuseColor.rgb = mix(sLand * (0.84 + 0.3 * sFbm(sp * 0.05) + 0.1 * (sNoise(sp * 2.5) - 0.5)), diffuseColor.rgb, sKeep);
+  { float lh; diffuseColor.rgb = mix(sEarth(sLand, sp.xz, sFw, 0.0, lh), diffuseColor.rgb, sKeep); }
   sH *= sKeep;
   sRough += (1.0 - sKeep) * 0.9;
 #endif
@@ -608,7 +658,7 @@ const WATER_REFLECT = /* glsl */ `
   }
 #endif`;
 
-function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
+function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
   shader.defines = { ...(shader.defines || {}), SURF_KIND: kind };
   if (kind === KINDS.terrain) {
     const c = (h) => ({ value: new THREE.Color(h) });
@@ -620,6 +670,9 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
     shader.uniforms.sPatchF = { value: new THREE.Vector4(...edge.fade) };
     shader.uniforms.sLand = landColor;
   }
+  if (worn) { shader.defines.SURF_WORN = 1; shader.uniforms.sWornB = { value: new THREE.Vector4(...worn) }; }
+  shader.uniforms.sTurf = groundPhotos.turf;
+  shader.uniforms.sSoil = groundPhotos.soil;
   if (kind !== KINDS.water) {
     shader.uniforms.sShadeMap = groundShade.map;
     shader.uniforms.sShadeBox = groundShade.box;
@@ -672,7 +725,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain) {
       : `#ifdef SURF_NR
   normal = normalize(mix(normal, normalize((viewMatrix * vec4(sNw, 0.0)).xyz) * faceDirection, sPhotoMix * sPhotoK * (0.3 + 0.7 * sNear)));
 #endif
-  normal = sPerturb(-vViewPosition, normal, vec2(dFdx(sH), dFdy(sH)) * ${bump.toFixed(2)} * (0.35 + 0.65 * sNear), faceDirection);`));
+  normal = sPerturb(-vViewPosition, normal, vec2(dFdx(sH), dFdy(sH)) * ${bump.toFixed(2)} * (0.35 + 0.65 * sNear), faceDirection);${kind === KINDS.ground ? '\n  // The low cut side of a lawn is lit as the turf beside it, not as a wall: no dark line round it.\n  if (abs(sn.y) < 0.12 && sp.y < 0.6) normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);' : ''}`));
 }
 
 const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, lattice: 0.4, tiles: 0.6, foliage: 1.6, water: 0, script: 0.3, frieze: 0.8, carved: 0.5, facade: 0, calligraphy: 0.2, pietra: 0.3, reliefs: 1.4, banded: 1.0, paving: 0.9, plates: 0.5, reeds: 1.6, copper: 0.6, giltsheet: 0.5, terracotta: 1.3, plaques: 1.6, scallop: 1.5, cladding: 0.4, blocks: 0.6, terrain: 2.0 };
@@ -696,11 +749,11 @@ export function attachSurface(m) {
   m.onBeforeCompile = (shader) => {
     const kind = guess(m), key = m.userData.photoKey;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
-    if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain);
+    if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain, m.userData.worn);
     if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);
   };
-  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
+  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
   return m;
 }
 

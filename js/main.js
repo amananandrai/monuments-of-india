@@ -73,7 +73,7 @@ controls.maxPolarAngle = Math.PI / 2 - 0.01;
 // Where the sun stands, seen from the monument: the sun light and the sun in the sky share it.
 // A monument may return its own (sun: [x, y, z], from its latitude and its best-known photograph's
 // light); otherwise this one. SUN_DIR is shared with the sky's shader, so the sun in the sky follows.
-const DEFAULT_SUN = V(-0.55, 0.85, 0.45).normalize();
+const DEFAULT_SUN = V(-0.62, 0.62, 0.5).normalize();
 const SUN_DIR = DEFAULT_SUN.clone();
 
 // The sky. By day, a panorama of sunlight scattered by air and haze, with cumulus clouds (js/sky.js),
@@ -188,14 +188,23 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.7, 0.5, 0.9);
 bloom.enabled = false;
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
-// A gentle colour grade on desktops, after tone mapping: warmer light, shadows lifted a touch
-// towards a warm grey, and a little more saturation, for the look of hazy Indian daylight.
+// The last touch, after tone mapping. By day, a photograph's contrast and depth of colour, and a
+// little falling off of light towards the corners; by night, on desktops, a gentle warm grade.
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null } },
+  uniforms: { tDiffuse: { value: null }, day: { value: 1 }, warm: { value: 0.4 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float day, warm; varying vec2 vUv;
+    float grain(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     void main() {
       vec4 t = texture2D(tDiffuse, vUv);
+      if (day > 0.5) {
+        vec3 d = mix(vec3(dot(t.rgb, vec3(0.2126, 0.7152, 0.0722))), t.rgb, 1.3);
+        d = clamp(d, 0.0, 1.0); d = mix(d, d * d * (3.0 - 2.0 * d), 0.42);
+        d *= mix(vec3(1.0), vec3(1.03, 1.0, 0.955), warm);
+        vec2 q = vUv - 0.5; d *= 1.0 - 0.2 * pow(dot(q, q) * 2.0, 1.5);
+        gl_FragColor = vec4(d + (grain(gl_FragCoord.xy) - 0.5) / 255.0, t.a);
+        return;
+      }
       vec3 c = t.rgb * vec3(1.025, 1.0, 0.965);
       c += vec3(0.014, 0.010, 0.004) * (1.0 - c);
       float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -222,8 +231,10 @@ function paintLand() {
 }
 
 // The day sky over the monument shown: drawn small at once, then in full, a tile a frame (loop()).
-// It is as bright beside the sun lamp as the sky is beside the sun. Each monument has clouds of its own.
-const DAY_SUN = 2.8, SKY_GAIN = DAY_SUN / 22 * 1.7, HAZE = 1.15;
+// The sun lamp and the sky keep the strengths they have in nature beside one another (22 to the sky
+// shader's 1), both scaled as a camera would expose for sunlit stone: longer as the light goes. Each
+// monument has clouds of its own.
+const SUN_POWER = 22, EXPOSE = 5.2, HAZE = 1.15;
 const skyMaker = createSky(renderer, { low: detail.low });
 let skySeed = null, skyTimer = 0;
 function drawSky() {
@@ -231,13 +242,17 @@ function drawSky() {
   skyMaker.set({ sun: SUN_DIR, land, cover: 0.44, seed: skySeed, haze: HAZE });
   const rt = skyMaker.quick(), u = skyMat.uniforms;
   u.pano.value = rt.texture;
-  u.gain.value = SKY_GAIN;
-  u.sunCol.value.copy(sunlight(SUN_DIR, HAZE));
+  const ray = sunlight(SUN_DIR, HAZE), up = SUN_DIR.y, lit = SUN_POWER * (ray.r * 0.3 + ray.g * 0.59 + ray.b * 0.11) * (0.35 + 0.65 * Math.min(1, up * 1.6)) + 2.4, gain = EXPOSE / lit;
+  u.gain.value = gain;
+  u.sunCol.value.copy(ray);
+  sun.color.copy(ray);
+  sun.intensity = SUN_POWER * gain;
+  grade.uniforms.warm.value = 1 - Math.min(1, up * 1.4);
   // The haze over distant land takes the colour of the sky near the horizon.
   const px = new Uint16Array(4 * 512), c = scene.fog.color.setRGB(0, 0, 0);
   renderer.readRenderTargetPixels(rt, 0, 131, 512, 1, px);
   for (let i = 0; i < 512; i++) { c.r += THREE.DataUtils.fromHalfFloat(px[i * 4]) / 512; c.g += THREE.DataUtils.fromHalfFloat(px[i * 4 + 1]) / 512; c.b += THREE.DataUtils.fromHalfFloat(px[i * 4 + 2]) / 512; }
-  c.multiplyScalar(0.9 * SKY_GAIN);
+  c.multiplyScalar(0.9 * gain);
   u.haze.value.copy(c);
   clearTimeout(skyTimer);
   skyTimer = setTimeout(() => skyMaker.begin(), 60);
@@ -257,14 +272,19 @@ function applyTheme() {
   nightState.objects.forEach((o) => { o.visible = night; });
   // Lamps and lanterns shown or hidden: their shadows change with them.
   renderer.shadowMap.needsUpdate = true;
-  bloom.enabled = night;
+  // By night, lamps glow and the picture is toned as before; by day, as film would take it, with a faint bloom.
+  renderer.toneMapping = night ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
+  renderer.toneMappingExposure = night ? 1.05 : 1;
+  Object.assign(bloom, night ? { enabled: true, strength: 0.7, radius: 0.5, threshold: 0.9 } : { enabled: hd, strength: 0.07, radius: 0.7, threshold: 1.2 });
+  grade.uniforms.day.value = night ? 0 : 1;
+  grade.enabled = hd || !night;
   if (night) {
     hemiLight.color.set('#8796c8'); hemiLight.groundColor.set('#2a2630'); hemiLight.intensity = 0.3;
     sun.color.set('#a9b8ff'); sun.intensity = 0.7;
     flood.intensity = 1.6;
   } else {
-    hemiLight.color.set('#d4e4ff'); hemiLight.groundColor.set('#b49a72'); hemiLight.intensity = 0.45;
-    sun.color.set('#fff1dc'); sun.intensity = DAY_SUN;
+    // The sky's light comes from the panorama alone (updateEnvironment).
+    hemiLight.intensity = 0;
     flood.intensity = 0;
     drawSky();
   }
