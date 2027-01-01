@@ -83,6 +83,12 @@ Each kind has two forms:
   (`REGIONS`); thorn country gets far fewer. The graphics card draws the site once from straight above
   to find open ground, so they keep off water, paving, buildings, bare rock and snow. Ladakh and the sites
   in `BARE` are above the trees and get none.
+- **Cities:** `js/places.js` lists every monument that stands in an old city, a modern one, a green part of
+  one, a small town or a hill town; the rest are in open country. In those, `skyline()`
+  (`js/parts/skyline.js`) puts houses on the same open ground out to the haze, and the trees thin out to
+  make room (`TOWNS` holds the mix). A house is ten triangles, its windows, plaster and roof drawn in
+  the shader, and at most about 1,900 stand on desktops, 650 on phones. To move a monument to another kind
+  of place, move its id in `js/places.js`, which also holds the colours of Jodhpur, Jaipur and Jaisalmer.
 
 Each tree takes one of three forms of its kind, so a row is not a row of clones.
 
