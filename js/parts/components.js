@@ -36,6 +36,13 @@ export function carved(m, kind) {
 }
 export const jali = (m) => carved(m, 'lattice');
 export const frieze = (m) => carved(m, 'frieze');
+// The same stone inlaid with others in a pattern: 'stars', 'vine', 'cartouche', 'chevron' or 'lines' (js/carving.js).
+const inlays = new Map();
+export function inlaid(m, pattern) {
+  const key = m.uuid + pattern;
+  if (!inlays.has(key)) { const c = attachSurface(m.clone()); c.userData.surface = 'frieze'; c.userData.inlay = pattern; inlays.set(key, c); }
+  return inlays.get(key);
+}
 
 /* ---------- arches ---------- */
 

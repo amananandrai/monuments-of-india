@@ -13,7 +13,7 @@ export function buildAkbarsTomb() {
   f.add(box(100 - 2 * cd, 9, 100 - 2 * cd, Rd), box(101, 0.8, 101, Mb, 0, 8.2));
   for (const a of FACES) {
     f.add(onFace(arcadeSkin(a === 0 || a === Math.PI ? 100 : 100 - 2 * cd, 8.2, cellRow(15, 6.4, 0.5, 4.4, 7, [[-9, 9]]), cd, Rd, { trim: Mb }), a, 50 - cd));
-    f.add(onFace(iwan(10, 14, { m: Rd, trim: Mb, shade: Rl, depth: 2.6, frame: 3, top: 2 }), a, 50));
+    f.add(onFace(iwan(10, 14, { m: Rd, trim: Mb, shade: Rl, depth: 2.6, frame: 3, top: 2, inlay: 'stars' }), a, 50));
   }
   // Three pavilioned storeys stepping inward
   let y = 9;
@@ -28,7 +28,7 @@ export function buildAkbarsTomb() {
   for (const x of [-19, 19]) for (const z of [-19, 19]) f.add(at(chhatri(1.7, 5, Mb), x, y + 1, z));
   // The southern gateway, the first Mughal gate with four marble minarets
   const gw = new THREE.Group();
-  gw.add(part('gateway', box(40, 22, 16, Rd), box(41, 1, 17, Mb, 0, 22), onFace(iwan(14, 18, { m: Mb, trim: Rl, shade: M.marbleShade, depth: 2.5, frame: 3, top: 2 }), 0, 8)));
+  gw.add(part('gateway', box(40, 22, 16, Rd), box(41, 1, 17, Mb, 0, 22), onFace(iwan(14, 18, { m: Mb, trim: Rl, shade: M.marbleShade, depth: 2.5, frame: 3, top: 2, inlay: 'vine' }), 0, 8)));
   for (const x of [-18, 18]) for (const z of [-6.5, 6.5]) gw.add(at(minaret(20, 1.3, Mb, { balconies: 2 }), x, 23, z));
   g.add(at(gw, 0, 0, 140));
   addDetails(f, g);

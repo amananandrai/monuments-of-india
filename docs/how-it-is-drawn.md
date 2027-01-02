@@ -80,6 +80,13 @@ carving at an angle (parallax), so figures stand out from the stone behind; phon
 `PLANS` says what each tradition carves: no figures on mosques, tombs or gurdwaras, and nothing on ramparts, hill
 shrines or modern buildings. Only a vertex attribute is added (`rel`), never a triangle.
 
+**Inlay.** `inlaid(stone, 'stars')` (also `'vine'`, `'cartouche'`, `'chevron'` and `'lines'`) lets coloured stones into a face, from the
+strip baked for the rebuilt Mughal monuments; `iwan(…, { inlay })` fills its frame with them. Akbar's Tomb and the
+mosque in the Purana Qila have it, as the real ones do.
+
+**Domes** given by a few points are drawn with two more rings between each two (`rounded` in `js/helpers.js`, full detail
+only), so their outline is a curve. **Flat roofs and terraces** of pale stone are greyed by dust and rain, the more the older.
+
 **Pools and basins.** `js/pools.js` measures each pool, tank and fountain basin; the shader then draws its water below the
 rim, with the inner wall beyond the near edge, the rim's shadow, and the building reflected (on desktops, a second
 drawing of the scene, and only for water of more than 60 square metres).

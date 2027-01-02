@@ -8,7 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { guardBloom } from './safe.js';
 import { nightState, V } from './helpers.js';
-import { attachSurface, surface, waterTime, landColor, reflection, sunWay, groundShade, stoneAge, reliefMap, SHADE_SPAN } from './surface.js';
+import { attachSurface, surface, waterTime, landColor, reflection, sunWay, groundShade, stoneAge, reliefMap, inlayMap, SHADE_SPAN } from './surface.js';
 import { weatherOf } from './weather.js';
 import { blendIntoLand, siteLand } from './landscape.js';
 import { separateCoplanar, separateMerged } from './coplanar.js';
@@ -902,6 +902,7 @@ async function select(i, instant = false) {
   pace.skip = 90; pace.times = [];
   stoneAge.value = weatherOf(MONUMENTS[i]);
   reliefMap.value = built.get(i)?.carvings || null;
+  inlayMap.value = built.get(i)?.inlay || null;
   siteGround = r.land;
   paintLand();
   skySeed = [Math.abs(MONUMENTS[i].lng * 7.31) % 1, Math.abs(MONUMENTS[i].lat * 3.77) % 1];

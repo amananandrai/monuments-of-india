@@ -15,6 +15,8 @@ import { reliefOn, surfaceOf, isRendered } from './surface.js';
 const OLD = { file: 'reliefs.webp', elephants: 0, dancers: 1, scroll: 2, march: 3, petals: 4, shrines: 5, couples: 6, medallions: 7 };
 const MUGHAL = { file: 'mughal-reliefs.webp', flowers: 0, arcade: 1, petals: 2, net: 3, rope: 4, panels: 5 };
 const O = OLD, G = MUGHAL;
+// The coloured inlays (assets/real/mughal-inlay.webp), numbered from 1.
+const INLAY = { chevron: 1, vine: 2, courses: 3, stars: 4, cartouche: 6, lines: 8 };
 
 // What each tradition carves. low: on narrow bands (under 55 cm) and high up; high: on deep ones; both in order
 // up the building. cut: where the builder asks for a carved face, by its row's height in the same
@@ -135,13 +137,16 @@ export async function layCarvings(r, m, { survey = null } = {}) {
     rank.set(k, L.h < 0.55 || L.y > top * 0.5 ? plan.low[nLow++ % plan.low.length] : plan.high[nHigh++ % plan.high.length]);
   }
   if (survey) survey.push(...[...levels].map(([k, L]) => [k, +L.len.toFixed(0), rank.get(k)]));
-  let n = 0;
+  let n = 0, inlaid = false;
   const used = new Set(), cutRows = new Map();
   for (const b of found) {
     let layer, rows = 1;
     // A jamb or a strip up a wall carries its band standing on end, and no figures, which would lie down.
     const stand = b.cut && b.len < b.h * 0.5;
-    if (stand) layer = plan.cut[0][0];
+    // Inlay is asked for by name (inlaid(), js/parts/components.js).
+    const inlay = b.cut && INLAY[b.o.material.userData.inlay];
+    if (inlay) { rows = stand ? 1 : Math.max(1, Math.round(b.h / 1.6)); layer = 20 + inlay - 1; inlaid = true; }
+    else if (stand) layer = plan.cut[0][0];
     else if (b.cut) {
       // A tall carved face is carved in rows, each about a metre high, or as the size of it allows.
       rows = Math.max(1, Math.round(b.h / (b.h > 6 ? 1.5 : 1.05)));
@@ -169,5 +174,6 @@ export async function layCarvings(r, m, { survey = null } = {}) {
     n++;
   }
   if (n && !survey) r.carvings = await loadLayers(plan.set.file, detail.low ? 512 : 1024, detail.low ? 256 : 512, 8);
+  if (inlaid && !survey) r.inlay = await loadLayers('mughal-inlay.webp', detail.low ? 512 : 1024, detail.low ? 256 : 512, 8);
   return n;
 }

@@ -273,6 +273,7 @@ the point's position in space, so a 1 m block is the same size on every model.
 | `jali(m)` | components | A pierced stone screen: octagons and diamonds, cut right through up close |
 | `frieze(m)` | components | A carved band of rosettes |
 | `carved(m, kind)` | components | Any other surface: `'script'` (incised names), `'calligraphy'`, `'pietra'` (inlay), `'reliefs'` (sculpture panels), `'tiles'` |
+| `inlaid(material, pattern)` | components | The stone inlaid with others: `'stars'`, `'vine'`, `'cartouche'`, `'chevron'`, `'lines'` |
 | `photo(material, key)` | helpers | Gives a stone a photo texture set: `'laterite'`, `'blocks'`, `'rubble'`, `'concrete'`, `'timber'` and others (`js/textures.js`) |
 | `surface(m, kind)` | helpers | Sets the drawn surface of a material. The everyday kinds: `'masonry'`, `'marble'`, `'brick'`, `'rock'`, `'ground'`, `'paving'`, `'tiles'`, `'banded'`, `'facade'`, `'carved'` (jointless), and `'none'` for metal, glass and paint |
 | `surface(m, 'plates')` | surface | Bronze cast in plates: staggered joints worked out in space, so they run true over a curved body |

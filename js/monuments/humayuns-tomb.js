@@ -20,7 +20,7 @@ export function buildHumayun() {
   }
   // The tomb: chamfered square with white-framed iwans
   const s = 24, c = 8, H = 18;
-  f.add(at(chamferPrism(s, c, H, Rd), 0, P, 0), box(2 * s + 0.6, 1.6, 2 * s + 0.6, Mb, 0, P + H - 1));
+  f.add(at(chamferPrism(s, c, H, Rd), 0, P, 0), at(chamferPrism(s + 0.3, c, 1.6, Mb), 0, P + H - 1, 0));
   // Each face: a deep iwan in red sandstone outlined in white marble, a door at its back; on each
   // chamfer, a smaller iwan with a door below and a screened one above.
   for (const a of FACES) {

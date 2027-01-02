@@ -40,9 +40,9 @@ function architecture(f) {
   // The mosque's front (facing -z in the world, +z in its own frame before it is turned): a tall
   // iwan in the middle and two arches either side, each in a marble frame; a chhajja over them.
   const mq = new THREE.Group(), fz = MD / 2;
-  mq.add(at(iwan(6.5, 12.5, { m: RED, trim: MARBLE, shade: RED, depth: 2.2, frame: 2.2, top: 2.5, rosettes: true }), 0, 1.2, fz + 0.8));
+  mq.add(at(iwan(6.5, 12.5, { m: RED, trim: MARBLE, shade: RED, depth: 2.2, frame: 2.2, top: 2.5, rosettes: true, inlay: 'stars' }), 0, 1.2, fz + 1.62));
   for (const x of [-18, -10, 10, 18]) {
-    mq.add(at(iwan(5, 8.5, { m: RED, trim: MARBLE, shade: RED, depth: 1.2, frame: 1.2, top: 1.6, cells: false }), x, 1.2, fz));
+    mq.add(at(iwan(5, 8.5, { m: RED, trim: MARBLE, shade: RED, depth: 1.2, frame: 1.2, top: 1.6, cells: false, inlay: 'stars' }), x, 1.2, fz));
     mq.add(at(inlayBorder(7.6, 10.4, 0.4, MARBLE, M.stoneDark), x, 1.0, fz + 1.21));
   }
   mq.add(at(chhajja(MW, 1.2, 0.4, 0.14, BUFF), 0, MH - 0.2, fz), at(merlons(MW - 1, 0.9, 1.2, 0.45, RED, 0.3), 0, MH + 1.7, fz - 0.3));
@@ -50,14 +50,16 @@ function architecture(f) {
   mq.rotation.y = Math.PI;
   d.add(mq);
   // The Sher Mandal: an arch on each face of both storeys (lower r 7.6, upper r 6.2).
+  const sm = at(new THREE.Group(), SHER[0], 0, SHER[1]);
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2;
     for (const [r, y, aw, ah] of [[7.6, 2.4, 3, 5.4], [6.2, 10.4, 2.4, 3.8]]) {
       const ap = r * Math.cos(Math.PI / 8);
-      d.add(onFace(at(archPanel(aw, ah, true, M.recess, 0.06), 0, y, 0), a, ap).translateX(SHER[0]).translateZ(SHER[1]));
-      d.add(onFace(at(archRing(aw, ah, true, 0.2, 0.08, MARBLE), 0, y, 0), a, ap + 0.02).translateX(SHER[0]).translateZ(SHER[1]));
+      sm.add(onFace(at(archPanel(aw, ah, true, M.recess, 0.06), 0, y, 0), a, ap));
+      sm.add(onFace(at(archRing(aw, ah, true, 0.2, 0.08, MARBLE), 0, y, 0), a, ap + 0.02));
     }
   }
+  d.add(sm);
   f.add(mergeByMaterial(d));
 }
 
