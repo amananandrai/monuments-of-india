@@ -25,6 +25,7 @@ js/
   sdf.js                   sculpting with signed distance fields, for statues and animals
   baked.js, paint.js       sculpture baked by tools/bake: loading it, and its paint
   naturalize.js            rebuilds rocks, hills and tree crowns smoother, with noise
+  safe.js                  keeps a bad number in one pixel from turning the whole picture black
   coplanar.js              gives faces that share a plane a depth offset, so they don't flicker
   places.js                which monuments stand in a city, a town or open country
   landscape.js             fades a site's ground into the open land; runs seas to the horizon

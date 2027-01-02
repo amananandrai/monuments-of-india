@@ -29,12 +29,19 @@ export function budgetFor(m, level = detail.level) {
   return level === 'high' && m && STATUES.has(m.id) ? STATUE_BUDGET : BUDGET[level];
 }
 
+// Whether this tab has run out of graphics memory once (js/main.js, 'webglcontextlost'): it then keeps to
+// the lighter models until it is closed.
+export function lighter(set) {
+  try { if (set) sessionStorage.setItem('lighter', '1'); return sessionStorage.getItem('lighter') === '1'; } catch { return false; }
+}
+
 // The level for this device: ?detail=low or ?detail=high in the address wins; otherwise 'low' on
 // a phone (a touch screen whose shorter side is under 600 px) or a device with 2 GB of memory or
 // less, and 'high' everywhere else.
 export function chooseDetail() {
   const asked = new URLSearchParams(location.search).get('detail');
   if (asked === 'low' || asked === 'high') return asked;
+  if (lighter()) return 'low';
   const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
   const smallMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
   return phone || smallMemory ? 'low' : 'high';
