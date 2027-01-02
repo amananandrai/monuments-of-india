@@ -46,6 +46,13 @@ export function lantern() {
   return g;
 }
 
+// The weather vane's pennon: one triangle, lit from both sides.
+function pennon() {
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.16, 0), new THREE.Vector3(0.42, 0.1, 0), new THREE.Vector3(0, 0, 0)]);
+  g.computeVertexNormals();
+  return g;
+}
+
 // The clock tower's dress, on a group whose origin is the tower's foot. On the lane's face: a teal
 // plank door under a hood at the foot, a wide lattice window above it, and the clock between two
 // shuttered windows under the eaves; the Roman dial to the lane, the Malayalam dial to the palace
@@ -79,7 +86,7 @@ export function towerDress(t) {
   c.add(box(3.1, 0.12, 3.1, EAVE, 0, ch + 0.08, 0), at(hipRoof(3.2, 3.2, 0.45, LEAD), 0, ch + 0.2, 0));
   c.add(mesh(new THREE.SphereGeometry(0.13, 10, 8), LEAD, 0, ch + 0.72, 0), cyl(0.05, 0.09, 0.2, LEAD, 0, ch + 0.5, 0, 8), cyl(0.015, 0.02, 1.45, IRON, 0, ch + 0.8, 0, 6));
   for (const s of [-1, 1]) { const sc = mesh(new THREE.TorusGeometry(0.11, 0.012, 4, 14, Math.PI * 1.5), IRON, s * 0.12, ch + 1.2, 0); sc.rotation.z = s > 0 ? Math.PI : -Math.PI / 2; c.add(sc); }
-  c.add(box(0.36, 0.014, 0.014, IRON, 0, ch + 1.33, 0), mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.16, 0), new THREE.Vector3(0.42, 0.1, 0), new THREE.Vector3(0, 0, 0)]), mat('#d8d4c4', 0.8, 0, { side: THREE.DoubleSide }), 0.02, ch + 2.06, 0));
+  c.add(box(0.36, 0.014, 0.014, IRON, 0, ch + 1.33, 0), mesh(pennon(), mat('#d8d4c4', 0.8, 0, { side: THREE.DoubleSide }), 0.02, ch + 2.06, 0));
   t.add(at(c, 0, y0, 0));
 }
 

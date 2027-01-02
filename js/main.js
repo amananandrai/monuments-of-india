@@ -6,6 +6,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { guardBloom } from './safe.js';
 import { nightState, V } from './helpers.js';
 import { attachSurface, surface, waterTime, landColor, reflection, groundShade, stoneAge, SHADE_SPAN } from './surface.js';
 import { weatherOf } from './weather.js';
@@ -21,7 +22,7 @@ import { loadPhotoTextures } from './textures.js';
 import { MONUMENTS } from './data.js';
 import { STYLE_GROUPS, MATERIAL_GROUPS, styleMatches, materialMatches } from './filters.js';
 import { createMap } from './map.js';
-import { detail, chooseDetail } from './detail.js';
+import { detail, chooseDetail, lighter } from './detail.js';
 import { resetParts, collectParts } from './anatomy.js';
 import { HOME_FOV, viewsFor, resolveView, flight } from './views.js';
 import { createAnatomy } from './anatomy-ui.js';
@@ -45,6 +46,13 @@ try {
   showStatus('Your browser could not start WebGL, which this page needs to draw the 3D models.');
   throw e;
 }
+// A device short of graphics memory may take the canvas away, which then stays black. The page opens
+// again where it was, once, with the lighter models; should that fail too, it says so.
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  if (lighter() || !lighter(true)) { showStatus('This device ran out of graphics memory. Close other tabs, then reload the page.'); return; }
+  location.reload();
+});
 // Ambient occlusion is skipped on phone-sized screens, where it costs too much.
 const fancy = !matchMedia('(max-width: 760px)').matches;
 // Sharpness: up to two device pixels per CSS pixel. Desktops used to stop at 1.5, to leave room for
@@ -187,6 +195,7 @@ composer.addPass(gtao);
 { const hide = gtao.overrideVisibility.bind(gtao); gtao.overrideVisibility = () => { hide(); scene.traverse((o) => { if (o.userData.noAO && o.visible) { gtao._visibilityCache.set(o, true); o.visible = false; } }); }; }
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.7, 0.5, 0.9);
 bloom.enabled = false;
+guardBloom(bloom);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // The last touch, after tone mapping. By day, a photograph's contrast and depth of colour, and a

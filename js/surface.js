@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import './safe.js';
 import { PAINTS } from './paint.js';
 
 // Procedural surfaces for the stone, brick and earth materials. Everything is computed in the
@@ -196,11 +197,11 @@ float sJoints(vec3 p, vec3 n, vec2 s, out vec2 cell) {
   return 1.0 - smoothstep(0.012, 0.035, min(d.x, d.y));
 }
 vec3 sPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
-  vec3 vSigmaX = normalize(dFdx(surf_pos)), vSigmaY = normalize(dFdy(surf_pos));
+  vec3 vSigmaX = safeDir(dFdx(surf_pos), vec3(0.0)), vSigmaY = safeDir(dFdy(surf_pos), vec3(0.0));
   vec3 R1 = cross(vSigmaY, surf_norm), R2 = cross(surf_norm, vSigmaX);
   float fDet = dot(vSigmaX, R1) * faceDirection;
   vec3 vGrad = sign(fDet) * (dHdxy.x * R1 + dHdxy.y * R2);
-  return normalize(abs(fDet) * surf_norm - vGrad);
+  return safeDir(abs(fDet) * surf_norm - vGrad, surf_norm);
 }
 `;
 
@@ -215,7 +216,7 @@ const JALI_CUT = /* glsl */ `
 #endif`;
 
 const PATTERN = /* glsl */ `
-  vec3 sp = vSurfPos, sn = normalize(vSurfNormal);
+  vec3 sp = vSurfPos, sn = safeDir(vSurfNormal, vec3(0.0, 1.0, 0.0));
   float sFw = length(fwidth(sp));
   float sNear = 1.0 - smoothstep(0.04, 0.16, sFw);
   float sTint = 1.0, sH = 0.0, sRough = 0.0, sPhotoK = 1.0;
@@ -741,7 +742,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
   #endif
   sWp = modelMatrix * sWp;
   vSurfPos = sWp.xyz;
-  vSurfNormal = normalize(mat3(modelMatrix) * sWn);
+  vSurfNormal = safeDir(mat3(modelMatrix) * sWn, vec3(0.0, 1.0, 0.0));
   vSurfVar = fract(sin(dot(sOrigin, vec3(12.9898, 78.233, 37.719))) * 43758.5453);`);
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>\n' + COMMON)

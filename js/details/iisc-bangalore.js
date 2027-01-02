@@ -33,7 +33,7 @@ function architecture(f) {
   const d = new THREE.Group(), { L, T, FZ, PW, PZ, TW } = IS, hx = L / 2, x0 = TW / 2, x1 = hx - PW, brk = [], stacks = [];
   for (const s of [-1, 1]) {
     const cx = s * (x0 + x1) / 2, n = detail.low ? 0 : 24;
-    for (let k = 0; k <= n; k++) for (const sz of [-1, 1]) brk.push([s * (x0 + 0.6 + (k * (x1 - x0 - 1.2)) / n), T - 0.42, sz * (FZ + 0.5), 0.24, 0.5, 0.95]);
+    if (n) for (let k = 0; k <= n; k++) for (const sz of [-1, 1]) brk.push([s * (x0 + 0.6 + (k * (x1 - x0 - 1.2)) / n), T - 0.42, sz * (FZ + 0.5), 0.24, 0.5, 0.95]);
     for (const dx of [-11, 0, 11]) stacks.push([cx + dx, T + 2.2, -2.4, 1.1, 3.4, 0.9], [cx + dx, T + 5.6, -2.4, 1.4, 0.25, 1.2]);
     // Vents on the front slope: a little gabled louvre.
     for (const dx of [-13, 13]) d.add(box(1.5, 0.9, 1.4, TILE, cx + dx, T + 1.5, 5.6), box(1.2, 0.6, 0.08, M.recess, cx + dx, T + 1.62, 6.32));
