@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SURROUNDINGS } from '../js/places.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -29,6 +30,12 @@ for (const { id, file, fn } of entries) {
   if (fs.existsSync(path.join(root, 'js/monuments', `${file}.js`)) && !new RegExp(`export function ${fn}\\b`).test(read(`js/monuments/${file}.js`))) problems.push(`${id}: js/monuments/${file}.js does not export ${fn}`);
   if (imported.get(fn) !== file) problems.push(`${id}: js/builders.js ${imported.has(fn) ? `imports ${fn} from ${imported.get(fn)}.js` : `does not import ${fn}`}`);
   if (!listed.has(fn)) problems.push(`${id}: ${fn} is not in BUILDERS (js/builders.js)`);
+}
+const placed = new Set();
+for (const [k, ids] of Object.entries(SURROUNDINGS)) for (const id of ids.split(/\s+/)) {
+  if (!seen.has(id)) problems.push(`js/places.js: ${id} (${k}) is not in js/data.js`);
+  if (placed.has(id)) problems.push(`js/places.js: ${id} is listed twice`);
+  placed.add(id);
 }
 const files = new Set(entries.map((e) => e.file));
 for (const dir of ['monuments', 'details']) {
