@@ -82,7 +82,9 @@ export function addDetails(f, g) {
   g.add(lampPosts([...along(6, [-7, 30], [-7, 140]), ...along(6, [7, 30], [7, 140])]));
   // Stone paths across the lawn to the fountains, and round them.
   g.add(box(70, 0.22, 3, M.path, 0, 0, 45), box(10, 0.23, 10, M.path, -35, 0, 45), box(10, 0.23, 10, M.path, 35, 0, 45));
-  g.add(fountains([[-35, 45], [35, 45]], { h: 3 }), fountains([[0, -44]], { h: 3.5 }));
+  const basin = (x, z, r, y) => g.add(cyl(r + 0.5, r + 0.5, 0.5, M.lime, x, y, z, 32), cyl(r, r, 0.56, M.water, x, y, z, 32));
+  basin(-35, 45, 3.4, 0.2); basin(35, 45, 3.4, 0.2); basin(0, -44, 3, 0.2);
+  g.add(fountains([[-35, 45], [35, 45]], { y: 0.74, h: 3 }), fountains([[0, -44]], { y: 0.74, h: 3.5 }));
   g.add(shrubs([...scatter(12, [-60, -14, 9, 13], { seed: 4, gap: 4 }), ...scatter(12, [14, 60, 9, 13], { seed: 5, gap: 4 })].map(([x, z]) => [x, z, 1.4]), { flowers: '#d0306f', seed: 4 }));
   // Palms along the lawn's two sides, clear of the view of the front.
   g.add(trees([...along(7, [-110, 30], [-110, 150]), ...along(7, [110, 30], [110, 150])], { kind: 'palm', seed: 3 }));

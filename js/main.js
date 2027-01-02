@@ -16,7 +16,7 @@ import { frameBox } from './framing.js';
 import { batchStatic } from './batch.js';
 import { layCarvings } from './carving.js';
 import { layPools } from './pools.js';
-import { clearSight as clearRing } from './parts/sight.js';
+import { clearSight as clearRing, hides } from './parts/sight.js';
 import { upgradeTrees, scatterGround } from './parts/realism.js';
 import { growTrees, plantHorizon, treeBudget } from './parts/foliage.js';
 import { createSky, sunlight } from './sky.js';
@@ -706,13 +706,14 @@ function flyTo(to, instant) {
 }
 
 /* ---------- camera views (js/views.js) ---------- */
-// How far a ray from a point of the monument runs before it meets the scenery round it.
+// How far a ray from a point of the monument runs before it meets the scenery round it. (Houses and trees do
+// not count: they step aside for the elevations.)
 const sight = new THREE.Raycaster();
 function clearRun(from, dir) {
   const r = built.get(current);
   if (!r || !r.scenery || !r.scenery.length) return Infinity;
   sight.set(from, dir);
-  const hit = sight.intersectObjects(r.scenery.filter((o) => o.parent), false)[0];
+  const hit = sight.intersectObjects(r.scenery.filter((o) => o.parent && !o.userData.dressing), false)[0];
   return hit ? hit.distance : Infinity;
 }
 // The picture's centre can stand to the right of the canvas's, to clear a panel over its left
@@ -742,6 +743,8 @@ const stoodAside = [], sightM = new THREE.Matrix4(), sightP = new THREE.Vector3(
 function restoreDressing() {
   for (const [im, i, m] of stoodAside) { im.setMatrixAt(i, m); im.instanceMatrix.needsUpdate = true; }
   stoodAside.length = 0;
+  for (const [g, ix] of thinned) g.setIndex(ix);
+  thinned.length = 0;
 }
 function clearSight(r, pos, target) {
   const ax = target.x - pos.x, az = target.z - pos.z, len = Math.hypot(ax, az) || 1, ux = ax / len, uz = az / len;
@@ -759,6 +762,45 @@ function clearSight(r, pos, target) {
       }
     }
   });
+}
+// The same for the far-off elevations: whatever of the dressing would hide the monument from there, and is
+// not one of the trees and houses that clear away by themselves (js/parts/sight.js).
+const partC = new THREE.Vector3(), partB = new THREE.Box3();
+function clearFront(r, pos) {
+  r.group.traverse((o) => {
+    if (!o.isMesh || !o.userData.dressing || !o.visible || o.geometry.isInstancedBufferGeometry) return;
+    if (!o.isInstancedMesh) { thin(o, r, pos); return; }
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    o.updateWorldMatrix(true, false);
+    let moved = false;
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, sightM);
+      partB.copy(o.geometry.boundingBox).applyMatrix4(NOW.multiplyMatrices(o.matrixWorld, sightM)).getCenter(partC);
+      if (!hides(pos, r.subject, partC.x, partB.max.y, partC.z, Math.min(30, Math.max(partB.max.x - partB.min.x, partB.max.z - partB.min.z)) / 2)) continue;
+      stoodAside.push([o, i, sightM.clone()]);
+      o.setMatrixAt(i, NOTHING); moved = true;
+    }
+    if (moved) o.instanceMatrix.needsUpdate = true;
+  });
+}
+const NOW = new THREE.Matrix4();
+// Houses merged into one mesh: the triangles that stand in the way are left out of its index.
+const thinned = [], ELEVATIONS = new Set(['front', 'right', 'back', 'left']);
+function thin(o, r, pos) {
+  const g = o.geometry, p = g.attributes.position, n = g.index ? g.index.count : p.count;
+  if (n > 600000) return;
+  o.updateWorldMatrix(true, false);
+  const base = Math.max(0, r.subject.min.y), keep = [], c = [partC, sightP, new THREE.Vector3()];
+  for (let i = 0; i < n; i += 3) {
+    const t = [0, 1, 2].map((k) => (g.index ? g.index.getX(i + k) : i + k));
+    t.forEach((v, k) => c[k].fromBufferAttribute(p, v).applyMatrix4(o.matrixWorld));
+    const y = Math.max(c[0].y, c[1].y, c[2].y);
+    if (y - base > 0.6 && hides(pos, r.subject, (c[0].x + c[1].x + c[2].x) / 3, y, (c[0].z + c[1].z + c[2].z) / 3)) continue;
+    keep.push(...t);
+  }
+  if (keep.length === n) return;
+  thinned.push([g, g.index]);
+  g.setIndex(keep);
 }
 // Go to a view: one of the monument's (by id) or one made on the spot (a close-up of a component).
 function goView(v, instant = false) {
@@ -778,6 +820,8 @@ function goView(v, instant = false) {
   view.floor = to.pos.y < to.target.y ? Math.min(to.pos.y, 1.2) : null;
   controls.maxPolarAngle = view.floor === null ? Math.PI / 2 - home.minEl : Math.PI * 0.85;
   if (v.pos) clearSight(r, to.pos, to.target);
+  // (Some monuments frame an elevation themselves: it is cleared all the same.)
+  else if (ELEVATIONS.has(v.id)) clearFront(r, to.pos);
   applyLens();
   flyTo(to, instant);
   markView(v.id || '');
@@ -1226,7 +1270,7 @@ function findMirror(root) {
   root.traverse((o) => {
     if (!o.isMesh || !o.material.userData || !o.material.userData.reflect) return;
     meshes.push(o);
-    const b = new THREE.Box3().setFromObject(o), a = (b.max.x - b.min.x) * (b.max.z - b.min.z);
+    const b = new THREE.Box3().setFromObject(o), a = o.userData.waterArea || (b.max.x - b.min.x) * (b.max.z - b.min.z);
     if (a > area) { area = a; best = b.max.y; }
   });
   // A fountain's bowl alone is not worth drawing the scene a second time for.
@@ -1327,7 +1371,7 @@ function loop(now) {
   if (view.floor !== null && camera.position.y < view.floor) camera.position.y = view.floor;
   fitShadow();
   sky.position.copy(camera.position);
-  clearRing(camera, built.get(current).subject, home.dist);
+  clearRing(camera, built.get(current).subject, home.dist, ELEVATIONS.has(view.id));
   if (mirror) renderReflection();
   composer.render();
   anatomy.frame();

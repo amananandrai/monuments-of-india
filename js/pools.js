@@ -17,36 +17,78 @@ export function layPools(root) {
     const b = new THREE.Box3().setFromObject(o);
     (surfaceOf(o.material) === 'water' ? waters : others).push({ o, b });
   });
-  const done = new Set(), v = new THREE.Vector3();
-  for (const w of waters) {
-    const { o, b } = w, type = o.geometry.type, x = b.max.x - b.min.x, z = b.max.z - b.min.z, e = o.matrixWorld.elements;
-    const round = type === 'CylinderGeometry' && Math.abs(x - z) < 0.02 * x, straight = (type === 'BoxGeometry' || type === 'PlaneGeometry') && [0, 1, 2, 4, 5, 6, 8, 9, 10].filter((i) => Math.abs(e[i]) > 1e-3).length === 3;
-    if (!(round || straight) || Math.min(x, z) < 0.5 || Math.max(x, z) > 700) continue;
-    const top = b.max.y;
-    // The kerb: the smallest thing that holds the water and ends about level with it.
-    let kerb = null, area = Infinity;
-    for (const k of others) {
-      const a = (k.b.max.x - k.b.min.x) * (k.b.max.z - k.b.min.z);
-      if (a < area && k.b.max.y > top - 0.8 && k.b.max.y < top + 1.2 && k.b.min.x < b.min.x + 0.05 && k.b.max.x > b.max.x - 0.05 && k.b.min.z < b.min.z + 0.05 && k.b.max.z > b.max.z - 0.05) { kerb = k; area = a; }
-    }
-    const c = kerb && !Array.isArray(kerb.o.material) ? kerb.o.material.color.clone() : STONE.clone(), drop = THREE.MathUtils.clamp(Math.min(x, z) * 0.06, 0.1, 0.45);
-    // A lawn or a road is no kerb: a basin in a garden is lined with stone.
-    const hsl = c.getHSL({}); if (hsl.h > 0.17 && hsl.h < 0.45 && hsl.s > 0.12 || hsl.l < 0.12) c.copy(STONE);
+  const done = new Set();
+  // Every sheet of water, whether a mesh of its own or one of many merged into one: [{ w, tris' vertices, box, round }].
+  const sheets = [];
+  for (const w of waters) for (const f of sheetsOf(w.o)) sheets.push({ w, ...f });
+  const tops = sheets.filter((f) => f.up);
+  for (const f of sheets) {
+    const { o } = f.w, b = f.box, x = b.max.x - b.min.x, z = b.max.z - b.min.z, top = b.max.y;
+    if (!f.up) { lay(o, f.verts, () => [1, 1, 1, 1], [...lining(others, b, top), 0.1], done); continue; }
+    if (!f.shape || Math.min(x, z) < 0.5 || Math.max(x, z) > 700) continue;
+    // A side that runs on into more water has no wall.
     const open = [[b.min.x - 0.4, null], [b.max.x + 0.4, null], [null, b.min.z - 0.4], [null, b.max.z + 0.4]].map(([px, pz]) => {
       let n = 0;
-      for (let i = 1; i <= 5; i++) { const qx = px ?? b.min.x + (x * i) / 6, qz = pz ?? b.min.z + (z * i) / 6; if (waters.some((u) => u !== w && Math.abs(u.b.max.y - top) < 0.3 && qx > u.b.min.x && qx < u.b.max.x && qz > u.b.min.z && qz < u.b.max.z)) n++; }
+      for (let i = 1; i <= 5; i++) { const qx = px ?? b.min.x + (x * i) / 6, qz = pz ?? b.min.z + (z * i) / 6; if (tops.some((u) => u !== f && Math.abs(u.box.max.y - top) < 0.3 && qx > u.box.min.x && qx < u.box.max.x && qz > u.box.min.z && qz < u.box.max.z)) n++; }
       return n > 2;
     });
-    if (done.has(o.geometry)) o.geometry = o.geometry.clone();
-    done.add(o.geometry);
-    const p = o.geometry.attributes.position, edge = new Float32Array(p.count * 4), rim = new Float32Array(p.count * 4);
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld);
-      if (round) edge.set([v.x - (b.min.x + b.max.x) / 2, v.z - (b.min.z + b.max.z) / 2, x / 2, ROUND], i * 4);
-      else edge.set([v.x - b.min.x, b.max.x - v.x, v.z - b.min.z, b.max.z - v.z].map((d, k) => d + (open[k] ? OPEN : 0)), i * 4);
-      rim.set([c.r, c.g, c.b, drop], i * 4);
-    }
-    o.geometry.setAttribute('edge', new THREE.BufferAttribute(edge, 4));
-    o.geometry.setAttribute('rim', new THREE.BufferAttribute(rim, 4));
+    o.userData.waterArea = Math.max(o.userData.waterArea || 0, x * z);
+    const cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+    lay(o, f.verts, f.shape === 'round' ? (v) => [v.x - cx, v.z - cz, x / 2, ROUND]
+      : (v) => [v.x - b.min.x, b.max.x - v.x, v.z - b.min.z, b.max.z - v.z].map((d, k) => d + (open[k] ? OPEN : 0)),
+    [...lining(others, b, top), THREE.MathUtils.clamp(Math.min(x, z) * 0.06, 0.1, 0.45)], done);
   }
+}
+
+// The kerb's colour: that of the smallest thing that holds the water and ends about level with it.
+function lining(others, b, top) {
+  let kerb = null, area = Infinity;
+  for (const k of others) {
+    const a = (k.b.max.x - k.b.min.x) * (k.b.max.z - k.b.min.z);
+    if (a < area && k.b.max.y > top - 0.8 && k.b.max.y < top + 1.2 && k.b.min.x < b.min.x + 0.05 && k.b.max.x > b.max.x - 0.05 && k.b.min.z < b.min.z + 0.05 && k.b.max.z > b.max.z - 0.05) { kerb = k; area = a; }
+  }
+  const c = kerb && !Array.isArray(kerb.o.material) ? kerb.o.material.color : STONE, hsl = c.getHSL({});
+  // A lawn or a road is no kerb: a basin in a garden is lined with stone.
+  return ((hsl.h > 0.17 && hsl.h < 0.45 && hsl.s > 0.12) || hsl.l < 0.12 ? STONE : c).toArray();
+}
+
+const v = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+function lay(o, verts, edgeAt, rim, done) {
+  if (!done.has(o)) {
+    // A shape shared by several meshes is measured for each.
+    if (done.has(o.geometry)) o.geometry = o.geometry.clone();
+    done.add(o).add(o.geometry);
+    const n = o.geometry.attributes.position.count;
+    o.geometry.setAttribute('edge', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
+    o.geometry.setAttribute('rim', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
+  }
+  const { position, edge, rim: r } = o.geometry.attributes;
+  for (const i of verts) { edge.array.set(edgeAt(v.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld)), i * 4); r.array.set(rim, i * 4); }
+}
+
+// The separate faces of a mesh of water, by which corners they share: level ones told as round,
+// square to the axes, or neither, and the upright sides.
+function sheetsOf(o) {
+  const g = o.geometry, pos = g.attributes.position, n = pos.count, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : n) / 3;
+  if (nt > 20000) return [];
+  const own = new Uint32Array(n), seen = new Map(), same = new Uint32Array(n), P = [];
+  for (let i = 0; i < n; i++) {
+    own[i] = i; same[i] = i; P.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld));
+    const q = g.attributes.normal, k = `${Math.round(P[i].x * 200)},${Math.round(P[i].y * 200)},${Math.round(P[i].z * 200)},${q ? Math.round(q.getY(i) * 4) : 0}`;
+    if (seen.has(k)) same[i] = seen.get(k); else seen.set(k, i);
+  }
+  const find = (i) => { while (own[i] !== i) { own[i] = own[own[i]]; i = own[i]; } return i; }, at = (t, k) => (ix ? ix[t * 3 + k] : t * 3 + k);
+  for (let t = 0; t < nt; t++) { const a = find(same[at(t, 0)]); own[find(same[at(t, 1)])] = a; own[find(same[at(t, 2)])] = a; }
+  const isles = new Map();
+  for (let t = 0; t < nt; t++) {
+    const r = find(same[at(t, 0)]); let f = isles.get(r);
+    if (!f) isles.set(r, f = { verts: new Set(), box: new THREE.Box3(), area: 0, flat: 0 });
+    const [a, b, c] = [0, 1, 2].map((k) => at(t, k));
+    for (const i of [a, b, c]) { f.verts.add(i); f.box.expandByPoint(P[i]); }
+    C.crossVectors(A.subVectors(P[b], P[a]), B.subVectors(P[c], P[a])); f.area += C.length() / 2; f.flat += C.y / 2;
+  }
+  return [...isles.values()].map((f) => {
+    const x = f.box.max.x - f.box.min.x, z = f.box.max.z - f.box.min.z, full = f.flat / (x * z || 1);
+    return { verts: f.verts, box: f.box, up: f.flat > 0.9 * f.area, shape: full > 0.985 ? 'square' : Math.abs(x - z) < 0.02 * x && full > 0.69 && full < 0.8 ? 'round' : null };
+  }).filter((f) => f.up || Math.abs(f.box.max.y - f.box.min.y) > 0.01);
 }

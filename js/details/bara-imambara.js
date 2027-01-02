@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mat, at, onFace, FACES, M, box, archWall } from '../helpers.js';
+import { mat, at, onFace, FACES, M, box, cyl, archWall } from '../helpers.js';
 import { fishPair, rosette, merlons, windowFrame, chhajja, bracketGeo, placeAll, aroundCircle, mergeByMaterial } from '../parts/components.js';
 import { trees, shrubs, lampPosts, asiBoard, fountains, scatter, along } from '../parts/realism.js';
 
@@ -70,7 +70,9 @@ function baoli() {
 export function addDetails(f, g) {
   architecture(f);
   for (const x of [-1, 1]) g.add(box(24, 0.3, 36, M.grass, x * 22, 0, 34));
-  g.add(fountains([[0, 34]], { h: 2.4 }), shrubs([...along(9, [-34, 17], [-34, 51]), ...along(9, [34, 17], [34, 51])].map(([x, z]) => [x, z, 1]), { y: 0.3 }));
+  // The fountain's basin, on the walk between the lawns.
+  g.add(cyl(4.5, 4.5, 0.5, M.lime, 0, 0, 34, 32), cyl(4, 4, 0.56, M.water, 0, 0, 34, 32));
+  g.add(fountains([[0, 34]], { y: 0.54, h: 2.4 }), shrubs([...along(9, [-34, 17], [-34, 51]), ...along(9, [34, 17], [34, 51])].map(([x, z]) => [x, z, 1]), { y: 0.3 }));
   g.add(trees(scatter(20, [-110, 110, -80, 140], { seed: 3, gap: 14, avoid: [[-50, 50, -32, 72], [-100, -56, -2, 50], [-10, 10, 70, 120], [54, 96, -36, 40]] }), { kind: 'neem', seed: 3 }));
   g.add(at(baoli(), 74, 0.15, -4));
   g.add(trees([...along(5, [-12, 75], [-12, 108]), ...along(5, [12, 75], [12, 108])], { kind: 'ashoka', seed: 4 }));

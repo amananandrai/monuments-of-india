@@ -329,4 +329,6 @@ sculpted with noise when the monument loads (`js/naturalize.js`).
 
 The Front, Right, Back and Left views stand several times as far off as the home view, outside the woods and houses
 that ring a site. What would hide the monument from there draws down out of the way (`js/parts/sight.js`), and returns as
-the camera comes back in. The shadow of a tree that has stepped aside stays on the ground.
+the camera comes back in. Houses, traffic and trees that
+a site's builder set close round it are taken out for these four views (`clearFront` in `js/main.js`) and put back for the
+next. The shadow of what has stepped aside stays on the ground.
