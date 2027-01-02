@@ -73,6 +73,13 @@ walls show their own joints, which would cross the ones drawn here, so dressed s
 jointless photograph, laid at two sizes (`photoOf`, and `skin` in `js/textures.js`). Near-white walls are smoother,
 red sandstone is browner with age, and old plaster yellows and flakes. It is all shading: no triangles are added.
 
+**Carved bands.** `js/carving.js` runs over a finished monument and finds its level, upright, band-shaped faces. Some
+mouldings, and every face cut with the `'frieze'` or `'reliefs'` surface, get one of sixteen carvings baked for the
+rebuilt monuments (elephants, dancers, scrolls, lotus petals, flowers, nets). On desktops the shader looks into the
+carving at an angle (parallax), so figures stand out from the stone behind; phones get the light and shade without it.
+`PLANS` says what each tradition carves: no figures on mosques, tombs or gurdwaras, and nothing on ramparts, hill
+shrines or modern buildings. Only a vertex attribute is added (`rel`), never a triangle.
+
 **Weathered stone.** Blocks are each their own colour, with worn edges; black crust lies on ledges and runs down
 from them, heavier high up and not under the eaves; lichen grows on what faces the sky, and damp at the foot.
 How much of it there is follows the monument's `year`, or a figure of its own where it has been washed, painted

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { detail } from './detail.js';
 import './safe.js';
 import { PAINTS } from './paint.js';
 
@@ -87,12 +88,20 @@ export const PHOTOS = {};
 // Sets are fetched when a material that wants one is first drawn: js/textures.js puts its loader here.
 export const photoRequest = { load: null };
 const surfaced = new Set();
+// The carvings of the monument on show (js/carving.js), and the materials drawn with them.
+export const reliefMap = { value: null };
+export const reliefOn = (m) => { if (!m.userData.relief) { m.userData.relief = true; m.needsUpdate = true; } };
+export const surfaceOf = (m) => guess(m), isRendered = (m) => rendered(m);
 export function photoLoaded(key) { surfaced.forEach((m) => { if (m.userData.photoUsed === key) m.needsUpdate = true; }); }
 
 const COMMON = /* glsl */ `
 varying vec3 vSurfPos;
 varying vec3 vSurfNormal;
 varying float vSurfVar;
+#ifdef SURF_RELIEF
+varying vec4 vRel;
+uniform highp sampler2DArray sRel; // normal x and y in red and green; height in blue
+#endif
 #ifdef SURF_PHOTO
 uniform sampler2D sPhoto;
 uniform vec3 sPhotoAvg;
@@ -251,6 +260,37 @@ const PATTERN = /* glsl */ `
   vec3 sp = vSurfPos, sn = safeDir(vSurfNormal, vec3(0.0, 1.0, 0.0));
   float sFw = length(fwidth(sp));
   float sNear = 1.0 - smoothstep(0.04, 0.16, sFw);
+  // A carved band (js/carving.js): looked into at an angle on desktops, so that its figures stand
+  // out from the ground behind them; the hollows are shaded by how far they lie below their surroundings.
+  float sArt = 0.0, sCav = 1.0; vec3 sCut = vec3(0.0);
+#ifdef SURF_RELIEF
+  {
+    vec2 rdx = dFdx(vRel.xy), rdy = dFdy(vRel.xy);
+    if (abs(vRel.z) > 0.01) {
+      float rl = floor(vRel.w + 0.5) - 1.0, rh = abs(vRel.z), rd = clamp(rh * 0.1, 0.015, 0.14), rmid = 1.0 - smoothstep(0.06, 0.25, sFw / max(rh, 0.25) * 0.8);
+      vec2 ru = vec2(vRel.x, fract(vRel.y)); vec3 rT = normalize(vec3(sn.z, 0.0, -sn.x) + vec3(1e-5)), rB = cross(sn, rT);
+      // A negative height: the band stands upright, up the side of a door.
+      if (vRel.z < 0.0) { vec3 was = rT; rT = rB; rB = -was; }
+      #ifdef SURF_PARALLAX
+      if (rmid > 0.01) {
+        vec3 rV = normalize(cameraPosition - sp), vt = vec3(dot(rV, rT), dot(rV, rB), abs(dot(rV, sn)));
+        float d = 0.0, st = 1.0 / 12.0, hh = 1.0 - textureGrad(sRel, vec3(ru, rl), rdx, rdy).b, ph = hh, pd = 0.0;
+        vec2 dv = -vt.xy / max(vt.z, 0.3) * rd * vec2(0.5, 1.0) / rh * st * rmid;
+        for (int i = 0; i < 12; i++) { if (d >= hh) break; pd = d; ph = hh; d += st; ru += dv; hh = 1.0 - textureGrad(sRel, vec3(ru, rl), rdx, rdy).b; }
+        float a = hh - d, b = ph - pd; ru -= dv * clamp(a / min(a - b, -1e-4), 0.0, 1.0);
+      }
+      #endif
+      ru.y = clamp(ru.y, 0.002, 0.998);
+      vec3 rc = textureGrad(sRel, vec3(ru, rl), rdx, rdy).rgb;
+      // (Never finer than the pixel, or far bands would glitter.)
+      vec2 rs = vec2(textureSize(sRel, 0).xy); float rq = 0.5 * log2(max(max(dot(rdx * rs, rdx * rs), dot(rdy * rs, rdy * rs)), 1.0)), rb = log2(rs.x / 1024.0);
+      float lo = textureLod(sRel, vec3(ru, rl), max(4.0 + rb, rq + 1.5)).b, l2 = textureLod(sRel, vec3(ru, rl), max(2.2 + rb, rq + 0.7)).b;
+      vec2 rn = (rc.xy * 2.0 - 1.0) * rd / rh * 9.0;
+      sCut = (rT * rn.x + rB * rn.y) * (1.0 - 0.6 * smoothstep(3.0, 6.0, rq)); sArt = 1.0;
+      sCav = clamp(0.55 + 0.5 * rc.b + (rc.b - lo) + 2.4 * (rc.b - l2) * (0.15 + 0.85 * rmid), 0.2, 1.2);
+    }
+  }
+#endif
   vec3 sTilt = vec3(0.0);
   float sTint = 1.0, sH = 0.0, sRough = 0.0, sPhotoK = 1.0;
   vec3 sCol = vec3(1.0);
@@ -609,6 +649,9 @@ const PATTERN = /* glsl */ `
   sTint = (0.9 + 0.2 * sNoise(vec3(sp.xz / (sWave.x * 12.0), sTime * 0.02))) * (0.92 + 0.16 * slick);
   sRough = 0.22 * smoothstep(0.35, 0.7, slick);
 #endif
+#ifdef SURF_RELIEF
+  sTint = mix(sTint, 0.95, sArt); sH *= 1.0 - sArt; sCol = mix(sCol, vec3(1.0), sArt);
+#endif
 #ifdef SURF_STONES
   // Near-white walls are limed or finely dressed: smoother, with fainter joints.
   float sSmooth = 1.0 - 0.6 * smoothstep(0.4, 0.62, dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)));
@@ -692,6 +735,7 @@ const PATTERN = /* glsl */ `
     float drip = smoothstep(0.5, 0.85, sNoise(vec3(sp.x * 1.3, sp.y * 0.06, sp.z * 1.3))) * smoothstep(0.4, 0.75, wide + 0.2) * wall;
     c = mix(c, c * vec3(0.72, 0.64, 0.52), drip * 0.45 * sAge);
     float joint = (1.0 - smoothstep(0.002, 0.01 + sFw * 0.5, ed)) * (1.0 - smoothstep(0.03, 0.14, sFw));
+    joint *= 1.0 - 0.6 * sArt;
     c *= 1.0 - 0.24 * joint;
     sH -= joint * 0.006;
     #else
@@ -709,6 +753,7 @@ const PATTERN = /* glsl */ `
     if (sNear * warm > 0.01) c *= mix(vec3(1.0), vec3(1.3, 1.42, 1.46), warm * smoothstep(0.72, 0.78, sNoise(sp * 17.0)) * 0.3 * sNear);
     float jw = 0.01 + 0.006 * sAge + 0.02 * sAge * smoothstep(0.5, 0.8, sNoise(sp * 0.9));
     float joint = (1.0 - smoothstep(jw * 0.35, jw + sFw * 0.5, ed)) * sNear, arris = (1.0 - smoothstep(0.0, 0.07, ed)) * sNear;
+    joint *= 1.0 - 0.6 * sArt; arris *= 1.0 - sArt;
     c *= 1.0 - (0.3 + 0.38 * sAge) * sWx * sSmooth * joint;
     sH -= (joint * 0.025 + arris * arris * 0.015 * sAge) * sSmooth;
     #endif
@@ -749,6 +794,9 @@ const PATTERN = /* glsl */ `
   sTint *= 0.95 + 0.1 * vSurfVar;
 #endif
   diffuseColor.rgb *= sTint * sCol;
+#ifdef SURF_RELIEF
+  diffuseColor.rgb *= mix(vec3(0.42, 0.36, 0.31), vec3(1.0), min(sCav, 1.0)) * (1.0 + 0.22 * max(0.0, sCav - 0.9));
+#endif
 #if SURF_KIND != 9
   // The building's shade on the ground at its foot (groundShade, above).
   if (sShadeOn > 0.5 && sn.y > 0.6) {
@@ -846,7 +894,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
     shader.uniforms.sPhotoMix = { value: photo.mix };
   }
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vSurfPos;\nvarying vec3 vSurfNormal;\nvarying float vSurfVar;')
+    .replace('#include <common>', '#include <common>\nvarying vec3 vSurfPos;\nvarying vec3 vSurfNormal;\nvarying float vSurfVar;\n#ifdef SURF_RELIEF\nattribute vec4 rel; varying vec4 vRel;\n#endif')
     .replace('#include <project_vertex>', `#include <project_vertex>
   vec4 sWp = vec4(transformed, 1.0);
   vec3 sWn = objectNormal;
@@ -859,6 +907,9 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
   sWp = modelMatrix * sWp;
   vSurfPos = sWp.xyz;
   vSurfNormal = safeDir(mat3(modelMatrix) * sWn, vec3(0.0, 1.0, 0.0));
+  #ifdef SURF_RELIEF
+  vRel = rel;
+  #endif
   vSurfVar = fract(sin(dot(sOrigin, vec3(12.9898, 78.233, 37.719))) * 43758.5453);`);
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <common>', '#include <common>\n' + COMMON)
@@ -869,6 +920,9 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
     .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (kind === KINDS.water ? WATER_NORMAL
       : `#ifdef SURF_NR
   normal = normalize(mix(normal, normalize((viewMatrix * vec4(sNw, 0.0)).xyz) * faceDirection, sPhotoMix * sPhotoK * (0.3 + 0.7 * sNear)));
+#endif
+#ifdef SURF_RELIEF
+  normal = normalize(normal + (viewMatrix * vec4(sCut, 0.0)).xyz * faceDirection);
 #endif
 #ifdef SURF_STONES
   normal = normalize(normal + (viewMatrix * vec4(sTilt * 0.03, 0.0)).xyz);
@@ -914,11 +968,12 @@ export function attachSurface(m) {
     // Plaster, concrete and planks show no blocks of stone.
     if (rendered(m)) shader.defines = { ...(shader.defines || {}), SURF_RENDERED: 1 };
     if (stones(kind)) shader.defines = { ...(shader.defines || {}), SURF_STONES: 1, ...(key === 'skin' ? { SURF_SKIN: 1 } : {}), ...(rubble(kind) ? { SURF_RUBBLE: 1 } : {}) };
+    if (m.userData.relief) { shader.defines = { ...(shader.defines || {}), SURF_RELIEF: 1, ...(detail.low ? {} : { SURF_PARALLAX: 1 }) }; shader.uniforms.sRel = reliefMap; }
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain, m.userData.worn);
     if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);
   };
-  m.customProgramCacheKey = () => 'surf:' + guess(m) + (rubble(guess(m)) ? ':rubble' : '') + (photo() ? ':' + photoOf(m, guess(m)) + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (rendered(m) ? ':rendered' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
+  m.customProgramCacheKey = () => 'surf:' + guess(m) + (m.userData.relief ? ':relief' : '') + (rubble(guess(m)) ? ':rubble' : '') + (photo() ? ':' + photoOf(m, guess(m)) + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (rendered(m) ? ':rendered' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
   return m;
 }
 

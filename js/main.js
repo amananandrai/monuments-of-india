@@ -8,12 +8,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { guardBloom } from './safe.js';
 import { nightState, V } from './helpers.js';
-import { attachSurface, surface, waterTime, landColor, reflection, groundShade, stoneAge, SHADE_SPAN } from './surface.js';
+import { attachSurface, surface, waterTime, landColor, reflection, groundShade, stoneAge, reliefMap, SHADE_SPAN } from './surface.js';
 import { weatherOf } from './weather.js';
 import { blendIntoLand, siteLand } from './landscape.js';
 import { separateCoplanar, separateMerged } from './coplanar.js';
 import { frameBox } from './framing.js';
 import { batchStatic } from './batch.js';
+import { layCarvings } from './carving.js';
 import { upgradeTrees, scatterGround } from './parts/realism.js';
 import { growTrees, plantHorizon, treeBudget } from './parts/foliage.js';
 import { createSky, sunlight } from './sky.js';
@@ -395,6 +396,8 @@ function getBuilt(i) {
       r.subject = Array.isArray(r.subject) ? new THREE.Box3(V(...r.subject.slice(0, 3)), V(...r.subject.slice(3))) : r.frame;
       // Monuments of many separate parts are merged into a few draw calls (js/batch.js).
       if (r.batch) { batchStatic(r.focus); if (r.focus !== r.group) batchStatic(r.group, r.focus); }
+      // Carvings on its bands, once its meshes are final (js/carving.js).
+      try { await layCarvings(r, m); } catch (e) { console.warn('No carvings:', e.message); }
       r.mirror = findMirror(r.group);
       // The country beyond the site, last, so that it changes none of the boxes measured above.
       try { const h = computeHome(r); await plantHorizon(r, renderer, { dist: h.dist, fog: h.fog, center: h.target, state: m.state, id: m.id }); } catch (e) { console.warn('No woods on the horizon:', e.message); }
@@ -847,6 +850,7 @@ async function select(i, instant = false) {
   bakeGroundShade(r);
   pace.skip = 90; pace.times = [];
   stoneAge.value = weatherOf(MONUMENTS[i]);
+  reliefMap.value = built.get(i)?.carvings || null;
   siteGround = r.land;
   paintLand();
   skySeed = [Math.abs(MONUMENTS[i].lng * 7.31) % 1, Math.abs(MONUMENTS[i].lat * 3.77) % 1];

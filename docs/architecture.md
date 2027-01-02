@@ -287,6 +287,8 @@ the point's position in space, so a 1 m block is the same size on every model.
 
 On plain masonry every stone key draws the shared pitted `'skin'` instead of its own photograph, and `'rubble'` also makes the stones small and uneven; the other keys keep theirs.
 
+Carvings are laid on automatically from a monument's `style` (`BY_STYLE` in `js/carving.js`). To change or drop them for one monument, add its id to `BY_ID` there. To ask for a carved face, give it `frieze(material)`.
+
 Photo texture keys for `photo()`: `'marble'`, `'sandstone'`, `'plaster'`, `'granite'`, `'rock'`, `'laterite'`, `'blocks'`, `'rubble'`, `'concrete'` and `'timber'` (`js/textures.js`).
 
 ## Temples
