@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { nightState, rng } from '../helpers.js';
 import { detail } from '../detail.js';
 import { patchPart } from '../surface.js';
+import { standAside } from './sight.js';
 
 // built: the share of the land under houses; floors: least and most; tower: the share of plots with a
 // tower, and its floors; trees: the share of the open country's trees that stand between them;
@@ -83,6 +84,7 @@ function material(pitched) {
       .replace('#include <begin_vertex>', `#include <begin_vertex>
   vZ = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
   vL = position * vZ; vN = normal; vId = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);`);
+    standAside(s, '(modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz', 'length(instanceMatrix[1].xyz)');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vL, vN, vZ; varying float vId; uniform float uNight; uniform vec4 uPaint; float lit = 0.0;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1)) + vId * 57.0) * 4758.5453); }

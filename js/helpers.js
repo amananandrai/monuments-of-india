@@ -48,7 +48,7 @@ export const M = {
   gold: mat('#d6a640', 0.3, 0.85),
   concrete: mat('#aaa59b', 0.9),
   asphalt: surface(mat('#3c3c40', 0.9), 'ground'),
-  water: water('#2b5b63', [1.2, 0.5, 0.05], false),
+  water: water('#1d4143', [1.2, 0.5, 0.05]),
   sea: water('#1d4458', [9, 0.6, 0.06]),
   river: water('#4b5847', [4, 0.9, 0.05]),
   lake: water('#24505a', [5, 0.4, 0.035]),

@@ -75,14 +75,16 @@ function clashes(a, b, tol) {
   return false;
 }
 
-const layered = new Map();
-function layeredMaterial(m, layer) {
-  const key = m.uuid + ':' + layer;
+const layered = new Map(), layerOf = (m) => m.userData.layer ?? (m.polygonOffset ? -m.polygonOffsetFactor : 0);
+// wide: a sheet that runs towards the horizon, where an offset by slope has no end (see js/main.js).
+function layeredMaterial(m, layer, wide = false) {
+  const key = m.uuid + ':' + layer + (wide ? ':wide' : '');
   if (!layered.has(key)) {
     const c = attachSurface(m.clone());
     c.polygonOffset = true;
-    c.polygonOffsetFactor = -layer;
-    c.polygonOffsetUnits = -4 * layer;
+    c.polygonOffsetFactor = wide ? 0 : -layer;
+    c.polygonOffsetUnits = (wide ? -16 : -4) * layer;
+    c.userData.layer = layer;
     layered.set(key, c);
   }
   return layered.get(key);
@@ -108,7 +110,7 @@ export function separateCoplanar(root, tol) {
     let layer = 0;
     while (taken.has(layer)) layer++;
     it.layer = layer;
-    if (layer) { it.o.material = layeredMaterial(it.o.material, layer); moved++; }
+    if (layer) { it.o.material = layeredMaterial(it.o.material, layer, Math.max(it.box.max.x - it.box.min.x, it.box.max.z - it.box.min.z) > 500); moved++; }
   }
   return moved;
 }
@@ -130,7 +132,7 @@ export function separateMerged(root, { maxTris = 120000 } = {}) {
     const g = o.geometry, per = (g.index ? g.index.count : g.attributes.position.count) / 3, n = per * (o.isInstancedMesh ? o.count : 1);
     // Instanced sculpture (figures, kudus, animals) is never flat enough to fight; instanced boxes are.
     if (o.isInstancedMesh && per > 64) return;
-    if (n <= maxTris) meshes.push({ o, area: 0, layer: o.material.polygonOffset ? -o.material.polygonOffsetFactor : 0 });
+    if (n <= maxTris) meshes.push({ o, area: 0, layer: layerOf(o.material) });
   });
   const buckets = new Map(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3(), E = new THREE.Vector3(), W = new THREE.Matrix4(), I = new THREE.Matrix4();
   meshes.forEach((m, mi) => {
@@ -192,7 +194,7 @@ export function separateMerged(root, { maxTris = 120000 } = {}) {
     if (!changed) break;
   }
   for (const m of meshes) {
-    const cur = m.o.material.polygonOffset ? -m.o.material.polygonOffsetFactor : 0;
+    const cur = layerOf(m.o.material);
     if (m.layer > cur) { m.o.material = layeredMaterial(m.o.userData.baseMaterial || m.o.material, m.layer); moved++; }
   }
   return moved;

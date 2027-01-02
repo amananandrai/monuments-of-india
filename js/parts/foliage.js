@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadBaked } from '../baked.js';
 import { patchPart, waterTime } from '../surface.js';
 import { TOWNS, skyline } from './skyline.js';
+import { standAside } from './sight.js';
 import { CITY_PAINT, GREEN_SIDE, surroundingsOf } from '../places.js';
 import { detail } from '../detail.js';
 import { rng } from '../helpers.js';
@@ -58,6 +59,8 @@ float lN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(lH(i), lH(i + vec3(1, 0, 0)), f.x), mix(lH(i + vec3(0, 1, 0)), lH(i + vec3(1, 1, 0)), f.x), f.y),
              mix(mix(lH(i + vec3(0, 0, 1)), lH(i + vec3(1, 0, 1)), f.x), mix(lH(i + vec3(0, 1, 1)), lH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`;
 
+// Where an instanced plant stands in the world.
+const IN_PLACE = '(modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz';
 // Leaves: lit as a crown and not as loose cards (the normals lean out from its middle, at height
 // mid), sunlight showing through them from behind, dark within the crown, stirred by the wind.
 function leafMaterial(map, tint, { mid = 0.45, round = 0.65, wind = 0.05, r = 0.42, inner = 0.72, lift = 1 } = {}) {
@@ -94,6 +97,7 @@ function leafMaterial(map, tint, { mid = 0.45, round = 0.65, wind = 0.05, r = 0.
     float shd = clamp(dot(reflectedLight.directDiffuse, vec3(1.0)) * 4.0 + 0.35, 0.0, 1.0);
     reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.05, 1.15, 0.45) * directionalLights[0].color * bk * 0.1 * shd; }
   #endif`);
+    standAside(s, IN_PLACE, '9.0');
     patchPart(s);
   };
   m.customProgramCacheKey = () => ['leaf', !!map, mid, round, wind, r, inner].join();
@@ -101,7 +105,7 @@ function leafMaterial(map, tint, { mid = 0.45, round = 0.65, wind = 0.05, r = 0.
 }
 function barkMaterial(map, normalMap, color) {
   const m = new THREE.MeshStandardMaterial({ map, normalMap, color, roughness: 0.95 });
-  m.userData.surface = 'none'; m.onBeforeCompile = patchPart; m.customProgramCacheKey = () => 'bark';
+  m.userData.surface = 'none'; m.onBeforeCompile = (s) => { standAside(s, IN_PLACE, '9.0'); patchPart(s); }; m.customProgramCacheKey = () => 'bark';
   return m;
 }
 
@@ -252,11 +256,12 @@ function pictures(renderer, K) {
     s.uniforms.tT = { value: rt.texture };
     // Turned to the viewer, and leaning back as the view comes from higher, so a crown seen from
     // above is not a thin line.
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 at4; attribute vec2 kd; varying vec2 vU; varying float vK, vS;')
+    standAside(s, 'at4.xyz', 'at4.w');
+    s.vertexShader = s.vertexShader.replace(/\n  transformed \*= sgShow[^\n]*/, '').replace('#include <common>', '#include <common>\nattribute vec4 at4; attribute vec2 kd; varying vec2 vU; varying float vK, vS;')
       .replace('#include <beginnormal_vertex>', `vec3 rt = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0])), cu = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]), fw = normalize(cross(rt, vec3(0, 1, 0)));
   vec3 upv = normalize(mix(vec3(0, 1, 0), cu, 0.6 * smoothstep(0.35, 0.95, 1.0 - abs(cu.y))));
   vec3 objectNormal = normalize(rt * position.x * 1.6 + vec3(0, 1, 0) * (position.y - 0.3) * 1.1 + fw * 0.55);`)
-      .replace('#include <begin_vertex>', `vec3 transformed = at4.xyz + (rt * position.x * (kd.y > 0.5 ? 1.0 : -1.0) + upv * position.y) * at4.w; vU = vec2(position.x / ${CW} + 0.5, (position.y + ${FOOT}) / ${CH}); vK = kd.x; vS = kd.y;`);
+      .replace('#include <begin_vertex>', `vec3 transformed = at4.xyz + (rt * position.x * (kd.y > 0.5 ? 1.0 : -1.0) + upv * position.y) * at4.w * sgShow(at4.xyz, at4.w); vU = vec2(position.x / ${CW} + 0.5, (position.y + ${FOOT}) / ${CH}); vK = kd.x; vS = kd.y;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tT; varying vec2 vU; varying float vK, vS;')
       .replace('#include <map_fragment>', `vec4 tc = texture2D(tT, (vec2(mod(vK + 0.5, ${COLS}.0) - 0.5, floor((vK + 0.5) / ${COLS}.0)) + clamp(vU, 0.008, 0.992)) / vec2(${COLS}.0, ${ROWS}.0));
   diffuseColor = vec4(tc.rgb / max(tc.a, 0.3) * (0.44 + 0.24 * vS) * mix(0.55, 1.05, smoothstep(0.05, 0.65, vU.y)), tc.a);`)
@@ -399,7 +404,8 @@ function openGround(renderer, root, cx, cz, half, town) {
     // Nothing shut in the cell or beside it, no edge of the land, and no steep slope.
     const y = px[(j * N + i) * 4]; let rise = 0;
     for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const q = ((j + b) * N + i + a) * 4; rise = Math.max(rise, Math.abs(px[q] - y)); if (px[q + 1] > 0.5 || rise > 0.3 + cell * 0.55) return null; }
-    return { y, slope: rise / cell };
+    // Land that dips under the page's plain is not seen: the plain is the ground there.
+    return { y: Math.max(0, y), slope: y < 0 ? 0 : rise / cell };
   };
 }
 
@@ -472,8 +478,8 @@ const HEIGHT = { neem: 9, banyan: 11, mango: 8, jamun: 10, tamarind: 11, peepal:
 let shadeMat = null;
 function shades(list) {
   if (!shadeMat) {
-    shadeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -16, fog: true, uniforms: THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
-      vertexShader: '#include <common>\n#include <fog_pars_vertex>\nattribute vec4 at4; varying vec2 u; void main() { u = position.xz * 2.0; vec3 transformed = at4.xyz + vec3(position.x, 0.0, position.z) * at4.w + vec3(0.0, 0.16, 0.0); vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+    shadeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetUnits: -32, fog: true, uniforms: THREE.UniformsUtils.clone(THREE.UniformsLib.fog), onBeforeCompile: (s) => standAside(s, 'at4.xyz', 'at4.w'),
+      vertexShader: '#include <common>\n#include <fog_pars_vertex>\nattribute vec4 at4; varying vec2 u; void main() { u = position.xz * 2.0; vec3 transformed = at4.xyz + vec3(position.x, 0.0, position.z) * at4.w * sgShow(at4.xyz, at4.w * 3.0) + vec3(0.0, 0.16, 0.0); vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
       fragmentShader: 'uniform float fogDensity; varying float vFogDepth; varying vec2 u; void main() { float f = exp(-fogDensity * fogDensity * vFogDepth * vFogDepth); gl_FragColor = vec4(0.02, 0.025, 0.012, 0.55 * smoothstep(1.0, 0.15, length(u)) * f); }' });
   }
   const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), a = new Float32Array(list.length * 4);

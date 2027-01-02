@@ -18,7 +18,9 @@ export const waterTime = { value: 0 };
 export const landColor = { value: new THREE.Color() };
 // The monument mirrored in its sea, river or lake: main.js renders it each frame into map, and
 // matrix takes a point on the water to where it lands in that image.
-export const reflection = { map: { value: null }, matrix: { value: new THREE.Matrix4() }, on: { value: 0 } };
+export const reflection = { map: { value: null }, matrix: { value: new THREE.Matrix4() }, on: { value: 0 }, y: { value: 0 } };
+// The way to the sun (js/main.js), for the shadow of a pool's rim on its water.
+export const sunWay = { value: new THREE.Vector3(0, 1, 0) };
 
 // Photo textures (CC0, Poly Haven) are registered by key and blended in by triplanar projection.
 // The shade a building casts on the ground at its foot, so a wall does not meet a lawn or a
@@ -166,11 +168,20 @@ float sEdge(vec2 p) { return min(min(p.x - sWornB.x, sWornB.z - p.x), min(p.y - 
 #endif
 uniform float sAge;
 #if SURF_KIND == 9
+varying vec4 vEdge, vRim; // a pool's measures (js/pools.js)
+uniform vec3 sSun;
+float sWall = 0.0; vec3 sWallN = vec3(0.0, 1.0, 0.0);
+// How far inside the pool the point "by" metres from here lies; negative outside.
+float sInside(vec2 by) {
+  if (vEdge.w < -500.0) return vEdge.z - length(vEdge.xy + by);
+  vec4 d = vEdge + vec4(by.x, -by.x, by.y, -by.y); return min(min(d.x, d.y), min(d.z, d.w));
+}
 uniform float sTime;
 #ifdef SURF_REFLECT
 uniform sampler2D sReflMap;
 uniform mat4 sReflMatrix;
 uniform float sReflOn;
+uniform float sReflY;
 #endif
 uniform vec3 sWave; // wavelength in metres, speed, steepness
 // Wave height in metres: four octaves of drifting noise, each turning in a new direction. An octave
@@ -648,6 +659,29 @@ const PATTERN = /* glsl */ `
   float slick = sFbm(vec3(sp.x / 260.0, sp.z / 110.0, sTime * 0.004));
   sTint = (0.9 + 0.2 * sNoise(vec3(sp.xz / (sWave.x * 12.0), sTime * 0.02))) * (0.92 + 0.16 * slick);
   sRough = 0.22 * smoothstep(0.35, 0.7, slick);
+  // A pool: its water lies below the rim. The sight line goes on down past the edge: it meets either the
+  // far side of the basin, or the water, part of it in the rim's shadow.
+  if (abs(vEdge.x) + abs(vEdge.y) + abs(vEdge.z) > 1e-4) {
+    vec3 lining = vRim.rgb * (0.8 + 0.3 * sNoise(sp * 4.0));
+    if (sn.y < 0.5) { sWall = 1.0; sWallN = sn; diffuseColor.rgb = lining; }
+    else {
+      vec3 V = normalize(cameraPosition - sp); float drop = vRim.w; vec2 slip = -V.xz / max(V.y, 0.1) * drop; float d = sInside(slip);
+      if (d < 0.0) {
+        // Halve the way to where the sight line meets the side.
+        float a = 0.0, b = 1.0; for (int i = 0; i < 7; i++) { float m = 0.5 * (a + b); if (sInside(slip * m) < 0.0) b = m; else a = m; }
+        vec2 q = slip * b; vec4 e = vEdge + vec4(q.x, -q.x, q.y, -q.y);
+        sWall = 1.0;
+        sWallN = vEdge.w < -500.0 ? normalize(vec3(-(vEdge.x + q.x), 0.0, -(vEdge.y + q.y))) : e.x < 0.003 ? vec3(1, 0, 0) : e.y < 0.003 ? vec3(-1, 0, 0) : e.z < 0.003 ? vec3(0, 0, 1) : vec3(0, 0, -1);
+        // Stained dark and green towards the water.
+        diffuseColor.rgb = lining * mix(vec3(0.85), vec3(0.3, 0.34, 0.27), smoothstep(0.25, 0.95, b));
+      } else {
+        float lit = smoothstep(-0.04, 0.04, sInside(slip + sSun.xz / max(sSun.y, 0.15) * drop));
+        vec3 body = mix(lining * vec3(0.3, 0.4, 0.34), diffuseColor.rgb, smoothstep(0.0, 0.7, d));
+        diffuseColor.rgb = body * mix(0.35, 1.0, lit);
+      }
+    }
+    if (sWall > 0.5) { sRough = 0.85; sTint = 1.0; }
+  }
 #endif
 #ifdef SURF_RELIEF
   sTint = mix(sTint, 0.95, sArt); sH *= 1.0 - sArt; sCol = mix(sCol, vec3(1.0), sArt);
@@ -818,6 +852,8 @@ const PATTERN = /* glsl */ `
   vec4 pk = clamp((pe + (sNoise(vec3(sp.xz * 0.04, 3.0)) - 0.5) * sPatchF * 0.9) / max(sPatchF, vec4(1e-3)), 0.0, 1.0);
   pk = mix(vec4(1.0), pk, step(vec4(1e-3), sPatchF));
   sKeep = smoothstep(0.0, 1.0, pk.x * pk.y * pk.z * pk.w);
+  // The cut side of a lawn that has faded into the land is not drawn: its own shade made a dotted line.
+  if (abs(sn.y) < 0.12 && sp.y < 0.6 && sKeep < 0.5) discard;
   { float lh; diffuseColor.rgb = mix(sEarth(sLand, sp.xz, sFw, 0.0, lh), diffuseColor.rgb, sKeep); }
   sH *= sKeep;
   sRough += (1.0 - sKeep) * 0.9;
@@ -827,7 +863,8 @@ const PATTERN = /* glsl */ `
 // The water normal comes from the wave height's slope in world x and z, so it is right at any
 // distance; only upward faces ripple, and a pool's stone sides keep their own normal.
 const WATER_NORMAL = /* glsl */ `
-  if (sn.y > 0.5) {
+  if (sWall > 0.5) normal = normalize((viewMatrix * vec4(sWallN, 0.0)).xyz);
+  else if (sn.y > 0.5) {
     float wFw = max(length(fwidth(sp)), 1e-4), we = sWave.x * 0.04;
     float w0 = sWaterH(sp.xz, wFw);
     vec3 wN = normalize(vec3(-(sWaterH(sp.xz + vec2(we, 0.0), wFw) - w0) / we, 1.0, -(sWaterH(sp.xz + vec2(0.0, we), wFw) - w0) / we));
@@ -839,7 +876,7 @@ const WATER_NORMAL = /* glsl */ `
 // part of the lit water, more of it the lower the angle, as on real water.
 const WATER_REFLECT = /* glsl */ `
 #ifdef SURF_REFLECT
-  if (sReflOn > 0.5) {
+  if (sReflOn > 0.5 && sWall < 0.5 && abs(vSurfPos.y - sReflY) < 1.5) {
     vec4 rc = sReflMatrix * vec4(vSurfPos, 1.0);
     vec3 rN = (vec4(normal, 0.0) * viewMatrix).xyz;
     vec3 refl = texture2D(sReflMap, rc.xy / max(rc.w, 1e-4) + rN.xz * 0.06).rgb;
@@ -877,8 +914,10 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
       shader.uniforms.sReflMap = reflection.map;
       shader.uniforms.sReflMatrix = reflection.matrix;
       shader.uniforms.sReflOn = reflection.on;
+      shader.uniforms.sReflY = reflection.y;
     }
     shader.uniforms.sTime = waterTime;
+    shader.uniforms.sSun = sunWay;
     shader.uniforms.sWave = { value: new THREE.Vector3(...wave) };
   }
   if (photo && photo.nr) {
@@ -894,7 +933,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
     shader.uniforms.sPhotoMix = { value: photo.mix };
   }
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vSurfPos;\nvarying vec3 vSurfNormal;\nvarying float vSurfVar;\n#ifdef SURF_RELIEF\nattribute vec4 rel; varying vec4 vRel;\n#endif')
+    .replace('#include <common>', '#include <common>\nvarying vec3 vSurfPos;\nvarying vec3 vSurfNormal;\nvarying float vSurfVar;\n#ifdef SURF_RELIEF\nattribute vec4 rel; varying vec4 vRel;\n#endif\n#if SURF_KIND == 9\nattribute vec4 edge, rim; varying vec4 vEdge, vRim;\n#endif')
     .replace('#include <project_vertex>', `#include <project_vertex>
   vec4 sWp = vec4(transformed, 1.0);
   vec3 sWn = objectNormal;
@@ -909,6 +948,9 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
   vSurfNormal = safeDir(mat3(modelMatrix) * sWn, vec3(0.0, 1.0, 0.0));
   #ifdef SURF_RELIEF
   vRel = rel;
+  #endif
+  #if SURF_KIND == 9
+  vEdge = edge; vRim = rim;
   #endif
   vSurfVar = fract(sin(dot(sOrigin, vec3(12.9898, 78.233, 37.719))) * 43758.5453);`);
   shader.fragmentShader = shader.fragmentShader
