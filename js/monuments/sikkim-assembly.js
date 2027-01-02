@@ -42,7 +42,7 @@ function latticed(spots, w, h) {
   g.add(framedWindows(spots, w, h, TRIM, { pane: MAROON, hood: true }));
   for (const [x, y, z, a] of spots) {
     const px = (w - 0.16) / n, py = (h - 0.16) / 2, put = (list, u, v, sx, sy, sz, out) => list.push([x + Math.cos(a) * u + Math.sin(a) * out, y + v, z - Math.sin(a) * u + Math.cos(a) * out, sx, sy, sz, a]);
-    for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) put(pane, -w / 2 + 0.08 + (i + 0.5) * px, 0.08 + j * py + 0.05, px - 0.1, py - 0.1, 0.06, 0.025);
+    for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) put(pane, -w / 2 + 0.08 + (i + 0.5) * px, 0.08 + j * py + 0.05, px - 0.1, py - 0.1, 0.06, 0.07);
     // The surround steps out at the head and the foot.
     for (const e of [-1, 1]) { put(step, e * (w / 2 + 0.34), h - 0.35, 0.24, 0.6, 0.12, 0.04); put(step, e * (w / 2 + 0.34), -0.1, 0.24, 0.5, 0.12, 0.04); }
   }

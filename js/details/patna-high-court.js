@@ -9,30 +9,25 @@ import { PH, CREAM, WHITE } from '../monuments/patna-high-court.js';
 
 const IRON = mat('#2c2f2d', 0.6, 0.5), KERB = mat('#d8d2c2', 0.9);
 
-// Patna High Court, finer detail. From photographs: the Doric frieze of triglyphs over the
-// portico and a dentil course under the cornices of the verandahs; a balustrade round the roof of
-// the central block and urns at its corners and on the pavilions' pediments; the state emblem in
-// the portico's pediment; the flag on its mast before the portico. Measures follow
+// Patna High Court, finer detail. From photographs: a dentil course under the cornices of the
+// verandahs; a balustrade beside the gable of the central block and urns at its corners and on the
+// pavilions' pediments; the state emblem in the gable; the flag on its mast before the porch. Measures follow
 // js/monuments/patna-high-court.js (PH).
 function architecture(f) {
   const d = at(new THREE.Group(), 0, PH.PL, 0), { W, G, H, PAR, CW, CZ, CH, PW, PD, EW, EP } = PH, hx = W / 2, x0 = CW / 2, x1 = hx - EW;
-  // Triglyphs along the portico's frieze (its entablature is 2 m tall from CH - 1.7).
-  const tri = [];
-  for (let k = 0; k < 22; k++) tri.push([-PW / 2 + 0.5 + k * ((PW - 1) / 21), CH - 1.7 + 0.82, PD - 0.04, 0.42, 0.6, 0.08]);
-  d.add(at(inst(unitBox(), tri, WHITE), 0, 0, CZ));
   if (!detail.low) for (const sx of [-1, 1]) d.add(at(dentils(x1 - x0, 0.2, 0.22, 0.22, WHITE), sx * (x0 + x1) / 2, H - 0.24, 0.02));
-  // The balustrade over the central block's front, either side of the pediment, and its urns.
-  for (const sx of [-1, 1]) d.add(at(balustrade(5.2, 1.1, WHITE), sx * (CW / 2 - 2.9), CH + 0.45 + PAR, CZ - 0.5));
+  // The balustrade over the central block's front, either side of the gable, and its urns.
+  for (const sx of [-1, 1]) d.add(at(balustrade(5, 0.9, WHITE), sx * (CW / 2 - 2.9), H + 0.9, CZ - 0.5));
   const urns = [], ug = urn(1.5, WHITE).geometry;
   for (const sx of [-1, 1]) {
-    urns.push([sx * (CW / 2 - 0.5), CH + 0.45 + PAR, CZ - 0.5, 1, 1, 1], [sx * (PW / 2), CH + 0.45, CZ + PD - 0.6, 1, 1, 1]);
+    urns.push([sx * (CW / 2 - 0.5), H + 0.9, CZ - 0.5, 1, 1, 1]);
     for (const e of [-1, 0, 1]) urns.push([sx * (hx - EW / 2) + e * (EW / 2 - 0.2), H + 1.1 + (e ? 0 : 3.4), EP - 0.3, 0.8, 0.8, 0.8]);
   }
   d.add(inst(ug, urns, WHITE));
   const em = cyl(1.3, 1.3, 0.16, M.gild, 0, 0, 0, 24);
-  em.rotation.x = Math.PI / 2; em.position.set(0, CH + 2.1, CZ + PD + 0.36);
+  em.rotation.x = Math.PI / 2; em.position.set(0, H + 3.2, CZ + PD + 0.5);
   d.add(em);
-  void G;
+
   f.add(mergeByMaterial(d));
 }
 
