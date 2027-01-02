@@ -58,7 +58,8 @@ const NAMES = [
   { key: 'letters', kind: 'inscription', name: 'Inscription', count: 1, at: [[0, 35.6, D, 9]], note: 'INDIA, with the years 1914 and 1919 in Roman numerals, over a dedication to the dead of the Indian armies.' },
   { key: 'bowl', kind: 'lamp', name: 'Bowl', count: 1, at: [[0, 41.4, 0, 7]], note: 'A shallow bowl, meant to burn oil on anniversaries.' },
   { key: 'plinth', kind: 'plinth', name: 'Base', count: 1, at: [[12, 0.5, D + 1, 6]], note: 'A low base of Bharatpur stone.' },
-  { key: 'canopy', kind: 'canopy', name: 'Canopy', count: 1, at: [[0, 12, CZ, 20]], note: 'Raised in 1936 for a statue of George V, since removed. A statue of Subhas Chandra Bose stands here now, and is left out of the model.' },
+  { key: 'canopy', kind: 'canopy', name: 'Canopy', count: 1, at: [[0, 12, CZ, 20]], note: 'Raised in 1936 for a statue of George V, since removed. A statue of Subhas Chandra Bose has stood here since 2022.' },
+  { key: 'netaji', kind: 'statue', name: 'Netaji Subhas Chandra Bose', count: 1, at: [[0, 8, CZ, 12]], note: 'Carved from one block of black granite, 8.5 m tall, saluting; unveiled in 2022.' },
 ];
 const VIEWS = [
   { id: 'path', name: 'From Kartavya Path', pos: [3, 2, 62], target: [0, 19.4, 0], fov: 50 },

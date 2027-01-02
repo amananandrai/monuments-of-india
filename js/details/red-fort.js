@@ -22,6 +22,8 @@ const chhatriLow = (r, h) => new THREE.Group().add(cyl(r * 0.9, r * 0.9, h * 0.4
 // A pavilion w × d × h on its plinth, opening on every side in a row of arches onto its dim hall,
 // under a deep eave and a parapet, with a chhatri on each corner if `kiosks`. Its front faces +z.
 function pavilion(w, d, h, m, { arch = 3.4, kiosks = true, trim = Mb, plinth = 1.2, plinthM = m } = {}) {
+  // On phones a block with a dark band of openings under its eave.
+  if (detail.low) return new THREE.Group().add(box(w, h + 0.45, d, m, 0, plinth), box(w + 3, plinth, d + 3, plinthM), box(w - 2, h * 0.6, d + 0.1, M.recess, 0, plinth + 0.3), box(w + 0.1, h * 0.6, d - 2, M.recess, 0, plinth + 0.3), box(w + 2, 0.3, d + 2, m, 0, plinth + h - 0.5));
   const g = new THREE.Group(), dp = 1.2, row = (len) => { const n = Math.max(1, Math.floor(len / (arch + 1.2))); return cellRow(n, len / n, 0, arch, h * 0.72); };
   g.add(box(w + 3, plinth, d + 3, plinthM), box(w - 2 * dp, h, d - 2 * dp, m, 0, plinth));
   for (const a of FACES) {
@@ -43,7 +45,8 @@ function pavilion(w, d, h, m, { arch = 3.4, kiosks = true, trim = Mb, plinth = 1
 // Masjid; the Chhatta Chowk bazaar just inside the gate. Lawns between, and the Yamuna's old bed
 // beyond (now a green belt and the ring road).
 function insideWalls() {
-  const d = new THREE.Group(), RW = RIVER, low = detail.low;
+  // (They stand far behind the wall, so desktops draw them as plainly as phones once did.)
+  const d = new THREE.Group(), RW = RIVER, low = true, kiosk = (r, h, m, o) => (detail.low ? new THREE.Group().add(cyl(r * 0.9, r * 0.9, h * 0.45, m, 0, 0, 0, 8), at(hemi(r, (o && o.domeM) || m, 12), 0, h * 0.45, 0)) : mughalChhatri(r, h, m, o));
   // Chhatta Chowk: the covered bazaar just inside the gate, two storeys of shop arches facing each
   // other across its street under a vaulted roof with an octagonal court at its middle.
   for (const s of [-1, 1]) {
@@ -64,12 +67,12 @@ function insideWalls() {
     nk.add(onFace(at(arcadeSkin(19, 4.6, cellRow(5, 3.6, 0.3, 2.6, 3.6).map((c) => [...c, 'jali']), 0.6, Rd, { trim: Mb }), 0, 9.6, 0), a, 5.4), onFace(at(chhajja(25.6, 1.4, 0.7, 0.2, Rd), 0, 14.7, 0), a, 6));
     for (const x of [-9.3, 9.3]) for (const y of [1.2, 5]) nk.add(onFace(at(archSlab(1.9, 2.9, true, M.recess, 0.05), 0, y, 0), a, 6.02, x), onFace(at(archRing(1.9, 2.9, true, 0.18, 0.08, Mb), 0, y, 0), a, 6.02, x));
   }
-  for (const x of [-11, 11]) nk.add(at(mughalChhatri(1.5, 4.6, Rd, { domeM: Mb, crescent: false }), x, 16.3, 4.4));
+  for (const x of [-11, 11]) nk.add(at(kiosk(1.5, 4.6, Rd, { domeM: Mb, crescent: false }), x, 16.3, 4.4));
   d.add(nk);
   // Diwan-i-Aam, in its court.
   d.add(at(pavilion(54, 22, 10, Rd, { arch: 4.2, kiosks: false, trim: Rl }), 0, 0, -280));
   d.add(box(54.6, 1.1, 22.6, Mb, 0, 11.65, -280));
-  d.add(at(mughalChhatri(2.2, 7, Rd, { domeM: Mb, crescent: false }), -25.5, 12.75, -270.5), at(mughalChhatri(2.2, 7, Rd, { domeM: Mb, crescent: false }), 25.5, 12.75, -270.5));
+  d.add(at(kiosk(2.2, 7, Rd, { domeM: Mb, crescent: false }), -25.5, 12.75, -270.5), at(kiosk(2.2, 7, Rd, { domeM: Mb, crescent: false }), 25.5, 12.75, -270.5));
   // The emperor's throne canopy against the back wall, in white marble under a curved roof.
   if (!low) d.add(at(jharokha(4, 4.4, Mb, { d: 2.2, trim: Mb }), 0, 3.4, -288.6));
   // The river wall's terrace, and the white marble palaces on it.
@@ -87,7 +90,7 @@ function insideWalls() {
   P(pavilion(30, 20, 8.5, Mb, { arch: 3.6 }), -84, RW + 15.7);
   P(pavilion(26, 15, 7, Mb, { arch: 3 }), -34);
   P(pavilion(50, 18, 6.5, Mb, { arch: 3.4, kiosks: false }), 24);
-  for (const x of [-22, 22]) d.add(at(mughalChhatri(1.5, 4.6, Mb, { crescent: false }), 24 + x, 9.6 + 8.2, RW + 22));
+  for (const x of [-22, 22]) d.add(at(kiosk(1.5, 4.6, Mb, { crescent: false }), 24 + x, 9.6 + 8.2, RW + 22));
   // The lotus pool before the Rang Mahal, fed by the Stream of Paradise that ran through the palaces.
   d.add(box(26, 0.5, 26, Mb, 24, 0, RW + 52), box(22, 0.56, 22, M.water, 24, 0, RW + 52), box(6, 0.9, 6, Mb, 24, 0, RW + 52), box(420, 0.45, 1.6, M.water, -70, 0, RW + 34));
   P(low ? box(24, 7.7, 14, Mb) : pavilion(24, 14, 6.5, Mb, { arch: 3, kiosks: false }), 84);
@@ -104,7 +107,7 @@ function insideWalls() {
   d.add(box(4, 0.5, 120, M.water, -220, 0, RW + 100), box(120, 0.5, 4, M.water, -220, 0, RW + 100));
   // The Sawan and Bhadon pavilions at the ends of the cross channel pour their water into it down
   // carved cascades (chadars).
-  for (const s of [-1, 1]) { const c = at(chadar(3.4, 4.5, 1.2), -220 + s * 51.4, 0.5, RW + 100); c.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; d.add(c); }
+  if (!detail.low) for (const s of [-1, 1]) { const c = at(chadar(3.4, 4.5, 1.2), -220 + s * 51.4, 0.5, RW + 100); c.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; d.add(c); }
   for (const x of [-280, -160]) d.add(at(pavilion(14, 10, 6, Mb, { arch: 2.6, kiosks: false }), x, 0, RW + 100));
   // The Zafar Mahal, the last emperor's red pavilion, standing in the tank at the garden's middle.
   d.add(box(46, 0.5, 46, Rd, -220, 0, RW + 100), box(42, 0.56, 42, M.water, -220, 0, RW + 100), at(low ? box(13, 6.6, 13, Rd) : pavilion(13, 13, 5, Rd, { arch: 2.6, kiosks: false, trim: Rl, plinth: 1.6 }), -220, 0, RW + 100));
@@ -138,10 +141,10 @@ function insideWalls() {
   // On phones the gate is a plain block with its arch drawn on it.
   if (low) dg.add(box(28, 22, 16, Rd, 0, 0, 2), at(archSlab(12, 20, true, M.recess, 0.05), 0, 0, 10.02));
   else dg.add(at(fortGate(28, 22, 16, 6, 10, { m: Rd, trim: Mb, iwan: { w: 12, h: 20, depth: 3.5 }, crest: false }), 0, 0, 2));
-  for (const x of [-15.5, 15.5]) dg.add(cyl(3.8, 4.1, 24, Rd, x, 0, 8, 8), at(low ? chhatriLow(3, 7.5) : mughalChhatri(3, 7.5, Rd, { domeM: Rd, crescent: false }), x, 24, 8));
-  if (!low) for (let k = -3; k <= 3; k++) dg.add(at(mughalChhatri(1.1, 3.6, Rd, { domeM: Mb, crescent: false }), k * 3, 22.4, 9));
+  for (const x of [-15.5, 15.5]) dg.add(cyl(3.8, 4.1, 24, Rd, x, 0, 8, 8), at(low ? chhatriLow(3, 7.5) : kiosk(3, 7.5, Rd, { domeM: Rd, crescent: false }), x, 24, 8));
+  if (!low) for (let k = -3; k <= 3; k++) dg.add(at(kiosk(1.1, 3.6, Rd, { domeM: Mb, crescent: false }), k * 3, 22.4, 9));
   dg.add(box(5, 10, 44, Rd, -34, 0, 30), box(5, 10, 44, Rd, 34, 0, 30), box(73, 10, 5, Rd, 0, 0, 52));
-  for (const sx of [-1, 1]) dg.add(cyl(6, 6.6, 12.5, Rd, sx * 34, 0, 52, 8), at(low ? chhatriLow(4, 8.5) : mughalChhatri(4, 8.5, Rd, { domeM: Rd, crescent: false }), sx * 34, 12.5, 52), ...(low ? [] : [at(elephant(ELEPHANT, 1, { coarse: true }), sx * 9, 0, 16).rotateY(sx * -0.5)]));
+  for (const sx of [-1, 1]) dg.add(cyl(6, 6.6, 12.5, Rd, sx * 34, 0, 52, 8), at(low ? chhatriLow(4, 8.5) : kiosk(4, 8.5, Rd, { domeM: Rd, crescent: false }), sx * 34, 12.5, 52), ...(low ? [] : [at(elephant(ELEPHANT, 1, { coarse: true }), sx * 9, 0, 16).rotateY(sx * -0.5)]));
   d.add(dg);
   return mergeByMaterial(d);
 }
@@ -168,7 +171,7 @@ export async function addDetails(g, { D, low }) {
   // (Those nearest the paths and palaces are modelled; the rest are pictures of trees.)
   const away = []; let n = low ? 14 : 60, m = low ? 60 : 170; for (let i = 0; i < 4000 && n + m > 0; i++) { const x = (Rn() - 0.5) * 760, z = -40 - Rn() * 460; if (Math.abs(x) > 420 - Math.max(0, z + 170) * 1.1 || solid.some(([a, b, c, d]) => x > a - 5 && x < b + 5 && z > c - 5 && z < d + 5) || T.flat().some(([a, b]) => Math.hypot(a - x, b - z) < 12) || away.some(([a, b]) => Math.hypot(a - x, b - z) < 11)) continue; const h = 8 + Rn() * 6; if (Math.abs(x) < 90 || z < -380) { if (n > 0) { put(x, z, h); n--; } } else if (m > 0) { away.push([x, z, h, Rn() < 0.6 ? 'neem' : 'cashew']); m--; } }
   T.forEach((l, i) => g.add(plant(kit, ['neem', 'cashew', 'neem2'][i], l, { seed: 9 + i })));
-  g.add(lampPosts([...along(12, [-140, BZ + 78], [140, BZ + 78]), ...along(12, [-140, BZ + 106], [140, BZ + 106])]));
+  g.add(lampPosts([...along(low ? 5 : 12, [-140, BZ + 78], [140, BZ + 78]), ...along(low ? 5 : 12, [-140, BZ + 106], [140, BZ + 106])]));
   g.add(asiBoard('Red Fort Complex', -72, BZ + 22, 0, { line2: 'WORLD HERITAGE SITE' }));
   g.userData.late = (renderer) => { const far = away; for (let i = 0; i < (low ? 1100 : 3600); i++) { const a = Rn() * 6.28, d = 160 + 1500 * Math.pow(Rn(), 1.4), x = Math.sin(a) * d * 1.15, z = CZ + Math.cos(a) * d; if (Math.abs(x) < 470 && z > RIVER - 25 && z < BZ + 150) continue; far.push([x, z, 8 + Rn() * 7, Rn() < 0.6 ? 'neem' : 'cashew']); } g.add(farWoods(renderer, kit, far)); };
 }

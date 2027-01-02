@@ -87,9 +87,9 @@ function rockGeometry(seed, low) {
 // Heaps of boulders: [[x, z, radius, height], ...]; and loose ones [[x, z, size, y], ...].
 export function boulderCountry(mat, heaps, loose, { low = false, seed = 1, each = 1 } = {}) {
   const Rn = rng(seed * 7 + 3), L = [[], [], []], put = (x, y, z, s) => L[Math.floor(Rn() * 3)].push([x, y, z, [s * (0.85 + Rn() * 0.6), s * (0.7 + Rn() * 0.4), s * (0.85 + Rn() * 0.5)], Rn() * 6.28, (Rn() - 0.5) * 0.5, (Rn() - 0.5) * 0.5]);
-  for (const [x, z, r, h] of heaps) { L[0].push([x, h * 0.02, z, [r * 2.2, h * 0.95, r * 2.0], Rn() * 6.28]); const n = Math.round((low ? 14 : 46) * each); for (let i = 0; i < n; i++) { const t = Math.sqrt((i + 0.5) / n), a = i * 2.39996 + Rn(); put(x + Math.sin(a) * r * t * 1.1, h * (1 - t * t) * 0.72, z + Math.cos(a) * r * t * 1.05, r * (0.52 - 0.26 * t) * (0.6 + Rn() * 0.6)); } }
+  for (const [x, z, r, h] of heaps) { L[0].push([x, h * 0.02, z, [r * 2.2, h * 0.95, r * 2.0], Rn() * 6.28]); const n = Math.round((low ? 6 : 18) * each); for (let i = 0; i < n; i++) { const t = Math.sqrt((i + 0.5) / n), a = i * 2.39996 + Rn(); put(x + Math.sin(a) * r * t * 1.1, h * (1 - t * t) * 0.72, z + Math.cos(a) * r * t * 1.05, r * (0.52 - 0.26 * t) * (0.6 + Rn() * 0.6)); } }
   for (const [x, z, s, y = 0] of loose) put(x, y + s * 0.18, z, s);
-  const g = new THREE.Group(); L.forEach((l, i) => l.length && g.add(many(rockGeometry(seed + i, low), mat, l))); return g;
+  const g = new THREE.Group(); L.forEach((l, i) => l.length && g.add(many(rockGeometry(seed + i, true), mat, l))); return g;
 }
 
 /* ---------- whole halls ---------- */

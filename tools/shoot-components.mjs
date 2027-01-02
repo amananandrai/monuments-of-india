@@ -29,11 +29,11 @@ const PARTS = `
   M.cream = M.cream || M.plaster;
   // The statues: each monument's own builder for them.
   const SoU = await import('/js/monuments/statue-of-unity.js'), Gom = await import('/js/monuments/gommateshwara.js'), Viv = await import('/js/monuments/vivekananda-rock-memorial.js');
-  const Nag = await import('/js/details/nageshwar-temple.js'), Ked = await import('/js/monuments/kedarnath-temple.js'), Omk = await import('/js/details/omkareshwar-temple.js');
-  const IG = await import('/js/details/india-gate.js'), GoI = await import('/js/details/gateway-of-india.js'), VM = await import('/js/monuments/victoria-memorial.js');
+  const Ked = await import('/js/monuments/kedarnath-temple.js'), Omk = await import('/js/details/omkareshwar-temple.js');
+  const IG = await import('/js/parts/memorials.js'), GoI = IG, VM = await import('/js/monuments/victoria-memorial.js');
   const Cs = await import('/js/monuments/csmt.js'), CsD = await import('/js/details/csmt.js'), Mys = await import('/js/details/mysore-palace.js');
   const Adi = await import('/js/monuments/adiyogi.js'), SoE = await import('/js/monuments/statue-of-equality.js'), Te = await import('/js/parts/terrain.js');
-  await Adi.preload(); await Nag.preload();
+  await Adi.preload();
   // Allegories in a row, each with what it holds: [opts, [[side, kind, holdOpts]]].
   const allegories = (list, m, gap = 1.6) => group(...list.map(([key, o, held], i) => { const a = Fi.allegory(key, o, m), g = new THREE.Group(); g.add(a.mesh); for (const [sd, k, ho] of held) Fi.hold(g, a, sd, k, m, ho); return at(g, i * gap, 0, 0); }));
   detail.level = 'high';
@@ -187,7 +187,6 @@ const PARTS = `
     'statue-patel': [() => SoU.patel(H.surface(mat('#7b6a48', 0.62, 0.45), 'plates')), { view: [0.35, 0.08, 1], fit: 1.15 }],
     'statue-bahubali': [() => Gom.bahubali(), { view: [0.25, 0.1, 1], fit: 1.1 }],
     'statue-thiruvalluvar': [() => Viv.thiruvalluvar(), { floor: 'water', view: [-0.2, 0.15, 1], fit: 0.9 }],
-    'statue-shiva': [() => Nag.mahayogiShiva(), { floor: 'sand', view: [0.25, 0.12, 1], fit: 0.85 }],
     'statue-shankaracharya': [() => Ked.shankaracharya(), { view: [0.3, 0.12, 1], fit: 0.85 }],
     'statue-oneness': [() => Omk.statueOfOneness(), { floor: 'grass', view: [0.3, 0.12, 1], fit: 0.85 }],
     'statue-netaji': [() => IG.netaji(), { view: [0.3, 0.08, 1], fit: 1.1 }],

@@ -2,9 +2,6 @@
 // without waiting: the film in video/ renders each frame as a function of time alone. The site
 // itself loads each builder only when its monument is opened (js/data.js), and never imports this.
 // Keep in step with js/data.js.
-import { preload as preloadLepakshi } from './monuments/lepakshi-temple.js';
-import { preload as preloadNageshwar } from './monuments/nageshwar-temple.js';
-import { preload as preloadAdiyogi } from './monuments/adiyogi.js';
 import { buildQutub } from './monuments/qutub-minar.js';
 import { buildGateway } from './monuments/gateway-of-india.js';
 import { buildTaj } from './monuments/taj-mahal.js';
@@ -511,4 +508,6 @@ export const BUILDERS = {
 };
 
 // The sculpture some builders need fetched first (js/baked.js): await this once, before building any.
-export const preloadSculpture = () => Promise.all([preloadLepakshi(), preloadNageshwar(), preloadAdiyogi()]);
+// Nothing to fetch beforehand now: the rebuilt monuments (js/real) fetch their own sculpture as they are
+// built, and so are built asynchronously.
+export const preloadSculpture = async () => {};

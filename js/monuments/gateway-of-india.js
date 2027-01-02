@@ -69,6 +69,7 @@ const NAMES = [
   { key: 'parapet', kind: 'parapet', name: 'Parapet', count: 1, at: [[14, 14.6, WZ, 7]], note: 'With a carved panel on each side.' },
   { key: 'dome', kind: 'dome', name: 'Dome', count: 1, at: [[0, 22.8, 0, 12]], note: 'A low dome over the hall. From the square the parapet hides it.' },
   { key: 'plinth', kind: 'plinth', name: 'Base', count: 1, at: [[16, 0.4, WZ, 6]], note: 'Two low steps.' },
+  { key: 'shivaji', kind: 'statue', name: 'Shivaji statue', count: 1, at: [[0, 6, 52, 14]], note: 'Chhatrapati Shivaji on a prancing horse, in bronze; unveiled in 1961 in the garden facing the arch.' },
   { key: 'quay', kind: 'steps', name: 'Sea wall and steps', count: 1, at: [[0, 0.6, -27, 9]], note: 'Boats for Elephanta leave from here.' },
 ];
 const VIEWS = [
