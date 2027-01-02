@@ -22,14 +22,17 @@ function top(f) {
   for (const [cx, cz, w, dd] of [[x0 + 40, -6, 50, 14], [x0 + 10, -24, 14, 22], [x0 + 70, 10, 14, 30]]) {
     const h = 9 + R() * 3;
     d.add(box(w, h, dd, STONE, cx, y, cz), box(w + 0.6, 0.5, dd + 0.6, TRIM, cx, y + h, cz));
+    // Dressed about its own middle, and set in place whole.
+    const rg = at(new THREE.Group(), cx, 0, cz);
+    d.add(rg);
     for (const a of FACES) {
       const side = Math.abs(Math.sin(a)) > 0.5, len = side ? dd : w, out = (side ? w : dd) / 2, n = Math.max(1, Math.floor(len / 4));
       for (let k = 0; k < n; k++) {
         const lat = -len / 2 + (k + 0.5) * (len / n);
-        for (const sy of [0.4, 5]) if (sy + 3.6 < h && R() > 0.15) d.add(onFace(at(archPanel(1.8, 3.2, true, M.recess, 0.05), 0, y + sy, 0), a, out, lat).translateX(cx).translateZ(cz), onFace(at(archRing(1.8, 3.2, true, 0.18, 0.06, TRIM), 0, y + sy, 0), a, out + 0.02, lat).translateX(cx).translateZ(cz));
+        for (const sy of [0.4, 5]) if (sy + 3.6 < h && R() > 0.15) rg.add(onFace(at(archPanel(1.8, 3.2, true, M.recess, 0.05), 0, y + sy, 0), a, out, lat), onFace(at(archRing(1.8, 3.2, true, 0.18, 0.06, TRIM), 0, y + sy, 0), a, out + 0.02, lat));
       }
       // The broken top: stretches of wall standing above the roof line.
-      for (let t = -len / 2 + 1; t < len / 2 - 1; t += 2.2) if (R() < 0.45) d.add(onFace(box(2, 0.6 + R() * 2.4, 0.8, STONE, 0, y + h + 0.5, -0.4), a, out, t).translateX(cx).translateZ(cz));
+      for (let t = -len / 2 + 1; t < len / 2 - 1; t += 2.2) if (R() < 0.45) rg.add(onFace(box(2, 0.6 + R() * 2.4, 0.8, STONE, 0, y + h + 0.5, -0.4), a, out, t));
     }
   }
   // The ruined Lakshmi Narayan temple: its sanctum and the stump of its spire.
