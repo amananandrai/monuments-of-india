@@ -433,7 +433,8 @@ export async function plantHorizon(r, renderer, { dist, fog, center, state, id }
   const near = Math.max(60, dist * 1.25), far = Math.min(4000, Math.max(near * 2.2, dist * Math.min(fog, 9) * 1.05)), wide = openGround(renderer, r.group, center.x, center.z, far, town), mid = Math.min(far, near * 3), fine = openGround(renderer, r.group, center.x, center.z, mid, town),
     at = (x, z) => (Math.max(Math.abs(x - center.x), Math.abs(z - center.z)) < mid * 0.98 ? fine : wide)(x, z);
   // A rebuilt monument's own park (js/real/ground.js) is planted already, and has its paths.
-  const parks = []; r.group.traverse((o) => { if (o.userData.openLand) parks.push(o.userData.openLand); });
+  const parks = []; let free = null;
+  r.group.traverse((o) => { if (o.userData.townFree) free = o.userData.townFree; if (o.userData.openLand) parks.push(o.userData.openLand); });
   const inPark = (x, z) => parks.some(({ half: h, centre: [u, w] }) => Math.abs(x - u) < h && Math.abs(z - w) < h);
   // Groves: smooth noise over the plain, two sizes of it.
   const hash = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7 + center.x) * 43758.5453; return v - Math.floor(v); };
@@ -441,7 +442,7 @@ export async function plantHorizon(r, renderer, { dist, fog, center, state, id }
   const want = Math.round((detail.low ? 1100 : 4200) * (1 - 0.72 * dry)), list = [], pick = () => { let q = R() * total; for (const [k, n] of mix) { q -= n; if (q <= 0) return k; } return mix[0][0]; };
   const g1 = Math.max(70, dist * 0.45), cover = 0.52 + 0.1 * dry;
   // The houses first: trees then stand where no house does.
-  const houses = town ? skyline(town, { center, near, far, at: parks.length ? (x, z) => (inPark(x, z) ? null : at(x, z)) : at, noise, rand: R, green: GREEN_SIDE[id], paint: CITY_PAINT[id] }) : null, trees = town ? want * town.trees : want;
+  const houses = town ? skyline(town, { center, near: free ? dist * 0.9 : near, far, at: free ? (x, z) => (free(x, z) ? at(x, z) : null) : parks.length ? (x, z) => (inPark(x, z) ? null : at(x, z)) : at, noise, rand: R, green: GREEN_SIDE[id], paint: CITY_PAINT[id] }) : null, trees = town ? want * town.trees : want;
   let grove = pick();
   // So many tries and no more: a site half in the sea has half the trees, not a jungle on the shore.
   for (let i = 0; i < trees * 1.8 && list.length < trees; i++) {

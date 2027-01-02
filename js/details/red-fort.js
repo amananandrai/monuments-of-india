@@ -1,45 +1,21 @@
 import * as THREE from 'three';
-import { M, mesh, box, cyl, at, onFace, FACES, hemi, onionDome, finial, mat, surface, ribbed } from '../helpers.js';
-import { archRing, archSlab, panel, frieze, rosette, windowFrame, mergeByMaterial, mughalChhatri, chhajja, merlons, jharokha, chadar, banglaRoof } from '../parts/components.js';
+import { M, mesh, box, cyl, at, onFace, FACES, hemi, onionDome, finial, mat, surface, ribbed, rng } from '../helpers.js';
+import { archRing, archSlab, mergeByMaterial, mughalChhatri, chhajja, merlons, jharokha, chadar, banglaRoof } from '../parts/components.js';
 import { iwan, arcadeSkin, cellRow } from '../parts/mughal.js';
-import { towerDetail, slitRow, fortGate } from '../parts/forts.js';
+import { fortGate } from '../parts/forts.js';
 import { elephant } from '../parts/animals.js';
 import { trees, lampPosts, asiBoard, along } from '../parts/realism.js';
 import { detail } from '../detail.js';
-import { RIVER, OUTLINE, BZ } from '../monuments/red-fort.js';
+import { RIVER, BX, BZ } from '../monuments/red-fort.js';
+import { reskin } from '../real/dressed.js';
+import { plantKit, plant, farWoods } from '../real/plants.js';
+import { siteGround, grass } from '../real/ground.js';
 
-// The Red Fort, finer detail. From photographs of the Lahori Gate and the walls:
-// - the walls have a string course half-way up and a row of loopholes under the merlons, and the
-//   round bastions are banded and slit;
-// - the gatehouse face is panelled either side of the iwan with blind arches outlined in white
-//   marble, rosettes in the spandrels, and a screen of small arches along its top;
-// - the octagonal towers either side open in an arched window on each face of their upper storey.
-// Dimensions follow js/monuments/red-fort.js: walls 10 thick centred on z = 0, the gate at z = 2.
+// The Red Fort's setting, and what stands inside its walls: the bazaar, the halls and the marble palaces.
+const POND = surface(mat('#4a5a4e', 0.1, 0, { envMapIntensity: 0.9 }), 'water'); POND.userData.wave = [2, 0.3, 0.012];
+export const SITE = { land: '#7a7058' };
+const CZ = -215;
 const Rd = M.red, Rl = M.redLight, Mb = M.marble, GILT_SHEET = surface(mat('#d9a93a', 0.32, 0.8), 'giltsheet'), ELEPHANT = mat('#2b2a2c', 0.6);
-function architecture(f) {
-  const d = new THREE.Group();
-  for (const [x0, x1] of [[-60, -16], [16, 60]]) {
-    const c = (x0 + x1) / 2, len = x1 - x0;
-    d.add(box(len, 0.5, 0.25, Rl, c, 9, 5.1), box(len, 0.35, 0.2, Rl, c, 3.2, 5.08));
-    d.add(at(slitRow(len - 3, Math.round(len / 3), 13.8, 0.35, 1.2), c, 0, 5));
-  }
-  for (const x of [-60, 60]) d.add(at(towerDetail(9, 8, 20, Rd, Rl, { n: 12, courses: [0.3, 0.62] }), x, 0, 2));
-  // The gatehouse face (z = 11), either side of the 13 m iwan and its frame.
-  for (const x of [-12, 12]) for (const y of [1.5, 11.6]) {
-    d.add(at(panel(6.4, 9.4, 0.32, Mb, frieze(Rd)), x, y, 11.01));
-    d.add(at(archSlab(3.8, 7.2, true, M.recess, 0.05), x, y + 0.9, 11.04), at(archRing(3.8, 7.2, true, 0.3, 0.12, Mb), x, y + 0.9, 11.04));
-  }
-  for (const x of [-4.4, 4.4]) d.add(at(rosette(0.8, Mb, 10), x, 20.6, 11.1));
-  for (const x of [-17.5, 17.5]) {
-    const t = at(new THREE.Group(), x, 0, 9);
-    for (let k = 0; k < 8; k++) t.add(onFace(at(windowFrame(1.3, 3.6, Mb), 0, 18.4, 0), ((k + 0.5) / 8) * Math.PI * 2, 4.04 * Math.cos(Math.PI / 8) + 0.02));
-    d.add(t);
-  }
-  mergeByMaterial(d);
-  f.add(d);
-}
-
-
 // A kiosk for phones: a drum and a dome, without columns.
 const chhatriLow = (r, h) => new THREE.Group().add(cyl(r * 0.9, r * 0.9, h * 0.45, Rd, 0, 0, 0, 8), at(hemi(r, Rd, 12), 0, h * 0.45, 0));
 
@@ -66,12 +42,8 @@ function pavilion(w, d, h, m, { arch = 3.4, kiosks = true, trim = Mb, plinth = 1
 // Mumtaz Mahal, and in the north the Hayat Bakhsh Bagh and the three bulbous domes of the Moti
 // Masjid; the Chhatta Chowk bazaar just inside the gate. Lawns between, and the Yamuna's old bed
 // beyond (now a green belt and the ring road).
-function insideWalls(g) {
+function insideWalls() {
   const d = new THREE.Group(), RW = RIVER, low = detail.low;
-  // The ground inside: lawns, and the paved way from the Lahori Gate to the Diwan-i-Aam.
-  // The lawn follows the octagon (shrunk 6 m inside the walls), as a thin slab.
-  const lawn = new THREE.Shape(OUTLINE.map(([x, z]) => new THREE.Vector2(x * 0.985, -(z * 0.985 - 6))));
-  d.add(mesh(new THREE.ExtrudeGeometry(lawn, { depth: 0.3, bevelEnabled: false }).rotateX(-Math.PI / 2), M.grass), box(16, 0.35, 270, M.path, 0, 0, -142));
   // Chhatta Chowk: the covered bazaar just inside the gate, two storeys of shop arches facing each
   // other across its street under a vaulted roof with an octagonal court at its middle.
   for (const s of [-1, 1]) {
@@ -101,7 +73,7 @@ function insideWalls(g) {
   // The emperor's throne canopy against the back wall, in white marble under a curved roof.
   if (!low) d.add(at(jharokha(4, 4.4, Mb, { d: 2.2, trim: Mb }), 0, 3.4, -288.6));
   // The river wall's terrace, and the white marble palaces on it.
-  d.add(box(620, 9, 16, Rd, 0, 0, RW + 13), box(622, 0.6, 17, Rl, 0, 9, RW + 13), box(620, 0.4, 30, M.path, 0, 0, RW + 36));
+  d.add(box(620, 9, 16, Rd, 0, 0, RW + 13), box(622, 0.6, 17, Rl, 0, 9, RW + 13));
   const P = (o, x, z = RW + 15) => d.add(at(o, x, 9.6, z));
   // From the north (-x): the Shah Burj with its marble pavilion under a curved roof; the little
   // Hira Mahal; the Hammam, a plain low block under three shallow domes; the Diwan-i-Khas with a
@@ -129,7 +101,7 @@ function insideWalls(g) {
   jd.position.z += RW - 6;
   d.add(jd);
   // Hayat Bakhsh Bagh, the garden to the north of the palaces, with its pavilions and channels.
-  d.add(box(120, 0.4, 120, M.grass, -220, 0, RW + 100), box(4, 0.5, 120, M.water, -220, 0, RW + 100), box(120, 0.5, 4, M.water, -220, 0, RW + 100));
+  d.add(box(4, 0.5, 120, M.water, -220, 0, RW + 100), box(120, 0.5, 4, M.water, -220, 0, RW + 100));
   // The Sawan and Bhadon pavilions at the ends of the cross channel pour their water into it down
   // carved cascades (chadars).
   for (const s of [-1, 1]) { const c = at(chadar(3.4, 4.5, 1.2), -220 + s * 51.4, 0.5, RW + 100); c.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; d.add(c); }
@@ -171,17 +143,32 @@ function insideWalls(g) {
   dg.add(box(5, 10, 44, Rd, -34, 0, 30), box(5, 10, 44, Rd, 34, 0, 30), box(73, 10, 5, Rd, 0, 0, 52));
   for (const sx of [-1, 1]) dg.add(cyl(6, 6.6, 12.5, Rd, sx * 34, 0, 52, 8), at(low ? chhatriLow(4, 8.5) : mughalChhatri(4, 8.5, Rd, { domeM: Rd, crescent: false }), sx * 34, 12.5, 52), ...(low ? [] : [at(elephant(ELEPHANT, 1, { coarse: true }), sx * 9, 0, 16).rotateY(sx * -0.5)]));
   d.add(dg);
-  // The old river bed beyond the wall (now a green belt and the ring road).
-  d.add(box(1000, 0.2, 80, M.grass, 0, 0, RW - 48));
-  g.add(mergeByMaterial(d));
+  return mergeByMaterial(d);
 }
 
-// The Red Fort, from Netaji Subhash Marg: the neem trees on the strip of lawn along the moat,
-// lamps, and the ASI board.
-export function addDetails(f, g) {
-  architecture(f);
-  insideWalls(g);
-  g.add(trees([...along(6, [-150, 30], [-62, 30]), ...along(6, [62, 30], [150, 30])], { kind: 'neem', seed: 16 }));
-  g.add(lampPosts([...along(12, [-140, BZ + 104], [140, BZ + 104]), ...along(12, [-140, BZ + 132], [140, BZ + 132])]));
-  g.add(asiBoard('Red Fort Complex', -70, BZ + 14, 0, { line2: 'WORLD HERITAGE SITE' }));
+// The ground, drawn about (0, CZ): red paving, bare earth and grass.
+function plan(x) {
+  const r = (c, a, b, w, d) => { x.fillStyle = c; x.fillRect(a, b - CZ, w, d); };
+  r('#0000ff', -8, -280, 16, 272); r('#0000ff', -40, -300, 80, 60); r('#0000ff', -310, RIVER + 21, 620, 30); r('#0000ff', -BX + 6, 12, 2 * BX - 12, BZ - 28);
+  r('#ff0000', -290, -262, 580, 6); r('#ff0000', -120, RIVER + 50, 8, 230); r('#ff0000', 180, -420, 7, 330);
+  // Before the fort: the forecourt, and the walk round to the barbican's gate.
+  r('#0000ff', -170, BZ + 26, 340, 44); r('#0000ff', -BX - 22, 22, 18, BZ + 6); r('#ff0000', -170, BZ + 20, 340, 6);
+}
+
+export async function addDetails(g, { D, low }) {
+  const skin = [[M.marble, D.marble], [M.marbleShade, D.marble], [M.red, D.red], [M.redLight, D.redPale], [M.buff, D.buff], [M.water, POND]], Rn = rng(29);
+  const [kit, gr] = await Promise.all([plantKit({ low, lift: 1.5 }), siteGround({ half: 480, centre: [0, CZ], plan, res: 2048, lush: 0.7, stone: '#ffd0b4', soilTint: '#fff0dc' })]);
+  g.add(gr.mesh, reskin(insideWalls(), skin)); if (!low) g.add(grass(gr, { h: 0.08 }));
+  g.add(box(960, 0.16, 20, M.asphalt, 0, 0, BZ + 92), box(960, 0.17, 0.25, M.whitewash || M.marble, 0, 0, BZ + 92));
+  // Neem and other shade trees: along the lawns below the wall, in the gardens inside, across the road.
+  const T = [[], [], []]; let k = 0; const put = (x, z, h) => T[k++ % 3].push([x, z, h]);
+  for (const s of [-1, 1]) for (let x = 84; x < 200; x += low ? 30 : 17) put(s * (x + Rn() * 6), 34 + Rn() * 16 - (x > 150 ? 0 : 0), 7 + Rn() * 4);
+  for (let x = -230; x < 240; x += low ? 60 : 17) if (Math.abs(x) > 74) put(x + Rn() * 6, BZ + 112 + Rn() * 24, 8 + Rn() * 5);
+  const solid = [[-260, 260, RIVER, RIVER + 58], [-292, -148, RIVER + 30, RIVER + 172], [-255, -145, -352, -228], [-345, -315, -345, -235], [-46, 46, -306, -236], [-18, 18, -240, 10], [-140, -104, RIVER + 50, RIVER + 90]];
+  // (Those nearest the paths and palaces are modelled; the rest are pictures of trees.)
+  const away = []; let n = low ? 14 : 60, m = low ? 60 : 170; for (let i = 0; i < 4000 && n + m > 0; i++) { const x = (Rn() - 0.5) * 760, z = -40 - Rn() * 460; if (Math.abs(x) > 420 - Math.max(0, z + 170) * 1.1 || solid.some(([a, b, c, d]) => x > a - 5 && x < b + 5 && z > c - 5 && z < d + 5) || T.flat().some(([a, b]) => Math.hypot(a - x, b - z) < 12) || away.some(([a, b]) => Math.hypot(a - x, b - z) < 11)) continue; const h = 8 + Rn() * 6; if (Math.abs(x) < 90 || z < -380) { if (n > 0) { put(x, z, h); n--; } } else if (m > 0) { away.push([x, z, h, Rn() < 0.6 ? 'neem' : 'cashew']); m--; } }
+  T.forEach((l, i) => g.add(plant(kit, ['neem', 'cashew', 'neem2'][i], l, { seed: 9 + i })));
+  g.add(lampPosts([...along(12, [-140, BZ + 78], [140, BZ + 78]), ...along(12, [-140, BZ + 106], [140, BZ + 106])]));
+  g.add(asiBoard('Red Fort Complex', -72, BZ + 22, 0, { line2: 'WORLD HERITAGE SITE' }));
+  g.userData.late = (renderer) => { const far = away; for (let i = 0; i < (low ? 1100 : 3600); i++) { const a = Rn() * 6.28, d = 160 + 1500 * Math.pow(Rn(), 1.4), x = Math.sin(a) * d * 1.15, z = CZ + Math.cos(a) * d; if (Math.abs(x) < 470 && z > RIVER - 25 && z < BZ + 150) continue; far.push([x, z, 8 + Rn() * 7, Rn() < 0.6 ? 'neem' : 'cashew']); } g.add(farWoods(renderer, kit, far)); };
 }
