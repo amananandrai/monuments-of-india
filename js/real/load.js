@@ -33,11 +33,11 @@ export const loadTex = (file, { colour = false, repeat = true, aniso = 8 } = {})
   return t;
 });
 // A tall strip of n pictures as an array texture, so each repeats without bleeding into the next.
-export const loadLayers = (file, w, h, n) => once(`a:${file}`, async () => {
+export const loadLayers = (file, w, h, n) => once(`a:${file}:${w}`, async () => {
   const img = await loadImage(file), c = document.createElement('canvas');
   c.width = w; c.height = h * n;
   const x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(img, 0, 0);
+  x.drawImage(img, 0, 0, w, h * n);
   const t = new THREE.DataArrayTexture(new Uint8Array(x.getImageData(0, 0, w, h * n).data.buffer), w, h, n);
   t.wrapS = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter;

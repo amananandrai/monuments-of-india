@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { auto } from '../anatomy.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mesh, box, cyl, at, lathe, nagaraProfile, finial, inst, ribbed, ellipsoid, face } from '../helpers.js';
-import { petalRing, bracketGeo, placeAll, frieze, mergeByMaterial } from './components.js';
+import { petalRing, bracketGeo, placeAll, frieze, carved, mergeByMaterial } from './components.js';
 import { detail } from '../detail.js';
 import { loadBaked } from '../baked.js';
 import { statueMaterial } from '../sdf.js';
@@ -293,7 +293,7 @@ export function miniSpireGeo() {
 // row of figures (or elephants, or horses) in relief, every `pitch` metres. kinds: a list of poses
 // or 'elephant' / 'horse', used in turn. Returns a group of plain meshes and one InstancedMesh per
 // kind (instanced parts are not merged by mergeByMaterial, and need no merging).
-export function figureFrieze(len, h, m, { pitch = h * 0.7, kinds = ['standing', 'dancer'], back = frieze(m), proud = 0.12 } = {}) {
+export function figureFrieze(len, h, m, { pitch = h * 0.7, kinds = ['standing', 'dancer'], back = carved(m, 'carved'), proud = 0.12 } = {}) {
   const g = new THREE.Group(), n = Math.max(1, Math.floor(len / pitch)), lists = new Map();
   g.add(box(len, h, 0.03, back, 0, 0, 0.015));
   g.add(box(len + 0.1, h * 0.1, proud * 1.5, m, 0, -h * 0.1, proud * 0.75), box(len + 0.1, h * 0.1, proud * 1.5, m, 0, h, proud * 0.75));

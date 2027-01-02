@@ -36,6 +36,7 @@ js/
   glossary.js              the kinds of component: term, local word, definition, colour
   anatomy-fixes.js         corrections to default labels, by monument and by tradition
   batch.js                 merges a model of very many parts into a few draw calls
+  carving.js               lays carved bands on a finished monument's mouldings, by its tradition
   parts/                   the shared kit, one file per family
     components.js            mouldings, arches, niches, roundels, eaves, railings, roofs, kiosks
     temples.js               Nagara, Dravida and Kerala temples: spires, vimanas, gopurams, halls
