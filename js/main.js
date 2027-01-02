@@ -364,10 +364,11 @@ function getBuilt(i) {
       await step('build');
       // Components the builder tags (js/anatomy.js) are numbered from 1 for each monument.
       resetParts();
-      const r = mod[m.fn]();
+      const r = await mod[m.fn]();
       r.focus = r.focus || r.group;
       // The colour of the land round the site, read before the seas are extended over it.
-      r.land = siteLand(r);
+      // (A rebuilt monument, js/real, names it.)
+      r.land = r.site ? new THREE.Color(r.site.land) : siteLand(r);
       // On desktops, grass tufts and stones on the open ground round it (js/parts/realism.js), while
       // the monument has triangles to spare under the desktop budget (js/detail.js).
       await step('plant');
@@ -388,7 +389,7 @@ function getBuilt(i) {
       // for labels and close-ups (js/anatomy.js). null where the builder tagged none.
       r.anatomy = collectParts(r.group);
       // The box the home view frames, measured on the separate parts, before any are merged.
-      r.frame = frameBox(r.focus);
+      r.frame = Array.isArray(r.frame) ? new THREE.Box3(V(...r.frame.slice(0, 3)), V(...r.frame.slice(3))) : frameBox(r.focus);
       // The box the camera views and the Anatomy view treat as the monument: the same, unless the
       // builder names a narrower one (subject: [x0, y0, z0, x1, y1, z1]).
       r.subject = Array.isArray(r.subject) ? new THREE.Box3(V(...r.subject.slice(0, 3)), V(...r.subject.slice(3))) : r.frame;

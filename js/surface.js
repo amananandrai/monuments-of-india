@@ -786,7 +786,8 @@ const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, la
 
 // Choose a surface for a material from its look, unless one was set with surface().
 function guess(m) {
-  if (m.userData.surface) return m.userData.surface;
+  // ('real': the rebuilt monuments' materials, js/real, draw themselves.)
+  if (m.userData.surface) return m.userData.surface in KINDS ? m.userData.surface : 'none';
   if (m.metalness >= 0.35 || m.roughness < 0.3 || m.transparent) return 'none';
   if (m.flatShading) return 'rock';
   const hsl = m.color.getHSL({});
