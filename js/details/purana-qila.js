@@ -40,9 +40,9 @@ function architecture(f) {
   // The mosque's front (facing -z in the world, +z in its own frame before it is turned): a tall
   // iwan in the middle and two arches either side, each in a marble frame; a chhajja over them.
   const mq = new THREE.Group(), fz = MD / 2;
-  mq.add(at(iwan(6.5, 12.5, { m: RED, trim: MARBLE, shade: RED, depth: 2.2, frame: 2.2, top: 2.5, rosettes: true }), 0, 1.2, fz + 0.8));
+  mq.add(at(iwan(6.5, 12.5, { m: RED, trim: MARBLE, shade: RED, depth: 2.2, frame: 2.2, top: 2.5, rosettes: true, inlay: 'stars' }), 0, 1.2, fz + 0.8));
   for (const x of [-18, -10, 10, 18]) {
-    mq.add(at(iwan(5, 8.5, { m: RED, trim: MARBLE, shade: RED, depth: 1.2, frame: 1.2, top: 1.6, cells: false }), x, 1.2, fz));
+    mq.add(at(iwan(5, 8.5, { m: RED, trim: MARBLE, shade: RED, depth: 1.2, frame: 1.2, top: 1.6, cells: false, inlay: 'stars' }), x, 1.2, fz));
     mq.add(at(inlayBorder(7.6, 10.4, 0.4, MARBLE, M.stoneDark), x, 1.0, fz + 1.21));
   }
   mq.add(at(chhajja(MW, 1.2, 0.4, 0.14, BUFF), 0, MH - 0.2, fz), at(merlons(MW - 1, 0.9, 1.2, 0.45, RED, 0.3), 0, MH + 1.7, fz - 0.3));

@@ -3,7 +3,7 @@ import { auto } from '../anatomy.js';
 import { M, mat, mesh, box, at, rise, surface, doubleSided, lathe } from '../helpers.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { detail } from '../detail.js';
-import { archCurve, archRing, archSlab, tympanum, niche, jali, rosette, merlons, louvredShutter, mergeByMaterial } from './components.js';
+import { archCurve, archRing, archSlab, tympanum, niche, jali, rosette, merlons, louvredShutter, mergeByMaterial, inlaid } from './components.js';
 import { interior, doorLeaves, steps } from './doorways.js';
 
 // Doorways, iwans and arcades for the Mughal, Indo-Islamic, Nawabi, Qutb Shahi and Deccan
@@ -68,12 +68,13 @@ export function mughalDoorway(w, h, { m, trim = m, depth = Math.max(0.45, w * 0.
 // builds it: a quarter ellipsoid from the springing on the back wall to the crown on the opening),
 // lined with tiers of small faceted cells, each a little scalloped niche corbelled out from the
 // vault, its mouth facing in and down, the tiers staggered by half a cell and separated by fine
-// ledges in `trim`. The cells grow fewer towards the crown, where the vault is left smooth.
+// ledges of the same stone. The cells grow fewer towards the crown, where the vault is left smooth.
 // tiers: how many rows (by default about one per 1.2 m of rise). Faces +z, back at z = 0.
 export function muqarnas(w, h, depth, { m, trim = m, tiers = 0 } = {}) {
   const r = w / 2, R = rise(r, true), s = h - R, D = depth, T = tiers || Math.max(3, Math.min(10, Math.round(R / 1.2)));
   const C = new THREE.Vector3(0, s, D), eMax = (Math.PI / 2) * 0.86;
   const P = (a, e) => new THREE.Vector3(r * Math.cos(a) * Math.cos(e), R * Math.sin(e), -D * Math.sin(a) * Math.cos(e)).add(C);
+  // (A line of white marble at every tier, as this once had, hung in the vault like wires.)
   const inward = (p) => { const q = p.clone().sub(C); return new THREE.Vector3(-q.x / (r * r), -q.y / (R * R), -q.z / (D * D)).normalize(); };
   const cell = new THREE.SphereGeometry(1, 6, 3, 0, Math.PI, 0, Math.PI / 2).rotateY(Math.PI);
   const mats = [], ledges = [], avg = (r + D) / 2;
@@ -99,7 +100,7 @@ export function muqarnas(w, h, depth, { m, trim = m, tiers = 0 } = {}) {
   im.castShadow = false;
   im.receiveShadow = true;
   g.add(im);
-  if (ledges.length) g.add(mesh(mergeGeometries(ledges.map((t) => t.toNonIndexed())), trim));
+  if (ledges.length) g.add(mesh(mergeGeometries(ledges.map((t) => t.toNonIndexed())), m));
   return g;
 }
 
@@ -124,7 +125,7 @@ export function scriptFrame(W, yt, bw) {
 // band round the frame.
 export function iwan(w, h, {
   m, trim = m, shade = m, depth = w * 0.22, frame = w * 0.18, top = w * 0.25, fill = 'door', door = null,
-  band = true, crest = false, rosettes = false, stepsDown = 0, cells = w >= 5, script = false,
+  band = true, crest = false, rosettes = false, stepsDown = 0, cells = w >= 5, script = false, inlay = null,
 } = {}) {
   const g = new THREE.Group(), s = h - rise(w / 2, true), W = w + 2 * frame;
   g.add(niche(w, h, true, depth, m, { frame, top, back: shade, inner: false, ring: false, hoodM: shade }));
@@ -149,6 +150,12 @@ export function iwan(w, h, {
     const bw = Math.min(0.4, frame * 0.18), xo = w / 2 + frame * 0.55, yt = h + top * 0.55;
     for (const x of [-xo, xo]) g.add(box(bw, yt + bw, 0.06, trim, x, 0, depth + 0.01));
     g.add(box(2 * xo + bw, bw, 0.06, trim, 0, yt, depth + 0.01));
+  }
+  // Panels of inlaid stone filling the frame, outside and above the arch (inlay: a pattern of inlaid()).
+  if (inlay) {
+    const I = inlaid(m, inlay), fw = frame * 0.42, x = w / 2 + frame * 0.27, n = Math.max(2, Math.round(h / (fw * 2.6))), ph = h / n;
+    for (const s2 of [-1, 1]) for (let k = 0; k < n; k++) g.add(box(fw, ph * 0.86, 0.04, I, s2 * x, ph * (k + 0.07), depth + 0.012));
+    g.add(box(w + frame * 0.96, top * 0.34, 0.04, inlaid(m, 'cartouche'), 0, h + top * 0.14, depth + 0.012));
   }
   if (rosettes) for (const x of [-1, 1]) g.add(at(rosette(Math.min(frame, top) * 0.3, trim, 8), x * w * 0.38, h - rise(w / 2, true) * 0.12, depth + 0.02));
   // An inscription band round the frame, outside the trim band, where the frame is wide enough.

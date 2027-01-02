@@ -29,7 +29,8 @@ function water(color, wave, reflect = true) {
 export const M = {
   marble: mat('#f2eee6', 0.45),
   marbleShade: mat('#c9c0b0', 0.6),
-  recess: mat('#4a3f38', 0.9),
+  // The dark at the back of a blind arch or a window: no courses of stone are seen in it.
+  recess: surface(mat('#3a312b', 0.95), 'carved'),
   // The red laterite of the Konkan and Malabar coasts, cut in blocks: Goa's churches, Kerala's temples.
   laterite: photo(mat('#9b5b3f', 0.95), 'laterite'),
   red: mat('#a4553b', 0.85),
@@ -137,7 +138,20 @@ export function doubleSided(m) {
   return dsCache.get(m);
 }
 
-export const lathe = (pts, m, seg = 40) => mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), m);
+// A big turned shape given by a few points along a gentle curve (a dome, not a moulding with corners) is
+// drawn with two more rings between each two, on the curve through them, so its outline is round and not a row of
+// straight cuts. Full detail only; what lies on a dome (latheStripes) is rounded in the same way.
+export function rounded(pts) {
+  if (detail.low || pts.length < 6 || Math.max(...pts.map((p) => p[0])) < 2.2) return pts;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]), b = Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]);
+    if (Math.abs(Math.atan2(Math.sin(b - a), Math.cos(b - a))) > 0.85) return pts;
+  }
+  const c = new THREE.CatmullRomCurve3(pts.map(([r, y]) => new THREE.Vector3(r, y, 0)), false, 'centripetal'), n = (pts.length - 1) * 3, out = [];
+  for (let i = 0; i <= n; i++) { const p = c.getPoint(i / n); out.push([Math.max(0, p.x), p.y]); }
+  return out;
+}
+export const lathe = (pts, m, seg = 40) => { const q = rounded(pts); return mesh(new THREE.LatheGeometry(q.map(([r, y]) => new THREE.Vector2(r, y)), q.length > pts.length && Math.max(...q.map((p) => p[0])) > 6 ? Math.max(seg, 64) : seg), m); };
 
 // Mark a lawn as mown: a ceremonial lawn, kept clipped, on which scatterGround drops no tufts.
 export function mown(o) { o.userData.mown = true; return o; }
@@ -310,6 +324,15 @@ export function chhatri(r, h, m, domeM = m) {
     if (!detail.low) g.add(cyl(r * 0.085, r * 0.115, h * 0.03, m, x, h * 0.06, z, 6), cyl(r * 0.125, r * 0.075, h * 0.03, m, x, h * 0.41, z, 6));
   }
   g.add(cyl(r * 1.0, r * 1.25, h * 0.07, m, 0, h * 0.44));
+  // A shallow pointed arch across each bay, on the line between two columns.
+  if (!detail.low && r >= 1.1) {
+    const d = r * 0.82 * Math.cos(Math.PI / 8), half = r * 0.82 * Math.sin(Math.PI / 8) - r * 0.05, top = h * 0.44, spring = h * 0.31, sh = new THREE.Shape();
+    sh.moveTo(-half, top); sh.lineTo(-half, spring);
+    for (let k = 1; k <= 8; k++) { const t = k / 8 - 0.5, x = t * 2 * half * 0.94, y = spring + (h * 0.09) * (1 - Math.pow(Math.abs(t) * 2, 1.7)); sh.lineTo(x, y); }
+    sh.lineTo(half, spring); sh.lineTo(half, top); sh.closePath();
+    const bay = new THREE.ExtrudeGeometry(sh, { depth: r * 0.07, bevelEnabled: false }).translate(0, 0, d - r * 0.035);
+    for (let i = 0; i < 8; i++) { const o = mesh(bay, m); o.rotation.y = Math.PI / 2 - ((i + 0.5) / 8) * Math.PI * 2; g.add(o); }
+  }
   // The eave's drip edge, and the low drum the dome springs from.
   if (!detail.low) g.add(cyl(r * 1.27, r * 1.27, h * 0.012, m, 0, h * 0.428), cyl(r * 0.9, r * 0.9, h * 0.025, m, 0, h * 0.51 - h * 0.012));
   g.add(at(onionDome(r * 0.95, domeM), 0, h * 0.51, 0));
@@ -657,6 +680,7 @@ export function persianDome(r, m) {
 // dome narrows to its apex) and draw with a depth offset, so they never flicker against it.
 const inlays = new Map();
 export function latheStripes(pts, n, frac, m, seg = 3, lift = 0.04) {
+  pts = rounded(pts);
   const v = pts.map(([r, y], i) => {
     const [r0, y0] = pts[Math.max(0, i - 1)], [r1, y1] = pts[Math.min(pts.length - 1, i + 1)], dr = r1 - r0, dy = y1 - y0, l = Math.hypot(dr, dy) || 1;
     return new THREE.Vector2(Math.max(0, r + (dy / l) * lift), y - (dr / l) * lift);

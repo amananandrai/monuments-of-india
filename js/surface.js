@@ -91,7 +91,7 @@ export const PHOTOS = {};
 export const photoRequest = { load: null };
 const surfaced = new Set();
 // The carvings of the monument on show (js/carving.js), and the materials drawn with them.
-export const reliefMap = { value: null };
+export const reliefMap = { value: null }, inlayMap = { value: null };
 export const reliefOn = (m) => { if (!m.userData.relief) { m.userData.relief = true; m.needsUpdate = true; } };
 export const surfaceOf = (m) => guess(m), isRendered = (m) => rendered(m);
 export function photoLoaded(key) { surfaced.forEach((m) => { if (m.userData.photoUsed === key) m.needsUpdate = true; }); }
@@ -103,6 +103,8 @@ varying float vSurfVar;
 #ifdef SURF_RELIEF
 varying vec4 vRel;
 uniform highp sampler2DArray sRel; // normal x and y in red and green; height in blue
+uniform highp sampler2DArray sInl; // coloured stones let into the face, and where
+vec4 sStone = vec4(0.0);
 #endif
 #ifdef SURF_PHOTO
 uniform sampler2D sPhoto;
@@ -263,7 +265,7 @@ vec3 sPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
 const JALI_CUT = /* glsl */ `
 #if SURF_KIND == 6
   {
-    if (length(fwidth(vSurfPos)) < 0.04 && sJaliHole(sFaceUV(vSurfPos, normalize(vSurfNormal))) > 0.5) discard;
+    if (length(fwidth(vSurfPos)) < 0.075 && sJaliHole(sFaceUV(vSurfPos, normalize(vSurfNormal))) > 0.5) discard;
   }
 #endif`;
 
@@ -277,7 +279,11 @@ const PATTERN = /* glsl */ `
 #ifdef SURF_RELIEF
   {
     vec2 rdx = dFdx(vRel.xy), rdy = dFdy(vRel.xy);
-    if (abs(vRel.z) > 0.01) {
+    if (vRel.w > 20.0) {
+      // Inlay: flat, polished, its pieces a hair apart.
+      sStone = textureGrad(sInl, vec3(vRel.x, fract(vRel.y), floor(vRel.w + 0.5) - 21.0), rdx, rdy);
+      sArt = 0.6;
+    } else if (abs(vRel.z) > 0.01) {
       float rl = floor(vRel.w + 0.5) - 1.0, rh = abs(vRel.z), rd = clamp(rh * 0.1, 0.015, 0.14), rmid = 1.0 - smoothstep(0.06, 0.25, sFw / max(rh, 0.25) * 0.8);
       vec2 ru = vec2(vRel.x, fract(vRel.y)); vec3 rT = normalize(vec3(sn.z, 0.0, -sn.x) + vec3(1e-5)), rB = cross(sn, rT);
       // A negative height: the band stands upright, up the side of a door.
@@ -377,8 +383,9 @@ const PATTERN = /* glsl */ `
   // Up close the holes are cut out (see JALI_CUT); further away, where they would shimmer, the
   // screen darkens by the share of it that is open.
   float hole = sJaliHole(sFaceUV(sp, sn));
-  float sFar = smoothstep(0.04, 0.08, sFw);
-  sTint = mix(mix(1.0, 0.55, hole), 0.75, sFar);
+  float sFar = smoothstep(0.075, 0.13, sFw);
+  // (Two fifths of it is open, onto the dark.)
+  sTint = mix(mix(1.0, 0.16, hole), 0.55, sFar);
   sH = -hole * (1.0 - sFar);
 #elif SURF_KIND == 7
   vec2 q = sFaceUV(sp, sn) / 0.34;
@@ -750,6 +757,11 @@ const PATTERN = /* glsl */ `
     #if SURF_KIND == 1
     c *= 0.9 + 0.2 * wide;
     #endif
+    #if SURF_KIND == 1 || SURF_KIND == 2
+    // Flat roofs and terraces in pale stone or lime: grey-buff with dust, feet and standing rain, never the white of the wall.
+    float flatTop = smoothstep(0.985, 0.998, sn.y) * smoothstep(0.35, 0.6, dot(c, vec3(0.3, 0.59, 0.11)));
+    c *= mix(vec3(1.0), mix(vec3(0.66, 0.61, 0.52), vec3(0.5, 0.46, 0.39), smoothstep(0.4, 0.7, med * 0.6 + wide * 0.4)), flatTop * (0.35 + 0.65 * sAge));
+    #endif
     #ifdef SURF_STONES
     // The stones: each of its own colour and a hair out of true, with worn edges and uneven joints.
     vec3 id; float seen = 1.0 - smoothstep(0.15, 0.7, sFw), ed = sStones(sp, sn, id) + (sNoise(sp * 3.1) - 0.5) * 0.018;
@@ -829,6 +841,7 @@ const PATTERN = /* glsl */ `
 #endif
   diffuseColor.rgb *= sTint * sCol;
 #ifdef SURF_RELIEF
+  if (sStone.a > 0.0) { diffuseColor.rgb = mix(diffuseColor.rgb, pow(sStone.rgb, vec3(2.2)) * (0.9 + 0.2 * sNoise(sp * 5.0)) * mix(1.0, 0.82, sAge), sStone.a * 0.9); sRough -= 0.25 * sStone.a; }
   diffuseColor.rgb *= mix(vec3(0.42, 0.36, 0.31), vec3(1.0), min(sCav, 1.0)) * (1.0 + 0.22 * max(0.0, sCav - 0.9));
 #endif
 #if SURF_KIND != 9
@@ -1010,7 +1023,7 @@ export function attachSurface(m) {
     // Plaster, concrete and planks show no blocks of stone.
     if (rendered(m)) shader.defines = { ...(shader.defines || {}), SURF_RENDERED: 1 };
     if (stones(kind)) shader.defines = { ...(shader.defines || {}), SURF_STONES: 1, ...(key === 'skin' ? { SURF_SKIN: 1 } : {}), ...(rubble(kind) ? { SURF_RUBBLE: 1 } : {}) };
-    if (m.userData.relief) { shader.defines = { ...(shader.defines || {}), SURF_RELIEF: 1, ...(detail.low ? {} : { SURF_PARALLAX: 1 }) }; shader.uniforms.sRel = reliefMap; }
+    if (m.userData.relief) { shader.defines = { ...(shader.defines || {}), SURF_RELIEF: 1, ...(detail.low ? {} : { SURF_PARALLAX: 1 }) }; shader.uniforms.sRel = reliefMap; shader.uniforms.sInl = inlayMap; }
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain, m.userData.worn);
     if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);

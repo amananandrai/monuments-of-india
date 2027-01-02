@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { M, box, at, onFace, FACES } from '../helpers.js';
-import { star, panel, frieze, jali, archRing, archSlab, mergeByMaterial } from '../parts/components.js';
+import { star, panel, frieze, inlaid, jali, archRing, archSlab, mergeByMaterial } from '../parts/components.js';
 import { trees, asiBoard, fountains, scatter, along } from '../parts/realism.js';
 import { deer } from '../parts/animals.js';
 
@@ -31,10 +31,8 @@ function architecture(f, g) {
   }
   // The gateway (40 × 22 × 16 at z = 140, its iwan 14 wide in a 20 wide frame).
   const gw = at(new THREE.Group(), 0, 0, 140);
-  for (const x of [-15, 15]) for (const py of [1.5, 11.5]) {
-    gw.add(at(panel(8, 9, 0.45, Mb, frieze(Rd)), x, py, 8.01));
-    gw.add(at(star(8, 2.6, Mb, 0.08), x, py + 4.5, 8.04));
-  }
+  // The great panels of its front and back: stars and lozenges of white, black and ochre stone.
+  for (const a of [0, Math.PI]) for (const x of [-15, 15]) for (const py of [1.5, 11.5]) gw.add(onFace(at(panel(8, 9, 0.45, Mb, inlaid(Rd, 'stars')), 0, py, 0), a, 8.01, x));
   for (const x of [-10.6, 10.6]) gw.add(box(0.7, 21, 0.08, Mb, x, 0.5, 8.03));
   gw.add(box(21.9, 0.7, 0.08, Mb, 0, 21, 8.03));
   g.add(mergeByMaterial(gw));
