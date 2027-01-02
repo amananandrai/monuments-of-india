@@ -80,6 +80,10 @@ carving at an angle (parallax), so figures stand out from the stone behind; phon
 `PLANS` says what each tradition carves: no figures on mosques, tombs or gurdwaras, and nothing on ramparts, hill
 shrines or modern buildings. Only a vertex attribute is added (`rel`), never a triangle.
 
+**Pools and basins.** `js/pools.js` measures each pool, tank and fountain basin; the shader then draws its water below the
+rim, with the inner wall beyond the near edge, the rim's shadow, and the building reflected (on desktops, a second
+drawing of the scene, and only for water of more than 60 square metres).
+
 **Weathered stone.** Blocks are each their own colour, with worn edges; black crust lies on ledges and runs down
 from them, heavier high up and not under the eaves; lichen grows on what faces the sky, and damp at the foot.
 How much of it there is follows the monument's `year`, or a figure of its own where it has been washed, painted

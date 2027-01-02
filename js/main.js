@@ -8,13 +8,15 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { guardBloom } from './safe.js';
 import { nightState, V } from './helpers.js';
-import { attachSurface, surface, waterTime, landColor, reflection, groundShade, stoneAge, reliefMap, SHADE_SPAN } from './surface.js';
+import { attachSurface, surface, waterTime, landColor, reflection, sunWay, groundShade, stoneAge, reliefMap, SHADE_SPAN } from './surface.js';
 import { weatherOf } from './weather.js';
 import { blendIntoLand, siteLand } from './landscape.js';
 import { separateCoplanar, separateMerged } from './coplanar.js';
 import { frameBox } from './framing.js';
 import { batchStatic } from './batch.js';
 import { layCarvings } from './carving.js';
+import { layPools } from './pools.js';
+import { clearSight as clearRing } from './parts/sight.js';
 import { upgradeTrees, scatterGround } from './parts/realism.js';
 import { growTrees, plantHorizon, treeBudget } from './parts/foliage.js';
 import { createSky, sunlight } from './sky.js';
@@ -85,6 +87,7 @@ controls.maxPolarAngle = Math.PI / 2 - 0.01;
 // light); otherwise this one. SUN_DIR is shared with the sky's shader, so the sun in the sky follows.
 const DEFAULT_SUN = V(-0.62, 0.62, 0.5).normalize();
 const SUN_DIR = DEFAULT_SUN.clone();
+sunWay.value = SUN_DIR;
 
 // The sky. By day, a panorama of sunlight scattered by air and haze, with cumulus clouds (js/sky.js),
 // the sun's disc over it; by night, --sky-top fading to --sky-horizon, and stars. Both have a low
@@ -137,14 +140,16 @@ sky.frustumCulled = false;
 scene.add(sky);
 
 const groundMat = surface(attachSurface(new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.5 })), 'ground');
-const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 96), groundMat);
+const ground = new THREE.Mesh(new THREE.RingGeometry(0, 1, 96, 16), groundMat);
+// The ground lies behind everything in depth, so that river sheets and lawns a few centimetres above
+// it always win, even kilometres away where the depth buffer is coarse: beyond the site it sinks, by
+// about a metre in seven hundred. (An offset by slope did this before; at the horizon, where the slope
+// has no end, some graphics cards then drew a pale broken line across the trees.)
+{ const p = ground.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -0.0015 * Math.max(0, Math.hypot(p.getX(i), p.getY(i)) - 0.15)); }
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
-// The ground sits behind everything in depth, so river sheets and lawns a few centimetres above it
-// always win, even kilometres away where the depth buffer is coarse: the offset is in steps of the
-// depth buffer, so it holds at any distance (4 steps were too few for a sea seen 5 km off).
 groundMat.polygonOffset = true;
-groundMat.polygonOffsetFactor = 2;
+groundMat.polygonOffsetFactor = 0;
 groundMat.polygonOffsetUnits = 32;
 scene.add(ground);
 
@@ -394,6 +399,8 @@ function getBuilt(i) {
       // The box the camera views and the Anatomy view treat as the monument: the same, unless the
       // builder names a narrower one (subject: [x0, y0, z0, x1, y1, z1]).
       r.subject = Array.isArray(r.subject) ? new THREE.Box3(V(...r.subject.slice(0, 3)), V(...r.subject.slice(3))) : r.frame;
+      // Pools and basins measured, so that their water lies below the rim (js/pools.js).
+      layPools(r.group);
       // Monuments of many separate parts are merged into a few draw calls (js/batch.js).
       if (r.batch) { batchStatic(r.focus); if (r.focus !== r.group) batchStatic(r.group, r.focus); }
       // Carvings on its bands, once its meshes are final (js/carving.js).
@@ -1222,11 +1229,13 @@ function findMirror(root) {
     const b = new THREE.Box3().setFromObject(o), a = (b.max.x - b.min.x) * (b.max.z - b.min.z);
     if (a > area) { area = a; best = b.max.y; }
   });
-  return meshes.length ? { y: best, meshes } : null;
+  // A fountain's bowl alone is not worth drawing the scene a second time for.
+  return meshes.length && area > 60 ? { y: best, meshes } : null;
 }
 
 function renderReflection() {
   const h = mirror.y;
+  reflection.y.value = h;
   mirrorCam.copy(camera);
   mirrorCam.position.y = 2 * h - camera.position.y;
   mirrorCam.up.set(0, -1, 0);
@@ -1318,6 +1327,7 @@ function loop(now) {
   if (view.floor !== null && camera.position.y < view.floor) camera.position.y = view.floor;
   fitShadow();
   sky.position.copy(camera.position);
+  clearRing(camera, built.get(current).subject, home.dist);
   if (mirror) renderReflection();
   composer.render();
   anatomy.frame();

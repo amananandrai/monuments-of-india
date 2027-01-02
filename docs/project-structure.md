@@ -37,6 +37,7 @@ js/
   anatomy-fixes.js         corrections to default labels, by monument and by tradition
   batch.js                 merges a model of very many parts into a few draw calls
   carving.js               lays carved bands on a finished monument's mouldings, by its tradition
+  pools.js                 measures pools and basins, so their water lies below the rim
   parts/                   the shared kit, one file per family
     components.js            mouldings, arches, niches, roundels, eaves, railings, roofs, kiosks
     temples.js               Nagara, Dravida and Kerala temples: spires, vimanas, gopurams, halls
@@ -50,6 +51,7 @@ js/
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
     foliage.js              real trees and shrubs, put in place of the plain ones; the woods out to the horizon
+    sight.js                 clears trees and houses from in front of the far-off views
     skyline.js               the houses of a city out to the horizon
     memorials.js             Netaji, Shivaji on horseback and the Taj hotel, beside the two gates
     figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…

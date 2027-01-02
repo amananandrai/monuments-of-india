@@ -324,3 +324,9 @@ sculpted with noise when the monument loads (`js/naturalize.js`).
    `[x, y, z, scale, turn]`.
 3. Give it a plain form cheap enough for phones, and keep heavier detail behind `!detail.low`.
 4. Run `node check-budgets.mjs <id>` from `tools/` on a monument that uses it.
+
+## A clear line of sight
+
+The Front, Right, Back and Left views stand several times as far off as the home view, outside the woods and houses
+that ring a site. What would hide the monument from there draws down out of the way (`js/parts/sight.js`), and returns as
+the camera comes back in. The shadow of a tree that has stepped aside stays on the ground.
