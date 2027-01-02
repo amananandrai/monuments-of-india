@@ -28,7 +28,9 @@ runs these steps, showing each one in the loading bar:
 | Depth | Faces that share a plane are given depth offsets | `js/coplanar.js` |
 | Land | Lawns and pavements fade into the open land; seas and long rivers run to the horizon | `js/landscape.js` |
 | Frame | The box the home view frames is measured: the building, not its gardens | `js/framing.js` |
+| Pools | Each pool, tank and basin is measured, so that its water can be drawn below the rim | `js/pools.js` |
 | Batch | A model of very many parts (`batch: true`) is merged into a few draw calls | `js/batch.js` |
+| Carve | Carvings and inlay are laid on bands and panels, by the monument's tradition | `js/carving.js` |
 
 The built model is cached. Only the last few opened are kept (four on desktops, two on phones);
 an older one is freed and rebuilt if opened again.
@@ -43,7 +45,7 @@ model's geometry was built, so a 1 m block is the same size everywhere.
 
 Most stones also carry CC0 photo detail (`js/textures.js`), projected triplanar and tinted to
 each model's own colour, with the photo's normal and roughness maps on desktops, so the stone
-catches the light as a rough surface. There are ten sets: marble, sandstone, plaster, granite,
+catches the light as a rough surface. There are ten sets, and a pitted `skin` that dressed stone shares: marble, sandstone, plaster, granite,
 rock, laterite, blocks, rubble, concrete and timber. Each is fetched the first time a monument
 that uses it is opened.
 
@@ -51,20 +53,6 @@ Special surfaces cost no triangles either: bronze cast in plates (the Statue of 
 blocks whose joints show (Thiruvalluvar), sheet copper with verdigris, gilded sheet, thin
 terracotta brick and moulded plaques, the fish-scale bed of a Mughal cascade, and the marble
 cladding of the Lotus Temple. They are listed in [Architecture: Surfaces](architecture.md#surfaces).
-
-## Water
-
-Seas, rivers, lakes and pools have their own colours and moving ripples (`M.sea`, `M.river`,
-`M.lake`, `M.water`). On desktops the largest sheet of water reflects the monument: the scene is
-drawn once more from a mirrored camera into a texture that the water's shader reads.
-
-## Landscape and sky
-
-**Ground.** Lawns, earth and the open land keep the colour their builder gave them and take their grain from
-two photographs, turf and bare soil (`sEarth` in `js/surface.js`): greener and drier patches, worn soil,
-drifts of dry grass on sandy land. Lawns are trodden to soil along their edges, and soil and tufts creep
-over the edges of pavements (`worn`, set in `js/landscape.js`). It is all in the shader: no blades of grass
-are modelled, so it costs no triangles.
 
 **Dressed stone, as on the rebuilt monuments.** Courses are 46 cm deep and each has stones of its own length; rubble
 is smaller and uneven, floors are broad flags, and marble is laid in thin-jointed slabs with veins that wander through
@@ -74,7 +62,7 @@ jointless photograph, laid at two sizes (`photoOf`, and `skin` in `js/textures.j
 red sandstone is browner with age, and old plaster yellows and flakes. It is all shading: no triangles are added.
 
 **Carved bands.** `js/carving.js` runs over a finished monument and finds its level, upright, band-shaped faces. Some
-mouldings, and every face cut with the `'frieze'` or `'reliefs'` surface, get one of sixteen carvings baked for the
+mouldings, and every face cut with the `'frieze'` or `'reliefs'` surface, get one of fourteen carvings baked for the
 rebuilt monuments (elephants, dancers, scrolls, lotus petals, flowers, nets). On desktops the shader looks into the
 carving at an angle (parallax), so figures stand out from the stone behind; phones get the light and shade without it.
 `PLANS` says what each tradition carves: no figures on mosques, tombs or gurdwaras, and nothing on ramparts, hill
@@ -84,18 +72,40 @@ shrines or modern buildings. Only a vertex attribute is added (`rel`), never a t
 strip baked for the rebuilt Mughal monuments; `iwan(…, { inlay })` fills its frame with them. Akbar's Tomb and the
 mosque in the Purana Qila have it, as the real ones do.
 
+| ![Modhera: wheels carved on the foot of a pillar](../img/carved-bands.jpg) | ![Akbar's Tomb: the inlaid gateway](../img/inlay-gateway.jpg) |
+| --- | --- |
+| Carved bands at Modhera | Inlay on the gateway of Akbar's Tomb |
+
 **Domes** given by a few points are drawn with two more rings between each two (`rounded` in `js/helpers.js`, full detail
 only), so their outline is a curve. **Flat roofs and terraces** of pale stone are greyed by dust and rain, the more the older.
 
-**Pools and basins.** `js/pools.js` measures each pool, tank and fountain basin; the shader then draws its water below the
-rim, with the inner wall beyond the near edge, the rim's shadow, and the building reflected (on desktops, a second
-drawing of the scene, and only for water of more than 60 square metres).
+**Pierced screens** (`jali`) have their holes cut right through while a pixel is under 7.5 cm of the wall. Further off, where
+holes would shimmer, the screen is darkened by the two fifths of it that is open. **Blind arches** have a plain dark back
+(`M.recess`) with no courses of stone in it, so they read as shadow and not as a walled-up window.
 
 **Weathered stone.** Blocks are each their own colour, with worn edges; black crust lies on ledges and runs down
 from them, heavier high up and not under the eaves; lichen grows on what faces the sky, and damp at the foot.
 How much of it there is follows the monument's `year`, or a figure of its own where it has been washed, painted
 or rebuilt since (`js/weather.js`). Marble takes little of it, and a building of the last few decades hardly any. A
 stone cut in one piece (a wheel, a statue) should use `carved(m, 'carved')`, which draws no joints.
+
+## Water
+
+Seas, rivers, lakes and pools have their own colours and moving ripples (`M.sea`, `M.river`,
+`M.lake`, `M.water`). On desktops the largest sheet of water reflects the monument: the scene is
+drawn once more from a mirrored camera into a texture that the water's shader reads.
+
+**Pools and basins.** `js/pools.js` measures each pool, tank and fountain basin; the shader then draws its water below the
+rim, with the inner wall beyond the near edge, the rim's shadow, and the building reflected (on desktops, a second
+drawing of the scene, and only for water of more than 60 square metres).
+
+## Landscape and sky
+
+**Ground.** Lawns, earth and the open land keep the colour their builder gave them and take their grain from
+two photographs, turf and bare soil (`sEarth` in `js/surface.js`): greener and drier patches, worn soil,
+drifts of dry grass on sandy land. Lawns are trodden to soil along their edges, and soil and tufts creep
+over the edges of pavements (`worn`, set in `js/landscape.js`). It is all in the shader: no blades of grass
+are modelled, so it costs no triangles.
 
 **Daylight.** The sun lamp and the sky keep the strengths they have beside one another in nature, and both are
 exposed as a camera would for sunlit stone (`drawSky` in `js/main.js`). The picture is toned with AgX, then
@@ -283,7 +293,9 @@ away for want of graphics memory, the page opens the same monument once more wit
 Faces that share a plane get depth offsets when a monument loads (`js/coplanar.js`:
 `separateCoplanar`, and `separateMerged` for faces within one merged mesh), and curved walls and
 cliffs are built as single continuous bands (`curvedBand`), so surfaces don't shimmer as the
-camera moves. `node tools/check-flicker.mjs` runs the same passes and reports what they cannot fix.
+camera moves. Nothing that runs towards the horizon is offset by its slope, which has no end there: some graphics cards
+then draw a pale broken line across the trees. The ground sinks very slightly with distance instead, and wide flat
+sheets take a fixed offset. `node tools/check-flicker.mjs` runs the same passes and reports what they cannot fix.
 
 ## Desktops and phones
 

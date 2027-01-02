@@ -15,7 +15,8 @@ A bar of chips at the foot of the 3D view (and the keys 1 to 9) moves the camera
 | Aerial | The plan, from straight overhead |
 
 Every monument has these seven, worked out from the box its home view frames (`js/views.js`).
-Where a gate, a wing or a hill stands in the line of sight, the camera rises until it sees over
+Trees, houses and traffic in front of the monument step aside for Front, Right, Back and Left, and come back with the
+next view: see [The setting: A clear line of sight](setting.md#a-clear-line-of-sight). Where a gate, a wing or a hill stands in the way, the camera rises until it sees over
 it. The camera swings round the monument on its way to a view; it does not cut through it.
 
 Every monument adds four or so views of its own (`VIEWS` at the foot of the builder), placed by hand
