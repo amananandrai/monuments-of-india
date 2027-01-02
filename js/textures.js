@@ -19,6 +19,8 @@ const SETS = {
   rock: { file: 'rock_face_03', scale: 1 / 14, mix: 0.85, avg: [0.2224, 0.1377, 0.0796], rough: 0.819 },
   // Laterite: the pitted, weathered face of a coastal fort's wall.
   laterite: { file: 'coral_fort_wall_03', scale: 1 / 3, mix: 0.55, avg: [0.1481, 0.1368, 0.125], rough: 0.727 },
+  // The same wall close to, for its pits alone: the skin of all dressed stone (js/surface.js, photoOf).
+  skin: { file: 'coral_fort_wall_03', scale: 0.42, mix: 0.6, avg: [0.1481, 0.1368, 0.125], rough: 0.727 },
   // Coursed blocks of dark stone: basalt, dolerite, khondalite and the Deccan's trap.
   blocks: { file: 'stone_brick_wall_001', scale: 1 / 2.6, mix: 0.7, avg: [0.0751, 0.0545, 0.03], rough: 0.838 },
   // Rough-dressed blocks laid in uneven courses: the walls of the hill forts.
