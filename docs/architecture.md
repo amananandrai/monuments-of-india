@@ -62,6 +62,16 @@ A few rules hold for every part:
 for (const a of FACES) d.add(onFace(at(windowFrame(2, 4.2, M.cream, { shape: 'flat' }), 0, 13.6, 0), a, 11.01));
 ```
 
+To dress a building that does not stand at the origin, put its parts in a group about its own middle and move the group:
+
+```js
+const tower = at(new THREE.Group(), 40, 0, 30);
+for (const a of FACES) tower.add(onFace(window(), a, 6));
+```
+
+Do not chain `.translateX(40)` after `onFace`: it moves the part along the direction it has been turned to, so the windows
+of three faces out of four end up loose on the lawn.
+
 ## Primitives
 
 All in `js/helpers.js`.
@@ -70,7 +80,7 @@ All in `js/helpers.js`.
 | --- | --- | --- |
 | `box(w, h, d, m, x, y, z)` | helpers | A block standing on `y` |
 | `cyl(rTop, rBottom, h, m, x, y, z, sides)` | helpers | A cylinder, drum or tapering shaft |
-| `lathe(points, m)` | helpers | A turned shape from a profile of `[radius, height]` points |
+| `lathe(points, m)` | helpers | A turned shape from a profile of `[radius, height]` points. A big one along a gentle curve (a dome) is rounded between its points (`rounded`) |
 | `smoothLathe(points, m)`, `drape(lathe, folds, amp, yFrom, yTo)` | helpers | A turned shape through a smooth spline, and vertical folds pressed into it for hanging cloth |
 | `sheet(w, d, m, x, y, z)` | helpers | A flat sheet of water or ground |
 | `ring(r, h, m, y)` | helpers | An open-ended tube: a well's rim, a gallery wall |
@@ -115,7 +125,7 @@ All in `js/helpers.js`.
 
 | Part | File | What it is |
 | --- | --- | --- |
-| `chhatri(r, h, m, domeM)` | helpers | The domed kiosk on eight columns that stands on Mughal and Rajput roofs |
+| `chhatri(r, h, m, domeM)` | helpers | The domed kiosk on eight columns that stands on Mughal and Rajput roofs, a pointed arch between each two (full detail, from 1.1 m radius) |
 | `mughalChhatri(r, h, m, { domeM, arches, crescent })` | components | A richer chhatri: arches between the columns, a sloping eave, a ribbed lotus dome |
 | `guldasta(h, r, m)` | helpers | The slender roof turret of Lucknow: a shaft, a tiny onion dome and a spike |
 | `minaret(h, r, m, { balconies, cap })` | helpers | A tapering minaret with balconies, capped by a chhatri |
@@ -357,8 +367,8 @@ Mostly `js/parts/temples.js`, with the doorways in `js/parts/doorways.js`. Nagar
 
 | Part | File | What it is |
 | --- | --- | --- |
-| `iwan(w, h, { m, trim, depth, cells, script, rosettes })` | mughal | The great arched recess of a Mughal gate or tomb front, with its door; muqarnas in its half-dome on desktops (`cells`, on from 5 m wide), an inscription band round its frame (`script`) |
-| `muqarnas(w, h, depth, { m, trim, tiers })` | mughal | Tiers of small faceted cells lining the half-dome of a pointed arch, staggered, with fine ledges between the tiers |
+| `iwan(w, h, { m, trim, depth, cells, script, rosettes, inlay })` | mughal | The great arched recess of a Mughal gate or tomb front, with its door; muqarnas in its half-dome on desktops (`cells`, on from 5 m wide), an inscription band round its frame (`script`); `inlay: 'stars'` fills its frame with inlaid panels |
+| `muqarnas(w, h, depth, { m, trim, tiers })` | mughal | Tiers of small faceted cells lining the half-dome of a pointed arch, staggered, with fine ledges of the same stone between the tiers |
 | `scriptFrame(W, yt, bw)` | mughal | An inscription band of black letters inlaid in white marble round a pishtaq |
 | `mughalDoorway(w, h, { m })` | mughal | A pointed doorway onto a dim room |
 | `arcadeSkin(len, h, cells, depth, m)` | mughal | A wall face cut into a row of arched cells, each a door, a screen, a room, or a window closed by louvred shutters (`'shutters'`) |

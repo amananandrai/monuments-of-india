@@ -54,7 +54,12 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
   pierced screens are drawn by the surface shader, over photo textures of real stone. Each monument is as weathered as its
   age. Roofs show their sheets, tiles, ridge caps and stains.
-- **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and
+- **Carving and inlay.** More than a hundred monuments have bands carved in the manner of their tradition: elephants, dancers
+  and lotus petals on temples, flowers and nets on mosques and tombs, where no figures are carved. Akbar's Tomb and the mosque in the Purana Qila are
+  inlaid with coloured stone.
+- **Pools and fountains** lie below their rims, and the larger ones reflect the building.
+- **Camera views.** Front, back, sides, a corner and a plan from above for every monument (trees and houses in front step
+  aside), and
   on all 250 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
   Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake, the City Palace from Lake Pichola,
   Konark's chariot wheels, the face of the Statue of Unity.
@@ -150,6 +155,7 @@ js/views.js                 camera views: elevations, plan, close-ups, and fligh
 js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: tagging, labels, terms
 js/real/                    the kit of the thirteen rebuilt monuments
 js/places.js                which monuments stand in a city, a town or open country
+js/carving.js, pools.js     carved bands and inlay; water set below the rim of its basin
 js/safe.js                  keeps one bad pixel from blacking out the screen
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
