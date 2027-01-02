@@ -16,7 +16,7 @@ import { detail } from '../detail.js';
 // plain end walls. All is off-white concrete. Plan sizes are estimated from the photographs.
 // The front faces +z. Shared with the detail file through MB.
 export const MB = { PW: 86, PD: 92, PH: 6.4, TW: 50, TD: 17, TH: 71.3, TZ: -24, R: 21, CZ: 16, CH: 15 };
-export const CONC = photo(mat('#d8d5cb', 0.9), 'concrete'), LIGHT = mat('#e9e7df', 0.85), GLASS = surface(mat('#27333c', 0.15, 0.6), 'none'), ROOF = mat('#a5a299', 0.95);
+export const CONC = photo(mat('#d8d5cb', 0.9), 'concrete'), LIGHT = mat('#e9e7df', 0.85), GLASS = surface(mat('#27333c', 0.15, 0.6), 'none'), ROOF = surface(mat('#a5a299', 0.95), 'deck');
 
 export function buildVidhanBhavanMumbai() {
   const g = new THREE.Group(), f = new THREE.Group(), { PW, PD, PH, TW, TD, TH, TZ, R, CZ, CH } = MB;

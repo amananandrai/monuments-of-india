@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { M, mat, photo, box, cyl, at, inst, unitBox } from '../helpers.js';
+import { M, mat, photo, box, cyl, at, inst, unitBox, surface } from '../helpers.js';
 import { mergeByMaterial, railing } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
 import { lionCapital } from '../parts/animals.js';
@@ -18,7 +18,7 @@ import { detail } from '../detail.js';
 // drawings were found: the front is taken as 100 m and the heights follow the storeys.
 // The front faces +z. Shared with the detail file through OD.
 export const OD = { W: 100, D: 26, F: 4.2, T: 12.8, vd: 3.4, EW: 13 };
-export const CREAM = rendered('#ecdcb6'), WHITE = mat('#f7f4ec', 0.8), STONE = photo(mat('#cdb994', 0.9), 'rubble'), ROOF = mat('#aaa497', 0.95), IRON = mat('#7b8588', 0.5, 0.4);
+export const CREAM = rendered('#ecdcb6'), WHITE = mat('#f7f4ec', 0.8), STONE = photo(mat('#cdb994', 0.9), 'rubble'), ROOF = surface(mat('#aaa497', 0.95), 'deck'), IRON = mat('#7b8588', 0.5, 0.4);
 
 export function buildOdishaVidhanSabha() {
   const g = new THREE.Group(), f = new THREE.Group(), { W, D, F, T, vd, EW } = OD;

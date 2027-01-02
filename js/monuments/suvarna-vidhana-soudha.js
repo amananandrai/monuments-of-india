@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part, tagged } from '../anatomy.js';
-import { mat, photo, box, cyl, at, onFace, FACES, kalash } from '../helpers.js';
+import { mat, photo, box, cyl, at, onFace, FACES, kalash, surface } from '../helpers.js';
 import { mergeByMaterial, chhajja, jali } from '../parts/components.js';
 import { column, classicalDoor } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
@@ -19,7 +19,7 @@ import { detail } from '../detail.js';
 // modelled is 180 m by 96 m (estimated from the photographs and the floor area).
 // The front faces +z. Shared with the detail file through SV.
 export const SV = { W: 180, D: 96, F: 4.6, T: 18.4, G: 5.4, TW: 15, TH: 22, CW: 54, CD: 46, CP: 11, CH: 22.6 };
-export const STONE = photo(mat('#d7d4ca', 0.85), 'granite'), LT = mat('#ecebe3', 0.8), SHELL = mat('#e4e2d8', 0.72), ROOF = mat('#aaa79e', 0.95);
+export const STONE = photo(mat('#d7d4ca', 0.85), 'granite'), LT = mat('#ecebe3', 0.8), SHELL = mat('#e4e2d8', 0.72), ROOF = surface(mat('#aaa79e', 0.95), 'deck');
 const ROWS = [[1.3, 2.4], [SV.F + 1.2, 2.4], [2 * SV.F + 1.2, 2.4], [3 * SV.F + 1.1, 2.6, { shape: 'round' }]];
 
 // A corner tower: four floors of windows, an eave, and a dome on an eight-sided drum.

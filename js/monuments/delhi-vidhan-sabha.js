@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { mat, mesh, box, cyl, at, onFace, FACES } from '../helpers.js';
+import { mat, mesh, box, cyl, at, onFace, FACES, surface } from '../helpers.js';
 import { mergeByMaterial, chhajja } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { porch, classicalDoor, balustrade } from '../parts/colonial.js';
@@ -18,7 +18,7 @@ import { detail } from '../detail.js';
 // is some 230 m long; sizes are worked out from the storeys in the photographs.
 // The front faces +z. Shared with the detail file through DV.
 export const DV = { W: 230, D: 15, T: 6.8, vd: 3, CW: 36, CH: 12.4, FW: 13, FH: 17, TX: 46, TH: 27, EW: 18 };
-export const WHITE = rendered('#f3f0e8'), TRIM = mat('#fbf9f3', 0.8), ROOF = mat('#a9a498', 0.95), CAP = mat('#c9c2b2', 0.7);
+export const WHITE = rendered('#f3f0e8'), TRIM = mat('#fbf9f3', 0.8), ROOF = surface(mat('#a9a498', 0.95), 'deck'), CAP = mat('#c9c2b2', 0.7);
 
 // One of the two towers, th high on y = 0: a plain square shaft with slit windows, a moulded
 // band, an open stage of one arch a face under an eave, and a small dome on an eight-sided drum.

@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { mat, surface, box, at, hipRoof } from '../helpers.js';
+import { mat, surface, box, cyl, at, hipRoof } from '../helpers.js';
 import { mergeByMaterial, beltCourse, gableRoof } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
-import { roofedBlock, storeyBlock, rendered } from '../parts/civic.js';
+import { roofedBlock, storeyBlock, sweptRoof, rendered } from '../parts/civic.js';
 import { addDetails } from '../details/nagaland-assembly.js';
 
 // The Nagaland Legislative Assembly, Kohima: the new Assembly complex (the hall, the secretariat
@@ -15,7 +15,7 @@ import { addDetails } from '../details/nagaland-assembly.js';
 // range. No measured drawings were found: sizes follow the storeys in the photographs.
 // The front faces +z. Shared with the detail file through NL.
 export const NL = { F: 3.5, T: 14, WL: 42, WD: 14, turn: 0.4, GW: 28, GH: 15, GD: 24 };
-export const CREAM = rendered('#f0e6cc'), TRIM = mat('#f8f4e8', 0.8), RED = surface(mat('#b3372c', 0.65, 0.1), 'none'), GREY = rendered('#d9d6cd'), DARK = mat('#33373b', 0.5, 0.2);
+export const CREAM = rendered('#f0e6cc'), TRIM = mat('#f8f4e8', 0.8), RED = surface(mat('#8a322c', 0.65, 0.1), 'sheet'), GREY = rendered('#d9d6cd'), DARK = mat('#33373b', 0.5, 0.2);
 const ROWS = [0, 1, 2, 3].map((k) => [1.1 + k * NL.F, 1.9]);
 
 // A range len long: four storeys, a red band at each floor, a red pitched roof.
@@ -57,8 +57,12 @@ export function buildNagalandAssembly() {
   c.add(box(14, 0.6, 5, TRIM, 0, 0, 5.6), part('steps', at(steps(12, 0.6, 4, TRIM, 0.4), 0, 0, 8.1)));
   f.add(part('gable', at(mergeByMaterial(c), 0, 0, 4)));
 
-  /* The assembly hall behind the gable: a broad block under a red hipped roof. */
-  f.add(part('chamber', at(range(34, 26, T - 3.5, { rows: ROWS.slice(0, 3), faces: ['left', 'right', 'back'], roofH: 6 }), 0, 0, -GD - 8)));
+  /* The assembly hall behind the gable: a broad flat-roofed block, and over the chamber an
+     eight-sided pyramid of red sheets. */
+  const ch = storeyBlock(36, 32, T - 3.2, CREAM, { trim: TRIM, rows: ROWS.slice(0, 3), pitch: 3, ww: 1.5, faces: ['left', 'right', 'back'], parapet: 1, cornice: 0.3 }), ring = (r) => Array.from({ length: 8 }, (_, k) => [Math.sin((k + 0.5) * Math.PI / 4) * r, Math.cos((k + 0.5) * Math.PI / 4) * r]);
+  for (let k = 1; k <= 3; k++) ch.add(beltCourse(36, 32, k * NL.F - 0.35, 0.4, 0.06, RED));
+  ch.add(at(cyl(14.2, 14.2, 3, CREAM, 0, 0, 0, 8).rotateY(Math.PI / 8), 0, T - 3, 0), at(sweptRoof(ring(16.4), ring(0.3), 7.6, RED, { curve: 1, cap: 0.4, steps: 1 }), 0, T, 0));
+  f.add(part('chamber', at(mergeByMaterial(ch), 0, 0, -GD - 8)));
 
   addDetails(f, g);
   // The home view: the gable between the two angled ranges, from the approach road.

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { M, mat, box, cyl, at, onFace, FACES, guldasta, finial } from '../helpers.js';
+import { M, mat, box, cyl, at, onFace, FACES, guldasta, finial, surface } from '../helpers.js';
 import { mergeByMaterial, chhajja, chhajjaRing, jali, lotusDome, mughalChhatri, jharokha, merlons, windowFrame } from '../parts/components.js';
 import { arcadeSkin, cellRow } from '../parts/mughal.js';
 import { steps } from '../parts/doorways.js';
@@ -19,7 +19,7 @@ import { detail } from '../detail.js';
 // (estimated from the storeys; no measured drawings were found).
 // The front faces +z. Shared with the detail file through TG.
 export const TG = { W: 100, D: 34, G: 6.6, T: 13.4, vd: 2.6, PW: 13, PH: 17, CW: 27, CP: 8, TW: 16 };
-export const WHITE = rendered('#f1efe8'), TRIM = mat('#fbfaf4', 0.75), ROOF = mat('#b0ab9f', 0.95);
+export const WHITE = rendered('#f1efe8'), TRIM = mat('#fbfaf4', 0.75), ROOF = surface(mat('#b0ab9f', 0.95), 'deck');
 
 // One stretch of the outer wall, len long, its verandahs' face at z = 0: pointed arches on both
 // floors, a pierced parapet to the upper verandah, an eave over each floor and merlons on top.

@@ -1,25 +1,19 @@
 import * as THREE from 'three';
 import { mat, mesh, at } from '../helpers.js';
 import { detail } from '../detail.js';
-import { attachSurface } from '../surface.js';
-import { loadBaked, bakedNow } from '../baked.js';
+import { patchPart } from '../surface.js';
+import { GLSL_NOISE, loadBin } from '../real/load.js';
 import { tag } from '../anatomy.js';
-import { addDetails } from '../details/adiyogi.js';
+import { addDetails, SITE } from '../details/adiyogi.js';
 
-// Adiyogi at the Isha Yoga Centre near Coimbatore (2017): a bust of Shiva as the first yogi, 112 ft
-// (34.24 m) high and about 45 m across, of black steel, at the foot of the Velliangiri hills. The
-// bust and the cobra on his right shoulder are sculpted from photographs (front, both sides and
-// behind) and baked beforehand (tools/bake/adiyogi.js): a long oval face with the chin a little
-// raised and the eyes closed; hair in fat separate locks that sweep back from the brow and fall to
-// the ground behind; low square shoulders. What is laid on them is made here: the mala of
-// rudraksha beads, hung in one long curve from under the hair; a copper hoop in each ear, bound
-// with gold wire; the thin crescent on his left, its horns up and out; and the third eye, a white
-// flame on the brow. The bust faces +z; it stands on a terrace BASE high.
+// Adiyogi at the Isha Yoga Centre near Coimbatore (2017): a bust of Shiva as the first yogi, 112 ft (34.24 m) high,
+// about 45 m across, of dark steel plate, at the foot of the Velliangiri hills. The bust and the cobra are sculpted
+// from photographs and baked beforehand (tools/bake/adiyogi.js); what is laid on them is made here: the mala of
+// rudraksha beads, hung in one long curve from under the hair; a copper hoop in each ear, thick at the foot, bound
+// with gold wire and hung from a gold stud; the thin crescent on his left, its horns up and out; and the third eye,
+// a white flame on the brow. He faces +z on a terrace BASE high.
 export const BASE = 1.6, H = 34.24;
-const file = () => (detail.low ? 'adiyogi-low' : 'adiyogi');
-// The sculpture is fetched before the builder runs (js/main.js awaits this).
-export const preload = () => loadBaked(file());
-const plain = (...a) => { const m = mat(...a).clone(); m.userData = { surface: 'none' }; return attachSurface(m); };
+const plain = (...a) => { const m = mat(...a).clone(); m.userData = { surface: 'none' }; return m; };
 const HORN = plain('#dcd6c4', 0.42, 0.15), COPPER = plain('#5f3d2e', 0.42, 0.6), GOLD = plain('#a88440', 0.36, 0.7), BEAD = plain('#33251e', 0.7, 0), CORD = plain('#21150f', 0.9, 0);
 const V = (...a) => new THREE.Vector3(...a);
 
@@ -65,30 +59,44 @@ function ornaments(malaPath, eyePath, low) {
   return g;
 }
 
-// The bust with the cobra and what is laid on its skin, its foot at y = 0.
-let steel = null;
-export function adiyogi() {
-  const baked = bakedNow(file()), g = new THREE.Group();
-  if (!steel) { steel = attachSurface(new THREE.MeshStandardMaterial({ color: '#4b525d', roughness: 0.55, metalness: 0.3, envMapIntensity: 1.0 })); steel.userData = { surface: 'none', paint: 'steel' }; }
-  g.add(mesh(baked.bust, steel), mesh(baked.cobra, steel), ornaments(baked.mala, baked.eye, detail.low));
-  return tag(g, 'statue', { keep: true });
+// Blackened steel out of doors: plates welded edge to edge, the seams ground flat and barely showing; a dull sheen; dust on the ledges and pale runs where the rain has carried it down.
+function weatherSteel() {
+  const m = new THREE.MeshStandardMaterial({ color: '#3a4049', roughness: 0.55, metalness: 0.3, envMapIntensity: 1.0 }); m.userData.surface = 'real';
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float cav; varying float vCav; varying vec3 vP, vNw;').replace('#include <project_vertex>', '#include <project_vertex>\n vCav = cav; vP = (modelMatrix * vec4(transformed, 1.0)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal);');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vP, vNw; varying float vCav; float gR, gCav;\n${GLSL_NOISE}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  { vec3 p = vP, N = normalize(vNw); float px = length(fwidth(p)), a = atan(p.x, p.z + 1.0) * 9.0, row = floor(p.y / 3.4), al = a / 5.2 + 0.5 * mod(row, 2.0); vec2 f = vec2(0.5 - abs(fract(al) - 0.5), 0.5 - abs(fract(p.y / 3.4) - 0.5)) * vec2(5.2, 3.4); float seam = (1.0 - smoothstep(0.012, 0.03 + px, min(f.x, f.y))) * (1.0 - smoothstep(0.05, 0.35, px)), k = rH(vec3(floor(al), row, 3.0));
+    float big = rF(p * 0.13), med = rF(p * 0.8), up = smoothstep(0.35, 0.95, N.y), run = smoothstep(0.55, 0.85, rN(vec3(p.x * 1.5, p.y * 0.1, p.z * 1.5)) * 0.75 + big * 0.25) * (1.0 - abs(N.y));
+    diffuseColor.rgb *= (0.92 + 0.1 * k * (1.0 - smoothstep(0.1, 0.6, px)) + 0.2 * (med - 0.5)) * (1.0 - 0.08 * seam); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.098, 0.095), up * (0.1 + 0.25 * med) + run * 0.09); gCav = clamp(vCav * 1.16, 0.0, 1.0); diffuseColor.rgb *= mix(0.5, 1.0, gCav); gR = 0.46 + 0.18 * med + 0.22 * up + 0.08 * k; }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gR;')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n reflectedLight.indirectDiffuse *= gCav; reflectedLight.indirectSpecular *= gCav;');
+    patchPart(s);
+  };
+  m.customProgramCacheKey = () => 'weather-steel'; return m;
 }
-
-export function buildAdiyogi() {
-  const g = new THREE.Group(), f = new THREE.Group();
-  g.add(f);
-  f.add(at(adiyogi(), 0, BASE, 0));
-  addDetails(f, g, { BASE });
-  // From the forecourt, a little to his right, looking up at the face.
-  return { views: VIEWS, group: g, focus: f, view: [-0.28, 0.04, 1], zoom: 0.9 };
+export async function buildAdiyogi() {
+  const g = new THREE.Group(), f = new THREE.Group(), low = detail.low, [bust, snake, malaPath, eyePath] = await loadBin(low ? 'adiyogi-low' : 'adiyogi'), steel = weatherSteel(), o = new THREE.Group(); g.add(f);
+  for (const q of [bust, snake]) { const m = new THREE.Mesh(q, steel); m.castShadow = m.receiveShadow = true; o.add(m); }
+  o.add(ornaments(malaPath, eyePath, low)); o.position.y = BASE;
+  f.add(tag(o, 'statue', { keep: true })); await addDetails(f, g, { low, BASE });
+  return { lifelike: true, site: SITE, north: [1, 0], hour: 8.4, views: VIEWS, parts: NAMES, group: g, focus: f, front: 0, frame: [-24, 0, -16, 24, 38, 13], view: [-0.42, -0.07, 1], zoom: 0.9, target: [0, 14.5, 4], fog: 17, minElevation: -0.07 };
 }
-
-// Camera views of this monument's own, beside the standard ones (js/views.js).
+const NAMES = [
+  { key: 'statue', kind: 'statue', name: 'Adiyogi', count: 1, at: [[0, 24, 8, 34]], note: 'Shiva as the first yogi: 112 feet of steel plate, for the 112 ways to liberation of the yogic tradition.' },
+  { key: 'shrine', kind: 'pavilion', name: 'Yogeshwara shrine', count: 1, at: [[0, 4, 39, 18]], note: 'A low hall of stone posts under a terracotta roof, before the statue.' },
+  { key: 'linga', kind: 'murti', name: 'Yogeshwara linga', count: 1, at: [[0, 2, 39, 8]], note: 'Consecrated for the statue; visitors pour water over it and offer neem leaves.' },
+  { key: 'steps', kind: 'steps', name: 'Steps', count: 1, at: [[-24, 1, 28, 18]], note: 'Long shallow steps across the whole front, where visitors sit.' },
+  { key: 'platform', kind: 'plinth', name: 'Platform', count: 1, at: [[33, 2, 0, 26]], note: 'Pale stone laid round the statue, wide enough to walk about it.' },
+  { key: 'tridents', kind: 'trishul', name: 'Tridents', count: 1, at: [[-40, 3, 0, 10]], note: 'Visitors tie a black cloth to one of them with a wish.' },
+  { key: 'forecourt', kind: 'court', name: 'Forecourt', count: 1, at: [[30, 0.2, 80, 40]], note: 'Open paving where crowds gather, most of all on the night of Mahashivratri.' },
+];
 const VIEWS = [
-  { id: 'eye', name: 'From the ground', pos: [6, 1.7, 52], target: [0, 20, 0], fov: 52 },
-  { id: 'face', name: 'Face', box: [-9, 10, 0, 9, 30, 11], az: 10, el: 0 },
-  { id: 'profile', name: 'Profile', box: [-22, 2, -16, 22, 37, 11], az: 80, el: 4 },
+  { id: 'eye', name: 'From the ground', pos: [13, 1.7, 84], target: [0, 14, 0], fov: 50 },
+  { id: 'face', name: 'Face', pos: [5, 24, 36], target: [0, 25, 0], fov: 38 },
   { id: 'mala', name: 'Cobra, earring and mala', pos: [-15, 12, 33], target: [-2.5, 15.2, 2], fov: 38 },
+  { id: 'profile', name: 'Profile', pos: [78, 9, 20], target: [0, 17, -2], fov: 40 },
+  { id: 'shrine', name: 'The shrine', pos: [-12, 1.8, 57], target: [2, 6, 32], fov: 55 },
   { id: 'hair', name: 'The hair behind', pos: [-30, 12, -66], target: [0, 17, 0], fov: 42 },
-  { id: 'trishul', name: 'Trident', part: 'trishul', az: -20, el: 4 },
+  { id: 'air', name: 'From the air', pos: [92, 62, 112], target: [0, 8, -14], fov: 48 },
 ];

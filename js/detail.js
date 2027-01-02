@@ -25,7 +25,11 @@ export const detail = { level: 'high', get low() { return this.level === 'low'; 
 // there. Phones keep to 300k for every monument.
 export const STATUES = new Set(['statue-of-unity', 'india-gate', 'gateway-of-india', 'nageshwar-temple', 'gommateshwara', 'vivekananda-rock-memorial', 'kedarnath-temple', 'omkareshwar-temple', 'victoria-memorial', 'csmt', 'mysore-palace', 'adiyogi', 'meenakshi-temple']);
 export const STATUE_BUDGET = 1000000;
+// Vittala at Hampi, rebuilt (js/real), draws every one of its carved pillars in the round.
+export const PILLARS = new Set(['vittala-temple-hampi']);
+export const PILLAR_BUDGET = 1200000;
 export function budgetFor(m, level = detail.level) {
+  if (level === 'high' && m && PILLARS.has(m.id)) return PILLAR_BUDGET;
   return level === 'high' && m && STATUES.has(m.id) ? STATUE_BUDGET : BUDGET[level];
 }
 

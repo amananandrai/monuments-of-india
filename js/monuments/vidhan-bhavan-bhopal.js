@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part, tagged } from '../anatomy.js';
-import { M, mat, photo, box, cyl, at, hemi, ellipseWall } from '../helpers.js';
+import { M, mat, photo, box, cyl, at, hemi, ellipseWall, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
 import { framedWindows, rendered } from '../parts/civic.js';
@@ -18,7 +18,7 @@ import { addDetails } from '../details/vidhan-bhavan-bhopal.js';
 // are plastered and painted over a base of red sandstone; the domes are white.
 // The public entrance faces +z. Shared with the detail file through BH.
 export const BH = { R: 70, T: 12, H: 11, C: 16, Q: 34, DR: 15.5 };
-export const RED = photo(mat('#b6694e', 0.85), 'sandstone'), WALL = rendered('#e6d9c3'), WHITE = rendered('#f5f2ea', 0.7), ROOF = mat('#b9ab98', 0.95), BLUE = mat('#3f6e9a', 0.7);
+export const RED = photo(mat('#b6694e', 0.85), 'sandstone'), WALL = rendered('#e6d9c3'), WHITE = rendered('#f5f2ea', 0.7), ROOF = surface(mat('#b9ab98', 0.95), 'deck'), BLUE = mat('#3f6e9a', 0.7);
 
 // A shallow dome r in radius, rising 0.42 r, standing on y = 10.
 function lowDome(r) { const o = at(hemi(r, WHITE, 48), 0, 10, 0); o.scale.set(1, 0.42, 1); return o; }

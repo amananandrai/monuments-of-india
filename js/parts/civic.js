@@ -11,7 +11,7 @@ import { trees, shrubs, lampPosts, scatter, along, traffic } from './realism.js'
 // ridged hip roofs, and the estate such a building stands in (lawn, forecourt, railing, road and
 // trees). Everything a builder would otherwise repeat for each wing of an assembly house.
 
-const ROOF = mat('#a39d92', 0.95), IRON = mat('#2b2e2c', 0.6, 0.5);
+const ROOF = surface(mat('#a39d92', 0.95), 'deck'), IRON = mat('#2b2e2c', 0.6, 0.5);
 
 // A smooth rendered wall in the given colour: lime plaster or paint over brick or concrete, drawn
 // without masonry joints, over the plaster photo texture.
@@ -113,6 +113,37 @@ export function domeOnDrum(r, m, {
   return g;
 }
 
+// A cap along an edge of a roof, from A to B: w wide, h thick, half sunk in the slopes it covers.
+const capOf = (A, B, w, h, m) => {
+  const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), o = mesh(new THREE.BoxGeometry(w, h, a.distanceTo(b)), m);
+  o.position.copy(a).add(b).multiplyScalar(0.5); o.lookAt(b);
+  return o;
+};
+const roofKind = (m) => m.userData.surface === 'sheet' || m.userData.surface === 'tiles';
+
+// A roof that sweeps, as those of the Himalaya do: from the eaves, the closed plan `eave` ([x, z]
+// points, either way round) on y = 0, its slopes climb ever more steeply to the plan `top`
+// (as many points) at h. Caps follow its hips; a fascia of `trim` hangs at the eaves.
+export function sweptRoof(eave, top, h, m, { trim = m, curve = 1.9, steps: n = 8, fascia = 0.35, cap = 0.3 } = {}) {
+  // Wound so that the slopes face the sky.
+  const area = eave.reduce((s, [x, z], k) => { const [u, w] = eave[(k + 1) % eave.length]; return s + x * w - u * z; }, 0);
+  if (area > 0) { eave = [...eave].reverse(); top = [...top].reverse(); }
+  const g = new THREE.Group(), pos = [], N = eave.length, ring = (t) => eave.map(([x, z], k) => [x + (top[k][0] - x) * t, h * (0.14 * t + 0.86 * Math.pow(t, curve)), z + (top[k][1] - z) * t]);
+  for (let s = 0; s < n; s++) {
+    const a = ring(s / n), b = ring((s + 1) / n);
+    for (let k = 0; k < N; k++) { const l = (k + 1) % N; pos.push(...a[k], ...a[l], ...b[l], ...a[k], ...b[l], ...b[k]); }
+    if (cap) for (let k = 0; k < N; k++) g.add(capOf(a[k], b[k], cap, cap * 0.7, trim));
+  }
+  const e = ring(0), c = ring(1), flat = (r, up) => { for (let k = 1; k < N - 1; k++) pos.push(...r[0], ...(up ? r[k] : r[k + 1]), ...(up ? r[k + 1] : r[k])); };
+  flat(c, true); flat(e, false);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  g.add(mesh(geo, m));
+  if (fascia) e.forEach((p, k) => { const q = e[(k + 1) % N]; g.add(capOf([p[0], -fascia * 0.3, p[2]], [q[0], -fascia * 0.3, q[2]], 0.18, fascia, trim)); });
+  return g;
+}
+
 // A hipped roof with a ridge over a rectangle w by d, rising h, on y = 0: the ridge runs along
 // the longer side and the hips fall at 45° on plan. Closed underneath, so its eaves can overhang.
 export function hippedRoof(w, d, h, m) {
@@ -131,7 +162,13 @@ export function hippedRoof(w, d, h, m) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.computeVertexNormals();
-  return mesh(geo, m);
+  if (!roofKind(m)) return mesh(geo, m);
+  // Sheets and tiles are capped along the ridge and the hips, and drain into a gutter.
+  const g = new THREE.Group(), t = Math.min(0.36, h * 0.1);
+  g.add(mesh(geo, m), ...[[c[0], e0], [c[3], e0], [c[1], e1], [c[2], e1]].map(([A, B]) => capOf(A, B, t, t * 0.6, m)));
+  if (r > 0.3) g.add(capOf(e0, e1, t * 1.2, t * 0.8, m));
+  for (let q = 0; q < 4; q++) g.add(capOf(c[q], c[(q + 1) % 4], 0.2, 0.22, m));
+  return g;
 }
 
 // A block that tapers or flares: a rectangle w0 by d0 at y = 0 joined to one w1 by d1 at y = h,

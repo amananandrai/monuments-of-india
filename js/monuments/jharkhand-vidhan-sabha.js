@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part, tagged } from '../anatomy.js';
-import { mat, photo, box, cyl, at, ellipseWall, inst, unitCyl } from '../helpers.js';
+import { mat, photo, box, cyl, at, ellipseWall, inst, unitCyl, surface } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { steps } from '../parts/doorways.js';
 import { framedWindows, domeOnDrum, rendered } from '../parts/civic.js';
@@ -15,7 +15,7 @@ import { addDetails } from '../details/jharkhand-vidhan-sabha.js';
 // dome. Plan sizes are estimated from the photographs.
 // The front faces +z. Shared with the detail file through JH.
 export const JH = { R: 25, T: 15, F: 4.6, DR: 15, AR: 64, AT: 14, AH: 13.6, A0: 0.2, A1: 1.05, PR: 9 };
-export const RED = photo(mat('#b2553c', 0.88), 'sandstone'), WHITE = rendered('#f4f2ec'), TRIM = mat('#fbfaf5', 0.8), SHELL = mat('#f3f1ea', 0.6), ROOF = mat('#b0aa9e', 0.95);
+export const RED = photo(mat('#b2553c', 0.88), 'sandstone'), WHITE = rendered('#f4f2ec'), TRIM = mat('#fbfaf5', 0.8), SHELL = mat('#f3f1ea', 0.6), ROOF = surface(mat('#b0aa9e', 0.95), 'deck');
 
 export function buildJharkhandVidhanSabha() {
   const g = new THREE.Group(), f = new THREE.Group(), { R, T, F, DR, AR, AT, AH, A0, A1, PR } = JH;

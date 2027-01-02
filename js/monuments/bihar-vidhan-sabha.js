@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { mat, mesh, box, cyl, at } from '../helpers.js';
+import { mat, mesh, box, cyl, at, surface } from '../helpers.js';
 import { mergeByMaterial } from '../parts/components.js';
 import { porch, classicalDoor, balustrade, domeShell } from '../parts/colonial.js';
 import { urn } from '../parts/sculpture.js';
@@ -16,7 +16,7 @@ import { addDetails } from '../details/bihar-vidhan-sabha.js';
 // the back. Heights are taken from the storeys in the photographs.
 // The front faces +z. Shared with the detail file through BV.
 export const BV = { W: 70, D: 20, G: 5.8, T: 11.6, CW: 17, EW: 11.5, CP: 3, EP: 2 };
-export const CREAM = mat('#ead9b4', 0.85), WHITE = mat('#f4efe3', 0.8), ROOF = mat('#a59c8c', 0.95);
+export const CREAM = mat('#ead9b4', 0.85), WHITE = mat('#f4efe3', 0.8), ROOF = surface(mat('#a59c8c', 0.95), 'deck');
 
 // A shaped gable w wide and h high, `depth` thick, on y = 0: shoulders curving in to a round head.
 export function shapedGable(w, h, depth, m, trim) {

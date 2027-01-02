@@ -36,6 +36,9 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
 
 ## Features
 
+- **Thirteen monuments rebuilt in a lifelike manner**, with carved bands, weathered blocks and statues: the
+  Taj Mahal, Red Fort, Charminar, India Gate, Gateway of India, Victoria Memorial, Nageshwar, Sanchi, Lepakshi, Vittala,
+  Pattadakal, Bhimashankar and Adiyogi. See [The rebuilt monuments](docs/rebuilt.md).
 - **250 monuments in 3D**, across 35 states and union territories: temples, gurdwaras, churches,
   mosques, synagogues, Harappan cities, forts and palaces, tombs and memorials, bridges, railway stations, airports and civic buildings, each at roughly its real proportions.
 - **Built in code.** Every model is assembled from shared parts (domes, kiosks, pillars, arches,
@@ -44,9 +47,13 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
   and filters by architectural style and by main material.
 - **Each monument in its setting:** a sky with clouds, the trees of its region in leaf, water that reflects it, towns, boats,
   flags, lamps and animals, on land that runs out to woods or a city's roofs.
+  Every monument is listed by where it stands (`js/places.js`): 27 in old cities, 38 in modern ones, 50 in the green
+  parts of cities, 43 in small towns, 8 in hill towns and 84 in open country. Jodhpur's houses are blue, Jaipur's
+  pink, Jaisalmer's golden.
 - **Day and night.** At night floodlights and festival lights come on and stars fill the sky.
 - **Stone that looks like stone:** masonry joints, marble veining, weathering, carved friezes and
-  pierced screens are drawn by the surface shader, over photo textures of real stone.
+  pierced screens are drawn by the surface shader, over photo textures of real stone. Each monument is as weathered as its
+  age. Roofs show their sheets, tiles, ridge caps and stains.
 - **Camera views.** Front, back, sides, a corner and a plan from above for every monument, and
   on all 250 of them views placed by hand: through India Gate's arch, along the roadway of the Howrah
   Bridge, the Red Fort's Lahori Gate, Amber from Maota Lake, the City Palace from Lake Pichola,
@@ -58,7 +65,7 @@ All 250, state by state, with a picture of each: **[States and monuments](monume
   more monuments name their main parts: Konark's Jagamohana, Agra Fort's Musamman Burj.
 - **A plaque for every monument:** place, dates, style, material and a few facts.
 - **Works on phones.** Lighter models and a layout that folds the list and the plaque round the
-  3D view.
+  3D view. If a device runs out of graphics memory, the page opens the same monument again with the lighter model.
 - **Direct links.** Every monument has its own address, such as
   [`#taj-mahal`](https://monuments-of-india-nu.vercel.app/#taj-mahal).
 
@@ -124,7 +131,7 @@ monument's `year` from `js/data.js`.
   `assets/sculpture/` (`tools/bake/`), from the 182 m Statue of Unity to the
   Adiyogi bust and Ramanuja of the Statue of Equality.
 - **Triangle budgets** for each monument (`js/detail.js`): 800,000 on desktops, 1,000,000 for the
-  thirteen with large sculpted figures, and 300,000 on phones. Trees and ground cover are planted
+  thirteen with large sculpted figures, 1,200,000 for the pillared halls of Vittala, and 300,000 on phones. Trees and ground cover are planted
   only up to 650,000, so the rest goes to the architecture and the statues. Repeated parts are
   instanced.
 - **Headless checks** in `tools/`, run with Node and Playwright.
@@ -141,9 +148,13 @@ js/monuments/<id>.js        one file per monument: the masses
 js/details/<id>.js          one file per monument: finer architecture and the setting
 js/views.js                 camera views: elevations, plan, close-ups, and flights between them
 js/anatomy.js, anatomy-ui.js, glossary.js   a monument's named components: tagging, labels, terms
+js/real/                    the kit of the thirteen rebuilt monuments
+js/places.js                which monuments stand in a city, a town or open country
+js/safe.js                  keeps one bad pixel from blacking out the screen
 js/surface.js, sdf.js, …    drawn surfaces, sculpting, and the passes run on a built model
 assets/views, textures      a picture of each monument; CC0 photo textures
 assets/sculpture            statues and carved figures baked from tools/bake
+assets/real                 carved bands, stone and sculpture of the rebuilt monuments
 assets/ground               photographs of turf and soil, full size and small
 assets/trees                leaves, bark and the baked trees
 assets/thumbs               the same pictures, small, for the map's tooltip
@@ -168,6 +179,7 @@ The guides below are also published as a searchable site on GitHub Pages:
 | [The setting](docs/setting.md) | What stands round them: the 21 kinds of tree, shrubs, lamps, flags, boats, stalls, towns and cities, traffic, trains, aircraft, animals, hills and mountains |
 | [Views and Anatomy](docs/anatomy.md) | The camera views every monument has and how a builder adds its own; how components are tagged, the glossary of terms, and the coverage check |
 | [How it is drawn](docs/how-it-is-drawn.md) | What happens when a monument is opened; surfaces, water, landscape, sculpture, lighting, the camera, budgets, and what differs on phones |
+| [The rebuilt monuments](docs/rebuilt.md) | The thirteen lifelike monuments: which they are, how they are made, and how to bring over another |
 | [Model checks](tools/README.md) | The headless checks and picture tools in `tools/` |
 | [Video](video/README.md) | Rendering the film, which covers the first 101 monuments |
 
@@ -232,7 +244,8 @@ Hosted on Vercel as a static site. Every push to `main` deploys to production.
   concrete_wall_008 and weathered_brown_planks. `tools/pack-textures.py` fetches them and packs
   each one's normal and roughness maps into `<name>_nr.jpg`.
 - **Trees** are grown with [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck (MIT; its
-  licence is in `assets/trees`). The leaf and bark pictures there, the turf and soil of `assets/ground`, and the day sky come from
+  licence is in `assets/trees`). The leaf and bark pictures there, the turf and soil of `assets/ground`, the day sky, and the thirteen
+  [rebuilt monuments](docs/rebuilt.md) with their kit (`js/real`, `assets/real`) come from
   [Indian Monuments](https://github.com/amananandrai/indian-monuments).
 - **Map data:** state boundaries and India's outline come from
   [Natural Earth](https://www.naturalearthdata.com) (public domain), using its India point-of-view

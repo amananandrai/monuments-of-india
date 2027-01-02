@@ -15,7 +15,7 @@ import { addDetails } from '../details/himachal-vidhan-sabha.js';
 // worked out from the storeys in the photographs.
 // The entrance front faces +z. Shared with the detail file through HV.
 export const HV = { W: 62, D: 18, G: 4.2, T: 8.4, CW: 22, CH: 11, R: 19, CHH: 13 };
-export const CREAM = rendered('#ead9b8'), WHITE = mat('#f6f3ea', 0.8), GREEN = surface(mat('#3d7a5b', 0.6, 0.15), 'none');
+export const CREAM = rendered('#ead9b8'), WHITE = mat('#f6f3ea', 0.8), GREEN = surface(mat('#3d7a5b', 0.6, 0.15), 'sheet');
 
 export function buildHimachalVidhanSabha() {
   const g = new THREE.Group(), f = new THREE.Group(), { W, D, G, T, CW, CH, R, CHH } = HV;

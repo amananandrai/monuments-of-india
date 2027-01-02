@@ -26,6 +26,7 @@ from shared parts, carved detail and sculpted figures: no scans, and no models m
 | [Architecture](architecture.md) | The parts the buildings are made of: domes, kiosks, pillars, arches, walls, roofs, ornament and surfaces, then by tradition. What each takes and where it lives |
 | [The setting](setting.md) | What stands round them: trees, shrubs, lamps, flags, boats, stalls, towns, traffic, trains, aircraft, animals, hills and mountains |
 | [Views and Anatomy](anatomy.md) | The camera views every monument has, how components are tagged and named, the glossary, and the coverage check |
+| [The rebuilt monuments](rebuilt.md) | The thirteen lifelike monuments: which they are, how they are made, and how to bring over another |
 | [How it is drawn](how-it-is-drawn.md) | What happens when a monument is opened; surfaces, water, landscape, sculpture, lighting, the camera, budgets, and what differs on phones |
 
 All 250 monuments, state by state, are listed in

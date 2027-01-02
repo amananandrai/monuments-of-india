@@ -64,5 +64,5 @@ export const PRELUDE = `
   const { MONUMENTS } = await import('/js/data.js');
   const { detail } = await import('/js/detail.js');
   const tris = (o) => { let t = 0; o.traverse((m) => { if (!m.isMesh) return; const g = m.geometry; t += ((g.index ? g.index.count : g.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1); }); return Math.round(t); };
-  const build = async (id, level) => { const m = MONUMENTS.find((x) => x.id === id); if (!m) throw new Error('no monument ' + id); detail.level = level; const mod = await m.load(); if (mod.preload) await mod.preload(); const r = mod[m.fn](); r.focus = r.focus || r.group; return r; };
+  const build = async (id, level) => { const m = MONUMENTS.find((x) => x.id === id); if (!m) throw new Error('no monument ' + id); detail.level = level; const mod = await m.load(); if (mod.preload) await mod.preload(); const r = await mod[m.fn](); r.focus = r.focus || r.group; return r; };
 `;

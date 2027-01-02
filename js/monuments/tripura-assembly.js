@@ -15,7 +15,7 @@ import { addDetails } from '../details/tripura-assembly.js';
 // drawings were found: the front is taken as 150 m and heights follow the storeys.
 // The front faces +z. Shared with the detail file through TR.
 export const TR = { W: 150, D: 26, F: 4.2, T: 12.6, CW: 38, CP: 10, EW: 20, EP: 6 };
-export const WHITE = rendered('#f5f4ef'), TRIM = mat('#fcfbf7', 0.8), EAVE = surface(mat('#d5d8d6', 0.7), 'none'), ROOF = surface(mat('#c2c6c5', 0.75), 'none');
+export const WHITE = rendered('#f5f4ef'), TRIM = mat('#fcfbf7', 0.8), EAVE = surface(mat('#d5d8d6', 0.7), 'none'), ROOF = surface(mat('#c2c6c5', 0.75), 'sheet');
 const ROWS = [[1.2, 2.2], [TR.F + 1.2, 2.2], [2 * TR.F + 1.2, 2.2]];
 
 // A block with a sloping eave round it at every floor: w by d, `floors` storeys high.

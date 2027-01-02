@@ -258,6 +258,9 @@ The arches and openings every tradition shares. The doorways of each tradition a
 
 ## Surfaces
 
+Roofs have two of their own: `sheet` (ribbed metal sheets with laps, rust and dirt; the rebuilt assembly houses) and
+`deck` (the screed of a flat roof, in bays with tarred joints, stained where rain stands).
+
 | ![Terracotta brick and plaques](../img/terracotta.jpg) | ![Copper and gilded-copper roofs](../img/copper-roofs.jpg) | ![Window with a jali screen](../img/window-jali.jpg) |
 | :---: | :---: | :---: |
 | Terracotta brick and plaques | Copper and gilded-copper roofs | Window with a jali screen |
@@ -455,7 +458,8 @@ three hundred costs a handful of draw calls.
 | `framedWindows(spots, w, h, trim, { shape, hood, sill, pane, jamb })` | civic | Instanced windows on plain walls at `[x, y, z, turn]`: a dark pane between jambs, on a sill and under a lintel, round-headed in a moulded ring if `shape: 'round'`, under a small hood if asked |
 | `faceSpots(w, d, ys, { x, z, pitch, margin, skip, faces, out })` | civic | The spots for those windows round a block: evenly pitched along each chosen face at each height, leaving out the `skip` ranges; `out` stands them proud of a banded wall |
 | `domeOnDrum(r, m, { trim, shell, drumH, sides, windows, win, pilasters, columns, profile, ribs, base, baseH, lanternH, finialH })` | civic | A square base, `drum`, `domeShell` and a `lantern` or gilt finial in one call; its height is left in `userData.top` |
-| `hippedRoof(w, d, h, m)` | civic | A hipped roof with a ridge along the longer side, closed underneath so that its eaves can overhang |
+| `hippedRoof(w, d, h, m)` | civic | A hipped roof with a ridge along the longer side, closed underneath so that its eaves can overhang; in sheets or tiles, capped along ridge and hips, with a gutter |
+| `sweptRoof(eave, top, h, m, { trim, curve, steps, fascia, cap })` | civic | A roof whose slopes climb in a curve from one plan to another, as in the Himalaya (the Sikkim Assembly's hall, lantern and porch); `curve: 1` makes a plain pyramid on any plan (Nagaland) |
 | `taperBlock(w0, d0, w1, d1, h, m)` | civic | A block with battered sides, w0 by d0 at the foot and w1 by d1 at the top (the stepped masses of Bhopal and Raipur) |
 | `dormer(w, h, d, m, roofM)` | civic | A gabled dormer with its window, to stand on a roof slope |
 | `flagMast(h, m)` | civic | The national flag on a mast with a stepped stone foot |
