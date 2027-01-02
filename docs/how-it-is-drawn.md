@@ -12,7 +12,7 @@ phones.
 - [Stone, brick and earth](#stone-brick-and-earth) · [Water](#water) · [Landscape and sky](#landscape-and-sky)
 - [Sculpture](#sculpture) · [Fine detail and entrances](#fine-detail-and-entrances) · [The setting](#the-setting)
 - [Light, day and night](#light-day-and-night) · [The camera](#the-camera)
-- [Budgets and loading](#budgets-and-loading) · [No flicker](#no-flicker) · [Desktops and phones](#desktops-and-phones)
+- [Budgets and loading](#budgets-and-loading) · [No black screens](#no-black-screens) · [No flicker](#no-flicker) · [Desktops and phones](#desktops-and-phones)
 
 ## From a click to a picture
 
@@ -245,6 +245,13 @@ glossary and the coverage check.
   the list (and of whatever the pointer rests on) just before.
 - **Heights.** 59 monuments carry their real height, with its source where known, in `refs` in
   `js/data.js`, and `node tools/check-heights.mjs` checks the models against it.
+
+## No black screens
+
+Where a surface has no direction (the very tip of a dome, a triangle without area) shading gives "not a number" on some
+graphics cards, and the glow pass would spread one such pixel over the whole picture. `js/safe.js` gives every built-in
+material a valid direction and a finite colour, and keeps anything else out of the glow. If a device takes the canvas
+away for want of graphics memory, the page opens the same monument once more with the lighter models.
 
 ## No flicker
 

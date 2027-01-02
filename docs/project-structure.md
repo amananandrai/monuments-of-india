@@ -12,7 +12,7 @@ index.html                 the page: sidebar, map, 3D stage, plaque
 css/style.css              all the styling, desktop and phone
 js/
   main.js                  the app: scene, lights, sky, loading, camera, list, plaque, routing
-  data.js                  the 225 monuments: facts for the map, list and plaque, and how to load each
+  data.js                  the 250 monuments: facts for the map, list and plaque, and how to load each
   builders.js              every builder imported up front, for the film only (kept in step with data.js)
   filters.js               the style and material groups of the sidebar's filter chips
   map.js, india-map.js     the map of India and its pins; the outline and state borders
@@ -50,22 +50,25 @@ js/
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
     foliage.js              real trees and shrubs, put in place of the plain ones; the woods out to the horizon
     skyline.js               the houses of a city out to the horizon
+    memorials.js             Netaji, Shivaji on horseback and the Taj hotel, beside the two gates
     figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…
     heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels
     realism.js               the setting: trees, shrubs, lamps, flags, boats, stalls, towns, traffic
     transport.js             track, trains, platforms, airliners
     terrain.js               hills, ridges and mountain rings as height fields
+  real/                    the kit of the thirteen rebuilt monuments (see rebuilt.md)
   monuments/<id>.js        one file per monument: the masses, and the builder data.js names
   details/<id>.js          one file per monument: finer architecture and the setting
 assets/
   views/<id>.png           the home view of each monument (drawn by the screenshot workflow)
   sculpture/               statues and carved figures baked by tools/bake
+  real/                    carved bands, stone and sculpture of the rebuilt monuments
   textures/                CC0 photo textures and their normal-and-roughness maps
   blog/                    pictures used by articles about the site
 docs/                      the guides
 img/                       a picture of every shared part, for the guides
-monuments.md               all 225 monuments by state, with pictures (generated)
+monuments.md               all 250 monuments by state, with pictures (generated)
 tools/                     headless checks and picture tools (Node and Playwright)
 video/                     the HyperFrames film of the first 101 monuments
 .github/workflows/         screenshots.yml: redraws a monument's picture when its code changes
