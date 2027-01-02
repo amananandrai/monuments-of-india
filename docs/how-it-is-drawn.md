@@ -66,6 +66,13 @@ drifts of dry grass on sandy land. Lawns are trodden to soil along their edges, 
 over the edges of pavements (`worn`, set in `js/landscape.js`). It is all in the shader: no blades of grass
 are modelled, so it costs no triangles.
 
+**Dressed stone, as on the rebuilt monuments.** Courses are 46 cm deep and each has stones of its own length; rubble
+is smaller and uneven, floors are broad flags, and marble is laid in thin-jointed slabs with veins that wander through
+each (`sStones` in `js/surface.js`). Every stone has its own colour and sits a hair out of true. The photographs of
+walls show their own joints, which would cross the ones drawn here, so dressed stone takes only the pits of one
+jointless photograph, laid at two sizes (`photoOf`, and `skin` in `js/textures.js`). Near-white walls are smoother,
+red sandstone is browner with age, and old plaster yellows and flakes. It is all shading: no triangles are added.
+
 **Weathered stone.** Blocks are each their own colour, with worn edges; black crust lies on ledges and runs down
 from them, heavier high up and not under the eaves; lichen grows on what faces the sky, and damp at the foot.
 How much of it there is follows the monument's `year`, or a figure of its own where it has been washed, painted

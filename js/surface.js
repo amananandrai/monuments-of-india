@@ -87,7 +87,7 @@ export const PHOTOS = {};
 // Sets are fetched when a material that wants one is first drawn: js/textures.js puts its loader here.
 export const photoRequest = { load: null };
 const surfaced = new Set();
-export function photoLoaded(key) { surfaced.forEach((m) => { if (m.userData.photoKey === key) m.needsUpdate = true; }); }
+export function photoLoaded(key) { surfaced.forEach((m) => { if (m.userData.photoUsed === key) m.needsUpdate = true; }); }
 
 const COMMON = /* glsl */ `
 varying vec3 vSurfPos;
@@ -196,6 +196,38 @@ float sJoints(vec3 p, vec3 n, vec2 s, out vec2 cell) {
   vec2 f = fract(uv), d = min(f, 1.0 - f) * s;
   return 1.0 - smoothstep(0.012, 0.035, min(d.x, d.y));
 }
+// Dressed stone, as the rebuilt monuments (js/real) have it: courses of one depth, the stones of
+// each course cut to their own length and never in line with the course below. ed: metres to the
+// nearest joint; id: the stone's own number, from which its colour and tilt come.
+#if SURF_KIND == 2
+  #define S_COURSE 0.72
+#elif defined(SURF_RUBBLE)
+  #define S_COURSE 0.26
+#else
+  #define S_COURSE 0.46
+#endif
+float sStones(vec3 p, vec3 n, out vec3 id) {
+  vec3 a = abs(n);
+  float side = a.y > 0.7 ? 2.0 : a.x > a.z ? 1.0 : 0.0;
+  vec2 uv = sFaceUV(p, n);
+  #ifdef SURF_RUBBLE
+  uv += (vec2(sNoise(p * 1.7), sNoise(p * 1.3 + 7.0)) - 0.5) * vec2(0.3, 0.18);
+  #endif
+  // Floors are laid in broad flags, not in courses.
+  float deep = side > 1.5 ? max(S_COURSE, 0.8) : S_COURSE;
+  float row = floor(uv.y / deep), h = sHash(vec3(row, 9.0, side + 1.0));
+  #if SURF_KIND == 2
+  float wid = 1.1 + 0.35 * h;
+  #elif defined(SURF_RUBBLE)
+  float wid = side > 1.5 ? 0.8 + 0.4 * h : 0.3 + 0.4 * h;
+  #else
+  float wid = side > 1.5 ? 0.75 + 0.5 * h : 0.85 + 0.5 * h;
+  #endif
+  float al = uv.x / wid + 7.0 * sHash(vec3(row, 3.0, side + 1.0));
+  vec2 f = vec2(fract(al) * wid, fract(uv.y / deep) * deep);
+  id = vec3(floor(al), row, side + 11.0);
+  return min(min(f.x, wid - f.x), min(f.y, deep - f.y));
+}
 vec3 sPerturb(vec3 surf_pos, vec3 surf_norm, vec2 dHdxy, float faceDirection) {
   vec3 vSigmaX = safeDir(dFdx(surf_pos), vec3(0.0)), vSigmaY = safeDir(dFdy(surf_pos), vec3(0.0));
   vec3 R1 = cross(vSigmaY, surf_norm), R2 = cross(surf_norm, vSigmaX);
@@ -219,20 +251,15 @@ const PATTERN = /* glsl */ `
   vec3 sp = vSurfPos, sn = safeDir(vSurfNormal, vec3(0.0, 1.0, 0.0));
   float sFw = length(fwidth(sp));
   float sNear = 1.0 - smoothstep(0.04, 0.16, sFw);
+  vec3 sTilt = vec3(0.0);
   float sTint = 1.0, sH = 0.0, sRough = 0.0, sPhotoK = 1.0;
   vec3 sCol = vec3(1.0);
   vec2 sCell;
 #if SURF_KIND == 1
-  float big = sFbm(sp * 0.3), fine = sNoise(sp * 6.0);
-  float j = sJoints(sp, sn, vec2(1.2, 0.6), sCell) * sNear;
-  sTint = 0.86 + 0.24 * big + 0.08 * (fine - 0.5) + 0.06 * (sHash(vec3(sCell, 3.0)) - 0.5) - 0.2 * j;
-  sH = fine * 0.5 + big * 0.3 - j;
+  // (The stones themselves are drawn with the weathering, below.)
+  sTint = 0.98;
 #elif SURF_KIND == 2
-  float v = sFbm(sp * 0.45);
-  float vein = 1.0 - smoothstep(0.0, 0.05, abs(sin(sp.x * 0.7 + sp.y * 0.9 + sp.z * 0.5 + v * 7.0)));
-  float j = sJoints(sp, sn, vec2(1.6, 0.8), sCell) * sNear;
-  sTint = 0.97 + 0.05 * v - 0.1 * vein * sNear - 0.06 * j;
-  sH = -j * 0.6;
+  sTint = 0.995;
   sRough = -0.12;
 #elif SURF_KIND == 3
   float j = sJoints(sp, sn, vec2(0.42, 0.12), sCell) * (1.0 - smoothstep(0.015, 0.06, sFw));
@@ -582,13 +609,29 @@ const PATTERN = /* glsl */ `
   sTint = (0.9 + 0.2 * sNoise(vec3(sp.xz / (sWave.x * 12.0), sTime * 0.02))) * (0.92 + 0.16 * slick);
   sRough = 0.22 * smoothstep(0.35, 0.7, slick);
 #endif
+#ifdef SURF_STONES
+  // Near-white walls are limed or finely dressed: smoother, with fainter joints.
+  float sSmooth = 1.0 - 0.6 * smoothstep(0.4, 0.62, dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)));
+#endif
 #ifdef SURF_PHOTO
   // Photo detail, projected along each world axis and blended by the surface normal, then
   // divided by the photo's average colour so the model keeps its own colour.
   vec3 sPw = pow(abs(sn), vec3(4.0));
   sPw /= (sPw.x + sPw.y + sPw.z);
   vec3 sPc = texture2D(sPhoto, sp.zy * sPhotoScale).rgb * sPw.x + texture2D(sPhoto, sp.xz * sPhotoScale).rgb * sPw.y + texture2D(sPhoto, sp.xy * sPhotoScale).rgb * sPw.z;
+#ifdef SURF_SKIN
+  // The pitted skin of old stone: only the photo's light and dark, laid at two sizes, so its
+  // repeat does not show; deeper the older the monument.
+  sPhotoK = (0.35 + 0.65 * sAge) * sSmooth;
+  float sSkin = dot(sPc, vec3(0.333)) / 0.137;
+  #ifdef SURF_NR
+  vec3 sQ = sp.zxy * 0.117 + 0.37;
+  sSkin = sSkin * 0.6 + 0.4 / 0.137 * dot(texture2D(sPhoto, sQ.zy).rgb * sPw.x + texture2D(sPhoto, sQ.xz).rgb * sPw.y + texture2D(sPhoto, sQ.xy).rgb * sPw.z, vec3(0.333));
+  #endif
+  diffuseColor.rgb *= mix(1.0, clamp(sSkin, 0.45, 1.6), sPhotoMix * sPhotoK);
+#else
   diffuseColor.rgb *= mix(vec3(1.0), sPc / max(sPhotoAvg, vec3(0.02)), sPhotoMix * sPhotoK);
+#endif
 #ifdef SURF_NR
   // The photo's own normal and roughness maps, projected the same way: the tangent normals are
   // swung onto the surface's normal along each axis and blended, and the roughness varies about
@@ -599,7 +642,11 @@ const PATTERN = /* glsl */ `
   sRough += (dot(vec3(sNa.b, sNb.b, sNc.b), sPw) - sNRRough) * 0.6 * sPhotoMix * sPhotoK;
   sH *= 0.3;
 #else
+#ifdef SURF_SKIN
+  sH = sSkin * 0.02;
+#else
   sH = dot(sPc, vec3(0.333)) * 2.5 + sH * 0.3;
+#endif
 #endif
   sTint = mix(sTint, 1.0, 0.7);
 #endif
@@ -623,23 +670,63 @@ const PATTERN = /* glsl */ `
     sWx *= 1.0 - 0.6 * smoothstep(0.0, 0.15, (max(c.b, c.g) - c.r) / max(max(c.r, max(c.g, c.b)), 0.02));
     float age = sAge * sWx, wall = 1.0 - abs(sn.y), up = smoothstep(0.35, 0.85, sn.y), under = smoothstep(0.25, 0.8, -sn.y);
     float wide = sFbm(sp * 0.13 + 5.0) * 1.07, med = sFbm(sp * 0.7 + 3.0) * 1.07, grit = sNoise(sp * 9.0);
-    #if (SURF_KIND == 1 || SURF_KIND == 2) && !defined(SURF_RENDERED)
-    // The blocks: lighter, darker, rustier, now and then a pale one put in later.
-    vec2 bs = (SURF_KIND == 2 ? vec2(1.6, 0.8) : vec2(1.2, 0.6)), uv = sFaceUV(sp, sn) / bs; uv.x += 0.5 * mod(floor(uv.y), 2.0);
-    vec2 bf = fract(uv), bd = min(bf, 1.0 - bf) * bs; vec3 id = vec3(floor(uv), floor(dot(sp, sn) * 0.5) + 11.0);
-    float k1 = sHash(id), k2 = sHash(id + 5.3), seen = 1.0 - smoothstep(0.15, 0.6, sFw), ed = min(bd.x, bd.y) + (sNoise(sp * 3.1) - 0.5) * 0.02;
-    float own = (0.25 + 0.75 * sAge) * mix(0.35, 1.0, sWx) * seen;
-    c *= 1.0 + 0.42 * own * (k1 - 0.5);
-    c = mix(c, c * vec3(1.06, 0.9, 0.76), 0.7 * own * smoothstep(0.45, 0.95, k2));
-    c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(1.45, 1.38, 1.25), 0.45 * own * step(0.965, k2));
-    float arris = (1.0 - smoothstep(0.0, 0.08, ed)) * sNear, joint = (1.0 - smoothstep(0.008, 0.022 + 0.02 * sAge, ed)) * sNear;
-    c *= 1.0 - (0.18 + 0.4 * age) * joint;
-    sH -= arris * arris * 0.5 * sAge + joint * (0.3 + 0.5 * age);
+    #if SURF_KIND == 1
+    c *= 0.9 + 0.2 * wide;
+    #endif
+    #ifdef SURF_STONES
+    // The stones: each of its own colour and a hair out of true, with worn edges and uneven joints.
+    vec3 id; float seen = 1.0 - smoothstep(0.15, 0.7, sFw), ed = sStones(sp, sn, id) + (sNoise(sp * 3.1) - 0.5) * 0.018;
+    float k1 = sHash(id), k2 = sHash(id + 5.3), k3 = sHash(id + 9.7);
+    sTilt = (vec3(k1, k2, k3) - 0.5) * seen;
+    #if SURF_KIND == 2
+    // Marble: slabs hardly unlike, thin grey veins that wander through each in its own direction,
+    // and fine joints.
+    c *= 1.0 + (0.05 + 0.05 * sAge) * seen * (k1 - 0.5);
+    c = mix(c, c * vec3(0.9, 0.88, 0.85), 0.45 * seen * smoothstep(0.62, 1.0, k2));
+    if (sNear > 0.0) {
+    vec3 vp = sp + (k3 - 0.5) * 9.0;
+    float vn = sFbm(vp * 1.3) * 1.6 + sNoise(vp * 4.0) * 0.18;
+    float vein = (1.0 - smoothstep(0.0, 0.07, abs(fract(vn * 2.0 + dot(vp, vec3(0.31, 0.5, 0.23)) * 0.5) - 0.5))) * smoothstep(0.42, 0.7, sNoise(vp * 0.8 + 3.0));
+    c *= 1.0 - 0.18 * vein * sNear;
+    }
+    float drip = smoothstep(0.5, 0.85, sNoise(vec3(sp.x * 1.3, sp.y * 0.06, sp.z * 1.3))) * smoothstep(0.4, 0.75, wide + 0.2) * wall;
+    c = mix(c, c * vec3(0.72, 0.64, 0.52), drip * 0.45 * sAge);
+    float joint = (1.0 - smoothstep(0.002, 0.01 + sFw * 0.5, ed)) * (1.0 - smoothstep(0.03, 0.14, sFw));
+    c *= 1.0 - 0.24 * joint;
+    sH -= joint * 0.006;
+    #else
+    // Red sandstone as it weathers: browner and deeper than when it was cut.
+    float red = smoothstep(0.5, 0.8, 1.0 - c.g / max(c.r, 0.02)) * sWx;
+    c *= mix(vec3(1.0), vec3(0.76, 0.86, 1.0), red * (0.45 + 0.55 * sAge));
+    float own = (0.3 + 0.7 * sAge) * sWx * seen * sSmooth, warm = smoothstep(0.12, 0.5, 1.0 - c.b / max(c.r, 0.02));
+    c *= 1.0 + 0.36 * own * (k3 - 0.5);
+    c = mix(c, c * vec3(1.08, 0.9, 0.78), 0.6 * own * smoothstep(0.4, 0.95, k2 * 0.6 + wide * 0.4));
+    c = mix(c, c * vec3(0.86, 0.89, 0.94), 0.6 * own * smoothstep(0.35, 0.8, k1 * 0.5 + med * 0.5));
+    c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(1.4, 1.3, 1.15), 0.32 * own * step(0.968, k2));
+    // Pale beds and freckles in sandstone.
+    float bed = sNoise(vec3(dot(sp, vec3(0.05, 1.0, 0.04)) * 3.3 + med * 1.6, k1 * 9.0, 0.0));
+    c *= mix(vec3(1.0), vec3(1.18, 1.22, 1.24), warm * smoothstep(0.62, 0.85, bed) * 0.4 * seen);
+    if (sNear * warm > 0.01) c *= mix(vec3(1.0), vec3(1.3, 1.42, 1.46), warm * smoothstep(0.72, 0.78, sNoise(sp * 17.0)) * 0.3 * sNear);
+    float jw = 0.01 + 0.006 * sAge + 0.02 * sAge * smoothstep(0.5, 0.8, sNoise(sp * 0.9));
+    float joint = (1.0 - smoothstep(jw * 0.35, jw + sFw * 0.5, ed)) * sNear, arris = (1.0 - smoothstep(0.0, 0.07, ed)) * sNear;
+    c *= 1.0 - (0.3 + 0.38 * sAge) * sWx * sSmooth * joint;
+    sH -= (joint * 0.025 + arris * arris * 0.015 * sAge) * sSmooth;
+    #endif
+    #elif defined(SURF_RENDERED)
+    // Plaster and limewash: yellowed in broad patches, renewed in others, and on old walls
+    // flaked to the coat beneath.
+    c = mix(c, c * vec3(0.95, 0.87, 0.74), 0.55 * age * smoothstep(0.45, 0.75, wide * 0.5 + med * 0.5));
+    c = mix(c, c * 1.1, 0.5 * age * smoothstep(0.55, 0.75, sFbm(sp * 0.45 + 17.0) * 1.07));
+    float flake = smoothstep(0.66, 0.69, med * 0.7 + sNoise(sp * 4.0) * 0.3) * smoothstep(0.45, 0.9, age);
+    c = mix(c, c * vec3(0.7, 0.58, 0.48), flake * 0.7);
+    sH -= flake * 0.012;
     #endif
     c *= 1.0 + 0.3 * age * (med - 0.5);
     // Black crust: on ledges, in runs down the walls from them, and in broad stains, heavier high
     // up, where the rain strikes; not under the eaves.
     float run = smoothstep(0.42, 0.72, sNoise(vec3(sp.x * 1.9, sp.y * 0.09, sp.z * 1.9)) * 0.7 + med * 0.4);
+    // Streaks gather where water is thrown off and leave other stretches of the wall clean.
+    run *= mix(0.25, 1.15, smoothstep(0.35, 0.65, sNoise(vec3(sp.x * 0.19, sp.y * 0.045, sp.z * 0.19) + 23.0)));
     float fine = smoothstep(0.5, 0.88, sNoise(vec3(sp.x * 5.3, sp.y * 0.16, sp.z * 5.3))) * smoothstep(0.3, 0.7, sNoise(vec3(sp.x * 0.4, sp.y * 0.3, sp.z * 0.4)));
     float crust = (up * (0.3 + 0.55 * med) + wall * (run * (0.3 + 0.75 * wide) + 0.25 * fine) + smoothstep(0.55, 0.78, wide) * 0.4) * age * mix(0.55, 1.0, smoothstep(0.0, 14.0, sp.y)) * (1.0 - 0.85 * under) * (0.75 + 0.5 * grit);
     c = mix(c, mix(vec3(0.045, 0.037, 0.031), c * 0.45, 0.35) * (0.75 + 0.5 * grit), clamp(crust * 0.85, 0.0, 0.8) * mix(0.5, 1.0, smoothstep(0.06, 0.3, dot(c, vec3(0.3, 0.59, 0.11)))));
@@ -651,7 +738,11 @@ const PATTERN = /* glsl */ `
     c *= mix(vec3(1.0), vec3(0.66, 0.67, 0.55), foot * (0.25 + 0.45 * sAge) * min(1.0, sWx * 1.3));
     diffuseColor.rgb = c;
     sRough += 0.25 * clamp(crust, 0.0, 1.0);
+    #ifdef SURF_STONES
+    sH += (grit - 0.5) * 0.004 * sNear;
+    #else
     sH += (grit - 0.5) * 0.25 * age;
+    #endif
   }
 #endif
 #if SURF_KIND != 5 && SURF_KIND != 9
@@ -779,6 +870,9 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
       : `#ifdef SURF_NR
   normal = normalize(mix(normal, normalize((viewMatrix * vec4(sNw, 0.0)).xyz) * faceDirection, sPhotoMix * sPhotoK * (0.3 + 0.7 * sNear)));
 #endif
+#ifdef SURF_STONES
+  normal = normalize(normal + (viewMatrix * vec4(sTilt * 0.03, 0.0)).xyz);
+#endif
   normal = sPerturb(-vViewPosition, normal, vec2(dFdx(sH), dFdy(sH)) * ${bump.toFixed(2)} * (0.35 + 0.65 * sNear), faceDirection);${kind === KINDS.ground ? '\n  // The low cut side of a lawn is lit as the turf beside it, not as a wall: no dark line round it.\n  if (abs(sn.y) < 0.12 && sp.y < 0.6) normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);' : ''}`));
 }
 
@@ -796,22 +890,35 @@ function guess(m) {
   return 'masonry';
 }
 
+// The photographs of stone walls show their own joints, which would cross the ones drawn here: dressed
+// stone takes the jointless, pitted 'skin' instead. So does old stone that names no photograph.
+const WALLS = new Set(['redSandstone', 'sandstone', 'granite', 'blocks', 'rubble', 'laterite']);
+function photoOf(m, kind) {
+  const key = m.userData.photoKey;
+  if (kind !== 'masonry') return key;
+  if (key) return WALLS.has(key) ? 'skin' : key;
+  const c = m.color.getHSL({});
+  return (c.h < 0.14 || c.h > 0.95 || c.s < 0.15) && c.l > 0.12 ? 'skin' : undefined;
+}
 const rendered = (m) => /^(plaster|concrete|timber)/.test(m.userData.photoKey || '');
 // Hook the procedural surface into a MeshStandardMaterial (done for every material made with mat()).
 export function attachSurface(m) {
   if (!m.isMeshStandardMaterial) return m;
   surfaced.add(m);
-  const photo = () => (m.userData.photoKey && PHOTOS[m.userData.photoKey]) || null;
+  const photo = () => PHOTOS[photoOf(m, guess(m))] || null;
+  const stones = (kind) => (kind === 'masonry' || kind === 'marble') && !rendered(m), rubble = (kind) => kind === 'masonry' && m.userData.photoKey === 'rubble';
   m.onBeforeCompile = (shader) => {
-    const kind = guess(m), key = m.userData.photoKey;
+    const kind = guess(m), key = photoOf(m, kind);
+    m.userData.photoUsed = key;
     if (kind !== 'none' && key && !PHOTOS[key] && photoRequest.load) photoRequest.load(key);
     // Plaster, concrete and planks show no blocks of stone.
     if (rendered(m)) shader.defines = { ...(shader.defines || {}), SURF_RENDERED: 1 };
+    if (stones(kind)) shader.defines = { ...(shader.defines || {}), SURF_STONES: 1, ...(key === 'skin' ? { SURF_SKIN: 1 } : {}), ...(rubble(kind) ? { SURF_RUBBLE: 1 } : {}) };
     if (kind !== 'none') patch(shader, KINDS[kind], BUMP[kind], photo(), m.userData.wave, m.userData.patch, m.userData.reflect, m.userData.terrain, m.userData.worn);
     if (m.userData.paint) PAINTS[m.userData.paint](shader);
     patchPart(shader);
   };
-  m.customProgramCacheKey = () => 'surf:' + guess(m) + (photo() ? ':' + m.userData.photoKey + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (rendered(m) ? ':rendered' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
+  m.customProgramCacheKey = () => 'surf:' + guess(m) + (rubble(guess(m)) ? ':rubble' : '') + (photo() ? ':' + photoOf(m, guess(m)) + (photo().nr ? ':nr' : '') : '') + (m.userData.patch ? ':patch' : '') + (m.userData.worn ? ':worn' : '') + (rendered(m) ? ':rendered' : '') + (m.userData.reflect ? ':reflect' : '') + (m.userData.paint ? ':' + m.userData.paint : '');
   return m;
 }
 
