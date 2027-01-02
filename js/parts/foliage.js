@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { loadBaked } from '../baked.js';
 import { patchPart, waterTime } from '../surface.js';
+import { TOWNS, skyline } from './skyline.js';
+import { CITY_PAINT, GREEN_SIDE, surroundingsOf } from '../places.js';
 import { detail } from '../detail.js';
 import { rng } from '../helpers.js';
 
@@ -336,11 +338,23 @@ export const treeBudget = (r) => { const used = trisOf(r.group); return detail.l
 
 /* ---------- the woods round a site, out to the horizon ---------- */
 
+// Whether a mesh is the floor of a whole city quarter (a wide flat slab of earth or asphalt, filled
+// out, so not a net of roads; pale concrete is an apron or a plaza, and kept clear by the caller):
+// houses may stand on it, where no tree would grow.
+function cityFloor(o) {
+  const b = new THREE.Box3().setFromObject(o), x = b.max.x - b.min.x, z = b.max.z - b.min.z, g = o.geometry, p = g.attributes.position, n = g.index ? g.index.count : p.count;
+  if (Math.min(x, z) < 120 || b.max.y - b.min.y > 6 || n > 30000) return false;
+  const a = new THREE.Vector3(), c = new THREE.Vector3(), d = new THREE.Vector3(), at = (v, i) => v.fromBufferAttribute(p, g.index ? g.index.getX(i) : i).applyMatrix4(o.matrixWorld);
+  let s = 0;
+  for (let i = 0; i < n; i += 3) { at(a, i); at(c, i + 1); at(d, i + 2); s += Math.max(0, (c.z - a.z) * (d.x - a.x) - (c.x - a.x) * (d.z - a.z)) / 2; }
+  return s > 0.6 * x * z;
+}
+
 // What stands where, seen from straight above: the height of the topmost thing and whether trees may
 // grow there (open ground, not water, paving, buildings, bare rock or snow), drawn by the graphics card
 // over the square `half` either side of (cx, cz). at(x, z) gives the ground's height and its rise over
 // a cell, or null. Where the site has no land of its own lies the page's plain, at height nought.
-function openGround(renderer, root, cx, cz, half) {
+function openGround(renderer, root, cx, cz, half, town) {
   const N = detail.low ? 512 : 1024, rt = new THREE.WebGLRenderTarget(N, N, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const cam = new THREE.OrthographicCamera(-half, half, half, -half, 1, 20000); cam.position.set(cx, 10000, cz); cam.up.set(0, 0, -1); cam.lookAt(cx, 0, cz); cam.updateMatrixWorld();
   const top = (shut, vertexColors = false) => new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexColors, uniforms: { shut: { value: shut } }, vertexShader: `varying float vY; varying vec3 vC;
@@ -366,7 +380,7 @@ function openGround(renderer, root, cx, cz, half) {
     if (o.userData.dressing || Array.isArray(m)) { o.visible = false; return; }
     // Lawns, earth and sand: what js/surface.js draws as ground, in a colour of turf or soil.
     const natural = !o.isInstancedMesh && !m.vertexColors && kind !== 'water' && kind !== 'terrain' && kind !== 'paving' && c && c.s > 0.12 && c.l > 0.06 && ((c.h > 0.17 && c.h < 0.45) || kind === 'ground');
-    o.material = natural ? open : kind === 'terrain' && o.geometry.attributes.color ? land : shut;
+    o.material = natural || (town && kind !== 'water' && kind !== 'paving' && !o.isInstancedMesh && !(c && c.s < 0.15 && c.l > 0.2) && cityFloor(o)) ? open : kind === 'terrain' && o.geometry.attributes.color ? land : shut;
   });
   const sc = new THREE.Scene(), parent = root.parent, seen = root.visible, t0 = renderer.getRenderTarget(), cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), sh = renderer.shadowMap.needsUpdate, tm = renderer.toneMapping;
   renderer.shadowMap.needsUpdate = false; renderer.toneMapping = THREE.NoToneMapping; renderer.setClearColor(0x000000, 0);
@@ -401,9 +415,10 @@ const SCRUB = new Set(['khejri', 'babul', 'ber', 'dhok']), FORMAL = new Set(['cy
 // The country round a site, as pictures of its own trees (two triangles each), from a little beyond
 // the camera's usual distance (`dist`) to where the haze closes in (`fog` such distances): groves and
 // scattered trees close to, thickening into a line of woods along the horizon. They keep to open
-// ground. Returns how many were planted.
+// ground. In a city (js/places.js) houses take their place, all or in part: see js/parts/skyline.js.
+// Returns how many trees were planted.
 export async function plantHorizon(r, renderer, { dist, fog, center, state, id }) {
-  const tally = new Map();
+  const tally = new Map(), town = TOWNS[surroundingsOf(id)];
   r.group.traverse((o) => { const t = o.userData.trees; if (t && !FORMAL.has(t.kind)) tally.set(t.kind, (tally.get(t.kind) || 0) + t.items.length); });
   // What the site grows, no one kind past three-fifths of the whole, and the region's own beside them.
   const region = REGIONS[state] || PLAIN, own = [...tally].filter(([, n]) => n), sum = own.reduce((s, [, n]) => s + n, 0), mix = own.map(([k, n]) => [k, 0.65 * Math.min(0.6, n / sum)]);
@@ -414,21 +429,24 @@ export async function plantHorizon(r, renderer, { dist, fog, center, state, id }
   if (!total) return 0;
   const dry = mix.reduce((s, [k, n]) => s + (SCRUB.has(k) ? n : 0), 0) / total;
   const K = await loadFoliage(), R = rng(Math.round(Math.abs(center.x * 3 + center.z * 7)) + 29);
-  const near = Math.max(60, dist * 1.25), far = Math.min(4000, Math.max(near * 2.2, dist * Math.min(fog, 9) * 1.05)), wide = openGround(renderer, r.group, center.x, center.z, far), mid = Math.min(far, near * 3), fine = openGround(renderer, r.group, center.x, center.z, mid),
+  const near = Math.max(60, dist * 1.25), far = Math.min(4000, Math.max(near * 2.2, dist * Math.min(fog, 9) * 1.05)), wide = openGround(renderer, r.group, center.x, center.z, far, town), mid = Math.min(far, near * 3), fine = openGround(renderer, r.group, center.x, center.z, mid, town),
     at = (x, z) => (Math.max(Math.abs(x - center.x), Math.abs(z - center.z)) < mid * 0.98 ? fine : wide)(x, z);
   // Groves: smooth noise over the plain, two sizes of it.
   const hash = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7 + center.x) * 43758.5453; return v - Math.floor(v); };
   const noise = (x, z, s) => { const i = Math.floor(x), j = Math.floor(z), e = (t) => t * t * (3 - 2 * t), u = e(x - i), v = e(z - j), l = (a, b, t) => a + (b - a) * t; return l(l(hash(i, j, s), hash(i + 1, j, s), u), l(hash(i, j + 1, s), hash(i + 1, j + 1, s), u), v); };
   const want = Math.round((detail.low ? 1100 : 4200) * (1 - 0.72 * dry)), list = [], pick = () => { let q = R() * total; for (const [k, n] of mix) { q -= n; if (q <= 0) return k; } return mix[0][0]; };
   const g1 = Math.max(70, dist * 0.45), cover = 0.52 + 0.1 * dry;
+  // The houses first: trees then stand where no house does.
+  const houses = town ? skyline(town, { center, near, far, at, noise, rand: R, green: GREEN_SIDE[id], paint: CITY_PAINT[id] }) : null, trees = town ? want * town.trees : want;
   let grove = pick();
   // So many tries and no more: a site half in the sea has half the trees, not a jungle on the shore.
-  for (let i = 0; i < want * 1.8 && list.length < want; i++) {
+  for (let i = 0; i < trees * 1.8 && list.length < trees; i++) {
     // Evenly by distance, so the ring is as full far off as close to, seen edge on.
     const t = Math.pow(R(), 0.8), d = near + (far - near) * t, a = R() * Math.PI * 2, x = center.x + Math.cos(a) * d, z = center.z + Math.sin(a) * d;
     const n = noise(x / g1, z / g1, 1) * 0.68 + noise(x / g1 * 3.1, z / g1 * 3.1, 2) * 0.32;
     // Out of the groves a tree here and there; towards the haze the groves close up.
-    if (n < cover - 0.3 * t * t && R() > 0.05) continue;
+    if (n < cover - 0.3 * t * t && R() > (town ? 0.5 : 0.05)) continue;
+    if (houses && houses.taken(x, z)) continue;
     const g = at(x, z);
     if (!g) continue;
     // A grove is mostly of one kind.
@@ -436,6 +454,7 @@ export async function plantHorizon(r, renderer, { dist, fog, center, state, id }
     const kind = R() < 0.55 ? grove : pick();
     list.push({ at: new THREE.Vector3(x, g.y - 0.1 - g.slope * 0.8, z), kind, level: g.slope < 0.03, s: HEIGHT[kind] * (0.75 + 0.5 * R()) });
   }
+  if (houses && houses.mesh) r.group.add(houses.mesh);
   if (!list.length) return 0;
   const w = new THREE.Group(); w.userData.trees = { items: [], kind: 'neem', seed: 1 };
   w.add(shades(list.filter((t) => t.level)), farTrees(pictures(renderer, K), list));

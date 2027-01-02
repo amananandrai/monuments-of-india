@@ -26,6 +26,7 @@ js/
   baked.js, paint.js       sculpture baked by tools/bake: loading it, and its paint
   naturalize.js            rebuilds rocks, hills and tree crowns smoother, with noise
   coplanar.js              gives faces that share a plane a depth offset, so they don't flicker
+  places.js                which monuments stand in a city, a town or open country
   landscape.js             fades a site's ground into the open land; runs seas to the horizon
   framing.js               the box the home view frames
   views.js                 camera views: elevations, plan, close-ups, and the flights between them
@@ -47,6 +48,7 @@ js/
     pillars.js               the pillars of each school: Khajuraho, Hoysala, Jain, Dravida, rock-cut, Shahjahani, Delhi Order
     sculpture.js             carved figures, friezes, miniature shrines, classical ornament
     foliage.js              real trees and shrubs, put in place of the plain ones; the woods out to the horizon
+    skyline.js               the houses of a city out to the horizon
     figures.js               the sculpted statues: Patel, Bahubali, Netaji, the allegories…
     heads.js                 the statues' heads: one anatomy, each portrait its own features
     animals.js               Nandi, elephants, horses, lions, deer, yaks, camels
