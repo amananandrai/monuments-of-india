@@ -9,7 +9,7 @@ import { PAINTS } from './paint.js';
 // patches of soot and age; strongest on brick, about half on marble, none on gilt) and a small
 // per-object tint so that repeated pieces don't look cloned. Water is its own kind: moving ripples
 // that tilt the normal, so the sky reflects in a broken, shifting band instead of a flat sheen.
-export const KINDS = { none: 0, masonry: 1, marble: 2, brick: 3, rock: 4, ground: 5, lattice: 6, tiles: 7, foliage: 8, water: 9, script: 10, frieze: 11, carved: 12, facade: 13, calligraphy: 14, pietra: 15, reliefs: 16, banded: 17, paving: 18, plates: 19, reeds: 20, copper: 21, giltsheet: 22, terracotta: 23, plaques: 24, scallop: 25, cladding: 26, blocks: 27, terrain: 28 };
+export const KINDS = { none: 0, masonry: 1, marble: 2, brick: 3, rock: 4, ground: 5, lattice: 6, tiles: 7, foliage: 8, water: 9, script: 10, frieze: 11, carved: 12, facade: 13, calligraphy: 14, pietra: 15, reliefs: 16, banded: 17, paving: 18, plates: 19, reeds: 20, copper: 21, giltsheet: 22, terracotta: 23, plaques: 24, scallop: 25, cladding: 26, blocks: 27, terrain: 28, sheet: 29, deck: 30 };
 
 // Seconds since the page opened, shared by every water material; main.js advances it each frame.
 export const waterTime = { value: 0 };
@@ -309,6 +309,31 @@ const PATTERN = /* glsl */ `
   sTint = 0.9 + 0.2 * sHash(vec3(floor(q.x + q.y), floor(q.x - q.y), 1.0)) + 0.6 * line;
   sH = line * 0.5;
   sRough = -0.25;
+#elif SURF_KIND == 29
+  // Roofing sheets: ribs running down the slope, each sheet about a metre wide and two and a half
+  // long with its own weathering, a shadow where one laps the next, and rust and dirt washed down.
+  if (sn.y > 0.04 && sn.y < 0.985) {
+    vec2 dn = normalize(sn.xz); float u = dot(sp.xz, vec2(-dn.y, dn.x)), v = sp.y / max(0.12, sqrt(1.0 - sn.y * sn.y));
+    float rib = abs(fract(u / 0.3) - 0.5) * 2.0, rk = 1.0 - smoothstep(0.05, 0.16, sFw), lap = fract(v / 2.5);
+    vec2 sh = vec2(floor(u / 1.05), floor(v / 2.5));
+    sTint = 0.84 + 0.14 * sHash(vec3(sh, 5.0)) + 0.16 * sFbm(sp * 0.22);
+    sTint *= 1.0 - 0.3 * (1.0 - smoothstep(0.0, 0.05, lap)) * (1.0 - smoothstep(0.08, 0.3, sFw));
+    sTint *= 1.0 - 0.2 * smoothstep(0.74, 0.97, rib) * rk;
+    float run = sNoise(vec3(u * 1.7, v * 0.16, 2.0)) * sNoise(vec3(u * 5.0, v * 0.3, 6.0));
+    sCol = mix(vec3(1.0), vec3(0.62, 0.48, 0.4), smoothstep(0.28, 0.62, run) * 0.75);
+    sH = smoothstep(0.62, 0.95, rib) * 0.5 * rk;
+    sRough = 0.12 * run;
+  }
+#elif SURF_KIND == 30
+  // A flat roof: screed in bays of some four metres between tarred joints, patched and stained where
+  // the rain stands.
+  if (sn.y > 0.9) {
+    vec2 q = sp.xz / 4.2, f = abs(fract(q) - 0.5) * 4.2; float e = 2.1 - max(f.x, f.y);
+    float wet = smoothstep(0.42, 0.66, sFbm(sp * 0.13 + 4.0)), fine = sFbm(sp * 1.4);
+    sTint = (0.84 + 0.14 * sHash(vec3(floor(q), 9.0)) + 0.16 * (fine - 0.5)) * mix(1.0, 0.66, wet);
+    sTint *= 1.0 - 0.5 * (1.0 - smoothstep(0.03, 0.09 + sFw, e));
+    sCol = mix(vec3(1.0), vec3(0.94, 0.97, 0.9), wet);
+  }
 #elif SURF_KIND == 8
   float clump = sNoise(sp * 1.6), leaf = sNoise(sp * 7.0);
   sTint = 0.68 + 0.5 * clump + 0.18 * (leaf - 0.5);
@@ -757,7 +782,7 @@ function patch(shader, kind, bump, photo, wave, edge, reflect, terrain, worn) {
   normal = sPerturb(-vViewPosition, normal, vec2(dFdx(sH), dFdy(sH)) * ${bump.toFixed(2)} * (0.35 + 0.65 * sNear), faceDirection);${kind === KINDS.ground ? '\n  // The low cut side of a lawn is lit as the turf beside it, not as a wall: no dark line round it.\n  if (abs(sn.y) < 0.12 && sp.y < 0.6) normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);' : ''}`));
 }
 
-const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, lattice: 0.4, tiles: 0.6, foliage: 1.6, water: 0, script: 0.3, frieze: 0.8, carved: 0.5, facade: 0, calligraphy: 0.2, pietra: 0.3, reliefs: 1.4, banded: 1.0, paving: 0.9, plates: 0.5, reeds: 1.6, copper: 0.6, giltsheet: 0.5, terracotta: 1.3, plaques: 1.6, scallop: 1.5, cladding: 0.4, blocks: 0.6, terrain: 2.0 };
+const BUMP = { masonry: 1.2, marble: 0.6, brick: 1.4, rock: 2.2, ground: 0.6, lattice: 0.4, tiles: 0.6, foliage: 1.6, water: 0, script: 0.3, frieze: 0.8, carved: 0.5, facade: 0, calligraphy: 0.2, pietra: 0.3, reliefs: 1.4, banded: 1.0, paving: 0.9, plates: 0.5, reeds: 1.6, copper: 0.6, giltsheet: 0.5, terracotta: 1.3, plaques: 1.6, scallop: 1.5, cladding: 0.4, blocks: 0.6, terrain: 2.0, sheet: 0.7, deck: 0.5 };
 
 // Choose a surface for a material from its look, unless one was set with surface().
 function guess(m) {

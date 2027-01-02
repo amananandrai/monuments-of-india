@@ -17,7 +17,7 @@ import { addDetails } from '../details/west-bengal-assembly.js';
 // is about 150 m across; heights are worked out from the storeys in the photographs.
 // The front faces +z. Shared with the detail file through WB.
 export const WB = { W: 150, G: 6.2, T: 12.4, WD: 17, CW: 42, CH: 17, CP: 10, CD: 46, EW: 21, EP: 15, ED: 62, P: 2.2 };
-export const WHITE = rendered('#f1ede3'), TRIM = mat('#faf7f0', 0.8), DOME = surface(mat('#9a5f47', 0.85), 'carved'), ROOF = mat('#a7a297', 0.95);
+export const WHITE = rendered('#f1ede3'), TRIM = mat('#faf7f0', 0.8), DOME = surface(mat('#9a5f47', 0.85), 'carved'), ROOF = surface(mat('#a7a297', 0.95), 'deck');
 
 export function buildWestBengalAssembly() {
   const g = new THREE.Group(), f = new THREE.Group(), { W, G, T, WD, CW, CH, CP, CD, EW, EP, ED, P } = WB;

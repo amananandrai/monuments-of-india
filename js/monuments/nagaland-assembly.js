@@ -15,7 +15,7 @@ import { addDetails } from '../details/nagaland-assembly.js';
 // range. No measured drawings were found: sizes follow the storeys in the photographs.
 // The front faces +z. Shared with the detail file through NL.
 export const NL = { F: 3.5, T: 14, WL: 42, WD: 14, turn: 0.4, GW: 28, GH: 15, GD: 24 };
-export const CREAM = rendered('#f0e6cc'), TRIM = mat('#f8f4e8', 0.8), RED = surface(mat('#b3372c', 0.65, 0.1), 'none'), GREY = rendered('#d9d6cd'), DARK = mat('#33373b', 0.5, 0.2);
+export const CREAM = rendered('#f0e6cc'), TRIM = mat('#f8f4e8', 0.8), RED = surface(mat('#8a322c', 0.65, 0.1), 'sheet'), GREY = rendered('#d9d6cd'), DARK = mat('#33373b', 0.5, 0.2);
 const ROWS = [0, 1, 2, 3].map((k) => [1.1 + k * NL.F, 1.9]);
 
 // A range len long: four storeys, a red band at each floor, a red pitched roof.

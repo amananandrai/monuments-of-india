@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part } from '../anatomy.js';
-import { M, mat, photo, box, cyl, at, onFace, FACES, finial } from '../helpers.js';
+import { M, mat, photo, box, cyl, at, onFace, FACES, finial, surface } from '../helpers.js';
 import { mergeByMaterial, chhajja, chhajjaRing, jali, mughalChhatri, jharokha, merlons } from '../parts/components.js';
 import { iwan, baradari } from '../parts/mughal.js';
 import { domeShell } from '../parts/colonial.js';
@@ -19,7 +19,7 @@ import { detail } from '../detail.js';
 // kiosks. The plan as modelled is 150 m by 100 m (estimated from the 56,485 m² of floor).
 // The front faces +z. Shared with the detail file through RJ.
 export const RJ = { W: 150, D: 100, H: 23.2, F: 3.2, TW: 14, FW: 36, FP: 7, FH: 28, DR: 15.85 };
-export const PINK = photo(mat('#dfa98c', 0.85), 'sandstone'), LIGHT = mat('#ecc4ab', 0.8), DEEP = mat('#c98b70', 0.85), ROOF = mat('#b79c8c', 0.95);
+export const PINK = photo(mat('#dfa98c', 0.85), 'sandstone'), LIGHT = mat('#ecc4ab', 0.8), DEEP = mat('#c98b70', 0.85), ROOF = surface(mat('#b79c8c', 0.95), 'deck');
 
 // The low dome of the Rajasthan Vidhan Sabha, as [radius, height] for a dome 1 in radius: a
 // flattened hemisphere on a short vertical foot.

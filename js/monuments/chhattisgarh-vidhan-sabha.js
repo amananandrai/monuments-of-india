@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part, tagged } from '../anatomy.js';
-import { mat, photo, box, at } from '../helpers.js';
+import { mat, photo, box, at, surface } from '../helpers.js';
 import { mergeByMaterial, jali } from '../parts/components.js';
 import { column, classicalDoor } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
@@ -17,7 +17,7 @@ import { addDetails } from '../details/chhattisgarh-vidhan-sabha.js';
 // found: the front is taken as 210 m and the heights follow the storeys in the photographs.
 // The front faces +z. Shared with the detail file through CG.
 export const CG = { W: 210, D: 46, P: 2.4, F: 4.4, T: 15.6, CW: 46, CP: 9, CH: 21, PW: 14 };
-export const PINK = photo(mat('#e3bfa2', 0.85), 'sandstone'), LIGHT = mat('#f1dcc6', 0.8), WHITE = mat('#f6f4ee', 0.6), ROOF = mat('#b8a797', 0.95);
+export const PINK = photo(mat('#e3bfa2', 0.85), 'sandstone'), LIGHT = mat('#f1dcc6', 0.8), WHITE = mat('#f6f4ee', 0.6), ROOF = surface(mat('#b8a797', 0.95), 'deck');
 const ROWS = [[CG.P + 1.2, 2.3], [CG.P + CG.F + 1.2, 2.3], [CG.P + 2 * CG.F + 1.1, 2.7, { shape: 'round' }]];
 
 // A pavilion on the line of the front, w wide: forward of the wall and a little higher, with a

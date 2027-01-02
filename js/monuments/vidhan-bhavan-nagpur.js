@@ -17,7 +17,7 @@ import { detail } from '../detail.js';
 // is taken as 116 m and the heights follow the storeys in the photographs.
 // The front faces +z. Shared with the detail file through NG.
 export const NG = { W: 116, D: 18, G: 5.6, T: 11.2, vd: 2.6, PW: 15, PH: 13, PO: 3.5, RD: 34 };
-export const BRICK = surface(mat('#a8412f', 0.88), 'brick'), BUFF = photo(mat('#d9c39c', 0.85), 'sandstone'), LIGHT = mat('#e7d8b6', 0.8), GREEN = surface(mat('#3f7d62', 0.6, 0.15), 'none'), IRON = mat('#2e3230', 0.6, 0.5);
+export const BRICK = surface(mat('#a8412f', 0.88), 'brick'), BUFF = photo(mat('#d9c39c', 0.85), 'sandstone'), LIGHT = mat('#e7d8b6', 0.8), GREEN = surface(mat('#3f7d62', 0.6, 0.15), 'sheet'), IRON = mat('#2e3230', 0.6, 0.5);
 
 // Bands of the other stone round a block w by d and h high: one every `step` metres.
 function bands(w, d, h, m, step = 1.5, from = 1.2) {

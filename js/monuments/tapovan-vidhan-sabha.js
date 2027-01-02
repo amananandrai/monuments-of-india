@@ -14,7 +14,7 @@ import { addDetails } from '../details/tapovan-vidhan-sabha.js';
 // gate on the road repeats the pediment. Sizes are worked out from the storeys in the photographs.
 // The front faces +z. Shared with the detail file through TV.
 export const TV = { W: 84, D: 15, F: 3.5, T: 10.5, CW: 18, CP: 5, EW: 15, EL: 30 };
-export const WHITE = rendered('#f4f2ec'), TRIM = mat('#e2e6e2', 0.8), GREEN = surface(mat('#2f7d5a', 0.6, 0.15), 'none');
+export const WHITE = rendered('#f4f2ec'), TRIM = mat('#e2e6e2', 0.8), GREEN = surface(mat('#2f7d5a', 0.6, 0.15), 'sheet');
 const ROWS = [[1.1, 1.9], [TV.F + 1.1, 1.9], [2 * TV.F + 1.1, 1.9]];
 
 export function buildTapovanVidhanSabha() {

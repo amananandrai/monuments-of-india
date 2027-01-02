@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { part, tagged } from '../anatomy.js';
-import { mat, box, cyl, at, inst, unitCyl } from '../helpers.js';
+import { mat, box, cyl, at, inst, unitCyl, surface } from '../helpers.js';
 import { mergeByMaterial, columnTrim } from '../parts/components.js';
 import { domeShell } from '../parts/colonial.js';
 import { steps } from '../parts/doorways.js';
@@ -16,7 +16,7 @@ import { addDetails } from '../details/manipur-assembly.js';
 // as 110 m and the heights follow the storeys in the photographs.
 // The front faces +z. Shared with the detail file through MN.
 export const MN = { W: 110, D: 56, F: 4.3, T: 12.9, BR: 21, DR: 15, TR: 5 };
-export const CREAM = rendered('#ead9b3'), TRIM = mat('#f6eed8', 0.8), SHELL = mat('#d8c9a2', 0.7), ROOF = mat('#ac9f88', 0.95), DARK = mat('#3a3f44', 0.4, 0.2);
+export const CREAM = rendered('#ead9b3'), TRIM = mat('#f6eed8', 0.8), SHELL = mat('#d8c9a2', 0.7), ROOF = surface(mat('#ac9f88', 0.95), 'deck'), DARK = mat('#3a3f44', 0.4, 0.2);
 const ROWS = [[1.3, 2.3], [MN.F + 1.2, 2.3], [2 * MN.F + 1.1, 2.6, { shape: 'round' }]];
 
 // A corner tower: eight-sided, a storey higher than the block, under a small shallow dome.

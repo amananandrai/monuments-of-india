@@ -18,7 +18,7 @@ import { addDetails } from '../details/gujarat-vidhan-sabha.js';
 // is 84 m square (estimated from the photographs and the pool).
 // The front faces +z. Shared with the detail file through GJ.
 export const GJ = { P: 3, W: 84, D: 76, H: 14, WH: 11.6, CW: 52, CP: 6, R: 100 };
-export const STONE = photo(mat('#e3c3ab', 0.85), 'sandstone'), LIGHT = mat('#f0d8c4', 0.8), GLASS = surface(mat('#3d6b86', 0.15, 0.5), 'none'), ROOF = mat('#b7a696', 0.95);
+export const STONE = photo(mat('#e3c3ab', 0.85), 'sandstone'), LIGHT = mat('#f0d8c4', 0.8), GLASS = surface(mat('#3d6b86', 0.15, 0.5), 'none'), ROOF = surface(mat('#b7a696', 0.95), 'deck');
 
 export function buildGujaratVidhanSabha() {
   const g = new THREE.Group(), f = new THREE.Group(), { P, W, D, H, WH, CW, CP } = GJ;

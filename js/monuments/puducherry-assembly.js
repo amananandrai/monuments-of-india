@@ -18,7 +18,7 @@ import { addDetails } from '../details/puducherry-assembly.js';
 // No measured drawings were found: the front is taken as 54 m.
 // The front faces +z. Shared with the detail file through PY.
 export const PY = { P: 2.2, W: 54, D: 22, H: 7.2, CW: 17, CP: 5, CH: 9.6 };
-export const WHITE = rendered('#f6f5f1'), TRIM = mat('#fdfdfa', 0.8), GREY = mat('#c9ccce', 0.8), BLUE = surface(mat('#6d8fa8', 0.5, 0.3), 'none');
+export const WHITE = rendered('#f6f5f1'), TRIM = mat('#fdfdfa', 0.8), GREY = mat('#c9ccce', 0.8), BLUE = surface(mat('#6d8fa8', 0.5, 0.3), 'sheet');
 
 export function buildPuducherryAssembly() {
   const g = new THREE.Group(), f = new THREE.Group(), { P, W, D, H, CW, CP, CH } = PY;

@@ -15,7 +15,7 @@ import { addDetails } from '../details/arunachal-assembly.js';
 // roof. No measured drawings were found: the front is taken as 150 m and heights follow the storeys.
 // The front faces +z. Shared with the detail file through AP.
 export const AP = { W: 150, D: 18, F: 3.7, T: 18.5, EW: 18, EL: 34, TX: 24, TW: 10 };
-export const CREAM = rendered('#efe2c6'), TRIM = mat('#f8f3e6', 0.8), MAROON = mat('#8b2f2a', 0.8), RED = surface(mat('#b23a2e', 0.6, 0.1), 'none');
+export const CREAM = rendered('#efe2c6'), TRIM = mat('#f8f3e6', 0.8), MAROON = mat('#8b2f2a', 0.8), RED = surface(mat('#93302a', 0.6, 0.1), 'sheet');
 const ROWS = [0, 1, 2, 3, 4].map((k) => [1.1 + k * AP.F, 2]);
 
 // Upright maroon bands on the front of a block len long and h high, one every `step` metres.
